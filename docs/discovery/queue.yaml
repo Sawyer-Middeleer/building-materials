@@ -1,0 +1,253 @@
+# Machine-readable pre-ingestion discovery queue (NOT compiled into SQLite).
+# Promote items one ring at a time after reviewing expectedProfile & archiving primary PDFs via import-source.
+# Ontology provenance: cchangelabs/openepd@eb7427c93376c4a5306a73818ba6105b842091ad (2026-11-24)
+
+ontologySource:
+  name: openEPD
+  repo: https://github.com/cchangelabs/openepd
+  commit: eb7427c93376c4a5306a73818ba6105b842091ad
+  categoryTree: src/openepd/category/generated.py
+  specsDir: src/openepd/model/specs/singular/
+
+rings:
+  ring1_envelope_boundary:
+    - id: envelope.openings.flashing
+      status: in-progress
+      openepdCategory: FlashingAndSheetMetal
+      openepdPath: "ThermalMoistureProtection >> FlashingAndSheetMetal"
+      declaredUnit: "1.0 m^2"
+      uniformat2: B2020
+      masterformat: "07 60 00"
+      expectedProfile:
+        properties: [performanceClass, airInfiltration, waterVaporPermeance, gwp, installedCostPerArea, serviceLife]
+        parameters: [nominalWidth, thickness]
+        interfaces: [rough-opening, drainage-plane]
+        materialRoles: [flashing]
+      archetypes:
+        - name: Butyl elastomer on micro-creped HDPE (DuPont FlexWrap)
+          sources: [dupont-flexwrap-tds-archived, dupont-epd-pending]
+        - name: Acrylic PSA on polyolefin film (Huber ZIP Flashing Tape)
+          sources: [icces-esr-2227-archived, huber-tds-epd-pending]
+        - name: Fluid-applied STPE flashing (Prosoco R-Guard FastFlash)
+          sources: [prosoco-tds, prosoco-hpd, prosoco-epd]
+        - name: Rigid metal head drip cap (Aluminum / Stainless 304)
+          sources: [smacna-architectural-sheet-metal, astm-a240]
+
+    - id: envelope.walls.wrb
+      status: queued
+      openepdCategory: WeatherBarriers
+      openepdPath: "ThermalMoistureProtection >> WeatherBarriers"
+      declaredUnit: "1.0 m^2"
+      uniformat2: B2010
+      masterformat: "07 25 00"
+      expectedProfile:
+        properties: [waterVaporPermeance, airInfiltration, waterPenetrationResistance, uvExposureLimit, flameSpreadIndex, gwp, installedCostPerArea, serviceLife]
+        parameters: [nominalWidth, nominalLength, thickness, adhesiveChemistry]
+        interfaces: [drainage-plane, sheathing-seam, rough-opening]
+        materialRoles: [membrane]
+      archetypes:
+        - name: Spunbonded HDPE housewrap (DuPont Tyvek HomeWrap)
+          sources: [icces-esr-2375, dupont-tyvek-tds, scs-epd]
+        - name: Self-adhered vapor-permeable membrane (Henry Blueskin VP100)
+          sources: [icces-esr, henry-tds, hpd-repo]
+        - name: Fluid-applied vapor-permeable STPE (Prosoco R-Guard Cat 5)
+          sources: [icces-esr, prosoco-tds, ul-epd, hpd-repo]
+
+    - id: envelope.walls.sheathing
+      status: queued
+      openepdCategory: SheathingPanels
+      openepdPath: "Wood >> SheathingPanels"
+      declaredUnit: "1.0 m^3"
+      uniformat2: B2010
+      masterformat: "06 16 00"
+      expectedProfile:
+        properties: [waterVaporPermeance, flameSpreadIndex, flexuralStrength, rValue, gwp, installedCostPerArea, serviceLife]
+        parameters: [thickness, nominalWidth, nominalLength, exposureRating, edgeProfile]
+        interfaces: [sheathing-seam, framing-bearing, drainage-plane]
+        materialRoles: [core, facing]
+      archetypes:
+        - name: Structural OSB (APA Industry-Wide)
+          sources: [awc-cwc-osb-ul-epd, apa-ps2]
+        - name: Structural CDX Plywood (APA Industry-Wide)
+          sources: [awc-cwc-plywood-ul-epd, apa-ps1]
+        - name: Integrated WRB-faced OSB (Huber ZIP System Sheathing)
+          sources: [icces-esr-1474, huber-tds, huber-epd]
+        - name: Exterior Glass-Mat Gypsum (GP DensGlass)
+          sources: [astm-c1177, gp-densglass-ul-epd, gp-hpd]
+
+    - id: envelope.walls.continuous-insulation
+      status: queued
+      openepdCategory: BoardInsulation
+      openepdPath: "ThermalMoistureProtection >> Insulation >> BoardInsulation"
+      declaredUnit: "1.0 m^2"
+      uniformat2: B2010
+      masterformat: "07 21 13"
+      expectedProfile:
+        properties: [rValue, thermalConductivity, waterVaporPermeance, compressiveStrength, waterAbsorption, flameSpreadIndex, smokeDevelopedIndex, gwp, installedCostPerArea, serviceLife]
+        parameters: [thickness, nominalRValue, facingType, edgeProfile]
+        interfaces: [thermal-envelope-continuity, cladding-attachment, drainage-plane]
+        materialRoles: [insulation, facing]
+      archetypes:
+        - name: Rigid Mineral Wool (ROCKWOOL Comfortboard 80)
+          sources: [rockwool-tds, rockwool-ul-epd, rockwool-hpd]
+        - name: Polyiso Rigid Foam (PIMA Industry-Wide + Hunter Xci)
+          sources: [pima-ul-epd, astm-c1289, hunter-tds]
+        - name: Low-GWP HFO XPS (Owens Corning FOAMULAR NGX)
+          sources: [oc-ngx-tds, oc-ngx-ul-epd, oc-hpd]
+        - name: Rigid Wood-Fiber Board (TimberHP TimberBoard)
+          sources: [timberhp-tds, timberhp-epd]
+
+    - id: envelope.walls.masonry-veneer
+      status: queued
+      openepdCategory: Brick
+      openepdPath: "Masonry >> Brick"
+      declaredUnit: "1.0 t"
+      uniformat2: B2010
+      masterformat: "04 21 00"
+      expectedProfile:
+        properties: [compressiveStrength, waterAbsorption, density, thermalConductivity, gwp, installedCostPerArea, serviceLife]
+        parameters: [nominalWidth, nominalHeight, thickness, finishColor]
+        interfaces: [cladding-attachment, drainage-plane, rough-opening]
+        materialRoles: [masonry-unit, mortar, anchor-tie]
+      archetypes:
+        - name: Fired Clay Face Brick (BIA Industry-Wide)
+          sources: [bia-clay-brick-epd, astm-c216]
+        - name: Architectural CMU (NCMA Industry-Wide)
+          sources: [ncma-cmu-epd, astm-c90]
+        - name: Type N / Type S Portland-Lime Mortar (SPEC MIX)
+          sources: [specmix-tds-archived, astm-c270]
+
+  ring2_structure_interiors_roof_foundation:
+    - id: envelope.walls.wood-framing
+      status: queued
+      openepdCategory: WoodFraming
+      openepdPath: "Wood >> DimensionLumber >> WoodFraming"
+      declaredUnit: "1.0 m^3"
+      uniformat2: B2010
+      masterformat: "06 11 00"
+      expectedProfile:
+        properties: [elasticModulus, compressiveStrength, density, thermalConductivity, gwp, installedCostPerArea, serviceLife]
+        parameters: [nominalWidth, nominalLength, exposureRating]
+        interfaces: [framing-bearing]
+        materialRoles: [stud, plate]
+      archetypes:
+        - name: SPF No. 2 Dimensional Lumber (AWC/CWC)
+          sources: [awc-softwood-lumber-ul-epd, awc-nds]
+        - name: LVL Engineered Header (Weyerhaeuser Microllam)
+          sources: [weyerhaeuser-lvl-ul-epd, icces-esr]
+        - name: Pressure-Treated Sill Plate (AWPA UC3B/UC4A)
+          sources: [awpa-u1, preservative-compatibility-guide]
+
+    - id: envelope.walls.steel-framing
+      status: queued
+      openepdCategory: ColdFormedFraming
+      openepdPath: "Steel >> ColdFormedSteel >> ColdFormedFraming"
+      declaredUnit: "1.0 t"
+      uniformat2: B1010
+      masterformat: "05 40 00"
+      expectedProfile:
+        properties: [elasticModulus, tensileStrength, thermalConductivity, gwp, installedCostPerArea, serviceLife]
+        parameters: [thickness, nominalWidth, nominalLength]
+        interfaces: [framing-bearing, cladding-attachment]
+        materialRoles: [stud]
+      archetypes:
+        - name: Galvanized Cold-Formed Steel Stud (SFIA / ClarkDietrich)
+          sources: [sfia-cfs-ul-epd, clarkdietrich-submittal]
+
+    - id: envelope.walls.cavity-insulation
+      status: queued
+      openepdCategory: BlanketInsulation
+      openepdPath: "ThermalMoistureProtection >> Insulation >> BlanketInsulation"
+      declaredUnit: "1.0 m^2"
+      uniformat2: B2010
+      masterformat: "07 21 16"
+      expectedProfile:
+        properties: [rValue, thermalConductivity, waterVaporPermeance, soundTransmissionClass, flameSpreadIndex, smokeDevelopedIndex, gwp, installedCostPerArea, serviceLife]
+        parameters: [thickness, nominalRValue, facingType]
+        interfaces: [vapor-control-layer, thermal-envelope-continuity]
+        materialRoles: [insulation]
+      archetypes:
+        - name: Unfaced Fiberglass Batt (Owens Corning EcoTouch)
+          sources: [oc-ecotouch-ul-epd, oc-hpd]
+        - name: Mineral Wool Batt (ROCKWOOL Comfortbatt)
+          sources: [rockwool-comfortbatt-ul-epd, rockwool-hpd]
+        - name: Dense-Pack Cellulose (CIMA Industry-Wide)
+          sources: [cima-cellulose-epd, cima-hpd]
+        - name: HFO Closed-Cell Spray Foam (SPFA Industry-Wide)
+          sources: [spfa-ccspf-epd, spfa-hpd]
+
+    - id: interiors.walls.gypsum-board
+      status: queued
+      openepdCategory: Gypsum
+      openepdPath: "Finishes >> Gypsum"
+      declaredUnit: "1000.0 sqft"
+      uniformat2: C1010
+      masterformat: "09 29 00"
+      expectedProfile:
+        properties: [fireResistanceRating, flameSpreadIndex, smokeDevelopedIndex, soundTransmissionClass, flexuralStrength, waterVaporPermeance, gwp, installedCostPerArea, serviceLife]
+        parameters: [thickness, nominalWidth, nominalLength, fireRatingClass, edgeProfile, exposureRating]
+        interfaces: [interior-finish-return, vapor-control-layer]
+        materialRoles: [core, facing]
+      archetypes:
+        - name: 1/2-in Regular Gypsum Board (USG Sheetrock)
+          sources: [usg-sheetrock-ul-epd, usg-hpd, astm-c1396]
+        - name: 5/8-in Type X Fire-Rated Gypsum Board (USG Firecode X)
+          sources: [usg-firecode-ul-epd, usg-hpd, ga-216]
+        - name: Mold-Resistant Gypsum Board (USG Mold Tough)
+          sources: [usg-moldtough-ul-epd, usg-hpd]
+
+    - id: interiors.finishes.architectural-coatings
+      status: queued
+      openepdCategory: PaintingAndCoating
+      openepdPath: "Finishes >> PaintingAndCoating"
+      declaredUnit: "1.0 m^2"
+      uniformat2: C3010
+      masterformat: "09 90 00"
+      expectedProfile:
+        properties: [waterVaporPermeance, flameSpreadIndex, gwp, installedCostPerArea, serviceLife]
+        parameters: [finishColor, exposureRating]
+        interfaces: [interior-finish-return, vapor-control-layer]
+        materialRoles: [binder, pigment]
+      archetypes:
+        - name: Zero-VOC Acrylic Latex (Benjamin Moore Eco Spec / SW ProMar 200)
+          sources: [paint-ul-epd, paint-hpd]
+        - name: Breathable Mineral Silicate Coating (KEIM)
+          sources: [keim-epd, keim-hpd]
+
+    - id: envelope.roofing.membrane
+      status: queued
+      openepdCategory: MembraneRoofing
+      openepdPath: "ThermalMoistureProtection >> MembraneRoofing"
+      declaredUnit: "1.0 m^2"
+      uniformat2: B3010
+      masterformat: "07 50 00"
+      expectedProfile:
+        properties: [tensileStrength, waterVaporPermeance, flameSpreadIndex, gwp, installedCostPerArea, serviceLife]
+        parameters: [thickness, finishColor, exposureRating]
+        interfaces: [drainage-plane, thermal-envelope-continuity]
+        materialRoles: [membrane]
+      archetypes:
+        - name: 60-mil TPO Single-Ply (Carlisle Sure-Weld)
+          sources: [carlisle-tpo-ul-epd, carlisle-hpd]
+        - name: 60-mil EPDM Single-Ply (ERA Industry-Wide)
+          sources: [era-epdm-epd, astm-d4637]
+        - name: Standing-Seam Galvalume Steel (MCA Industry-Wide)
+          sources: [mca-steel-roof-epd]
+
+    - id: substructure.foundations.concrete
+      status: queued
+      openepdCategory: ReadyMix
+      openepdPath: "Concrete >> ReadyMix"
+      declaredUnit: "1.0 m^3"
+      uniformat2: A1010
+      masterformat: "03 30 00"
+      expectedProfile:
+        properties: [compressiveStrength, density, waterVaporPermeance, gwp, installedCostPerArea, serviceLife]
+        parameters: [exposureRating]
+        interfaces: [framing-bearing, drainage-plane]
+        materialRoles: [binder, aggregate, reinforcement]
+      archetypes:
+        - name: Ready-Mix Concrete 4000 psi OPC vs SCM (NRMCA Benchmarks)
+          sources: [nrmca-regional-epd-benchmarks, astm-c94]
+        - name: 15-mil Polyolefin Under-Slab Vapor Barrier (Stego Wrap)
+          sources: [stego-tds, stego-hpd, astm-e1745]

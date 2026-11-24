@@ -14,6 +14,7 @@ from .model import (
     ID_RE,
     LINK_KINDS,
     ROOT,
+    SI_CONVERSIONS,
     UNIQUE_IDENTIFIER_NAMESPACES,
 )
 
@@ -62,6 +63,11 @@ def validate_bundle(bundle: CompiledBundle) -> CompiledBundle:
     guide_ifaces = bundle.guide.get("interfaces") or {}
 
     for prop_key, pg in guide_props.items():
+        if pg.get("bands") and not pg.get("ucumUnit"):
+            raise GraphValidationError(
+                f"propertyGuide '{prop_key}' defines numeric bands and must declare ucumUnit",
+                bundle.provenance.get(f"propertyGuide:{prop_key}"),
+            )
         for band in pg.get("bands") or ():
             if "min" in band and "max" in band and band["min"] > band["max"]:
                 raise GraphValidationError(
@@ -162,6 +168,7 @@ def validate_bundle(bundle: CompiledBundle) -> CompiledBundle:
     parts = graphlib.TopologicalSorter()
     derivations = graphlib.TopologicalSorter()
     variant_parents: dict[str, list[str]] = {}
+    realized_designs: set[str] = set()
 
     for stmt in bundle.statements:
         sid = stmt["id"]
@@ -187,6 +194,8 @@ def validate_bundle(bundle: CompiledBundle) -> CompiledBundle:
                 parts.add(subject["id"], target_id)
             elif stmt["predicate"] == "isVariantOf":
                 variant_parents.setdefault(subject["id"], []).append(target_id)
+            elif stmt["predicate"] == "realizesDesign" and subject["kind"] == "productModel":
+                realized_designs.add(target_id)
 
         if iface := (stmt.get("qualifiers") or {}).get("interface"):
             if iface not in guide_ifaces:
@@ -204,6 +213,17 @@ def validate_bundle(bundle: CompiledBundle) -> CompiledBundle:
                 )
 
         if prop := stmt.get("property"):
+            if prop not in guide_props:
+                raise GraphValidationError(
+                    f"{sid}: unregistered property '{prop}' (register it in data/guides/properties/)",
+                    prov,
+                )
+            pg = guide_props[prop]
+            if pg.get("bands") and (qty := stmt.get("quantity")) and qty["unit"] not in SI_CONVERSIONS:
+                raise GraphValidationError(
+                    f"{sid}: unit '{qty['unit']}' on banded property '{prop}' has no SI_CONVERSIONS mapping",
+                    prov,
+                )
             if prop in EPD_PROPERTIES:
                 scope = stmt.get("scope")
                 if not scope or not EN15804_SCOPE_RE.match(scope):
@@ -244,6 +264,21 @@ def validate_bundle(bundle: CompiledBundle) -> CompiledBundle:
             if dep not in stmts_by_id:
                 raise GraphValidationError(f"{sid}: unknown derivedFrom statement '{dep}'", prov)
             derivations.add(sid, dep)
+
+    for rd_id in sorted(realized_designs):
+        rd_node = nodes_by_id[rd_id]
+        ep = rd_node.get("expectedProfile")
+        if not ep:
+            raise GraphValidationError(
+                f"Realized referenceDesign '{rd_id}' must declare expectedProfile before products realize it",
+                bundle.provenance.get(rd_id),
+            )
+        for req_bucket in ("properties", "parameters", "interfaces", "materialRoles"):
+            if not ep.get(req_bucket):
+                raise GraphValidationError(
+                    f"Realized referenceDesign '{rd_id}' expectedProfile must declare non-empty '{req_bucket}'",
+                    bundle.provenance.get(rd_id),
+                )
 
     for vid, parents in variant_parents.items():
         if len(parents) > 1:

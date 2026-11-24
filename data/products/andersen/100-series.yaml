@@ -74,6 +74,18 @@ entities:
       - predicate: compatibleWith
         target: envelope.openings
         qualifiers: { interface: rough-opening, role: flange-or-insert-frame }
+      - predicate: compatibleWith
+        target: envelope.openings.flashing
+        qualifiers: { interface: drainage-plane, role: integral-flange-and-sill-weep-drainage }
+        evidence:
+          - source: source.manufacturers.andersen.100-series-product-guide
+            locator: { page: 20, section: "FRAME" }
+      - predicate: compatibleWith
+        target: interiors
+        qualifiers: { interface: interior-finish-return, role: extension-jamb-attachment-flange }
+        evidence:
+          - source: source.manufacturers.andersen.100-series-product-guide
+            locator: { page: 10, section: "WINDOW FRAME OPTIONS" }
     properties:
       - property: gwp
         scope: A1-A3

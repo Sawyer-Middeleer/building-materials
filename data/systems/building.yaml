@@ -79,6 +79,9 @@ entities:
       - predicate: hasPart
         target: envelope.openings.window
         qualifiers: { role: fenestration, sequence: 1 }
+      - predicate: hasPart
+        target: envelope.openings.flashing
+        qualifiers: { role: opening-water-management, sequence: 2 }
 
   - id: interiors
     kind: referenceDesign

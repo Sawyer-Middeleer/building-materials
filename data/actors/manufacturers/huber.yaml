@@ -1,0 +1,9 @@
+entities:
+  - id: actor.huber
+    kind: actor
+    label: Huber Engineered Woods
+    guide:
+      summary: Engineered structural sheathing and integrated acrylic flashing tape manufacturer (ZIP System).
+      firm:
+        segment: Structural Sheathing & Envelope Manufacturer
+        website: https://www.huberwood.com

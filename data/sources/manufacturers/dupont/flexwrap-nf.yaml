@@ -1,0 +1,10 @@
+id: source.manufacturers.dupont.flexwrap-nf
+kind: source
+label: DuPont FlexWrap Self-Adhered Flashing Product Information
+source:
+  origin: https://www.dupont.com/content/dam/dupont/amer/us/en/performance-building-solutions/public/documents/en/dupont-flexwrap.pdf
+  mediaType: application/pdf
+  sha256: 8b97f74a8f3109fc089f9d52dc9d617fae7a504cf3256779b965cedab0ff9063
+  retrievedAt: 2026-11-24T21:50:26.594387+00:00
+  issuer: DuPont Performance Building Solutions
+revision: '2024'

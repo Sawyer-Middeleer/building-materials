@@ -6,7 +6,7 @@ propertyGuides:
     whyItMatters: Enables apples-to-apples carbon comparison across competing products when normalized to the same declared unit and lifecycle module scope.
     ucumUnit: kg
     externalRefs:
-      openepd: gwp
+      openepd: impacts.gwp
       ifcPset: Pset_EnvironmentalImpactIndicators.ClimateChangePerUnit
 
   installedCostPerArea:
@@ -15,6 +15,8 @@ propertyGuides:
     betterDirection: Lower upfront cost; weigh against energy savings, service life, and maintenance.
     typicalRange: "$40-70/ft² ($430-750/m²) vinyl; $65-110/ft² ($700-1184/m²) Fibrex/fiberglass; $100-180+/ft² ($1076-1938+/m²) commercial aluminum."
     ucumUnit: USD/m2
+    externalRefs:
+      standard: RSMeans / DOE Building America
     bands:
       - { label: economy,       max: 700,             meaning: "Entry-level budget tier (<$65/ft², typically standard vinyl)." }
       - { label: mid-range,     min: 700, max: 1184,  meaning: "Mid-tier balance of durability and efficiency ($65-110/ft², Fibrex/fiberglass)." }
@@ -27,8 +29,13 @@ propertyGuides:
     betterDirection: Longer service life reduces lifecycle cost and replacement embodied carbon.
     typicalRange: 20-30 years (vinyl), 35-50+ years (composite, fiberglass, thermally broken aluminum).
     ucumUnit: a
+    externalRefs:
+      openepd: product_service_life_years
+      standard: ISO 15686
 
   maintenanceLevel:
     title: Maintenance Profile
     summary: Ongoing exterior/interior upkeep required over service life (low, medium, high).
     betterDirection: Lower maintenance avoids periodic repainting or seal replacement.
+    externalRefs:
+      standard: ISO 15686

@@ -21,3 +21,34 @@ interfaceGuides:
     summary: Sash rabbet, setting blocks, and glazing gasket/bead receiving an insulating glass unit (IGU).
     typicalMates:
       - envelope.openings.window.igu
+  sheathing-seam:
+    title: Structural Sheathing Panel Seam
+    summary: Butt joint or taped seam between adjacent structural sheathing boards governing air-barrier and water-barrier continuity.
+    typicalMates:
+      - envelope.walls.sheathing
+      - envelope.openings.flashing
+  cladding-attachment:
+    title: Cladding Attachment & Furring Interface
+    summary: Mechanical ties, clips, or rainscreen furring strips transferring cladding dead/wind loads across continuous insulation to structural framing.
+    typicalMates:
+      - envelope.walls.masonry-veneer
+      - envelope.walls.continuous-insulation
+      - envelope.walls.framing
+  thermal-envelope-continuity:
+    title: Continuous Thermal Control Interface
+    summary: Boundary where exterior continuous insulation, window frames, and slab/roof edges meet to minimize thermal bridging.
+    typicalMates:
+      - envelope.walls.continuous-insulation
+      - envelope.openings.window
+  framing-bearing:
+    title: Structural Framing Bearing & Fastening Interface
+    summary: Load-transfer contact between studs, plates, headers, sills, and foundation or floor framing.
+    typicalMates:
+      - envelope.walls.framing
+      - substructure
+  vapor-control-layer:
+    title: Interior Vapor & Air Control Interface
+    summary: Transition across interior drywall, vapor retarder, and framing cavity governing inward/outward drying potential.
+    typicalMates:
+      - interiors.walls.gypsum-board
+      - envelope.walls.cavity-insulation

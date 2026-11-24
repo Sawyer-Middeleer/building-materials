@@ -9,10 +9,14 @@ Start at the **window unit and its subcomponents** (`envelope.openings.window`),
 ## Modeling Discipline (Pragmatic BFO / IOF 3-Tier Split)
 
 1. **Tiny, domain-agnostic core:** Keep `graph.schema.json`, `schema.sql`, and `building_materials/` free of trade- or product-specific columns. Keep `hasPart` strictly physical element/assembly composition (Uniformat II / IFC). Keep **design specs** (`referenceDesign`, `productModel`, `productVariant`, `requirement`), **matter** (`material`, `chemicalEntity`), **roles/positions** (`qualifiers`), and **processes** (`process`) distinct.
-2. **Controlled vocabulary (`data/guides/`):** Never invent ad-hoc property, parameter, or interface names in YAML/CSV. Register every reusable term once in `data/guides/` with its unit, plain-English guide, benchmark bands, and external crosswalks (`ifcPset`, `bsdd`, `openepd`, `etim`).
-3. **Guided domain profiles:** Express what a specific system expects (e.g., window vs. masonry vs. drywall) as declarative per-system checklists—not hardcoded schema fields—so authoring stays guided without EAV drift.
-4. **Compatibility in three places only:** Material-to-material chemical/physical dispositions live once on `material` (`incompatibleWith`); mating geometry/ports use registered `interface` links; code/climate/occupancy suitability lives in `requirement` profiles.
-5. **Reference graph vs. building instances:** Keep universal knowledge (`data/` → SQLite) strictly separate from specific building instances (house, apartment, school, data center).
+2. **Upstream ontology provenance (openEPD + IFC/Uniformat II):**
+   - Derive product categories, CSI MasterFormat crosswalks, declared units, lifecycle metrics (`impacts.gwp`, `product_service_life_years`), and product-level performance specs (`specs.*`) from **[openEPD (`cchangelabs/openepd`)](https://github.com/cchangelabs/openepd)** (pinned in `docs/discovery/queue.yaml`).
+   - Use **Uniformat II + IFC 4.3** for spatial assembly hierarchy (`hasPart`).
+   - Where building-science physics sits outside EPD scope (e.g., vapor permeance, peel adhesion, UV exposure, optical VLT/emissivity, condensation resistance, cost), cite the governing primary test standard (`ASTM`, `NFRC`, `AAMA`, `ISO 15686`, `RSMeans`) in `externalRefs.standard`.
+3. **Controlled vocabulary & strict validation (`data/guides/`):** Never invent ad-hoc property, parameter, or interface names in YAML/CSV (`validate` rejects unregistered terms). Register every reusable term once in `data/guides/` with its SI `ucumUnit` (backed by `SI_CONVERSIONS` for banded properties), plain-English guide, benchmark bands, and `externalRefs` (`openepd`, `standard`, `ifcPset`, `bsdd`).
+4. **Guided domain profiles (`expectedProfile`):** Every realized `referenceDesign` must declare a non-empty `expectedProfile` (`properties`, `parameters`, `interfaces`, `materialRoles`) including the universal lifecycle/cost baseline (`gwp`, `serviceLife`, `installedCostPerArea`). Vet new systems and primary sources in `docs/discovery/` before promoting them into `data/`.
+5. **Compatibility in three places only:** Material-to-material chemical/physical dispositions live once on `material` (`incompatibleWith`); mating geometry/ports use registered `interface` links; code/climate/occupancy suitability lives in `requirement` profiles.
+6. **Reference graph vs. building instances:** Keep universal knowledge (`data/` → SQLite) strictly separate from specific building instances (house, apartment, school, data center).
 
 ## Data Integrity & Testing
 

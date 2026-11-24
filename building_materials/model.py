@@ -59,6 +59,9 @@ EPD_PROPERTIES = frozenset({
     "embodiedCarbon",
 })
 
+# Universal lifecycle/decision properties expected on every realized referenceDesign profile.
+UNIVERSAL_PROFILE_PROPERTIES = ("gwp", "serviceLife", "installedCostPerArea")
+
 # Matches EN 15804 / ISO 21930 module tokens (A1-A3, A4, A5, B1-B7, C1-C4, D, A1-D, etc.)
 # joined by '+' or ','.
 _EN15804_MOD = r"(?:A[1-5](?:-A[1-5]|-D)?|B[1-7](?:-B[1-7])?|C[1-4](?:-C[1-4])?|D)"
@@ -81,6 +84,7 @@ SI_CONVERSIONS: dict[str, tuple[float, str]] = {
     "kPa": (1000.0, "Pa"),
     "MPa": (1_000_000.0, "Pa"),
     "in": (0.0254, "m"),
+    "mil": (0.0000254, "m"),
     "ft": (0.3048, "m"),
     "mm": (0.001, "m"),
     "cm": (0.01, "m"),
@@ -91,6 +95,19 @@ SI_CONVERSIONS: dict[str, tuple[float, str]] = {
     "kg/m3": (1.0, "kg/m³"),
     "cfm/ft²": (5.08, "L/(s·m²)"),
     "cfm/ft2": (5.08, "L/(s·m²)"),
+    "L/(s·m²)": (1.0, "L/(s·m²)"),
+    "perm": (57.2135, "ng/(Pa·s·m²)"),
+    "ng/(Pa·s·m²)": (1.0, "ng/(Pa·s·m²)"),
+    "ng/(Pa.s.m2)": (1.0, "ng/(Pa·s·m²)"),
+    "h·ft²·°F/Btu": (0.17611, "(m²·K)/W"),
+    "(m²·K)/W": (1.0, "(m²·K)/W"),
+    "lb/in": (175.1268, "N/m"),
+    "N/mm": (1000.0, "N/m"),
+    "N/m": (1.0, "N/m"),
+    "dB": (1.0, "dB"),
+    "min": (60.0, "s"),
+    "hr": (3600.0, "s"),
+    "s": (1.0, "s"),
     "kg": (1.0, "kg"),
     "g": (0.001, "kg"),
     "lb": (0.45359237, "kg"),

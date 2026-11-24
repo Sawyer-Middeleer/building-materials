@@ -1,0 +1,67 @@
+defaults:
+  basis: specification
+  evidence:
+    - source: source.agencies.icces.esr-2227-zip-flashing
+      locator: { page: 1, section: "3.0 DESCRIPTION" }
+
+entities:
+  - id: product.huber.zip-flashing-tape
+    kind: productModel
+    label: Huber ZIP System Acrylic Flashing Tape
+    identifiers:
+      - { namespace: masterformat, value: "07 65 00" }
+      - { namespace: uniformat2, value: B2020 }
+    parameters:
+      thickness:
+        values: [0.012]
+        unit: in
+        evidence:
+          - source: source.agencies.icces.esr-2227-zip-flashing
+            locator: { page: 1, section: "3.0 DESCRIPTION" }
+    links:
+      - predicate: manufacturedBy
+        target: actor.huber
+      - predicate: realizesDesign
+        target: envelope.openings.flashing
+      - predicate: compatibleWith
+        target: envelope.openings.window
+        qualifiers: { interface: rough-opening, role: jamb-and-head-flashing }
+      - predicate: compatibleWith
+        target: envelope
+        qualifiers: { interface: drainage-plane, role: sheathing-seam-integration }
+    properties:
+      - property: performanceClass
+        scope: whole-assembly
+        value: "AAMA 711 Type A Level 3"
+        method: AAMA 711
+        conditions: "ICC-ES ESR-2227 evaluated self-adhering flashing for OSB, wood, steel, aluminum, and vinyl flanged windows down to 0°F."
+    guide:
+      summary: Cold-applied 12-mil polyolefin flashing tape with high-tack acrylic adhesive (ICC-ES ESR-2227) for window jambs, heads, and structural sheathing seams.
+      tradeoffs: Thin 12-mil profile avoids trim buildup and installs down to 0°F without primer; non-stretch flat tape requires separate sill pan or stretch tape at sill corners.
+
+  - id: product.huber.zip-flashing-tape.standard
+    kind: productVariant
+    label: Huber ZIP System Flashing Tape (12 mil, 3-3/4 in+ roll)
+    links:
+      - predicate: isVariantOf
+        target: product.huber.zip-flashing-tape
+      - predicate: realizesDesign
+        target: envelope.openings.flashing
+      - predicate: madeOf
+        target: material.acrylic-flashing-tape
+        qualifiers: { role: self-adhered acrylic flashing tape }
+
+  - id: process.fabrication.huber-zip-tape-converting
+    kind: process
+    label: Huber ZIP System acrylic flashing tape slitting & roll converting
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.huber
+        qualifiers: { role: flashing tape manufacturer }
+      - predicate: uses
+        target: material.acrylic-flashing-tape
+        qualifiers: { role: acrylic-coated polyolefin film }
+      - predicate: produces
+        target: product.huber.zip-flashing-tape
+        qualifiers: { role: finished flashing tape rolls }

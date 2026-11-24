@@ -1,0 +1,9 @@
+entities:
+  - id: actor.dupont
+    kind: actor
+    label: DuPont Performance Building Solutions
+    guide:
+      summary: Building-envelope manufacturer producing Tyvek WRBs and butyl-based self-adhered flashing systems.
+      firm:
+        segment: Building Envelope & Flashing Manufacturer
+        website: https://www.dupont.com/building.html

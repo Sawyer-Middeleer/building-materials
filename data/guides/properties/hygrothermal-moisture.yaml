@@ -1,0 +1,52 @@
+propertyGuides:
+  waterVaporPermeance:
+    title: Water Vapor Permeance
+    summary: Rate of water vapor diffusion through a membrane or board under a unit vapor-pressure difference (ASTM E96).
+    betterDirection: Context-dependent—vapor-closed (<1 perm) blocks inward vapor drive; vapor-open (>10 perm) speeds outward wall drying.
+    typicalRange: "<1 perm (<57 ng/(Pa·s·m²)) vapor-retarding flashing/XPS; 10-50+ perm vapor-open WRBs and mineral wool."
+    whyItMatters: Governs whether incidental moisture trapped inside a wall assembly can dry safely without causing rot or mold.
+    ucumUnit: ng/(Pa.s.m2)
+    externalRefs:
+      standard: ASTM E96
+      ifcPset: Pset_MaterialHygroscopic.VaporPermeability
+    bands:
+      - { label: vapor-impermeable, max: 5.72,            meaning: "Class I vapor retarder (<=0.1 perm); blocks drying in both directions." }
+      - { label: semi-impermeable,  min: 5.72, max: 57.2, meaning: "Class II vapor retarder (0.1-1.0 perm); typical self-adhered flashing or XPS." }
+      - { label: semi-permeable,    min: 57.2, max: 572,  meaning: "Class III semi-permeable (1-10 perm); slow drying potential." }
+      - { label: vapor-open,        min: 572,             meaning: "High outward drying potential (>10 perm); typical modern WRB or mineral wool." }
+
+  waterAbsorption:
+    title: Water Absorption
+    summary: Mass or volume percentage of liquid water absorbed by a material after standardized immersion (ASTM C272 / C67 / C140).
+    betterDirection: Lower reduces freeze-thaw spalling, R-value degradation, and swelling.
+    typicalRange: "<0.5% (extruded polystyrene / glazed brick); 6-12% (clay face brick); >15% (unsealed gypsum)."
+    ucumUnit: "1"
+    externalRefs:
+      standard: ASTM C272 / ASTM C67 / ASTM C140
+
+  peelAdhesion:
+    title: 90° Peel Adhesion Strength
+    summary: Force per unit width required to peel a self-adhered flashing or tape off a standardized substrate (AAMA 711 / ASTM D3330).
+    betterDirection: Higher ensures durable air/water seals across thermal cycling and wind pressure.
+    typicalRange: ">=1.5 lb/in (263 N/m) AAMA 711 minimum; 3-8+ lb/in (525-1400+ N/m) high-tack butyl/acrylic."
+    ucumUnit: N/m
+    externalRefs:
+      standard: AAMA 711 / ASTM D3330
+
+  waterPenetrationResistance:
+    title: Water Penetration Resistance Pressure
+    summary: Maximum uniform static air-pressure differential resisted without water leakage (ASTM E331 / E547).
+    betterDirection: Higher resists wind-driven rain in exposed or coastal climates.
+    typicalRange: "137-300 Pa (2.9-6.3 psf) residential; 575-720+ Pa (12-15+ psf) architectural/flashing systems."
+    ucumUnit: Pa
+    externalRefs:
+      standard: ASTM E331 / ASTM E547
+
+  uvExposureLimit:
+    title: Maximum Uncovered UV Exposure
+    summary: Maximum duration a membrane, WRB, or sheathing may remain exposed to sunlight before cladding installation.
+    betterDirection: Longer exposure reduces weather-delay risk during construction.
+    typicalRange: "30-90 days (standard asphaltic); 180-270 days (butyl/acrylic flashing and modern WRBs)."
+    ucumUnit: d
+    externalRefs:
+      standard: ASTM G154 / ICC-ES AC38

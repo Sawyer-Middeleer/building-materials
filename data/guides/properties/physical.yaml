@@ -5,4 +5,5 @@ propertyGuides:
     typicalRange: 2500 kg/m3 (soda-lime glass), 2700 kg/m3 (aluminum).
     ucumUnit: kg/m3
     externalRefs:
+      openepd: kg_per_declared_unit
       ifcPset: Pset_MaterialCommon.MassDensity

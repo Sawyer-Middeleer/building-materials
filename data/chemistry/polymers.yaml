@@ -64,3 +64,42 @@ entities:
         formula: "(C3H6)n"
         category: Thermoplastic polyolefin
         role: Weatherstripping & flexible seal matrix
+
+  - id: chem.hdpe
+    kind: chemicalEntity
+    label: High-density polyethylene (HDPE)
+    identifiers:
+      - namespace: cas
+        value: "9002-88-4"
+    guide:
+      summary: Tough semi-crystalline polyolefin used in spunbonded or micro-creped flashing top-sheets and water-resistive barriers.
+      chemistry:
+        formula: "(C2H4)n"
+        category: Thermoplastic polyolefin
+        role: Tear-resistant flashing top-sheet
+
+  - id: chem.acrylic-psa
+    kind: chemicalEntity
+    label: Acrylic pressure-sensitive adhesive polymer (polybutyl acrylate)
+    identifiers:
+      - namespace: cas
+        value: "9003-49-0"
+    guide:
+      summary: Cold-applied acrylic elastomer adhesive offering high shear strength, low-temperature tack down to 0°F, and vinyl compatibility.
+      chemistry:
+        formula: "(C7H12O2)n"
+        category: Acrylic elastomer
+        role: Cold-weather pressure-sensitive adhesive
+
+  - id: chem.bitumen
+    kind: chemicalEntity
+    label: Petroleum asphalt / bitumen
+    identifiers:
+      - namespace: cas
+        value: "8052-42-4"
+    guide:
+      summary: Hydrocarbon-based waterproofing binder used in legacy rubberized asphalt flashing; can plasticize or stain adjacent PVC/vinyl window flanges.
+      chemistry:
+        formula: "CxHy (hydrocarbon blend)"
+        category: Hydrocarbon binder
+        role: Legacy waterproofing adhesive

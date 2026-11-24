@@ -130,7 +130,7 @@ class BuildingMaterialsE2ETest(unittest.TestCase):
                 self.assertEqual(g["tier"], tier)
                 non_profile_comp = [
                     item for item in g["gaps"]
-                    if item["category"] == "composition" and item["code"] != "profile-missing-material-role"
+                    if item["category"] == "composition" and not item["code"].startswith("profile-")
                 ]
                 self.assertEqual(non_profile_comp, [])
                 self.assertEqual(g["summary"]["valueChain"], 0)
@@ -172,6 +172,10 @@ class BuildingMaterialsE2ETest(unittest.TestCase):
   uFactor: { title: U-Factor, summary: Thermal transmittance, ucumUnit: W/(m2.K) }
   gwp: { title: GWP, summary: Embodied carbon, ucumUnit: kg }
   tempered: { title: Tempered, summary: Safety tempered glass }
+parameterGuides:
+  thickness: { title: Thickness, shape: values, role: dimensional, unit: in, summary: Glass thickness }
+interfaceGuides:
+  glazing-pocket: { title: Glazing Pocket, summary: Sash rabbet interface }
 """,
                 encoding="utf-8",
             )
@@ -201,6 +205,11 @@ entities:
   - id: envelope.window.igu
     kind: referenceDesign
     label: Reference IGU
+    expectedProfile:
+      properties: [uFactor, gwp]
+      parameters: [thickness]
+      interfaces: [glazing-pocket]
+      materialRoles: [glass]
   - id: product.acme.line
     kind: productModel
     label: Acme Glazing Line
@@ -315,6 +324,45 @@ links:
             self.assertNotEqual(bad_i.returncode, 0)
             self.assertIn("unregistered qualifiers.interface", bad_i.stderr.lower())
             (data_dir / "bad-iface.yaml").unlink()
+
+            # Negative contracts: unregistered statement property & missing expectedProfile on realized design
+            (data_dir / "bad-prop.yaml").write_text(
+                """id: product.bad.prop
+kind: productModel
+label: Bad Property
+properties:
+  - property: bogusMetric
+    value: "42"
+    basis: manufacturer-declared
+    evidence: [{source: source.acme.epd-2026, locator: {page: 1}}]
+""",
+                encoding="utf-8",
+            )
+            bad_prop = run_cli("--data", data_dir, "validate")
+            self.assertNotEqual(bad_prop.returncode, 0)
+            self.assertIn("unregistered property", bad_prop.stderr.lower())
+            (data_dir / "bad-prop.yaml").unlink()
+
+            (data_dir / "bad-design.yaml").write_text(
+                """entities:
+  - id: envelope.unprofiled
+    kind: referenceDesign
+    label: Unprofiled Assembly
+  - id: product.bad.realizes
+    kind: productModel
+    label: Unprofiled Product
+    links:
+      - predicate: realizesDesign
+        target: envelope.unprofiled
+        basis: specification
+        evidence: [{source: source.acme.epd-2026, locator: {page: 1}}]
+""",
+                encoding="utf-8",
+            )
+            bad_rd = run_cli("--data", data_dir, "validate")
+            self.assertNotEqual(bad_rd.returncode, 0)
+            self.assertIn("expectedprofile", bad_rd.stderr.lower())
+            (data_dir / "bad-design.yaml").unlink()
 
             # Negative contracts: bad EPD scope
             (data_dir / "bad.yaml").write_text(

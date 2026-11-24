@@ -1,0 +1,59 @@
+propertyGuides:
+  rValue:
+    title: Thermal Resistance (R-Value)
+    summary: Resistance to conductive heat flow across a layer or assembly (inverse of U-factor; ASTM C518 / C177).
+    betterDirection: Higher slows heat transfer and reduces heating/cooling energy demand.
+    typicalRange: "R-3.5 to R-4.3/in (mineral wool, fiberglass); R-5.0/in (XPS); R-6.0-6.5/in (polyiso)."
+    ucumUnit: (m2.K)/W
+    externalRefs:
+      openepd: specs.ThermalMoistureProtection.Insulation.r_value
+      standard: ASTM C518 / ASTM C177
+      ifcPset: Pset_MaterialThermal.ThermalResistance
+
+  compressiveStrength:
+    title: Compressive Strength
+    summary: Maximum axial compressive stress a material or masonry/concrete unit carries before crushing (ASTM C39 / C67 / C140 / C165).
+    betterDirection: Higher supports greater structural dead, live, and bearing loads.
+    typicalRange: "15-60 psi (rigid foam insulation); 1,800-2,500 psi (Type S mortar); 3,000-8,000+ psi (brick/concrete)."
+    ucumUnit: Pa
+    externalRefs:
+      openepd: specs.ThermalMoistureProtection.Insulation.BoardInsulation.compressive_strength
+      standard: ASTM C39 / ASTM C67 / ASTM C140 / ASTM C165
+      ifcPset: Pset_MaterialConcrete.CompressiveStrength
+
+  flexuralStrength:
+    title: Flexural Strength (Modulus of Rupture)
+    summary: Resistance of a board, panel, or masonry prism to bending failure under transverse load (ASTM C473 / C1396).
+    betterDirection: Higher reduces sagging, cracking, and handling breakage.
+    ucumUnit: Pa
+    externalRefs:
+      standard: ASTM C473 / ASTM C1396
+
+  tensileStrength:
+    title: Tensile Strength
+    summary: Maximum pulling stress a membrane, fastener, or structural member resists before rupture.
+    betterDirection: Higher improves tear resistance and structural wind-uplift capacity.
+    ucumUnit: Pa
+    externalRefs:
+      openepd: specs.Steel.yield_tensile_str
+      standard: ASTM E8 / ASTM D882
+
+  elasticModulus:
+    title: Modulus of Elasticity (Young's Modulus)
+    summary: Stiffness ratio of stress to elastic strain governing deflection under load.
+    betterDirection: Higher means less bowing or deflection under wind and dead loads.
+    typicalRange: "~2.6 GPa (Fibrex); ~10-12 GPa (softwood); ~69 GPa (aluminum); ~200 GPa (steel)."
+    ucumUnit: Pa
+    externalRefs:
+      openepd: specs.Steel.StructuralSteel.modulus_of_elasticity
+      ifcPset: Pset_MaterialMechanical.YoungModulus
+
+  thermalExpansionCoefficient:
+    title: Coefficient of Linear Thermal Expansion (CLTE)
+    summary: Fractional length change per degree of temperature shift—critical at dissimilar-material joints.
+    betterDirection: Lower reduces differential movement, sealant fatigue, and warping across seasonal swings.
+    typicalRange: "5-9×10⁻⁶ /°C (glass, brick, concrete); ~23×10⁻⁶ /°C (aluminum); ~50-70×10⁻⁶ /°C (uPVC)."
+    ucumUnit: 1/K
+    externalRefs:
+      openepd: specs.Steel.StructuralSteel.thermal_expansion
+      ifcPset: Pset_MaterialThermal.ThermalExpansionCoefficient

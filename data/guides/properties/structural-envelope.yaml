@@ -6,6 +6,9 @@ propertyGuides:
     typicalRange: 15-35 psf (718-1676 Pa) residential; 50-100+ psf (2394-4788+ Pa) architectural/commercial.
     whyItMatters: Explains why commercial/high-rise buildings use heavier aluminum frames despite higher U-factors.
     ucumUnit: Pa
+    externalRefs:
+      openepd: specs.Openings.Glazing.NAFSFenestration.dp_rating
+      standard: AAMA/WDMA/CSA 101/I.S.2/A440 (NAFS)
     bands:
       - { label: residential,   max: 1676,            meaning: "Standard single-family wind resistance (<35 psf / 1.68 kPa)." }
       - { label: commercial,    min: 1676, max: 2873, meaning: "Heavy residential / light-to-mid commercial wind resistance (35-60 psf)." }
@@ -18,6 +21,8 @@ propertyGuides:
     typicalRange: 45-58 (thermally broken aluminum), 60-75+ (wood, fiberglass, composite).
     whyItMatters: Condensation causes sill rot and mold; thermal breaks exist largely to keep indoor metal warm.
     ucumUnit: "1"
+    externalRefs:
+      standard: AAMA 1503
     bands:
       - { label: condensation-prone, max: 45,          meaning: "Cold interior frame likely to sweat or frost in freezing weather." }
       - { label: moderate,           min: 45, max: 60, meaning: "Typical thermally broken aluminum; dry in moderate humidity." }
@@ -29,6 +34,9 @@ propertyGuides:
     betterDirection: Lower is tighter, less drafty, and more energy efficient.
     typicalRange: 0.01-0.10 cfm/ft² [0.05-0.51 L/(s·m²)] tight; up to 0.30 cfm/ft² [1.52 L/(s·m²)] code ceiling.
     ucumUnit: L/(s.m2)
+    externalRefs:
+      openepd: specs.Openings.Glazing.NAFSFenestration.air_infiltration
+      standard: ASTM E283
     bands:
       - { label: very-tight, max: 0.51,            meaning: "Virtually draft-free compression or high-performance seals (<0.10 cfm/ft²)." }
       - { label: code-pass,  min: 0.51, max: 1.53, meaning: "Meets energy-code air-leakage limit (0.10-0.30 cfm/ft²)." }
@@ -38,3 +46,6 @@ propertyGuides:
     title: AAMA / NAFS Performance Class
     summary: Industry durability and structural tier—R (Residential), LC (Light Commercial), CW (Commercial), AW (Architectural Grade).
     betterDirection: Higher class (R < LC < CW < AW) indicates heavier hardware, structural load, and water-penetration testing.
+    externalRefs:
+      openepd: specs.Openings.Glazing.NAFSFenestration.performance_class
+      standard: AAMA/WDMA/CSA 101/I.S.2/A440 (NAFS)

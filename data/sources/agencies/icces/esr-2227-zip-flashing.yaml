@@ -1,0 +1,10 @@
+id: source.agencies.icces.esr-2227-zip-flashing
+kind: source
+label: 'ICC-ES Evaluation Report ESR-2227: ZIP System Sheathing and Flashing Tape'
+source:
+  origin: https://icc-es.org/wp-content/uploads/report-directory/ESR-2227.pdf
+  mediaType: application/pdf
+  sha256: 4996a30b73ba9dc70e82369e09bba52e5cb74d39ec7c42bfc9959335ad3ac476
+  retrievedAt: 2026-11-24T21:50:27.466514+00:00
+  issuer: ICC Evaluation Service (ICC-ES)
+revision: '2024'

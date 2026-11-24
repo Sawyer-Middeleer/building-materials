@@ -20,6 +20,7 @@ from .model import (
     ROOT,
     TRACE_FORWARD,
     TRACE_REVERSE,
+    UNIVERSAL_PROFILE_PROPERTIES,
     USED_BY,
 )
 from .sources import asset_path
@@ -1209,6 +1210,31 @@ class MaterialStore:
                                         f"productModel is missing madeOf material for '{expected_role}' role of {rd['id']}",
                                         node=node,
                                     )
+                    if ep.get("interfaces"):
+                        present_ifaces = {
+                            (r.get("qualifiers") or {}).get("interface")
+                            for r in out
+                            if r.get("predicate") == "compatibleWith"
+                        }
+                        for expected_iface in ep["interfaces"]:
+                            if expected_iface not in present_ifaces:
+                                add(
+                                    "composition",
+                                    "profile-missing-interface",
+                                    f"productModel is missing expected interface '{expected_iface}' for {rd['id']}",
+                                    node=node,
+                                )
+            elif kind == "referenceDesign":
+                if any(r.get("predicate") == "realizesDesign" for r in inc):
+                    ep_props = set(((node.get("expectedProfile") or {}).get("properties")) or ())
+                    for uprop in UNIVERSAL_PROFILE_PROPERTIES:
+                        if uprop not in ep_props:
+                            add(
+                                "properties",
+                                "profile-missing-universal-property",
+                                f"Realized referenceDesign expectedProfile is missing universal property '{uprop}'",
+                                node=node,
+                            )
             elif kind == "productVariant":
                 if not any(r.get("predicate") == "isVariantOf" for r in out):
                     add("composition", "variant-missing-model", "productVariant has no isVariantOf productModel", node=node)

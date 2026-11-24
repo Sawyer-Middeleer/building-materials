@@ -7,6 +7,7 @@ propertyGuides:
     whyItMatters: Always check scope—center-of-glass U-factor excludes frame and edge-spacer heat loss.
     ucumUnit: W/(m2.K)
     externalRefs:
+      openepd: specs.Openings.Glazing.NAFSFenestration.assembly_u_factor
       ifcPset: Pset_WindowCommon.ThermalTransmittance
       bsdd: https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/ThermalTransmittance
     bands:
@@ -23,6 +24,7 @@ propertyGuides:
     whyItMatters: Triple-silver low-e coatings cut solar heat gain while keeping high daylight.
     ucumUnit: "1"
     externalRefs:
+      openepd: specs.Openings.Glazing.GlazingOptionsMixin.solar_heat_gain
       ifcPset: Pset_DoorWindowGlazingType.SolarHeatGainTransmittance
     bands:
       - { label: solar-control, max: 0.25,            meaning: "Blocks >75% of solar heat; ideal for hot/southern climates and west-facing glass." }
@@ -36,6 +38,7 @@ propertyGuides:
     typicalRange: 30-50% (tinted solar-control or whole-window), 60-75% (clear low-e center-of-glass).
     ucumUnit: "1"
     externalRefs:
+      standard: NFRC 200
       ifcPset: Pset_DoorWindowGlazingType.VisibleLightTransmittance
     bands:
       - { label: heavy-tint, max: 0.35,            meaning: "Noticeably dim/tinted view (<35%); strong glare reduction." }
@@ -49,6 +52,7 @@ propertyGuides:
     typicalRange: 0.018 (argon), 0.026 (air), 1.0 (glass), ~200 (aluminum).
     ucumUnit: W/(m.K)
     externalRefs:
+      openepd: specs.Steel.StructuralSteel.thermal_conductivity
       ifcPset: Pset_MaterialThermal.ThermalConductivity
 
   correctedEmissivity:
@@ -57,3 +61,5 @@ propertyGuides:
     betterDirection: Lower emissivity on a low-e surface reflects more room heat back inside.
     typicalRange: 0.84 (uncoated soda-lime glass), 0.02-0.05 (triple-silver low-e).
     ucumUnit: "1"
+    externalRefs:
+      standard: NFRC 301 / ASTM C1371

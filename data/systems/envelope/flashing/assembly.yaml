@@ -1,0 +1,70 @@
+defaults:
+  basis: specification
+  evidence:
+    - source: source.manufacturers.dupont.flexwrap-nf
+      locator: { page: 1, section: "Applications" }
+
+entities:
+  - id: envelope.openings.flashing
+    kind: referenceDesign
+    label: Window & rough-opening flashing assembly
+    revision: "1"
+    identifiers:
+      - namespace: uniformat2
+        value: B2020
+      - namespace: masterformat
+        value: "07 65 00"
+      - namespace: ifc
+        value: IfcCovering
+    expectedProfile:
+      properties:
+        - performanceClass
+        - airInfiltration
+        - waterVaporPermeance
+        - gwp
+        - installedCostPerArea
+        - serviceLife
+      parameters:
+        - nominalWidth
+        - thickness
+      interfaces:
+        - rough-opening
+        - drainage-plane
+      materialRoles:
+        - flashing
+    links:
+      - predicate: hasPart
+        target: envelope.openings.flashing.sill-pan
+        qualifiers: { role: sill-pan, sequence: 1 }
+      - predicate: hasPart
+        target: envelope.openings.flashing.jamb-flashing
+        qualifiers: { role: jamb-flashing, sequence: 2 }
+      - predicate: hasPart
+        target: envelope.openings.flashing.head-flashing
+        qualifiers: { role: head-flashing, sequence: 3 }
+      - predicate: compatibleWith
+        target: envelope.openings.window
+        qualifiers: { interface: rough-opening, role: perimeter-water-seal }
+      - predicate: compatibleWith
+        target: envelope.openings.window
+        qualifiers: { interface: drainage-plane, role: shingling-water-shed }
+    guide:
+      summary: Shingled self-adhered membrane and sill-pan flashing system protecting the rough opening from bulk water intrusion and air leakage at the window-to-wall boundary.
+
+  - id: envelope.openings.flashing.sill-pan
+    kind: referenceDesign
+    label: Rough-opening sill pan flashing
+    guide:
+      summary: Seamless, extendable or rigid-pan sill flashing installed first across the rough-opening sill and turned up the jambs to drain incidental water outward.
+
+  - id: envelope.openings.flashing.jamb-flashing
+    kind: referenceDesign
+    label: Perimeter jamb flashing membrane
+    guide:
+      summary: Self-adhered flashing strips lapping over the window side nailing fins and onto the adjacent wall sheathing / WRB.
+
+  - id: envelope.openings.flashing.head-flashing
+    kind: referenceDesign
+    label: Window head flashing membrane
+    guide:
+      summary: Top perimeter flashing installed over the window head flange and shingled beneath the upper weather-resistive barrier to shed bulk water away from the opening.

@@ -1,0 +1,120 @@
+entities:
+  - id: material.butyl-flashing-membrane
+    kind: material
+    label: Butyl elastomer self-adhered flashing on micro-creped HDPE
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.manufacturers.dupont.flexwrap-nf
+          locator: { page: 1, section: "High Performance Durability" }
+    links:
+      - predicate: hasComposition
+        target: chem.pib
+        qualifiers: { role: 100% butyl elastomer adhesive layer }
+      - predicate: hasComposition
+        target: chem.hdpe
+        qualifiers: { role: micro-creped spunbonded polyolefin top-sheet }
+    guide:
+      summary: Asphalt-free, stretchable butyl-adhesive flashing laminated to micro-creped HDPE; conforms around rough-opening sill corners without reacting with PVC/vinyl window flanges.
+
+  - id: process.fabrication.butyl-flashing-lamination
+    kind: process
+    label: Micro-creped HDPE & butyl elastomer adhesive lamination
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.manufacturers.dupont.flexwrap-nf
+          locator: { page: 1, section: "High Performance Durability" }
+    links:
+      - predicate: performedBy
+        target: actor.dupont
+        qualifiers: { role: flashing membrane manufacturer }
+      - predicate: uses
+        target: chem.pib
+        qualifiers: { role: butyl elastomer adhesive }
+      - predicate: uses
+        target: chem.hdpe
+        qualifiers: { role: micro-creped top-sheet }
+      - predicate: produces
+        target: material.butyl-flashing-membrane
+        qualifiers: { role: self-adhered butyl flashing roll }
+
+  - id: material.acrylic-flashing-tape
+    kind: material
+    label: Polyolefin film with high-tack acrylic flashing adhesive
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.agencies.icces.esr-2227-zip-flashing
+          locator: { page: 1, section: "3.0 DESCRIPTION" }
+    links:
+      - predicate: hasComposition
+        target: chem.acrylic-psa
+        qualifiers: { role: pressure-sensitive acrylic adhesive }
+      - predicate: hasComposition
+        target: chem.hdpe
+        qualifiers: { role: polyolefin backing film }
+    guide:
+      summary: Cold-applied 12-mil polyolefin film with high-tack acrylic adhesive meeting AAMA 711 Type A Level 3 down to 0°F across OSB, wood, aluminum, and vinyl window flanges.
+
+  - id: process.fabrication.acrylic-tape-coating
+    kind: process
+    label: Polyolefin film extrusion & acrylic PSA coating
+    stage: fabrication
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.agencies.icces.esr-2227-zip-flashing
+          locator: { page: 1, section: "3.0 DESCRIPTION" }
+    links:
+      - predicate: performedBy
+        target: actor.huber
+        qualifiers: { role: flashing tape manufacturer }
+      - predicate: uses
+        target: chem.acrylic-psa
+        qualifiers: { role: acrylic pressure-sensitive adhesive }
+      - predicate: uses
+        target: chem.hdpe
+        qualifiers: { role: polyolefin backing film }
+      - predicate: produces
+        target: material.acrylic-flashing-tape
+        qualifiers: { role: self-adhered acrylic flashing roll }
+
+  - id: material.asphalt-bitumen-flashing
+    kind: material
+    label: Rubberized asphalt / bitumen flashing membrane
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.manufacturers.dupont.flexwrap-nf
+          locator: { page: 1, section: "High Performance Durability" }
+    links:
+      - predicate: hasComposition
+        target: chem.bitumen
+        qualifiers: { role: asphaltic bitumen adhesive }
+      - predicate: incompatibleWith
+        target: material.upvc-frame
+        qualifiers: { role: "plasticizer migration, black staining, oozing, and vinyl flange deformation" }
+    guide:
+      summary: Legacy asphaltic self-adhered flashing; prohibited by many vinyl/clad-wood window manufacturers due to chemical plasticizer migration and staining on PVC flanges.
+
+  - id: process.fabrication.bitumen-sheet-calendering
+    kind: process
+    label: Rubberized asphalt flashing calendering
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.manufacturers.dupont.flexwrap-nf
+          locator: { page: 1, section: "High Performance Durability" }
+    links:
+      - predicate: performedBy
+        target: actor.igu-fabricator
+        qualifiers: { role: roofing/waterproofing membrane converter }
+      - predicate: uses
+        target: chem.bitumen
+        qualifiers: { role: petroleum bitumen feedstock }
+      - predicate: produces
+        target: material.asphalt-bitumen-flashing
+        qualifiers: { role: asphaltic flashing roll }

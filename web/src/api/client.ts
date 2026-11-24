@@ -194,6 +194,7 @@ export const api = {
   parts: (id: string) => fetchJson<WalkResponse>(`/api/nodes/${encodeURIComponent(id)}/parts`),
   trace: (id: string) => fetchJson<WalkResponse>(`/api/nodes/${encodeURIComponent(id)}/trace`),
   facts: (id: string) => fetchJson<FactsResponse>(`/api/nodes/${encodeURIComponent(id)}/facts`),
+  usedBy: (id: string) => fetchJson<WalkResponse>(`/api/nodes/${encodeURIComponent(id)}/used-by`),
   statements: (params: Record<string, string | number | undefined>) => {
     const qs = new URLSearchParams();
     for (const [k, v] of Object.entries(params)) {

@@ -1,0 +1,45 @@
+propertyGuides:
+  fireResistanceRating:
+    title: Fire-Resistance Rating
+    summary: Duration an assembly maintains structural integrity and prevents flame/heat passage under ASTM E119 / UL 263 testing.
+    betterDirection: Higher duration provides longer fire containment for egress and code separation.
+    typicalRange: "1 hr (5/8-in Type X gypsum on wood/steel studs); 2-4 hr (multi-layer shaftwall or masonry)."
+    ucumUnit: s
+    externalRefs:
+      openepd: specs.Finishes.Gypsum.fire_rating
+      standard: ASTM E119 / UL 263
+      ifcPset: Pset_WallCommon.FireRating
+
+  flameSpreadIndex:
+    title: Flame Spread Index (FSI)
+    summary: ASTM E84 surface-burning rating measuring flame propagation relative to red oak (100) and fiber cement (0).
+    betterDirection: Lower is safer (Class A <= 25, Class B 26-75, Class C 76-200).
+    typicalRange: "0-25 (Class A: mineral wool, gypsum, foil-faced polyiso); 75-200 (untreated wood)."
+    ucumUnit: "1"
+    externalRefs:
+      openepd: specs.Finishes.Gypsum.flame_spread_astm_e84
+      standard: ASTM E84
+    bands:
+      - { label: class-a, max: 25,           meaning: "Class A flame spread (<=25); permitted in commercial exits and high-rise." }
+      - { label: class-b, min: 25, max: 75,  meaning: "Class B flame spread (26-75)." }
+      - { label: class-c, min: 75, max: 200, meaning: "Class C flame spread (76-200)." }
+
+  smokeDevelopedIndex:
+    title: Smoke Developed Index (SDI)
+    summary: ASTM E84 rating measuring smoke density generated during surface burning (IBC Class A/B/C ceiling <= 450).
+    betterDirection: Lower reduces toxic smoke obscuration during a fire.
+    typicalRange: "0-50 (mineral wool, gypsum); 150-450 (polymeric foam/coatings)."
+    ucumUnit: "1"
+    externalRefs:
+      openepd: specs.Finishes.Gypsum.smoke_production_astm_e84
+      standard: ASTM E84
+
+  soundTransmissionClass:
+    title: Sound Transmission Class (STC)
+    summary: Single-number ASTM E90 / E413 acoustic rating measuring airborne sound attenuation across a wall, floor, or window.
+    betterDirection: Higher blocks more traffic, speech, and mechanical noise.
+    typicalRange: "28-35 (standard dual-pane window); 45-55+ (acoustic wall / resilient-channel drywall)."
+    ucumUnit: dB
+    externalRefs:
+      standard: ASTM E90 / ASTM E413
+      ifcPset: Pset_WallCommon.AcousticRating

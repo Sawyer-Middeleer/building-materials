@@ -1,0 +1,83 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.manufacturers.dupont.flexwrap-nf
+      locator: { page: 2, section: "TESTING AND CODE COMPLIANCE" }
+
+entities:
+  - id: product.dupont.flexwrap
+    kind: productModel
+    label: DuPont FlexWrap Self-Adhered Sill & Opening Flashing
+    identifiers:
+      - { namespace: masterformat, value: "07 65 00" }
+      - { namespace: uniformat2, value: B2020 }
+    parameters:
+      nominalWidth:
+        min: 6
+        max: 9
+        unit: in
+        evidence:
+          - source: source.manufacturers.dupont.flexwrap-nf
+            locator: { page: 2, table: "Standard Sizes" }
+    links:
+      - predicate: manufacturedBy
+        target: actor.dupont
+      - predicate: realizesDesign
+        target: envelope.openings.flashing
+      - predicate: compatibleWith
+        target: envelope.openings.window
+        qualifiers: { interface: rough-opening, role: seamless-sill-pan }
+      - predicate: compatibleWith
+        target: envelope
+        qualifiers: { interface: drainage-plane, role: wrb-integration }
+    properties:
+      - property: performanceClass
+        scope: whole-assembly
+        value: "AAMA 711 Class A Level 3"
+        method: AAMA 711
+        conditions: "Class A (no primer required), Level 3 Thermal Exposure (80°C / 176°F for 7 days)."
+      - property: airInfiltration
+        scope: whole-assembly
+        basis: measured
+        quantity: { value: 0.04, unit: "cfm/ft²" }
+        method: ASTM E1677 / ASTM E2357
+        conditions: "Assembly air leakage < 0.04 cfm/ft² (0.2 L/(s·m²))."
+      - property: waterVaporPermeance
+        scope: material
+        basis: measured
+        quantity: { value: 60, unit: "ng/(Pa·s·m²)" }
+        method: ASTM E96
+        conditions: "Water vapor permeability < 1 perm (< 60 ng/(Pa·s·m²))."
+    guide:
+      summary: Extendable 100% butyl-adhesive flashing laminated to micro-creped Tyvek HDPE for seamless, one-piece window sill pans and curved openings.
+      tradeoffs: Asphalt-free butyl formulation avoids vinyl-flange staining and oozing and stretches cleanly into sill corners without cuts; higher cost per linear foot than flat acrylic tape.
+
+  - id: product.dupont.flexwrap.standard
+    kind: productVariant
+    label: DuPont FlexWrap Roll (6 in / 9 in × 75 ft)
+    links:
+      - predicate: isVariantOf
+        target: product.dupont.flexwrap
+      - predicate: realizesDesign
+        target: envelope.openings.flashing
+      - predicate: madeOf
+        target: material.butyl-flashing-membrane
+        qualifiers: { role: self-adhered butyl sill flashing membrane }
+        evidence:
+          - source: source.manufacturers.dupont.flexwrap-nf
+            locator: { page: 1, section: "High Performance Durability" }
+
+  - id: process.fabrication.dupont-flexwrap-converting
+    kind: process
+    label: DuPont FlexWrap micro-creping, butyl coating & roll converting
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.dupont
+        qualifiers: { role: flashing manufacturer }
+      - predicate: uses
+        target: material.butyl-flashing-membrane
+        qualifiers: { role: butyl-coated HDPE flashing stock }
+      - predicate: produces
+        target: product.dupont.flexwrap
+        qualifiers: { role: finished 6-in and 9-in flashing rolls }

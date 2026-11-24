@@ -57,6 +57,7 @@ const PROP_NAMES: Record<string, string> = {
   structuralDesignPressure: "Design Pressure",
   airInfiltration: "Air Infiltration",
   performanceClass: "Performance Class",
+  waterVaporPermeance: "Vapor Permeance",
   gwp: "Embodied Carbon",
   installedCostPerArea: "Installed Cost",
   serviceLife: "Service Life",
@@ -220,6 +221,12 @@ export default function App() {
   const [activeId, setActiveId] = useState(GENERIC_WINDOW_ID);
   const [node, setNode] = useState<GraphNode | null>(null);
   const [windowProducts, setWindowProducts] = useState<GraphNode[]>([]);
+  const [flashingProducts, setFlashingProducts] = useState<GraphNode[]>([]);
+  const [allMaterials, setAllMaterials] = useState<GraphNode[]>([]);
+  const [allChemicals, setAllChemicals] = useState<GraphNode[]>([]);
+  const [usedByList, setUsedByList] = useState<{ node: GraphNode; predicate: string; role?: string }[]>([]);
+  const [realizedProducts, setRealizedProducts] = useState<GraphNode[]>([]);
+  const [incompatibilities, setIncompatibilities] = useState<{ other: GraphNode; reason: string }[]>([]);
   const [variants, setVariants] = useState<GraphNode[]>([]);
   const [selectedVariantId, setSelectedVariantId] = useState<string | null>(null);
   const [facts, setFacts] = useState<Statement[]>([]);
@@ -256,6 +263,25 @@ export default function App() {
         setWindowProducts(loaded.filter((n) => n.kind === "productModel"));
       })
       .catch(() => {});
+
+    api
+      .statements({ target: "envelope.openings.flashing", predicate: "realizesDesign", limit: 50 })
+      .then(async (res) => {
+        const ids = Array.from(new Set(res.items.map((s) => s.subject)));
+        const loaded = await Promise.all(ids.map((id) => api.node(id)));
+        setFlashingProducts(loaded.filter((n) => n.kind === "productModel"));
+      })
+      .catch(() => {});
+
+    api
+      .nodes({ kind: "material", limit: 100 })
+      .then((res) => setAllMaterials(res.items))
+      .catch(() => {});
+
+    api
+      .nodes({ kind: "chemicalEntity", limit: 100 })
+      .then((res) => setAllChemicals(res.items))
+      .catch(() => {});
   }, []);
 
   // Load active node + parts + trace + child variants
@@ -271,13 +297,53 @@ export default function App() {
       api.trace(activeId),
       api.facts(activeId),
       api.statements({ target: activeId, predicate: "isVariantOf", limit: 50 }),
+      api.usedBy(activeId),
+      api.statements({ subject: activeId, predicate: "incompatibleWith", limit: 20 }),
+      api.statements({ target: activeId, predicate: "incompatibleWith", limit: 20 }),
     ])
-      .then(async ([n, p, t, f, varStmts]) => {
+      .then(async ([n, p, t, f, varStmts, ub, incOut, incIn]) => {
         if (cancelled) return;
         setNode(n);
         setPartsWalk(p);
         setTraceWalk(t);
         setFacts(f.statements);
+
+        // Parse usedBy WalkResponse ({ nodes, statements })
+        const ubNodeMap = new Map(ub.nodes.map((x) => [x.id, x]));
+        const ubItems: { node: GraphNode; predicate: string; role?: string }[] = [];
+        const ubSeen = new Set<string>();
+        for (const s of ub.statements) {
+          if (s.target === activeId && s.predicate && !ubSeen.has(`${s.subject}:${s.predicate}`)) {
+            const subj = ubNodeMap.get(s.subject);
+            if (subj && subj.id !== activeId) {
+              ubSeen.add(`${s.subject}:${s.predicate}`);
+              ubItems.push({ node: subj, predicate: s.predicate, role: s.qualifiers?.role });
+            }
+          }
+        }
+        setUsedByList(ubItems);
+        setRealizedProducts(
+          ubItems
+            .filter((entry) => entry.predicate === "realizesDesign" && entry.node.kind === "productModel")
+            .map((entry) => entry.node)
+        );
+
+        // Resolve bidirectional incompatibleWith statements
+        const incAll = [...incOut.items, ...incIn.items];
+        const incResolved = await Promise.all(
+          incAll.map(async (s) => {
+            const otherId = s.subject === activeId ? s.target : s.subject;
+            if (!otherId) return null;
+            const other = await api.node(otherId);
+            return {
+              other,
+              reason: s.qualifiers?.role ?? "Chemical or physical incompatibility",
+            };
+          })
+        );
+        if (!cancelled) {
+          setIncompatibilities(incResolved.filter((x): x is { other: GraphNode; reason: string } => x !== null));
+        }
 
         const nextMode = inferPlateMode(n);
         if (nextMode === "atomic") {
@@ -535,6 +601,57 @@ export default function App() {
     return traceWalk.nodes.filter((n) => n.kind === "process");
   }, [traceWalk]);
 
+  // Direct child parts (`hasPart`), composition (`hasComposition`), and incompatibilities (`incompatibleWith`) for universal Dossier Plate
+  const directParts = useMemo(() => {
+    if (!partsWalk || !node) return [];
+    const nmap = new Map(partsWalk.nodes.map((x) => [x.id, x]));
+    const out: { node: GraphNode; role?: string }[] = [];
+    const seen = new Set<string>();
+    for (const s of partsWalk.statements) {
+      if (s.subject === node.id && s.predicate === "hasPart" && s.target && !seen.has(s.target)) {
+        const target = nmap.get(s.target);
+        if (target) {
+          seen.add(target.id);
+          out.push({ node: target, role: s.qualifiers?.role });
+        }
+      }
+    }
+    return out;
+  }, [partsWalk, node]);
+
+  const directCompositions = useMemo(() => {
+    if (!partsWalk || !node) return [];
+    const nmap = new Map(partsWalk.nodes.map((x) => [x.id, x]));
+    const out: { node: GraphNode; role?: string; share?: string; cas?: string }[] = [];
+    const seen = new Set<string>();
+    for (const s of partsWalk.statements) {
+      if (
+        s.subject === node.id &&
+        (s.predicate === "hasComposition" || s.predicate === "madeOf") &&
+        s.target &&
+        !seen.has(s.target)
+      ) {
+        const target = nmap.get(s.target);
+        if (target) {
+          seen.add(target.id);
+          const qty = s.qualifiers?.quantity;
+          out.push({
+            node: target,
+            role: s.qualifiers?.role,
+            share: qty?.value !== undefined ? `${qty.value}${qty.unit}` : undefined,
+            cas: target.identifiers?.find((i) => i.namespace === "cas")?.value,
+          });
+        }
+      }
+    }
+    return out;
+  }, [partsWalk, node]);
+
+  const isFlashingContext =
+    activeId.startsWith("envelope.openings.flashing") ||
+    activeId.startsWith("product.dupont.") ||
+    activeId.startsWith("product.huber.");
+
   return (
     <>
       <PaperGround />
@@ -697,6 +814,78 @@ export default function App() {
                       ))}
                     </div>
                   )}
+                </div>
+              )}
+
+              {/* Scale-Aware Catalog Switchers: Flashing, Material, or Atomic */}
+              {isFlashingContext && (
+                <div className="sku-strip">
+                  <div className="sku-strip-head">
+                    <span>Flashing Product Line</span>
+                  </div>
+                  <select
+                    className="sku-select"
+                    value={
+                      flashingProducts.some((p) => p.id === activeId)
+                        ? activeId
+                        : "envelope.openings.flashing"
+                    }
+                    onChange={(e) => setActiveId(e.target.value)}
+                  >
+                    <option value="envelope.openings.flashing">
+                      Generic Window &amp; Rough-Opening Flashing
+                    </option>
+                    {flashingProducts.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              {activeScale === "material" && allMaterials.length > 0 && (
+                <div className="sku-strip">
+                  <div className="sku-strip-head">
+                    <span>Material Catalog ({allMaterials.length} materials)</span>
+                  </div>
+                  <select
+                    className="sku-select"
+                    value={activeId}
+                    onChange={(e) => setActiveId(e.target.value)}
+                  >
+                    {allMaterials.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              {activeScale === "atomic" && allChemicals.length > 0 && (
+                <div className="sku-strip">
+                  <div className="sku-strip-head">
+                    <span>Atomic &amp; Chemical Catalog ({allChemicals.length + 1} entries)</span>
+                  </div>
+                  <select
+                    className="sku-select"
+                    value={activeId}
+                    onChange={(e) => setActiveId(e.target.value)}
+                  >
+                    <option value="material.soda-lime-glass">
+                      Soda-Lime Glass — 3D Amorphous Silicate Network
+                    </option>
+                    {allChemicals.map((c) => {
+                      const cas = c.identifiers?.find((i) => i.namespace === "cas")?.value;
+                      return (
+                        <option key={c.id} value={c.id}>
+                          {c.label}
+                          {cas ? ` (CAS ${cas})` : ""}
+                        </option>
+                      );
+                    })}
+                  </select>
                 </div>
               )}
 
@@ -929,6 +1118,130 @@ export default function App() {
                   />
                 ) : (
                   <div className="dossier-plate-body">
+                    {incompatibilities.length > 0 && (
+                      <div className="incompat-banner">
+                        <div className="incompat-title">Material Incompatibility Warning</div>
+                        {incompatibilities.map((inc, idx) => (
+                          <div key={idx} className="incompat-item">
+                            <strong>{inc.other?.label}</strong> — {inc.reason}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {directParts.length > 0 && (
+                      <div>
+                        <h3 className="dossier-section-title">
+                          Sub-Assemblies &amp; Physical Parts ({directParts.length})
+                        </h3>
+                        <div className="atlas-grid">
+                          {directParts.map(({ node: child, role }) => {
+                            const uf = child.identifiers?.find(
+                              (i) => i.namespace === "uniformat2"
+                            )?.value;
+                            return (
+                              <button
+                                key={child.id}
+                                type="button"
+                                className="atlas-card"
+                                onClick={() => setActiveId(child.id)}
+                              >
+                                <div className="atlas-card-meta">
+                                  <span>{uf ?? role ?? child.kind}</span>
+                                  <span>Open →</span>
+                                </div>
+                                <div className="atlas-card-title">{child.label}</div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {realizedProducts.length > 0 && (
+                      <div>
+                        <h3 className="dossier-section-title">
+                          Verified Product Lines ({realizedProducts.length})
+                        </h3>
+                        <div className="atlas-grid">
+                          {realizedProducts.map((prod) => (
+                            <button
+                              key={prod.id}
+                              type="button"
+                              className="atlas-card"
+                              onClick={() => setActiveId(prod.id)}
+                            >
+                              <div className="atlas-card-meta">
+                                <span>Product Line</span>
+                                <span>Inspect →</span>
+                              </div>
+                              <div className="atlas-card-title">{prod.label}</div>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {directCompositions.length > 0 && (
+                      <div>
+                        <h3 className="dossier-section-title">
+                          Material &amp; Chemical Composition ({directCompositions.length})
+                        </h3>
+                        <div className="atlas-grid">
+                          {directCompositions.map((c) => (
+                            <button
+                              key={c.node.id}
+                              type="button"
+                              className="atlas-card"
+                              onClick={() => setActiveId(c.node.id)}
+                            >
+                              <div className="atlas-card-meta">
+                                <span>{c.cas ? `CAS ${c.cas}` : c.node.kind}</span>
+                                {c.share && <span>{c.share}</span>}
+                              </div>
+                              <div className="atlas-card-title">{c.node.label}</div>
+                              {c.role && <div className="atlas-card-desc">{c.role}</div>}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {usedByList.filter(
+                      (u) =>
+                        u.predicate === "madeOf" ||
+                        u.predicate === "hasComposition" ||
+                        u.predicate === "includesChemical"
+                    ).length > 0 && (
+                      <div>
+                        <h3 className="dossier-section-title">Used In</h3>
+                        <div className="atlas-grid">
+                          {usedByList
+                            .filter(
+                              (u) =>
+                                u.predicate === "madeOf" ||
+                                u.predicate === "hasComposition" ||
+                                u.predicate === "includesChemical"
+                            )
+                            .slice(0, 8)
+                            .map((u, idx) => (
+                              <button
+                                key={`${u.node.id}-${idx}`}
+                                type="button"
+                                className="atlas-card"
+                                onClick={() => setActiveId(u.node.id)}
+                              >
+                                <div className="atlas-card-meta">
+                                  <span>{u.node.kind}</span>
+                                  <span>Open →</span>
+                                </div>
+                                <div className="atlas-card-title">{u.node.label}</div>
+                              </button>
+                            ))}
+                        </div>
+                      </div>
+                    )}
+
                     {node?.guide?.howItWorks && (
                       <div>
                         <h3 className="dossier-section-title">Mechanism</h3>
@@ -937,6 +1250,7 @@ export default function App() {
                         </p>
                       </div>
                     )}
+
                     {processes.length > 0 && (
                       <div>
                         <h3 className="dossier-section-title">Upstream Value Chain</h3>

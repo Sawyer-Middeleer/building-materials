@@ -931,11 +931,82 @@ button:focus:not(:focus-visible) {
 
 /* Universal Dossier Plate (for nodes without custom 3D geometry — scales to 10,000+ nodes) */
 .dossier-plate-body {
-  padding: 22px 24px;
+  padding: 22px 26px;
   display: flex;
   flex-direction: column;
   gap: 22px;
   flex: 1;
+  overflow-y: auto;
+}
+
+.atlas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.atlas-card {
+  border: 1px solid var(--rule);
+  border-top: 1.5px solid var(--ink);
+  background: rgba(245, 242, 234, 0.72);
+  padding: 11px 13px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.14s, background 0.14s;
+}
+
+.atlas-card:hover {
+  border-color: var(--vermilion);
+  background: var(--vermilion-soft);
+}
+
+.atlas-card-meta {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.atlas-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.atlas-card-desc {
+  font-size: 11.5px;
+  color: var(--ink-mid);
+  line-height: 1.4;
+}
+
+.incompat-banner {
+  border: 1px solid var(--vermilion);
+  background: var(--vermilion-soft);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.incompat-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vermilion);
+}
+
+.incompat-item {
+  font-size: 12px;
+  color: var(--ink);
 }
 
 .dossier-section-title {

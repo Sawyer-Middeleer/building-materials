@@ -23,6 +23,7 @@ entities:
         - visibleLightTransmittance
         - airInfiltration
         - structuralDesignPressure
+        - gwp
         - installedCostPerArea
         - serviceLife
       parameters:
@@ -92,6 +93,21 @@ entities:
   - id: envelope.openings.window.igu
     kind: referenceDesign
     label: 1-inch insulating glass unit (IGU)
+    expectedProfile:
+      properties:
+        - uFactor
+        - solarHeatGainCoefficient
+        - visibleLightTransmittance
+        - gwp
+        - installedCostPerArea
+        - serviceLife
+      parameters:
+        - glazingPackage
+      interfaces:
+        - glazing-pocket
+      materialRoles:
+        - substrate
+        - coating
     links:
       - predicate: hasPart
         target: envelope.openings.window.outer-pane
