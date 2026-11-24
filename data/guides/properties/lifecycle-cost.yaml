@@ -9,6 +9,44 @@ propertyGuides:
       openepd: impacts.gwp
       ifcPset: Pset_EnvironmentalImpactIndicators.ClimateChangePerUnit
 
+  gwpBiogenic:
+    title: Biogenic Global Warming Potential
+    summary: Biogenic carbon uptake and release per declared unit (EN 15804 / ISO 21930), reported separately from fossil GWP for bio-based materials.
+    betterDirection: Lower (more negative during A1-A3) reflects greater temporary biogenic carbon storage; always evaluate alongside fossil GWP and end-of-life (C3/C4).
+    whyItMatters: Prevents bio-based materials (wood, OSB, cellulose, Fibrex) from masking fossil process emissions in cradle-to-gate totals.
+    ucumUnit: kg
+    externalRefs:
+      openepd: impacts.gwp_biogenic
+      standard: EN 15804+A2 / ISO 21930
+
+  recycledContent:
+    title: Total Recycled Content
+    summary: Mass fraction of pre-consumer and post-consumer recycled material incorporated into the product (ISO 14021).
+    betterDirection: Higher reduces virgin resource extraction and typically lowers embodied carbon (especially in EAF steel and secondary aluminum).
+    typicalRange: "40% (Fibrex wood fiber), 50-75% (fiberglass/mineral wool), 85-98% (EAF cold-formed steel)."
+    ucumUnit: "1"
+    externalRefs:
+      openepd: specs.Steel.recycled_content
+      standard: ISO 14021
+    bands:
+      - { label: low,      max: 0.25,           meaning: "Predominantly virgin feedstock (<25% recycled mass)." }
+      - { label: moderate, min: 0.25, max: 0.60, meaning: "Meaningful recycled content (25-60% by mass)." }
+      - { label: high,     min: 0.60,           meaning: "High circularity feedstock (>=60% recycled mass)." }
+
+  vocContent:
+    title: Volatile Organic Compound (VOC) Content
+    summary: Mass of volatile organic compounds per unit volume of coating, adhesive, or sealant (EPA Method 24 / SCAQMD Rule 1113).
+    betterDirection: Lower reduces indoor air pollution, odor, and ground-level ozone formation.
+    typicalRange: "<=5 g/L (zero-VOC interior latex), 5-50 g/L (low-VOC architectural coatings/adhesives), 100-250+ g/L (solvent primers)."
+    ucumUnit: g/L
+    externalRefs:
+      openepd: specs.Finishes.Carpet.voc_emissions
+      standard: SCAQMD Rule 1113 / CDPH v1.2
+    bands:
+      - { label: zero-voc, max: 5,           meaning: "Zero-VOC tier (<=5 g/L); suitable for occupied interiors and LEED/WELL." }
+      - { label: low-voc,  min: 5, max: 50,  meaning: "Low-VOC tier (5-50 g/L); meets strict flat-coating limits." }
+      - { label: standard, min: 50,          meaning: "Elevated VOC (>50 g/L); requires exterior use or active ventilation." }
+
   installedCostPerArea:
     title: Typical Installed Cost per Unit Area
     summary: Ballpark installed cost range for decision tradeoffs—not for bidding.

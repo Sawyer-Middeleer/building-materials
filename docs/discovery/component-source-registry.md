@@ -11,7 +11,7 @@ Every category, declared unit, and core performance property in `data/guides/` a
   - **Category tree, MasterFormat crosswalk & declared units:** `src/openepd/category/generated.py` (`CATEGORY_TREE`).
   - **Universal lifecycle fields:** `src/openepd/model/lcia.py` (`impacts.gwp`), `src/openepd/model/declaration.py` (`product_service_life_years`, `kg_per_declared_unit`, `declared_unit`).
   - **Category-specific performance specs:** `src/openepd/model/specs/singular/` (`openings.py`, `thermal_moisture_protection.py`, `sheathing.py`, `finishes.py`, `masonry.py`, `cmu.py`, `wood.py`, `steel.py`, `cladding.py`, `concrete.py`).
-  - Every mapped property in `data/guides/properties/*.yaml` carries its exact `externalRefs.openepd` path (17 of 29 registered properties).
+  - Every mapped property in `data/guides/properties/*.yaml` carries its exact `externalRefs.openepd` path (23 of 35 registered properties).
 - **Spatial Assembly Hierarchy — Uniformat II + IFC 4.3 (`IfcElement`):** Governs `hasPart` physical decomposition (`building` → `envelope` → `openings` → `window`).
 - **Building-Science Extensions (Outside EPD Scope):** Where openEPD does not model hygrothermal, optical, adhesion, or cost physics (`waterVaporPermeance`, `peelAdhesion`, `waterPenetrationResistance`, `uvExposureLimit`, `visibleLightTransmittance`, `correctedEmissivity`, `condensationResistanceFactor`, `soundTransmissionClass`, `flexuralStrength`, `waterAbsorption`, `installedCostPerArea`, `maintenanceLevel`), each property in `data/guides/properties/*.yaml` cites its governing primary test standard (`ASTM`, `NFRC`, `AAMA`, `ISO 15686`, `RSMeans`) in `externalRefs.standard` and its IFC 4.3 `Pset` where applicable.
 
@@ -61,7 +61,7 @@ Every category, declared unit, and core performance property in `data/guides/` a
 - **openEPD Category:** `SheathingPanels` (`Wood >> SheathingPanels`, `1.0 m^3`) & `GypsumSheathingBoard` (`Sheathing >> GypsumSheathingBoard`, `1.0 m^2`) · MasterFormat `06 16 00` / `06 16 43`
 - **Spatial Codes:** Uniformat `B2010` · IFC `IfcPlate`
 - **Proposed `expectedProfile`:**
-  - `properties`: `waterVaporPermeance`, `flameSpreadIndex`, `flexuralStrength`, `rValue`, `gwp`, `installedCostPerArea`, `serviceLife`
+  - `properties`: `waterVaporPermeance`, `flameSpreadIndex`, `flexuralStrength`, `rValue`, `arealMass`, `gwp`, `gwpBiogenic`, `installedCostPerArea`, `serviceLife`
   - `parameters`: `thickness`, `nominalWidth`, `nominalLength`, `exposureRating`, `edgeProfile`
   - `interfaces`: `sheathing-seam`, `framing-bearing`, `drainage-plane`
   - `materialRoles`: `core`, `facing`
@@ -108,38 +108,38 @@ Every category, declared unit, and core performance property in `data/guides/` a
 ### 6. Wood Wall Framing (`envelope.walls.wood-framing`)
 - **openEPD Category:** `WoodFraming` (`Wood >> DimensionLumber >> WoodFraming`) · Declared Unit: `1.0 m^3` · MasterFormat `06 11 00`
 - **Spatial Codes:** Uniformat `B1010` / `B2010` · IFC `IfcMember`
-- **Proposed `expectedProfile`:** `elasticModulus`, `compressiveStrength`, `density`, `thermalConductivity`, `gwp`, `installedCostPerArea`, `serviceLife` | `nominalWidth`, `nominalLength`, `exposureRating` | `framing-bearing` | `stud`, `plate`
+- **Proposed `expectedProfile`:** `elasticModulus`, `compressiveStrength`, `density`, `thermalConductivity`, `gwp`, `gwpBiogenic`, `installedCostPerArea`, `serviceLife` | `nominalWidth`, `nominalLength`, `exposureRating` | `framing-bearing` | `stud`, `plate`
 - **Archetypes & Primary Sources:** SPF No. 2 Dimensional Lumber (*AWC/CWC North American Softwood Lumber EPD*, NDS), LVL Engineered Headers (*Weyerhaeuser Microllam* UL EPD), ACQ/CA-C Pressure-Treated Sill Plates (AWPA U1).
 - **Key Incompatibilities:** Copper-based preservatives (ACQ/CA-C) ↔ bare aluminum flashing & non-G185/stainless fasteners.
 
 ### 7. Cold-Formed Steel Framing (`envelope.walls.steel-framing`)
 - **openEPD Category:** `ColdFormedFraming` (`Steel >> ColdFormedSteel >> ColdFormedFraming`) · Declared Unit: `1.0 t` · MasterFormat `05 40 00` · Spec fields: `yield_tensile_str`, `modulus_of_elasticity`, `thermal_expansion`, `thermal_conductivity`
 - **Spatial Codes:** Uniformat `B1010` / `C1010` · IFC `IfcMember`
-- **Proposed `expectedProfile`:** `elasticModulus`, `tensileStrength`, `thermalConductivity`, `gwp`, `installedCostPerArea`, `serviceLife` | `thickness`, `nominalWidth`, `nominalLength` | `framing-bearing`, `cladding-attachment` | `stud`
+- **Proposed `expectedProfile`:** `elasticModulus`, `tensileStrength`, `thermalConductivity`, `recycledContent`, `gwp`, `installedCostPerArea`, `serviceLife` | `thickness`, `nominalWidth`, `nominalLength` | `framing-bearing`, `cladding-attachment` | `stud`
 - **Archetypes & Primary Sources:** SFIA Industry-Wide Cold-Formed Steel Studs EPD (UL EPD), ClarkDietrich Technical Submittals (ASTM C955 / C645).
 
 ### 8. Framing Cavity Insulation (`envelope.walls.cavity-insulation`)
 - **openEPD Category:** `BlanketInsulation` (`ThermalMoistureProtection >> Insulation >> BlanketInsulation`, `1.0 m^2`, `07 21 16`) & `FoamedInPlace` (`07 21 19`) · Spec fields: `r_value`, `material`, `thickness_per_declared_unit`
 - **Spatial Codes:** Uniformat `B2010` · IFC `IfcCovering`
-- **Proposed `expectedProfile`:** `rValue`, `thermalConductivity`, `waterVaporPermeance`, `soundTransmissionClass`, `flameSpreadIndex`, `smokeDevelopedIndex`, `gwp`, `installedCostPerArea`, `serviceLife` | `thickness`, `nominalRValue`, `facingType` | `vapor-control-layer`, `thermal-envelope-continuity` | `insulation`
+- **Proposed `expectedProfile`:** `rValue`, `thermalConductivity`, `waterVaporPermeance`, `soundTransmissionClass`, `noiseReductionCoefficient`, `flameSpreadIndex`, `smokeDevelopedIndex`, `recycledContent`, `gwp`, `installedCostPerArea`, `serviceLife` | `thickness`, `nominalRValue`, `facingType` | `vapor-control-layer`, `thermal-envelope-continuity` | `insulation`
 - **Archetypes & Primary Sources:** Unfaced Fiberglass Batts (*Owens Corning EcoTouch* UL EPD + HPD), Mineral Wool Batts (*ROCKWOOL Comfortbatt* UL EPD + HPD), Dense-Pack Cellulose (*CIMA Industry EPD* + HPD), HFO Closed-Cell Spray Polyurethane Foam (*SPFA Industry EPD* + HPD).
 
 ### 9. Interior Gypsum Wallboard (`interiors.walls.gypsum-board`)
 - **openEPD Category:** `Gypsum` (`Finishes >> Gypsum`) · Declared Unit: `1000.0 sqft` · MasterFormat `09 29 00` · Spec fields: `fire_rating`, `thickness`, `facing`, `r_factor`, `flame_spread_astm_e84`, `smoke_production_astm_e84`, `mold_resistant`
 - **Spatial Codes:** Uniformat `C1010` · IFC `IfcCovering`
-- **Proposed `expectedProfile`:** `fireResistanceRating`, `flameSpreadIndex`, `smokeDevelopedIndex`, `soundTransmissionClass`, `flexuralStrength`, `waterVaporPermeance`, `gwp`, `installedCostPerArea`, `serviceLife` | `thickness`, `nominalWidth`, `nominalLength`, `fireRatingClass`, `edgeProfile`, `exposureRating` | `interior-finish-return`, `vapor-control-layer` | `core`, `facing`
+- **Proposed `expectedProfile`:** `fireResistanceRating`, `flameSpreadIndex`, `smokeDevelopedIndex`, `soundTransmissionClass`, `flexuralStrength`, `waterVaporPermeance`, `arealMass`, `gwp`, `installedCostPerArea`, `serviceLife` | `thickness`, `nominalWidth`, `nominalLength`, `fireRatingClass`, `edgeProfile`, `exposureRating` | `interior-finish-return`, `vapor-control-layer` | `core`, `facing`
 - **Archetypes & Primary Sources:** 1/2" Regular, 5/8" Type X Firecode, and Mold-Tough Gypsum Board (*USG Sheetrock* UL EPDs + HPDs, *National Gypsum Gold Bond* UL EPDs, Gypsum Association GA-216 / ASTM C1396).
 
 ### 10. Architectural Coatings & Paints (`interiors.finishes.architectural-coatings`)
 - **openEPD Category:** `PaintingAndCoating` (`Finishes >> PaintingAndCoating`) · MasterFormat `09 90 00` (`09 91 00`) · Sub-specs: `PaintByArea`, `PaintByVolume`, `PaintByMass`
 - **Spatial Codes:** Uniformat `C3010` · IFC `IfcCovering`
-- **Proposed `expectedProfile`:** `waterVaporPermeance`, `flameSpreadIndex`, `gwp`, `installedCostPerArea`, `serviceLife` | `finishColor`, `exposureRating` | `interior-finish-return`, `vapor-control-layer` | `binder`, `pigment`
+- **Proposed `expectedProfile`:** `waterVaporPermeance`, `flameSpreadIndex`, `vocContent`, `gwp`, `installedCostPerArea`, `serviceLife` | `finishColor`, `exposureRating` | `interior-finish-return`, `vapor-control-layer` | `binder`, `pigment`
 - **Archetypes & Primary Sources:** Zero-VOC Interior Acrylic Latex (*Benjamin Moore Eco Spec* / *Sherwin-Williams ProMar 200 Zero VOC* UL EPD + HPD), Breathable Mineral Silicate Coating (*KEIM* EPD + HPD).
 
 ### 11. Roofing Membranes & Cladding (`envelope.roofing.membrane`)
 - **openEPD Category:** `MembraneRoofing` (`ThermalMoistureProtection >> MembraneRoofing >> SinglePlyTPO` / `SinglePlyEPDM`) · Declared Unit: `1.0 m^2` · MasterFormat `07 50 00` (`07 54 00`) · Spec fields: `thickness`, `sri`, `reinforcement`, `total_recycled_content`
 - **Spatial Codes:** Uniformat `B3010` · IFC `IfcRoof`
-- **Proposed `expectedProfile`:** `tensileStrength`, `waterVaporPermeance`, `flameSpreadIndex`, `gwp`, `installedCostPerArea`, `serviceLife` | `thickness`, `finishColor`, `exposureRating` | `drainage-plane`, `thermal-envelope-continuity` | `membrane`
+- **Proposed `expectedProfile`:** `tensileStrength`, `waterVaporPermeance`, `flameSpreadIndex`, `solarReflectanceIndex`, `recycledContent`, `arealMass`, `gwp`, `installedCostPerArea`, `serviceLife` | `thickness`, `finishColor`, `exposureRating` | `drainage-plane`, `thermal-envelope-continuity` | `membrane`
 - **Archetypes & Primary Sources:** 60-mil TPO Single-Ply (*Carlisle Sure-Weld* UL EPD + HPD), 60-mil EPDM Single-Ply (*Carlisle Sure-Seal* EPDM Roofing Association EPD), Standing-Seam Galvalume Steel (*MCA Industry EPD*).
 
 ### 12. Foundation Concrete & Dampproofing (`substructure.foundations.concrete`)

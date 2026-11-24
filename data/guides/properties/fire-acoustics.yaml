@@ -43,3 +43,17 @@ propertyGuides:
     externalRefs:
       standard: ASTM E90 / ASTM E413
       ifcPset: Pset_WallCommon.AcousticRating
+
+  noiseReductionCoefficient:
+    title: Noise Reduction Coefficient (NRC)
+    summary: Average sound-absorption ratio (0.00 to 1.00+) across 250-2000 Hz (ASTM C423), measuring how much reverberant interior noise a surface absorbs.
+    betterDirection: Higher reduces echo and reverberation inside a room (complements STC, which measures sound blocking through a wall).
+    typicalRange: "0.05 (painted gypsum/glass), 0.50-0.75 (standard acoustic ceiling tile), 0.85-1.00 (mineral wool/fiberglass acoustic batts)."
+    ucumUnit: "1"
+    externalRefs:
+      openepd: specs.Finishes.CeilingPanel.nrc
+      standard: ASTM C423
+    bands:
+      - { label: reflective,      max: 0.40,           meaning: "Acoustically reflective surface (NRC <0.40)." }
+      - { label: moderate,        min: 0.40, max: 0.70, meaning: "Moderate sound absorption (NRC 0.40-0.70)." }
+      - { label: high-absorption, min: 0.70,           meaning: "High acoustic absorption (NRC >=0.70)." }

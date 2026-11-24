@@ -7,3 +7,12 @@ propertyGuides:
     externalRefs:
       openepd: kg_per_declared_unit
       ifcPset: Pset_MaterialCommon.MassDensity
+
+  arealMass:
+    title: Areal Mass (Basis Weight)
+    summary: Mass per unit surface area (kg/m²), matching openEPD's kg_per_declared_unit for area-declared sheets, boards, membranes, and glazing.
+    betterDirection: Context-dependent—lower eases installation and structural dead load; higher improves acoustic mass and thermal inertia.
+    typicalRange: "0.2-1.5 kg/m² (WRB/flashing membranes), 8-11 kg/m² (1/2-5/8 in gypsum board), 15-25 kg/m² (dual-pane IGU)."
+    ucumUnit: kg/m2
+    externalRefs:
+      openepd: kg_per_declared_unit

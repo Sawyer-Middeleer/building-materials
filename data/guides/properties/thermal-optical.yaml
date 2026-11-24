@@ -63,3 +63,17 @@ propertyGuides:
     ucumUnit: "1"
     externalRefs:
       standard: NFRC 301 / ASTM C1371
+
+  solarReflectanceIndex:
+    title: Solar Reflectance Index (SRI)
+    summary: Composite metric (ASTM E1980) combining solar reflectance and thermal emittance to measure how cool a roof or exterior surface stays in sun.
+    betterDirection: Higher reduces roof surface temperature, cooling loads, and urban heat island effect.
+    typicalRange: "0-20 (dark EPDM/asphalt), 40-65 (coated metal), 82-110+ (white TPO/cool roof membranes)."
+    ucumUnit: "1"
+    externalRefs:
+      openepd: specs.ThermalMoistureProtection.MembraneRoofing.sri
+      standard: ASTM E1980
+    bands:
+      - { label: standard,    max: 64,          meaning: "Absorptive surface (SRI <64); higher solar heat gain." }
+      - { label: cool-roof,   min: 64, max: 82, meaning: "Cool-roof compliant for steep slope (SRI 64-82)." }
+      - { label: high-albedo, min: 82,          meaning: "High-albedo low-slope cool roof (SRI >=82; LEED/Title 24 tier)." }

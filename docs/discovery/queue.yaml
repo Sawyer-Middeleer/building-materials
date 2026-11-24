@@ -61,7 +61,7 @@ rings:
       uniformat2: B2010
       masterformat: "06 16 00"
       expectedProfile:
-        properties: [waterVaporPermeance, flameSpreadIndex, flexuralStrength, rValue, gwp, installedCostPerArea, serviceLife]
+        properties: [waterVaporPermeance, flameSpreadIndex, flexuralStrength, rValue, arealMass, gwp, gwpBiogenic, installedCostPerArea, serviceLife]
         parameters: [thickness, nominalWidth, nominalLength, exposureRating, edgeProfile]
         interfaces: [sheathing-seam, framing-bearing, drainage-plane]
         materialRoles: [core, facing]
@@ -126,7 +126,7 @@ rings:
       uniformat2: B2010
       masterformat: "06 11 00"
       expectedProfile:
-        properties: [elasticModulus, compressiveStrength, density, thermalConductivity, gwp, installedCostPerArea, serviceLife]
+        properties: [elasticModulus, compressiveStrength, density, thermalConductivity, gwp, gwpBiogenic, installedCostPerArea, serviceLife]
         parameters: [nominalWidth, nominalLength, exposureRating]
         interfaces: [framing-bearing]
         materialRoles: [stud, plate]
@@ -146,7 +146,7 @@ rings:
       uniformat2: B1010
       masterformat: "05 40 00"
       expectedProfile:
-        properties: [elasticModulus, tensileStrength, thermalConductivity, gwp, installedCostPerArea, serviceLife]
+        properties: [elasticModulus, tensileStrength, thermalConductivity, recycledContent, gwp, installedCostPerArea, serviceLife]
         parameters: [thickness, nominalWidth, nominalLength]
         interfaces: [framing-bearing, cladding-attachment]
         materialRoles: [stud]
@@ -162,7 +162,7 @@ rings:
       uniformat2: B2010
       masterformat: "07 21 16"
       expectedProfile:
-        properties: [rValue, thermalConductivity, waterVaporPermeance, soundTransmissionClass, flameSpreadIndex, smokeDevelopedIndex, gwp, installedCostPerArea, serviceLife]
+        properties: [rValue, thermalConductivity, waterVaporPermeance, soundTransmissionClass, noiseReductionCoefficient, flameSpreadIndex, smokeDevelopedIndex, recycledContent, gwp, installedCostPerArea, serviceLife]
         parameters: [thickness, nominalRValue, facingType]
         interfaces: [vapor-control-layer, thermal-envelope-continuity]
         materialRoles: [insulation]
@@ -184,7 +184,7 @@ rings:
       uniformat2: C1010
       masterformat: "09 29 00"
       expectedProfile:
-        properties: [fireResistanceRating, flameSpreadIndex, smokeDevelopedIndex, soundTransmissionClass, flexuralStrength, waterVaporPermeance, gwp, installedCostPerArea, serviceLife]
+        properties: [fireResistanceRating, flameSpreadIndex, smokeDevelopedIndex, soundTransmissionClass, flexuralStrength, waterVaporPermeance, arealMass, gwp, installedCostPerArea, serviceLife]
         parameters: [thickness, nominalWidth, nominalLength, fireRatingClass, edgeProfile, exposureRating]
         interfaces: [interior-finish-return, vapor-control-layer]
         materialRoles: [core, facing]
@@ -204,7 +204,7 @@ rings:
       uniformat2: C3010
       masterformat: "09 90 00"
       expectedProfile:
-        properties: [waterVaporPermeance, flameSpreadIndex, gwp, installedCostPerArea, serviceLife]
+        properties: [waterVaporPermeance, flameSpreadIndex, vocContent, gwp, installedCostPerArea, serviceLife]
         parameters: [finishColor, exposureRating]
         interfaces: [interior-finish-return, vapor-control-layer]
         materialRoles: [binder, pigment]
@@ -222,7 +222,7 @@ rings:
       uniformat2: B3010
       masterformat: "07 50 00"
       expectedProfile:
-        properties: [tensileStrength, waterVaporPermeance, flameSpreadIndex, gwp, installedCostPerArea, serviceLife]
+        properties: [tensileStrength, waterVaporPermeance, flameSpreadIndex, solarReflectanceIndex, recycledContent, arealMass, gwp, installedCostPerArea, serviceLife]
         parameters: [thickness, finishColor, exposureRating]
         interfaces: [drainage-plane, thermal-envelope-continuity]
         materialRoles: [membrane]
