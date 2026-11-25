@@ -27,7 +27,7 @@ Every category, declared unit, and core performance property in `data/guides/` a
 
 ---
 
-## Ring 1 — Window & Exterior Envelope Boundary (Immediate Priority)
+## Exterior Envelope Boundary
 
 ### 1. Window & Rough-Opening Flashing (`envelope.openings.flashing`) — *In Progress*
 - **openEPD Category:** `FlashingAndSheetMetal` (`ThermalMoistureProtection >> FlashingAndSheetMetal`) · Declared Unit: `1.0 m^2` · MasterFormat `07 60 00` (`07 65 00`)
@@ -103,7 +103,7 @@ Every category, declared unit, and core performance property in `data/guides/` a
 
 ---
 
-## Ring 2 — Wall Structure, Cavity, Interior Finishes, Roof & Foundation
+## Wall Structure, Cavity, Interior Finishes, Roof & Foundation
 
 ### 6. Wood Wall Framing (`envelope.walls.wood-framing`)
 - **openEPD Category:** `WoodFraming` (`Wood >> DimensionLumber >> WoodFraming`) · Declared Unit: `1.0 m^3` · MasterFormat `06 11 00`

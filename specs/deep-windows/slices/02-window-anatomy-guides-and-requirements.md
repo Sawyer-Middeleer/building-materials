@@ -2,7 +2,7 @@
 
 ## Contract Unlocked
 
-`envelope.openings.window` becomes a clean, **material-neutral Ring 0 reference assembly** with registered homeowner-friendly vocabularies (`parameters`, `interfaces`, `properties` + benchmark `bands`), reusable IECC climate `requirement` profiles, and material-level `incompatibleWith` dispositions ready for multi-vendor comparison.
+`envelope.openings.window` becomes a clean, **material-neutral reference assembly** with registered homeowner-friendly vocabularies (`parameters`, `interfaces`, `properties` + benchmark `bands`), reusable IECC climate `requirement` profiles, and material-level `incompatibleWith` dispositions ready for multi-vendor comparison.
 
 ---
 
@@ -20,7 +20,7 @@
 
 ### 2. Controlled Vocabularies & Non-Pro Benchmark Bands (`data/guides/`)
 - **`data/guides/parameters.yaml`:** Register domain-agnostic configuration axes (`operationType`, `nominalWidth`, `nominalHeight`, `jambDepth`, `thickness`, `finishColor`, `interiorFinish`, `hardwareFinish`, `grilleStyle`, `glazingPackage`).
-- **`data/guides/interfaces.yaml`:** Register Ring 0 ↔ Ring 1 boundaries (`rough-opening`, `drainage-plane`, `interior-finish-return`, `glazing-pocket`).
+- **`data/guides/interfaces.yaml`:** Register window-to-wall boundaries (`rough-opening`, `drainage-plane`, `interior-finish-return`, `glazing-pocket`).
 - **`data/guides/properties.yaml`:** Add `structuralDesignPressure`, `condensationResistanceFactor`, `airInfiltration`, `performanceClass`, `installedCostPerArea`, `serviceLife`, `maintenanceLevel` — and populate plain-English `bands` (with `meaning` explaining how it feels/performs for a non-pro) on `uFactor`, `solarHeatGainCoefficient`, `visibleLightTransmittance`, `structuralDesignPressure`, `condensationResistanceFactor`, `airInfiltration`, and `installedCostPerArea`.
 
 ### 3. Material Dispositions & IECC Climate Requirements

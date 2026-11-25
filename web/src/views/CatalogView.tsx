@@ -11,34 +11,34 @@ interface CatalogViewProps {
 
 function classifyProductGroup(id: string): string {
   if (id.startsWith("product.andersen.") || id.startsWith("product.winco.") || id.startsWith("product.vitro.")) {
-    return "Ring 0 · Windows & Glazing";
+    return "Windows & Glazing";
   }
   if (id.includes("flexwrap") || id.includes("fastflash") || id.includes("zip-flashing") || id.includes("tyvek")) {
-    return "Ring 1 · Flashing & WRB";
+    return "Flashing & WRB";
   }
   if (id.includes("osb") || id.includes("plywood") || id.includes("zip-sheathing") || id.includes("densglass")) {
-    return "Ring 1 · Exterior Sheathing";
+    return "Exterior Sheathing";
   }
   if (id.includes("comfortboard") || id.includes("foamular") || id.includes("polyiso")) {
-    return "Ring 1 · Continuous Insulation";
+    return "Continuous Insulation";
   }
   if (id.includes("clay-brick") || id.includes("cmu")) {
-    return "Ring 1 · Masonry Veneer";
+    return "Masonry Veneer";
   }
   if (id.includes("softwood-lumber") || id.includes("lvl") || id.includes("cfs-framing")) {
-    return "Ring 2 · Structural Framing";
+    return "Structural Framing";
   }
   if (id.includes("ecotouch") || id.includes("comfortbatt")) {
-    return "Ring 2 · Cavity Insulation";
+    return "Cavity Insulation";
   }
   if (id.includes("toughrock") || id.includes("ecospec") || id.includes("ultraspec")) {
-    return "Ring 2 · Interior Gypsum & Coatings";
+    return "Interior Gypsum & Coatings";
   }
   if (id.includes("tpo") || id.includes("epdm")) {
-    return "Ring 2 · Roofing Membranes";
+    return "Roofing Membranes";
   }
   if (id.includes("ready-mix") || id.includes("stego")) {
-    return "Ring 2 · Foundation & Vapor Barrier";
+    return "Foundation & Vapor Barrier";
   }
   return "Other Products";
 }
@@ -119,7 +119,7 @@ const META_BY_KIND: Record<
   products: {
     eyebrow: "Verified Product Directory",
     title: "Product Lines",
-    subtitle: "Source-backed commercial & residential building products across Rings 0–2.",
+    subtitle: "Source-backed commercial & residential building products across all modeled systems.",
     placeholder: "Filter products by name, brand, or MasterFormat...",
   },
   materials: {

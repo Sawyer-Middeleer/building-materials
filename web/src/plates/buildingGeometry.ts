@@ -20,7 +20,7 @@ import {
 } from "./plateTypes";
 
 /**
- * Architectural two-story corner cutaway showing all Ring 0–2 zones:
+ * Architectural two-story corner cutaway showing core building zones:
  * Foundation & Vapor Barrier -> Exterior Wall Envelope -> Window & Flashing -> Interior Partitions -> Roof Membrane.
  */
 export function buildBuildingCutaway(root: THREE.Group): PlateBuildResult {

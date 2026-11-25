@@ -282,7 +282,7 @@ export function resolvePlate(
     };
   }
 
-  // 3. Ring 0 Window Assembly
+  // 3. Window Assembly
   const isWindow =
     id === "envelope.openings.window" ||
     id.startsWith("envelope.openings.window.") ||
@@ -304,7 +304,7 @@ export function resolvePlate(
     };
   }
 
-  // 4. Ring 1 Rough-Opening Flashing
+  // 4. Rough-Opening Flashing
   const isFlashing =
     id === "envelope.openings.flashing" ||
     id.startsWith("envelope.openings.flashing.") ||
@@ -326,7 +326,7 @@ export function resolvePlate(
     };
   }
 
-  // 5. Ring 1 & Ring 2 Unified 8-Layer Wall Section
+  // 5. Unified 8-Layer Wall Section
   const wallSystemKey =
     id in WALL_SYSTEM_TO_PART
       ? id
@@ -351,7 +351,7 @@ export function resolvePlate(
     };
   }
 
-  // 6. Ring 2 Low-Slope Roofing Membrane & Parapet
+  // 6. Low-Slope Roofing Membrane & Parapet
   const isRoof =
     id === "envelope.roofing.membrane" || realizedDesignId === "envelope.roofing.membrane";
   if (isRoof) {
@@ -368,7 +368,7 @@ export function resolvePlate(
     };
   }
 
-  // 7. Ring 2 Foundation Concrete & Under-Slab Vapor Barrier
+  // 7. Foundation Concrete & Under-Slab Vapor Barrier
   const isFoundation =
     id === "substructure.foundations.concrete" ||
     realizedDesignId === "substructure.foundations.concrete";

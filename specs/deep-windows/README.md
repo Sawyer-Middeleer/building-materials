@@ -1,11 +1,11 @@
-# Deep Windows (Ring 0 — First Pass)
+# Deep Windows (First Pass)
 
 ## Next Agent Prompt
 
-You are implementing **Deep Windows (Ring 0 — First Pass)** under `specs/deep-windows-ring-0/`.
+You are implementing **Deep Windows (First Pass)** under `specs/deep-windows/`.
 
 - **Status:** All 4 slices complete, independently reviewed, and verified (last updated 2026-11-24).
-- **Next pickup point:** Ready for user review or expanding to Ring 1 (sill flashing, masonry veneer, sheathing/WRB, drywall) and a generalized `project.yaml` evaluator.
+- **Next pickup point:** Ready for user review or expanding to adjacent envelope/interior systems (sill flashing, masonry veneer, sheathing/WRB, drywall) and a generalized `project.yaml` evaluator.
 - **Active warnings / constraints:**
   - **Follow `AGENTS.md` and `domain-modeling-discipline`:** Zero window-specific columns in `graph.schema.json`, `schema.sql`, or `building_materials/`. Every property, parameter, and interface must be registered in `data/guides/`.
   - **Minimal tests (`AGENTS.md`):** Keep tests minimal—test end-to-end paths only (`tests/test_e2e.py`).
@@ -20,14 +20,14 @@ You are implementing **Deep Windows (Ring 0 — First Pass)** under `specs/deep-
 
 ## Goal
 
-Make **Ring 0 (`envelope.openings.window`)** deeply explorable by a curious homeowner, designer, or AI agent—answering every question from **specs, sizing, colors/customizations, efficiency/quality metrics in plain English, material compatibility, ballpark cost/lifespan, value chain, and chemistry**—using **100% domain-agnostic BFO/IOF 3-tier primitives** that will immediately reuse on Ring 1 (flashing, masonry, sheathing, drywall) and beyond.
+Make **`envelope.openings.window`** deeply explorable by a curious homeowner, designer, or AI agent—answering every question from **specs, sizing, colors/customizations, efficiency/quality metrics in plain English, material compatibility, ballpark cost/lifespan, value chain, and chemistry**—using **100% domain-agnostic BFO/IOF 3-tier primitives** that immediately reuse across flashing, masonry, sheathing, drywall, and beyond.
 
 ---
 
 ## Non-Goals (Deferred to Next Spec)
 
-- No Ring 1 wall assemblies (masonry veneer, drywall, wood framing) yet—only the boundary interface stubs (`rough-opening`, `drainage-plane`, `interior-finish-return`) and material dispositions (`aluminum` ↛ `portland-cement-mortar`).
-- No whole-building `project.yaml` instance or UA heat-loss simulator yet—that becomes the next spec once Ring 0 + Ring 1 are populated.
+- No adjacent wall assemblies (masonry veneer, drywall, wood framing) yet—only the boundary interface stubs (`rough-opening`, `drainage-plane`, `interior-finish-return`) and material dispositions (`aluminum` ↛ `portland-cement-mortar`).
+- No whole-building `project.yaml` instance or UA heat-loss simulator yet—that becomes the next spec once adjacent envelope assemblies are populated.
 
 ---
 

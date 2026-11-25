@@ -1,5 +1,5 @@
 # Machine-readable pre-ingestion discovery queue (NOT compiled into SQLite).
-# Promote items one ring at a time after reviewing expectedProfile & archiving primary PDFs via import-source.
+# Promote systems after reviewing expectedProfile & archiving primary PDFs via import-source.
 # Ontology provenance: cchangelabs/openepd@eb7427c93376c4a5306a73818ba6105b842091ad (2026-11-24)
 
 ontologySource:
@@ -9,8 +9,8 @@ ontologySource:
   categoryTree: src/openepd/category/generated.py
   specsDir: src/openepd/model/specs/singular/
 
-rings:
-  ring1_envelope_boundary:
+divisions:
+  envelope_boundary:
     - id: envelope.openings.flashing
       status: ingested
       openepdCategory: FlashingAndSheetMetal
@@ -117,7 +117,7 @@ rings:
         - name: Type N / Type S Portland-Lime Mortar (SPEC MIX)
           sources: [source.manufacturers.specmix.portland-lime-mortar]
 
-  ring2_structure_interiors_roof_foundation:
+  structure_interiors_roof_foundation:
     - id: envelope.walls.wood-framing
       status: ingested
       openepdCategory: WoodFraming

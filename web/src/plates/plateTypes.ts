@@ -70,7 +70,7 @@ export const DARK_SEAL = 0x45413b;
 export const WALL_SHEATH = 0xe6e0d2;
 export const WALL_STUD = 0xf1ece1;
 
-// Low-saturation architectural drafting material tints (Ring 1 & Ring 2)
+// Low-saturation architectural drafting material tints (envelope, structure, interiors & foundations)
 export const BRICK_TINT = 0xd8c3b2;
 export const CMU_TINT = 0xd4d2cc;
 export const INSUL_WOOL = 0xddd8c8;

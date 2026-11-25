@@ -2,9 +2,9 @@
 
 Build a source-backed graph that explains what goes into a building—from assemblies down to atomic structure—and how each component is designed, made, and installed.
 
-## Current Scope (Concentric Expansion)
+## Scope & Expansion
 
-Start at the **window unit and its subcomponents** (`envelope.openings.window`), then expand outward one ring at a time to immediately adjacent envelope and interior systems (**flashing, masonry veneer, sheathing/WRB, framing, drywall**). Keep scope tight and deep around real physical interfaces before branching to distant building systems.
+Build outward around real physical building interfaces across Uniformat II divisions—starting with the exterior envelope (**windows, flashing, WRB, sheathing, continuous insulation, masonry veneer, roofing**), structural framing (**wood and cold-formed steel**), interiors (**cavity insulation, gypsum wallboard, architectural coatings**), and substructure (**foundation concrete and under-slab vapor barriers**). Keep scope tight and deep around real physical interfaces before branching to distant building systems.
 
 ## Modeling Discipline (Pragmatic BFO / IOF 3-Tier Split)
 

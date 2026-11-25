@@ -25,7 +25,7 @@ import {
 
 /**
  * Unified 8-Layer Exterior Wall Section Cutaway (Interior -Z -> Exterior +Z).
- * Serves all Ring 1 & Ring 2 wall-plane systems:
+ * Serves all wall-plane and interior-finish systems:
  * Coatings -> Gypsum -> Wood/Steel Framing + Cavity Batt -> Sheathing -> WRB -> Continuous Insulation -> Masonry Veneer.
  */
 export function buildWallSection(

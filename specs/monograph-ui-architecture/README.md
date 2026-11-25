@@ -2,7 +2,7 @@
 
 ## Problem Statement
 
-The current `web/src/App.tsx` (~1,000 lines) proves the **Architectural Plotter Monograph** visual language, but couples navigation and rendering to hardcoded trades (`Envelope`, `Window`, `Flashing`, `WINDOW_SLOTS`, `VERIFIED_PLATES`). As the graph scales from Ring 0/1 to 12+ building systems and thousands of SKUs, the UI must mirror the **domain-agnostic BFO/IOF graph schema** directly—with zero trade-specific conditionals in the shell.
+The current `web/src/App.tsx` (~1,000 lines) proves the **Architectural Plotter Monograph** visual language, but couples navigation and rendering to hardcoded trades (`Envelope`, `Window`, `Flashing`, `WINDOW_SLOTS`, `VERIFIED_PLATES`). As the graph scales across 12+ building systems and thousands of SKUs, the UI must mirror the **domain-agnostic BFO/IOF graph schema** directly—with zero trade-specific conditionals in the shell.
 
 ---
 

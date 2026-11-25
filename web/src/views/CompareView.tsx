@@ -68,34 +68,34 @@ const COMPARE_PRESETS: ComparePreset[] = [
 
 function classifyVariantGroup(id: string): string {
   if (id.startsWith("product.andersen.") || id.startsWith("product.winco.") || id.startsWith("product.vitro.")) {
-    return "Ring 0 · Windows & Glazing";
+    return "Windows & Glazing";
   }
   if (id.includes("flexwrap") || id.includes("fastflash") || id.includes("zip-flashing") || id.includes("tyvek")) {
-    return "Ring 1 · Flashing & WRB";
+    return "Flashing & WRB";
   }
   if (id.includes("osb") || id.includes("plywood") || id.includes("zip-sheathing") || id.includes("densglass")) {
-    return "Ring 1 · Exterior Sheathing";
+    return "Exterior Sheathing";
   }
   if (id.includes("comfortboard") || id.includes("foamular") || id.includes("polyiso")) {
-    return "Ring 1 · Continuous Insulation";
+    return "Continuous Insulation";
   }
   if (id.includes("clay-brick") || id.includes("cmu")) {
-    return "Ring 1 · Masonry Veneer";
+    return "Masonry Veneer";
   }
   if (id.includes("softwood-lumber") || id.includes("lvl") || id.includes("cfs-framing")) {
-    return "Ring 2 · Structural Framing";
+    return "Structural Framing";
   }
   if (id.includes("ecotouch") || id.includes("comfortbatt")) {
-    return "Ring 2 · Cavity Insulation";
+    return "Cavity Insulation";
   }
   if (id.includes("toughrock") || id.includes("ecospec") || id.includes("ultraspec")) {
-    return "Ring 2 · Gypsum & Coatings";
+    return "Gypsum & Coatings";
   }
   if (id.includes("tpo") || id.includes("epdm")) {
-    return "Ring 2 · Roofing Membranes";
+    return "Roofing Membranes";
   }
   if (id.includes("ready-mix") || id.includes("stego")) {
-    return "Ring 2 · Foundation & Vapor Barrier";
+    return "Foundation & Vapor Barrier";
   }
   return "Other Products";
 }
@@ -194,7 +194,7 @@ export function CompareView({ onNavigateNode }: CompareViewProps) {
 
   return (
     <main className="compare-main">
-      <div className="compare-presets" role="group" aria-label="Ring 0–2 Comparison Presets">
+      <div className="compare-presets" role="group" aria-label="Comparison Presets">
         <span className="compare-col-label" style={{ marginBottom: 0 }}>
           Presets
         </span>
