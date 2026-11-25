@@ -119,7 +119,7 @@ rings:
 
   ring2_structure_interiors_roof_foundation:
     - id: envelope.walls.wood-framing
-      status: queued
+      status: ingested
       openepdCategory: WoodFraming
       openepdPath: "Wood >> DimensionLumber >> WoodFraming"
       declaredUnit: "1.0 m^3"
@@ -139,7 +139,7 @@ rings:
           sources: [awpa-u1, preservative-compatibility-guide]
 
     - id: envelope.walls.steel-framing
-      status: queued
+      status: ingested
       openepdCategory: ColdFormedFraming
       openepdPath: "Steel >> ColdFormedSteel >> ColdFormedFraming"
       declaredUnit: "1.0 t"
@@ -155,7 +155,7 @@ rings:
           sources: [source.clarkdietrich.cfs-framing-epd]
 
     - id: envelope.walls.cavity-insulation
-      status: queued
+      status: ingested
       openepdCategory: BlanketInsulation
       openepdPath: "ThermalMoistureProtection >> Insulation >> BlanketInsulation"
       declaredUnit: "1.0 m^2"
@@ -177,7 +177,7 @@ rings:
           sources: [spfa-ccspf-epd, spfa-hpd]
 
     - id: interiors.walls.gypsum-board
-      status: queued
+      status: ingested
       openepdCategory: Gypsum
       openepdPath: "Finishes >> Gypsum"
       declaredUnit: "1000.0 sqft"
@@ -197,7 +197,7 @@ rings:
           sources: [usg-moldtough-ul-epd, usg-hpd]
 
     - id: interiors.finishes.architectural-coatings
-      status: queued
+      status: ingested
       openepdCategory: PaintingAndCoating
       openepdPath: "Finishes >> PaintingAndCoating"
       declaredUnit: "1.0 m^2"
@@ -215,7 +215,7 @@ rings:
           sources: [keim-epd, keim-hpd]
 
     - id: envelope.roofing.membrane
-      status: queued
+      status: ingested
       openepdCategory: MembraneRoofing
       openepdPath: "ThermalMoistureProtection >> MembraneRoofing"
       declaredUnit: "1.0 m^2"
@@ -235,7 +235,7 @@ rings:
           sources: [mca-steel-roof-epd]
 
     - id: substructure.foundations.concrete
-      status: queued
+      status: ingested
       openepdCategory: ReadyMix
       openepdPath: "Concrete >> ReadyMix"
       declaredUnit: "1.0 m^3"

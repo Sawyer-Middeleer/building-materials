@@ -1,0 +1,54 @@
+entities:
+  - id: actor.clarkdietrich
+    kind: actor
+    label: ClarkDietrich Building Systems
+    guide:
+      summary: North American cold-formed steel framing manufacturer producing galvanized structural and interior steel studs, tracks, and connectors.
+      firm:
+        segment: Cold-Formed Steel Framing Manufacturer
+        website: https://www.clarkdietrich.com
+
+  - id: actor.benjaminmoore
+    kind: actor
+    label: Benjamin Moore & Co.
+    guide:
+      summary: Architectural coatings manufacturer producing zero-VOC waterborne interior acrylic latex paints (Eco Spec, Ultra Spec 500) with Gennex zero-VOC colorants.
+      firm:
+        segment: Architectural Coatings Manufacturer
+        website: https://www.benjaminmoore.com
+
+  - id: actor.jm
+    kind: actor
+    label: Johns Manville
+    guide:
+      summary: Building-envelope and commercial roofing manufacturer producing single-ply TPO, EPDM, and thermal insulation assemblies.
+      firm:
+        segment: Commercial Roofing & Insulation Manufacturer
+        website: https://www.jm.com
+
+  - id: actor.spri
+    kind: actor
+    label: Single Ply Roofing Industry (SPRI)
+    guide:
+      summary: Commercial roofing trade association publishing third-party ASTM-verified industry-wide EPDs for single-ply EPDM, TPO, and PVC membranes.
+      firm:
+        segment: Commercial Roofing Industry Association
+        website: https://www.spri.org
+
+  - id: actor.nrmca
+    kind: actor
+    label: National Ready Mixed Concrete Association (NRMCA)
+    guide:
+      summary: Concrete industry association publishing national and regional industry-average ready-mixed concrete EPDs and GWP benchmarks across 2,500–8,000+ psi mixes.
+      firm:
+        segment: Ready-Mixed Concrete Industry Association
+        website: https://www.nrmca.org
+
+  - id: actor.stego
+    kind: actor
+    label: Stego Industries
+    guide:
+      summary: Below-slab moisture and soil-gas protection manufacturer producing virgin multi-layer polyolefin ASTM E1745 Class A vapor barriers.
+      firm:
+        segment: Under-Slab Vapor Barrier Manufacturer
+        website: https://www.stegoindustries.com

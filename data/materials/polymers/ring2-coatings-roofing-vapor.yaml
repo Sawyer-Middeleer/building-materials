@@ -1,0 +1,78 @@
+entities:
+  - id: material.acrylic-latex-paint
+    kind: material
+    label: Zero-VOC waterborne acrylic latex architectural coating
+    scale: micro
+    guide:
+      summary: Water-dispersed acrylic resin binder pigmented with titanium dioxide and tinted with zero-VOC colorants (0 g/L EPA Method 24) for low-odor occupied interiors.
+      tradeoffs: Zero VOC emissions and fast soap-and-water cleanup; lower abrasion/chemical resistance than 2-part catalyzed epoxies or urethanes.
+    links:
+      - predicate: hasComposition
+        target: chem.acrylic-psa
+        qualifiers: { role: waterborne acrylic polymer binder }
+        basis: manufacturer-declared
+        evidence:
+          - source: source.benjaminmoore.ecospec-epd
+            locator: { page: 3, section: "Product Description" }
+      - predicate: hasComposition
+        target: chem.tio2
+        qualifiers: { role: rutile titanium dioxide opacity pigment }
+        basis: typical-reference
+        evidence:
+          - source: source.benjaminmoore.ecospec-epd
+            locator: { page: 3, section: "Product Description" }
+
+  - id: material.tpo-roofing-membrane
+    kind: material
+    label: Reinforced thermoplastic polyolefin (TPO) single-ply roofing membrane
+    scale: micro
+    guide:
+      summary: Heat-weldable polypropylene/ethylene-propylene thermoplastic sheet reinforced with polyester scrim and pigmented white with TiO2 for high-albedo cool roofs.
+      tradeoffs: Lower A1–A3 embodied carbon than EPDM (4.14 vs. 7.10 kg CO₂e/m² at 60 mil) and heat-welded seams stronger than adhesive tape, with high solar reflectance; less field-flexible in sub-freezing installs than EPDM.
+    links:
+      - predicate: hasComposition
+        target: chem.pp
+        qualifiers: { role: thermoplastic polyolefin polymer matrix }
+        basis: manufacturer-declared
+        evidence:
+          - source: source.jm.tpo-roofing-epd
+            locator: { page: 8, section: "Product Specification" }
+      - predicate: hasComposition
+        target: chem.tio2
+        qualifiers: { role: white UV & solar-reflectance pigment }
+        basis: typical-reference
+        evidence:
+          - source: source.jm.tpo-roofing-epd
+            locator: { page: 8, section: "Product Specification" }
+
+  - id: material.epdm-roofing-membrane
+    kind: material
+    label: Reinforced EPDM synthetic rubber single-ply roofing membrane
+    scale: micro
+    guide:
+      summary: Vulcanized black synthetic EPDM rubber sheet reinforced with polyester scrim (45–75 mil) prized for cold-climate flexibility, hail resistance, and 30–50+ year proven weathering.
+      tradeoffs: Exceptional UV/ozone durability and cold-weather pliability; higher A1–A3 GWP (7.10 kg CO₂e/m² at 60 mil) and tape-spliced seams rather than heat-welded seams.
+    links:
+      - predicate: hasComposition
+        target: chem.epdm
+        qualifiers: { role: vulcanized EPDM synthetic rubber matrix }
+        basis: typical-reference
+        evidence:
+          - source: source.spri.epdm-roofing-epd
+            locator: { page: 10, table: "Table 3" }
+
+  - id: material.polyolefin-vapor-barrier
+    kind: material
+    label: Virgin multi-layer polyolefin under-slab vapor barrier (ASTM E1745 Class A)
+    scale: micro
+    guide:
+      summary: Co-extruded 15-mil prime virgin polyolefin geomembrane achieving 0.0086 perm (Class I vapor-impermeable), 2,266 g puncture resistance, and soil-gas/radon diffusion control under concrete slabs.
+      tradeoffs: Far tougher puncture resistance and lower permeance than commodity 6-mil polyethylene poly; must be covered by concrete within 7 days of UV exposure.
+    links:
+      - predicate: hasComposition
+        target: chem.hdpe
+        qualifiers: { role: prime virgin multi-layer polyolefin film }
+        basis: manufacturer-declared
+        evidence:
+          - source: source.stego.stego-wrap-15mil-tds
+            locator: { page: 1, section: "3. Product Description" }

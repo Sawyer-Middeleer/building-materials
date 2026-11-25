@@ -1,0 +1,47 @@
+defaults:
+  basis: typical-reference
+  evidence:
+    - source: source.spri.epdm-roofing-epd
+      locator: { page: 10, table: "Table 3" }
+
+entities:
+  - id: product.spri.epdm-60mil
+    kind: productModel
+    label: SPRI Reinforced 60-Mil EPDM Single-Ply Roofing Membrane (Industry Average)
+    identifiers:
+      - { namespace: masterformat, value: "07 53 23" }
+      - { namespace: uniformat2, value: B3010 }
+      - { namespace: epd, value: ASTM-EPD334 }
+    parameters:
+      thickness:
+        values: [45, 60, 75]
+        unit: mil
+    links:
+      - predicate: manufacturedBy
+        target: actor.spri
+      - predicate: realizesDesign
+        target: envelope.roofing.membrane
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: drainage-plane, role: epdm-parapet-tie-in }
+    properties:
+      - property: gwp
+        scope: A1-A3
+        basis: measured
+        quantity: { value: 7.10, unit: "kg CO2e/m²", basis: "1 m² of 60-mil reinforced EPDM single-ply membrane" }
+        method: "TRACI 2.1"
+    guide:
+      summary: Industry-average ASTM-verified reinforced 60-mil EPDM synthetic rubber single-ply roofing membrane (7.10 kg CO₂e/m² A1–A3 GWP).
+      tradeoffs: Proven 30–50+ year UV/ozone durability, hail resistance, and cold-climate flexibility; higher A1–A3 embodied carbon than TPO and tape-spliced rather than heat-welded seams.
+
+  - id: product.spri.epdm-60mil.reinforced
+    kind: productVariant
+    label: SPRI Reinforced 60-Mil Black EPDM Membrane (Industry Average)
+    links:
+      - predicate: isVariantOf
+        target: product.spri.epdm-60mil
+      - predicate: realizesDesign
+        target: envelope.roofing.membrane
+      - predicate: madeOf
+        target: material.epdm-roofing-membrane
+        qualifiers: { role: 60-mil vulcanized EPDM rubber membrane }

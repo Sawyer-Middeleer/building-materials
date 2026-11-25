@@ -1,0 +1,129 @@
+entities:
+  - id: product.awc.softwood-lumber
+    kind: productModel
+    label: North American Softwood Lumber — Industry Average
+    identifiers:
+      - { namespace: masterformat, value: "06 11 00" }
+      - { namespace: uniformat2, value: B2010 }
+    defaults:
+      basis: measured
+      evidence:
+        - source: source.awc.softwood-lumber-epd
+          locator: { page: 11, section: "2.2 Functional or Declared Unit" }
+    parameters:
+      thickness:
+        values: [19]
+        unit: mm
+        evidence:
+          - source: source.awc.softwood-lumber-epd
+            locator: { page: 11, table: "Table 6" }
+    links:
+      - predicate: manufacturedBy
+        target: actor.awc
+      - predicate: realizesDesign
+        target: envelope.walls.wood-framing
+      - predicate: compatibleWith
+        target: envelope.walls.sheathing
+        qualifiers: { interface: framing-bearing, role: wood-stud-wall-bearing }
+    properties:
+      - property: density
+        scope: material
+        quantity: { value: 460, unit: "kg/m³" }
+        conditions: "Average kiln-dried softwood lumber density (1 m³ declared unit)."
+      - property: gwp
+        scope: A1-A3
+        quantity: { value: 63.12, unit: "kg CO2e/m³", basis: "1 m³ of North American softwood lumber" }
+        method: "TRACI 2.1"
+        evidence:
+          - source: source.awc.softwood-lumber-epd
+            locator: { page: 15, section: "GWPTRACI" }
+      - property: gwpBiogenic
+        scope: A1-A3
+        basis: inferred
+        quantity: { value: -843.66, unit: "kg CO2e/m³", basis: "1 m³ softwood lumber biogenic carbon storage (460.18 oven-dry kg)" }
+        method: "ISO 21930"
+        conditions: "1 m³ softwood lumber = 460.18 oven-dry kg = 230.09 kg C = 843.66 kg CO2e stored (-843.66 kg CO2e uptake)."
+        evidence:
+          - source: source.awc.softwood-lumber-epd
+            locator: { page: 18, section: "5.3 Cradle-to-Grave Carbon Sequestration" }
+    guide:
+      summary: Industry-average North American kiln-dried structural softwood lumber backed by the AWC/CWC cradle-to-gate EPD (63.12 kg CO₂e/m³ fossil GWP, -843.66 kg CO₂e/m³ biogenic storage).
+      tradeoffs: Lowest embodied fossil carbon of any structural wall framing material and far lower thermal conductivity than steel; requires moisture protection and fire-rated sheathing for multi-story separation.
+
+  - id: product.awc.softwood-lumber.standard
+    kind: productVariant
+    label: North American Softwood Framing Lumber (1 m³ Declared Unit)
+    defaults:
+      basis: typical-reference
+      evidence:
+        - source: source.awc.softwood-lumber-epd
+          locator: { page: 11, section: "2.2 Functional or Declared Unit" }
+    links:
+      - predicate: isVariantOf
+        target: product.awc.softwood-lumber
+      - predicate: realizesDesign
+        target: envelope.walls.wood-framing
+      - predicate: madeOf
+        target: material.softwood-lumber
+        qualifiers: { role: structural softwood stud and plate framing }
+
+  - id: product.awc.lvl
+    kind: productModel
+    label: U.S. Laminated Veneer Lumber (LVL) — Industry Average (2025)
+    identifiers:
+      - { namespace: masterformat, value: "06 17 13" }
+      - { namespace: uniformat2, value: B2010 }
+    defaults:
+      basis: measured
+      evidence:
+        - source: source.awc.lvl-epd
+          locator: { page: 6, section: "Declared Unit" }
+    links:
+      - predicate: manufacturedBy
+        target: actor.awc
+      - predicate: realizesDesign
+        target: envelope.walls.wood-framing
+      - predicate: compatibleWith
+        target: envelope.openings.window
+        qualifiers: { interface: framing-bearing, role: long-span-window-header }
+    properties:
+      - property: density
+        scope: material
+        quantity: { value: 572.18, unit: "kg/m³" }
+        conditions: "Average LVL density at 6% moisture content (541.53 kg/m³ oven-dry)."
+      - property: gwp
+        scope: A1-A3
+        quantity: { value: 270.74, unit: "kg CO2e/m³", basis: "1 m³ of Laminated Veneer Lumber" }
+        method: "TRACI 2.1"
+        evidence:
+          - source: source.awc.lvl-epd
+            locator: { page: 13, table: "Table 7" }
+      - property: gwpBiogenic
+        scope: A1-A3
+        basis: inferred
+        quantity: { value: -1178.16, unit: "kg CO2e/m³", basis: "1 m³ LVL A1 biogenic carbon removal" }
+        method: "ISO 21930"
+        conditions: "Module A1 biogenic carbon removal = (1,178.16) kg CO2e per m³ LVL (net neutral at A1-A3 gate per ISO 21930)."
+        evidence:
+          - source: source.awc.lvl-epd
+            locator: { page: 13, table: "Table 7" }
+    guide:
+      summary: Industry-average U.S. engineered Laminated Veneer Lumber (LVL) backed by the 2025 AWC/CWC EPD (572 kg/m³, 270.74 kg CO₂e/m³ fossil GWP).
+      tradeoffs: Spans wide window openings with minimal deflection and zero warp compared to solid sawn headers, at ~4.3× the fossil GWP of dimension lumber.
+
+  - id: product.awc.lvl.standard
+    kind: productVariant
+    label: U.S. Laminated Veneer Lumber Header/Beam (1 m³ Declared Unit)
+    defaults:
+      basis: typical-reference
+      evidence:
+        - source: source.awc.lvl-epd
+          locator: { page: 6, section: "Declared Unit" }
+    links:
+      - predicate: isVariantOf
+        target: product.awc.lvl
+      - predicate: realizesDesign
+        target: envelope.walls.wood-framing
+      - predicate: madeOf
+        target: material.lvl-engineered-wood
+        qualifiers: { role: engineered LVL header and stud beam }

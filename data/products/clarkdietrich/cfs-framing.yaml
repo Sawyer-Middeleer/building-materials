@@ -1,0 +1,57 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.clarkdietrich.cfs-framing-epd
+      locator: { page: 6, table: "Table 3" }
+
+entities:
+  - id: product.clarkdietrich.cfs-framing
+    kind: productModel
+    label: ClarkDietrich Cold-Formed Steel Framing Systems
+    identifiers:
+      - { namespace: masterformat, value: "05 40 00" }
+      - { namespace: uniformat2, value: B1010 }
+    parameters:
+      thickness:
+        values: [15, 18, 30, 33, 43, 54, 68, 97]
+        unit: mil
+        evidence:
+          - source: source.clarkdietrich.cfs-framing-epd
+            locator: { page: 6, table: "Table 3" }
+    links:
+      - predicate: manufacturedBy
+        target: actor.clarkdietrich
+      - predicate: realizesDesign
+        target: envelope.walls.steel-framing
+      - predicate: compatibleWith
+        target: envelope.walls.sheathing
+        qualifiers: { interface: framing-bearing, role: structural-steel-stud-framing }
+    properties:
+      - property: tensileStrength
+        scope: material
+        quantity: { min: 33, max: 50, unit: ksi }
+        method: ASTM A1003
+        conditions: "Exterior structural framing yield strength 33 to 50 ksi (interior framing 33 to 70 ksi)."
+      - property: gwp
+        scope: A1-A3
+        basis: measured
+        quantity: { value: 1940, unit: "kg CO2e/t", basis: "1 metric ton (1,000 kg) cold-formed steel framing (Baltimore facility)" }
+        method: "IPCC AR6 GWP 100"
+        evidence:
+          - source: source.clarkdietrich.cfs-framing-epd
+            locator: { page: 16, table: "Table 13" }
+    guide:
+      summary: Roll-formed ASTM A1003 / A653 galvanized cold-formed steel exterior (33–97 mil) and interior (15–33 mil) framing studs backed by ClarkDietrich's facility-specific EPD.
+      tradeoffs: Noncombustible, termite-proof, and dead-straight for commercial curtain walls; conducts heat rapidly across the wall cavity unless paired with exterior continuous insulation.
+
+  - id: product.clarkdietrich.cfs-framing.exterior-stud
+    kind: productVariant
+    label: ClarkDietrich Exterior Structural Steel Stud (33–97 mil, 33–50 ksi)
+    links:
+      - predicate: isVariantOf
+        target: product.clarkdietrich.cfs-framing
+      - predicate: realizesDesign
+        target: envelope.walls.steel-framing
+      - predicate: madeOf
+        target: material.galvanized-cfs
+        qualifiers: { role: galvanized cold-formed steel stud }

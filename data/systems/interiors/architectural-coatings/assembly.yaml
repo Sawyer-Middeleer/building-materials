@@ -1,0 +1,35 @@
+defaults:
+  basis: specification
+  evidence:
+    - source: source.benjaminmoore.ecospec-epd
+      locator: { page: 3, section: "Product Description" }
+
+entities:
+  - id: interiors.finishes.architectural-coatings
+    kind: referenceDesign
+    label: Interior architectural coatings & paints
+    identifiers:
+      - { namespace: uniformat2, value: C3010 }
+      - { namespace: masterformat, value: "09 91 00" }
+      - { namespace: ifc, value: IfcCovering }
+    expectedProfile:
+      properties:
+        - vocContent
+        - gwp
+        - installedCostPerArea
+        - serviceLife
+      parameters:
+        - finishColor
+        - exposureRating
+      interfaces:
+        - interior-finish-return
+        - vapor-control-layer
+      materialRoles:
+        - coating
+    links:
+      - predicate: compatibleWith
+        target: interiors.walls.gypsum-board
+        qualifiers: { interface: interior-finish-return, role: interior-paint-system }
+    guide:
+      summary: Waterborne zero-VOC acrylic latex primers and topcoats applied over interior gypsum wallboard to seal surfaces, deliver color/sheen, and act as a Class III vapor retarder.
+      howItWorks: Coalesces dispersed acrylic polymer droplets into a continuous film pigmented with titanium dioxide while releasing water vapor instead of organic solvents.

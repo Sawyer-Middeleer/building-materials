@@ -1,0 +1,62 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.stego.stego-wrap-15mil-tds
+      locator: { page: 1, table: "TABLE 4.1" }
+
+entities:
+  - id: product.stego.stego-wrap-15mil
+    kind: productModel
+    label: Stego Wrap 15-Mil Under-Slab Vapor Barrier (ASTM E1745 Class A)
+    identifiers:
+      - { namespace: masterformat, value: "07 26 16" }
+      - { namespace: uniformat2, value: A1030 }
+    parameters:
+      thickness:
+        values: [15]
+        unit: mil
+      nominalWidth:
+        min: 14
+        max: 14
+        unit: ft
+      nominalLength:
+        min: 140
+        max: 140
+        unit: ft
+    links:
+      - predicate: manufacturedBy
+        target: actor.stego
+      - predicate: realizesDesign
+        target: substructure.foundations.concrete
+      - predicate: compatibleWith
+        target: substructure.foundations.concrete
+        qualifiers: { interface: vapor-control-layer, role: sub-slab-class-i-vapor-barrier }
+    properties:
+      - property: waterVaporPermeance
+        scope: material
+        basis: measured
+        quantity: { value: 0.0086, unit: perm }
+        method: ASTM F1249
+        conditions: "Permeance as new per Stego Wrap 15-Mil Technical Data Sheet Table 4.1 (ASTM E1745 Class A)."
+      - property: uvExposureLimit
+        scope: material
+        quantity: { value: 7, unit: d }
+        conditions: "Do not leave exposed to sunlight for more than 7 days before concrete placement."
+        evidence:
+          - source: source.stego.stego-wrap-15mil-tds
+            locator: { page: 2, section: "Installation" }
+    guide:
+      summary: Prime virgin 15-mil multi-layer polyolefin under-slab vapor barrier (0.0086 perm Class I vapor-impermeable, ASTM E1745 Class A).
+      tradeoffs: Extremely low permeance and high puncture durability over compacted granular fill compared to commodity 6-mil polyethylene; must be covered with concrete within 7 days of UV exposure.
+
+  - id: product.stego.stego-wrap-15mil.14x140
+    kind: productVariant
+    label: Stego Wrap 15-Mil Vapor Barrier Roll (14 ft × 140 ft)
+    links:
+      - predicate: isVariantOf
+        target: product.stego.stego-wrap-15mil
+      - predicate: realizesDesign
+        target: substructure.foundations.concrete
+      - predicate: madeOf
+        target: material.polyolefin-vapor-barrier
+        qualifiers: { role: 15-mil virgin polyolefin under-slab vapor barrier }

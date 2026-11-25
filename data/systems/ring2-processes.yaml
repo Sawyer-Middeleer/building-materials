@@ -1,0 +1,284 @@
+entities:
+  # --- Wood Framing Processes ---
+  - id: process.fabrication.softwood-lumber-milling
+    kind: process
+    label: Softwood log sawing, kiln drying & planing
+    stage: fabrication
+    defaults:
+      basis: typical-reference
+      evidence:
+        - source: source.awc.softwood-lumber-epd
+          locator: { page: 11, section: "2.2 Functional or Declared Unit" }
+    links:
+      - predicate: performedBy
+        target: actor.awc
+        qualifiers: { role: North American softwood sawmills }
+      - predicate: uses
+        target: chem.cellulose
+        qualifiers: { role: harvested softwood sawlogs }
+      - predicate: produces
+        target: material.softwood-lumber
+        qualifiers: { role: kiln-dried planed dimension lumber }
+      - predicate: produces
+        target: product.awc.softwood-lumber
+        qualifiers: { role: graded structural softwood framing lumber }
+
+  - id: process.fabrication.lvl-veneer-lamination
+    kind: process
+    label: Rotary veneer peeling, parallel layup & structural hot pressing (LVL)
+    stage: fabrication
+    defaults:
+      basis: typical-reference
+      evidence:
+        - source: source.awc.lvl-epd
+          locator: { page: 6, section: "Declared Unit" }
+    links:
+      - predicate: performedBy
+        target: actor.awc
+        qualifiers: { role: North American engineered wood mills }
+      - predicate: uses
+        target: chem.cellulose
+        qualifiers: { role: rotary-peeled softwood veneers }
+      - predicate: uses
+        target: chem.mdi-resin
+        qualifiers: { role: exterior structural laminating resin }
+      - predicate: produces
+        target: material.lvl-engineered-wood
+        qualifiers: { role: parallel-laminated structural LVL billet }
+      - predicate: produces
+        target: product.awc.lvl
+        qualifiers: { role: ripped LVL headers and beams }
+
+  # --- Cold-Formed Steel Framing Process ---
+  - id: process.fabrication.cfs-roll-forming
+    kind: process
+    label: Galvanized steel coil slitting & continuous cold roll-forming
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.clarkdietrich.cfs-framing-epd
+          locator: { page: 6, section: "1.6 Properties of Declared Product" }
+    links:
+      - predicate: performedBy
+        target: actor.clarkdietrich
+        qualifiers: { role: cold-formed steel roll-former }
+      - predicate: uses
+        target: chem.fe
+        qualifiers: { role: structural carbon steel coil }
+      - predicate: uses
+        target: chem.zn
+        qualifiers: { role: hot-dip galvanized zinc coating }
+      - predicate: produces
+        target: material.galvanized-cfs
+        qualifiers: { role: roll-formed galvanized C-stud steel }
+      - predicate: produces
+        target: product.clarkdietrich.cfs-framing
+        qualifiers: { role: ClarkDietrich steel studs and track }
+
+  # --- Cavity Insulation Processes ---
+  - id: process.fabrication.fiberglass-rotary-spinning
+    kind: process
+    label: Cullet glass melting, rotary fiberization & blanket curing
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.owenscorning.fiberglass-epd
+          locator: { page: 22, section: "Recycled Content" }
+    links:
+      - predicate: performedBy
+        target: actor.owenscorning
+        qualifiers: { role: fiberglass insulation manufacturer }
+      - predicate: uses
+        target: chem.sio2
+        qualifiers: { role: silica sand and 65% recycled glass cullet }
+      - predicate: uses
+        target: chem.b2o3
+        qualifiers: { role: borate glass-forming flux }
+      - predicate: produces
+        target: material.fiberglass-batt
+        qualifiers: { role: rotary-spun borosilicate glass wool }
+      - predicate: produces
+        target: product.owenscorning.ecotouch-fiberglass
+        qualifiers: { role: EcoTouch fiberglass cavity blankets }
+
+  - id: process.fabrication.stone-wool-batt-spinning
+    kind: process
+    label: Volcanic basalt cupola melting, fiberization & batt curing
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.rockwool.stone-wool-epd
+          locator: { page: 4, section: "1.2 Product Description" }
+    links:
+      - predicate: performedBy
+        target: actor.rockwool
+        qualifiers: { role: stone wool insulation manufacturer }
+      - predicate: uses
+        target: chem.basalt-wool
+        qualifiers: { role: spun volcanic basalt and slag fibers }
+      - predicate: produces
+        target: material.stone-wool-batt
+        qualifiers: { role: semi-rigid basalt stone wool cavity batt }
+      - predicate: produces
+        target: product.rockwool.comfortbatt
+        qualifiers: { role: Comfortbatt friction-fit cavity batts }
+
+  # --- Interior Gypsum Wallboard Process ---
+  - id: process.fabrication.interior-gypsum-board-casting
+    kind: process
+    label: Gypsum stucco calcination, wet slurry casting & paper lamination
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.gp.toughrock-fireguard-x-epd
+          locator: { page: 5, section: "Material Content" }
+    links:
+      - predicate: performedBy
+        target: actor.gp
+        qualifiers: { role: gypsum wallboard manufacturer }
+      - predicate: uses
+        target: chem.gypsum
+        qualifiers: { role: calcium sulfate dihydrate stucco core }
+      - predicate: uses
+        target: chem.cellulose
+        qualifiers: { role: 100% recycled cellulose facing paper }
+      - predicate: produces
+        target: material.interior-gypsum-board
+        qualifiers: { role: paper-faced Type X gypsum wallboard }
+      - predicate: produces
+        target: product.gp.toughrock-fireguard-x
+        qualifiers: { role: ToughRock Fireguard X 5/8-in panels }
+
+  # --- Architectural Coatings Process ---
+  - id: process.fabrication.waterborne-latex-compounding
+    kind: process
+    label: Waterborne acrylic dispersion, pigment grinding & zero-VOC letdown
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.benjaminmoore.ecospec-epd
+          locator: { page: 3, section: "Product Description" }
+    links:
+      - predicate: performedBy
+        target: actor.benjaminmoore
+        qualifiers: { role: architectural coatings manufacturer }
+      - predicate: uses
+        target: chem.acrylic-psa
+        qualifiers: { role: waterborne acrylic polymer binder }
+      - predicate: uses
+        target: chem.tio2
+        qualifiers: { role: rutile titanium dioxide white pigment }
+      - predicate: produces
+        target: material.acrylic-latex-paint
+        qualifiers: { role: zero-VOC interior acrylic latex paint }
+      - predicate: produces
+        target: product.benjaminmoore.ecospec
+        qualifiers: { role: Eco Spec zero-VOC interior paint }
+      - predicate: produces
+        target: product.benjaminmoore.ultraspec-500
+        qualifiers: { role: Ultra Spec 500 commercial interior paint }
+
+  # --- Roofing Membrane Processes ---
+  - id: process.fabrication.tpo-sheet-calendering
+    kind: process
+    label: Polyolefin compounding, polyester scrim lamination & sheet extrusion (TPO)
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.jm.tpo-roofing-epd
+          locator: { page: 8, section: "Product Specification" }
+    links:
+      - predicate: performedBy
+        target: actor.jm
+        qualifiers: { role: TPO roofing membrane manufacturer }
+      - predicate: uses
+        target: chem.pp
+        qualifiers: { role: thermoplastic polyolefin polymer matrix }
+      - predicate: uses
+        target: chem.tio2
+        qualifiers: { role: white UV and solar-reflectance pigment }
+      - predicate: produces
+        target: material.tpo-roofing-membrane
+        qualifiers: { role: reinforced 60-mil TPO sheet }
+      - predicate: produces
+        target: product.jm.tpo-60mil
+        qualifiers: { role: Johns Manville 60-mil TPO roofing rolls }
+
+  - id: process.fabrication.epdm-vulcanization
+    kind: process
+    label: EPDM rubber compounding, calendering & autoclave vulcanization
+    stage: fabrication
+    defaults:
+      basis: typical-reference
+      evidence:
+        - source: source.spri.epdm-roofing-epd
+          locator: { page: 10, table: "Table 3" }
+    links:
+      - predicate: performedBy
+        target: actor.spri
+        qualifiers: { role: North American EPDM membrane plants }
+      - predicate: uses
+        target: chem.epdm
+        qualifiers: { role: synthetic EPDM elastomer compound }
+      - predicate: produces
+        target: material.epdm-roofing-membrane
+        qualifiers: { role: vulcanized reinforced 60-mil EPDM sheet }
+      - predicate: produces
+        target: product.spri.epdm-60mil
+        qualifiers: { role: industry-average 60-mil EPDM roofing rolls }
+
+  # --- Foundation Concrete & Under-Slab Vapor Barrier Processes ---
+  - id: process.fabrication.ready-mix-concrete-batching
+    kind: process
+    label: Ready-mixed concrete proportioning, central/transit mixing & delivery
+    stage: fabrication
+    defaults:
+      basis: typical-reference
+      evidence:
+        - source: source.nrmca.ready-mix-concrete-epd
+          locator: { page: 19, table: "Table 8a" }
+    links:
+      - predicate: performedBy
+        target: actor.nrmca
+        qualifiers: { role: U.S. ready-mixed concrete producers }
+      - predicate: uses
+        target: chem.portland-cement
+        qualifiers: { role: hydraulic Portland cement and SCMs }
+      - predicate: uses
+        target: chem.sio2
+        qualifiers: { role: graded sand and coarse mineral aggregates }
+      - predicate: produces
+        target: material.ready-mix-concrete
+        qualifiers: { role: "fresh 4,000 psi structural concrete" }
+      - predicate: produces
+        target: product.nrmca.ready-mix-4000
+        qualifiers: { role: "delivered 4,000 psi ready-mixed concrete" }
+
+  - id: process.fabrication.polyolefin-blown-film-extrusion
+    kind: process
+    label: Multi-layer prime virgin polyolefin blown-film co-extrusion
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.stego.stego-wrap-15mil-tds
+          locator: { page: 1, section: "3. Product Description" }
+    links:
+      - predicate: performedBy
+        target: actor.stego
+        qualifiers: { role: under-slab vapor barrier manufacturer }
+      - predicate: uses
+        target: chem.hdpe
+        qualifiers: { role: prime virgin polyolefin resin }
+      - predicate: produces
+        target: material.polyolefin-vapor-barrier
+        qualifiers: { role: 15-mil Class A polyolefin geomembrane }
+      - predicate: produces
+        target: product.stego.stego-wrap-15mil
+        qualifiers: { role: Stego Wrap 15-mil vapor barrier rolls }

@@ -1,0 +1,34 @@
+defaults:
+  basis: specification
+  evidence:
+    - source: source.jm.tpo-roofing-epd
+      locator: { page: 8, section: "Product Specification" }
+
+entities:
+  - id: envelope.roofing.membrane
+    kind: referenceDesign
+    label: Low-slope single-ply roofing membrane
+    identifiers:
+      - { namespace: uniformat2, value: B3010 }
+      - { namespace: masterformat, value: "07 54 00" }
+      - { namespace: ifc, value: IfcRoof }
+    expectedProfile:
+      properties:
+        - arealMass
+        - gwp
+        - installedCostPerArea
+        - serviceLife
+      parameters:
+        - thickness
+      interfaces:
+        - drainage-plane
+        - thermal-envelope-continuity
+      materialRoles:
+        - membrane
+    links:
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: drainage-plane, role: parapet-roof-to-wall-waterproofing }
+    guide:
+      summary: Reinforced 45–80 mil single-ply synthetic waterproofing sheets (heat-welded TPO or vulcanized EPDM rubber) forming the primary weather barrier on low-slope commercial roofs.
+      howItWorks: Creates a continuous monolithic waterproofing plane over tapered roof insulation and cover boards, tying into parapet coping and wall WRB drainage planes.

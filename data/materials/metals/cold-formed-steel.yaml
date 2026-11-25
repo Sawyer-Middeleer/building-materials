@@ -1,0 +1,23 @@
+entities:
+  - id: material.galvanized-cfs
+    kind: material
+    label: Galvanized cold-formed structural steel (ASTM A1003 / A653)
+    scale: micro
+    guide:
+      summary: Roll-formed zinc-coated sheet steel C-studs and track (15–97 mil, 33–70 ksi yield) used for noncombustible commercial exterior curtain walls and interior partitions.
+      tradeoffs: Noncombustible, dimensionally straight, and high recycled content (EAF route), but severe thermal bridge (~50 W/(m·K)) requiring continuous exterior insulation.
+    links:
+      - predicate: hasComposition
+        target: chem.fe
+        qualifiers: { role: structural carbon steel sheet }
+        basis: specification
+        evidence:
+          - source: source.clarkdietrich.cfs-framing-epd
+            locator: { page: 6, section: "1.6 Properties of Declared Product" }
+      - predicate: hasComposition
+        target: chem.zn
+        qualifiers: { role: hot-dip galvanized corrosion barrier }
+        basis: specification
+        evidence:
+          - source: source.clarkdietrich.cfs-framing-epd
+            locator: { page: 6, section: "1.6 Properties of Declared Product" }

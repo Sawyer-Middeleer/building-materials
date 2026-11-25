@@ -1,0 +1,124 @@
+defaults:
+  basis: measured
+  evidence:
+    - source: source.owenscorning.fiberglass-epd
+      locator: { page: 15, table: "Table 12" }
+
+entities:
+  - id: product.owenscorning.ecotouch-fiberglass
+    kind: productModel
+    label: Owens Corning EcoTouch Fiberglass Blanket Insulation
+    identifiers:
+      - { namespace: masterformat, value: "07 21 16" }
+      - { namespace: uniformat2, value: B2010 }
+    parameters:
+      nominalRValue:
+        values: [8, 13]
+        unit: "h·ft²·°F/Btu"
+        evidence:
+          - source: source.owenscorning.fiberglass-epd
+            locator: { page: 19, section: "4.3 Calculating Impact Category Results" }
+    links:
+      - predicate: manufacturedBy
+        target: actor.owenscorning
+      - predicate: realizesDesign
+        target: envelope.walls.cavity-insulation
+      - predicate: compatibleWith
+        target: envelope.walls.wood-framing
+        qualifiers: { interface: thermal-envelope-continuity, role: cavity-blanket-fill }
+    properties:
+      - property: recycledContent
+        scope: material
+        quantity: { value: 65, unit: "%" }
+        conditions: "SCS certified 65% average recycled glass content (18% pre-consumer, 47% post-consumer)."
+        evidence:
+          - source: source.owenscorning.fiberglass-epd
+            locator: { page: 22, section: "Recycled Content" }
+      - property: gwp
+        scope: A1-A3
+        quantity: { value: 1.87, unit: "kg CO2e/m²", basis: "1 m² EcoTouch Certified R at RSI=1" }
+        method: "TRACI 2.1 / GWP 100"
+    guide:
+      summary: Light-density rotary-spun fiberglass blanket insulation with 65% SCS-certified recycled glass content and 1.87 kg CO₂e/m² A1–A3 GWP at RSI=1.
+      tradeoffs: Low cost and high circularity (65% recycled cullet); lower density than stone wool so air-sealing the framing cavity is essential for full R-value.
+
+  - id: product.owenscorning.ecotouch-fiberglass.r13
+    kind: productVariant
+    label: Owens Corning EcoTouch Fiberglass Blanket (R-13 Reference)
+    links:
+      - predicate: isVariantOf
+        target: product.owenscorning.ecotouch-fiberglass
+      - predicate: realizesDesign
+        target: envelope.walls.cavity-insulation
+      - predicate: madeOf
+        target: material.fiberglass-batt
+        qualifiers: { role: fiberglass cavity insulation }
+        evidence:
+          - source: source.owenscorning.fiberglass-epd
+            locator: { page: 22, section: "Recycled Content" }
+
+  - id: product.rockwool.comfortbatt
+    kind: productModel
+    label: ROCKWOOL Comfortbatt Stone Wool Cavity Batt
+    identifiers:
+      - { namespace: masterformat, value: "07 21 16" }
+      - { namespace: uniformat2, value: B2010 }
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.rockwool.stone-wool-epd
+          locator: { page: 7, table: "Table 2" }
+    parameters:
+      nominalRValue:
+        values: [13, 14, 15, 21, 22, 23, 24, 28, 30, 32]
+        unit: "h·ft²·°F/Btu"
+        evidence:
+          - source: source.rockwool.stone-wool-epd
+            locator: { page: 7, table: "Table 2" }
+    links:
+      - predicate: manufacturedBy
+        target: actor.rockwool
+      - predicate: realizesDesign
+        target: envelope.walls.cavity-insulation
+      - predicate: compatibleWith
+        target: envelope.walls.wood-framing
+        qualifiers: { interface: thermal-envelope-continuity, role: friction-fit-stud-cavity-batt }
+    properties:
+      - property: serviceLife
+        scope: whole-assembly
+        quantity: { value: 75, unit: years }
+        conditions: "Reference service life 75 years per ROCKWOOL Stone Wool EPD."
+        evidence:
+          - source: source.rockwool.stone-wool-epd
+            locator: { page: 8, section: "Reference Service Life" }
+      - property: gwp
+        scope: A1-A3
+        basis: inferred
+        quantity: { value: 1.42, unit: "kg CO2e/m²", basis: "1 m² Comfortbatt WS R21/R14 at RSI=1" }
+        method: "TRACI 2.1 / GWP 100"
+        conditions: "Scaled per EPD Table 2: 1.29 kg CO2e/m² (reference product, p. 17) × 1.1 (Comfortbatt WS R14/R21 scaling factor, p. 7) = 1.42 kg CO2e/m²."
+        evidence:
+          - source: source.rockwool.stone-wool-epd
+            locator: { page: 7, table: "Table 2" }
+          - source: source.rockwool.stone-wool-epd
+            locator: { page: 17, section: "GWP 100" }
+    guide:
+      summary: Semi-rigid noncombustible basalt stone wool friction-fit cavity batt (R-13 to R-32, 75-yr service life, 1.42 kg CO₂e/m² at RSI=1).
+      tradeoffs: Friction-fits cleanly without sagging, resists fire above 1,000 °C, and boosts wall STC/NRC acoustic performance vs. fiberglass, at higher cost.
+
+  - id: product.rockwool.comfortbatt.r21
+    kind: productVariant
+    label: ROCKWOOL Comfortbatt Wood-Stud Batt (R-21, 2×6 Cavity)
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.rockwool.stone-wool-epd
+          locator: { page: 7, table: "Table 2" }
+    links:
+      - predicate: isVariantOf
+        target: product.rockwool.comfortbatt
+      - predicate: realizesDesign
+        target: envelope.walls.cavity-insulation
+      - predicate: madeOf
+        target: material.stone-wool-batt
+        qualifiers: { role: semi-rigid stone wool cavity insulation }

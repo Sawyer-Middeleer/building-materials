@@ -1,0 +1,39 @@
+entities:
+  - id: material.softwood-lumber
+    kind: material
+    label: Kiln-dried structural softwood framing lumber (SPF / DF / SYP)
+    scale: micro
+    guide:
+      summary: Planed, kiln-dried solid-sawn softwood structural lumber (460 kg/m³ average density) used for light-frame studs, plates, joists, and rafters; stores ~844 kg CO₂e/m³ of biogenic carbon.
+      tradeoffs: Very low fossil GWP (63.12 kg CO₂e/m³), low thermal bridging compared to steel, and easy field workability; combustible and susceptible to decay without moisture control.
+    links:
+      - predicate: hasComposition
+        target: chem.cellulose
+        qualifiers: { role: lignocellulosic softwood timber structure }
+        basis: typical-reference
+        evidence:
+          - source: source.awc.softwood-lumber-epd
+            locator: { page: 11, section: "2.2 Functional or Declared Unit" }
+
+  - id: material.lvl-engineered-wood
+    kind: material
+    label: Laminated Veneer Lumber (LVL) engineered structural wood
+    scale: micro
+    guide:
+      summary: High-strength structural composite lumber (572 kg/m³ @ 6% MC) formed by hot-pressing parallel-grain softwood veneers with exterior adhesive for long-span window headers and beams.
+      tradeoffs: Higher strength, straightness, and predictable deflection over wide window openings than solid-sawn lumber, at higher fossil GWP (270.74 vs. 63.12 kg CO₂e/m³) due to adhesive and veneer drying.
+    links:
+      - predicate: hasComposition
+        target: chem.cellulose
+        qualifiers: { role: parallel-laminated softwood veneers }
+        basis: typical-reference
+        evidence:
+          - source: source.awc.lvl-epd
+            locator: { page: 6, section: "Declared Unit" }
+      - predicate: hasComposition
+        target: chem.mdi-resin
+        qualifiers: { role: structural veneer laminating adhesive }
+        basis: typical-reference
+        evidence:
+          - source: source.awc.lvl-epd
+            locator: { page: 6, section: "Declared Unit" }

@@ -1,0 +1,85 @@
+entities:
+  - id: material.fiberglass-batt
+    kind: material
+    label: Rotary-spun borosilicate fiberglass blanket insulation
+    scale: micro
+    guide:
+      summary: Light-density fibrous glass insulation spun from silica sand, borate flux, and 65% certified recycled glass cullet for wood- and steel-framed wall cavities.
+      tradeoffs: Low cost, vapor-open, noncombustible glass fiber, and high recycled cullet share; loses R-value if compressed or exposed to convective air movement inside unsealed cavities.
+    links:
+      - predicate: hasComposition
+        target: chem.sio2
+        qualifiers: { role: vitreous silica glass fibers }
+        basis: manufacturer-declared
+        evidence:
+          - source: source.owenscorning.fiberglass-epd
+            locator: { page: 22, section: "Recycled Content" }
+      - predicate: hasComposition
+        target: chem.b2o3
+        qualifiers: { role: borate glass-forming flux }
+        basis: typical-reference
+        evidence:
+          - source: source.owenscorning.fiberglass-epd
+            locator: { page: 22, section: "Recycled Content" }
+
+  - id: material.stone-wool-batt
+    kind: material
+    label: Semi-rigid basalt stone wool cavity batt insulation
+    scale: micro
+    guide:
+      summary: Friction-fit semi-rigid mineral wool cavity batt spun from volcanic basalt and slag; noncombustible (0/0), hydrophobic, vapor-open, and strong acoustic absorber.
+      tradeoffs: Easier friction-fit installation, higher fire/melting-point resistance, and superior sound damping vs. fiberglass batts, at higher material cost per square foot.
+    links:
+      - predicate: hasComposition
+        target: chem.basalt-wool
+        qualifiers: { role: semi-rigid spun volcanic basalt fibers }
+        basis: manufacturer-declared
+        evidence:
+          - source: source.rockwool.stone-wool-epd
+            locator: { page: 4, section: "1.2 Product Description" }
+
+  - id: material.interior-gypsum-board
+    kind: material
+    label: Paper-faced Type X interior gypsum wallboard (ASTM C1396)
+    scale: micro
+    guide:
+      summary: 5/8-in fire-resistant calcium sulfate dihydrate gypsum core reinforced with glass fibers and wrapped in 100% recycled paper facers for 1- to 2-hour UL fire-rated walls.
+      tradeoffs: Economical, smooth interior finish with Class A surface burning (FSI 15 / SDI 0) and 60-year service life; paper facer supports mold if kept persistently wet.
+    links:
+      - predicate: hasComposition
+        target: chem.gypsum
+        qualifiers: { role: fire-resistant calcium sulfate dihydrate core }
+        basis: manufacturer-declared
+        evidence:
+          - source: source.gp.toughrock-fireguard-x-epd
+            locator: { page: 5, section: "Material Content" }
+      - predicate: hasComposition
+        target: chem.cellulose
+        qualifiers: { role: recycled cellulose paper face and back sheets }
+        basis: manufacturer-declared
+        evidence:
+          - source: source.gp.toughrock-fireguard-x-epd
+            locator: { page: 5, section: "Material Content" }
+
+  - id: material.ready-mix-concrete
+    kind: material
+    label: Cast-in-place structural ready-mixed concrete (4,000 psi class)
+    scale: micro
+    guide:
+      summary: Structural hydraulic cement concrete (3,001–4,000 psi / 20.7–27.6 MPa) composed of Portland cement, optional fly-ash/slag SCMs, aggregates, and water for footings, slabs, and foundation walls.
+      tradeoffs: High compressive strength and thermal mass, but Portland cement clinker dominates embodied carbon (383.60 kg CO₂e/m³ pure OPC vs. 238.71 kg CO₂e/m³ with 50% slag/fly-ash SCM).
+    links:
+      - predicate: hasComposition
+        target: chem.portland-cement
+        qualifiers: { role: hydraulic Portland cement binder }
+        basis: typical-reference
+        evidence:
+          - source: source.nrmca.ready-mix-concrete-epd
+            locator: { page: 19, table: "Table 8a" }
+      - predicate: hasComposition
+        target: chem.sio2
+        qualifiers: { role: siliceous sand and coarse stone aggregate }
+        basis: typical-reference
+        evidence:
+          - source: source.nrmca.ready-mix-concrete-epd
+            locator: { page: 19, table: "Table 8a" }

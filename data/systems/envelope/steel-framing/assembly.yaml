@@ -1,0 +1,33 @@
+defaults:
+  basis: specification
+  evidence:
+    - source: source.clarkdietrich.cfs-framing-epd
+      locator: { page: 6, section: "1.6 Properties of Declared Product" }
+
+entities:
+  - id: envelope.walls.steel-framing
+    kind: referenceDesign
+    label: Cold-formed steel wall framing
+    identifiers:
+      - { namespace: uniformat2, value: B1010 }
+      - { namespace: masterformat, value: "05 40 00" }
+      - { namespace: ifc, value: IfcMember }
+    expectedProfile:
+      properties:
+        - tensileStrength
+        - gwp
+        - installedCostPerArea
+        - serviceLife
+      parameters:
+        - thickness
+      interfaces:
+        - framing-bearing
+      materialRoles:
+        - stud
+    links:
+      - predicate: compatibleWith
+        target: envelope.walls.sheathing
+        qualifiers: { interface: framing-bearing, role: noncombustible-steel-stud-backup }
+    guide:
+      summary: Roll-formed galvanized light-gauge steel C-studs and track used in noncombustible Type I/II commercial exterior curtain walls and interior partitions.
+      howItWorks: Provides high strength-to-weight structural framing with zero combustibility, requiring exterior continuous insulation to mitigate steel thermal bridging.

@@ -1,0 +1,62 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.jm.tpo-roofing-epd
+      locator: { page: 8, table: "Table 1" }
+
+entities:
+  - id: product.jm.tpo-60mil
+    kind: productModel
+    label: Johns Manville 60-Mil TPO Single-Ply Roofing Membrane
+    identifiers:
+      - { namespace: masterformat, value: "07 54 23" }
+      - { namespace: uniformat2, value: B3010 }
+    parameters:
+      thickness:
+        values: [45, 60, 80]
+        unit: mil
+    links:
+      - predicate: manufacturedBy
+        target: actor.jm
+      - predicate: realizesDesign
+        target: envelope.roofing.membrane
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: drainage-plane, role: heat-welded-parapet-tie-in }
+    properties:
+      - property: arealMass
+        scope: whole-assembly
+        basis: measured
+        quantity: { value: 1.49, unit: "kg/m²" }
+        conditions: "Declared mass per square meter for 60-mil reinforced JM TPO membrane."
+      - property: serviceLife
+        scope: whole-assembly
+        quantity: { value: 75, unit: years }
+        conditions: "Building estimated service life of 75 years in JM TPO EPD (with membrane replacement cycles)."
+        evidence:
+          - source: source.jm.tpo-roofing-epd
+            locator: { page: 9, section: "Reference Service Life" }
+      - property: gwp
+        scope: A1-A3
+        basis: inferred
+        quantity: { value: 4.14, unit: "kg CO2e/m²", basis: "1 m² of 60-mil JM TPO single-ply roofing membrane" }
+        method: "TRACI 2.1"
+        conditions: "Sum of A1 (3.80) + A2 (0.044) + A3 (0.299) = 4.143 kg CO2e/m² for 60-mil JM TPO (Table 7, p. 18)."
+        evidence:
+          - source: source.jm.tpo-roofing-epd
+            locator: { page: 18, table: "Table 7" }
+    guide:
+      summary: Reinforced 60-mil thermoplastic polyolefin (TPO) white cool-roof membrane (1.49 kg/m², 4.14 kg CO₂e/m² A1–A3 GWP).
+      tradeoffs: Lower upfront embodied carbon than EPDM and hot-air welded seams stronger than adhesive tape, plus cool-roof solar reflectance; stiffer to install in freezing weather.
+
+  - id: product.jm.tpo-60mil.reinforced
+    kind: productVariant
+    label: Johns Manville TPO Reinforced 60-Mil Single-Ply Membrane
+    links:
+      - predicate: isVariantOf
+        target: product.jm.tpo-60mil
+      - predicate: realizesDesign
+        target: envelope.roofing.membrane
+      - predicate: madeOf
+        target: material.tpo-roofing-membrane
+        qualifiers: { role: 60-mil reinforced TPO waterproofing membrane }

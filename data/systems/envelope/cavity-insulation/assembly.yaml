@@ -1,0 +1,33 @@
+defaults:
+  basis: specification
+  evidence:
+    - source: source.owenscorning.fiberglass-epd
+      locator: { page: 15, table: "Table 12" }
+
+entities:
+  - id: envelope.walls.cavity-insulation
+    kind: referenceDesign
+    label: Framing cavity insulation
+    identifiers:
+      - { namespace: uniformat2, value: B2010 }
+      - { namespace: masterformat, value: "07 21 16" }
+      - { namespace: ifc, value: IfcCovering }
+    expectedProfile:
+      properties:
+        - recycledContent
+        - gwp
+        - installedCostPerArea
+        - serviceLife
+      parameters:
+        - nominalRValue
+      interfaces:
+        - thermal-envelope-continuity
+      materialRoles:
+        - insulation
+    links:
+      - predicate: compatibleWith
+        target: envelope.walls.wood-framing
+        qualifiers: { interface: thermal-envelope-continuity, role: stud-cavity-fill }
+    guide:
+      summary: Fibrous blanket/batt insulation (fiberglass or stone wool) fitted between wall framing studs to suppress conductive and convective heat transfer and absorb airborne sound.
+      howItWorks: Traps stagnant air pockets within fine vitreous fibers between studs while remaining vapor-open so incidental moisture can dry cleanly.

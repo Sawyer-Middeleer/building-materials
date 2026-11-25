@@ -43,6 +43,22 @@ entities:
       - { namespace: masterformat, value: "03 30 00" }
       - { namespace: nrm1, value: "1" }
       - { namespace: ifc, value: IfcFooting }
+    links:
+      - predicate: hasPart
+        target: substructure.foundations
+        qualifiers: { role: taxonomy-division, sequence: 1 }
+
+  - id: substructure.foundations
+    kind: referenceDesign
+    label: Foundations & Slabs-on-Grade
+    identifiers:
+      - { namespace: uniformat2, value: A10 }
+      - { namespace: masterformat, value: "03 30 00" }
+      - { namespace: ifc, value: IfcFooting }
+    links:
+      - predicate: hasPart
+        target: substructure.foundations.concrete
+        qualifiers: { role: foundation-concrete-and-vapor-control, sequence: 1 }
 
   - id: superstructure
     kind: referenceDesign
@@ -69,6 +85,21 @@ entities:
       - predicate: hasPart
         target: envelope.walls
         qualifiers: { role: taxonomy-division, sequence: 2 }
+      - predicate: hasPart
+        target: envelope.roofing
+        qualifiers: { role: taxonomy-division, sequence: 3 }
+
+  - id: envelope.roofing
+    kind: referenceDesign
+    label: Roofing Systems
+    identifiers:
+      - { namespace: uniformat2, value: B30 }
+      - { namespace: masterformat, value: "07 50 00" }
+      - { namespace: ifc, value: IfcRoof }
+    links:
+      - predicate: hasPart
+        target: envelope.roofing.membrane
+        qualifiers: { role: low-slope-roof-waterproofing, sequence: 1 }
 
   - id: envelope.walls
     kind: referenceDesign
@@ -91,6 +122,15 @@ entities:
       - predicate: hasPart
         target: envelope.walls.masonry-veneer
         qualifiers: { role: exterior-masonry-rainscreen, sequence: 4 }
+      - predicate: hasPart
+        target: envelope.walls.wood-framing
+        qualifiers: { role: wood-structural-wall-framing, sequence: 5 }
+      - predicate: hasPart
+        target: envelope.walls.steel-framing
+        qualifiers: { role: cold-formed-steel-wall-framing, sequence: 6 }
+      - predicate: hasPart
+        target: envelope.walls.cavity-insulation
+        qualifiers: { role: framing-cavity-thermal-insulation, sequence: 7 }
     guide:
       summary: Exterior wall control layers—weather-resistive barrier, structural sheathing, continuous insulation, and masonry veneer—meeting window openings at the rough-opening perimeter.
 
@@ -118,6 +158,35 @@ entities:
       - { namespace: uniclass, value: Ss_35 }
       - { namespace: masterformat, value: "09 00 00" }
       - { namespace: nrm1, value: "3" }
+    links:
+      - predicate: hasPart
+        target: interiors.walls
+        qualifiers: { role: taxonomy-division, sequence: 1 }
+      - predicate: hasPart
+        target: interiors.finishes
+        qualifiers: { role: taxonomy-division, sequence: 2 }
+
+  - id: interiors.walls
+    kind: referenceDesign
+    label: Interior Partitions & Wallboard
+    identifiers:
+      - { namespace: uniformat2, value: C10 }
+      - { namespace: masterformat, value: "09 29 00" }
+    links:
+      - predicate: hasPart
+        target: interiors.walls.gypsum-board
+        qualifiers: { role: interior-fire-finish-lining, sequence: 1 }
+
+  - id: interiors.finishes
+    kind: referenceDesign
+    label: Interior Finishes & Coatings
+    identifiers:
+      - { namespace: uniformat2, value: C30 }
+      - { namespace: masterformat, value: "09 90 00" }
+    links:
+      - predicate: hasPart
+        target: interiors.finishes.architectural-coatings
+        qualifiers: { role: interior-paint-finish, sequence: 1 }
 
   - id: mep
     kind: referenceDesign

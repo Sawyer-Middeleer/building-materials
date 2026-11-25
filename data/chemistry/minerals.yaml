@@ -50,3 +50,29 @@ entities:
         formula: "3CaO·SiO2 / 2CaO·SiO2"
         category: Hydraulic mineral binder
         role: Concrete & masonry structural binder
+
+  - id: chem.tio2
+    kind: chemicalEntity
+    label: Titanium dioxide (TiO2) white pigment
+    identifiers:
+      - namespace: cas
+        value: "13463-67-7"
+    guide:
+      summary: High-refractive-index rutile mineral pigment providing hiding opacity in architectural paints and solar reflectance in white TPO roofing membranes.
+      chemistry:
+        formula: "TiO2"
+        category: Inorganic oxide pigment
+        role: Opacity & solar reflectance pigment
+
+  - id: chem.b2o3
+    kind: chemicalEntity
+    label: Boron trioxide (B2O3) glass-wool flux
+    identifiers:
+      - namespace: cas
+        value: "1303-86-2"
+    guide:
+      summary: Borate glass-forming oxide blended with recycled cullet and silica sand to lower melt viscosity and stabilize fine rotary-spun fiberglass insulation fibers.
+      chemistry:
+        formula: "B2O3"
+        category: Inorganic glass-forming oxide
+        role: Borosilicate fiberglass fiberization flux

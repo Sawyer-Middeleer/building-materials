@@ -142,3 +142,16 @@ entities:
         formula: "C15H10N2O2 (oligomeric)"
         category: Thermoset isocyanate resin
         role: Structural wood-panel binder & PIR foam precursor
+
+  - id: chem.epdm
+    kind: chemicalEntity
+    label: Ethylene propylene diene monomer (EPDM) synthetic rubber
+    identifiers:
+      - namespace: cas
+        value: "25038-36-2"
+    guide:
+      summary: Vulcanized synthetic terpolymer elastomer combining ethylene, propylene, and a diene cross-linking monomer for decades-long UV, ozone, and ponding-water resistance in low-slope roofing.
+      chemistry:
+        formula: "-(CH2-CH2)x-(CH2-CH(CH3))y-(diene)z-"
+        category: Thermoset synthetic elastomer
+        role: Single-ply roofing membrane & weather-seal elastomer

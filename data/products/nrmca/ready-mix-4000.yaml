@@ -1,0 +1,68 @@
+defaults:
+  basis: typical-reference
+  evidence:
+    - source: source.nrmca.ready-mix-concrete-epd
+      locator: { page: 19, table: "Table 8a" }
+
+entities:
+  - id: product.nrmca.ready-mix-4000
+    kind: productModel
+    label: NRMCA 4,000 psi Ready-Mixed Concrete (Industry Average)
+    identifiers:
+      - { namespace: masterformat, value: "03 30 00" }
+      - { namespace: uniformat2, value: A1010 }
+      - { namespace: epd, value: EPD10294 }
+    links:
+      - predicate: manufacturedBy
+        target: actor.nrmca
+      - predicate: realizesDesign
+        target: substructure.foundations.concrete
+      - predicate: compatibleWith
+        target: envelope.walls.wood-framing
+        qualifiers: { interface: framing-bearing, role: cast-in-place-foundation-bearing }
+    properties:
+      - property: compressiveStrength
+        scope: material
+        basis: measured
+        quantity: { value: 4000, unit: psi }
+        method: ASTM C39
+        conditions: "28-day nominal compressive strength class 3,001–4,000 psi (27.6 MPa) per NRMCA Industry-Wide EPD."
+    guide:
+      summary: U.S. industry-average 4,000 psi structural ready-mixed concrete comparing pure OPC (383.60 kg CO₂e/m³) against 50% slag/fly-ash SCM blends (238.71 kg CO₂e/m³).
+      tradeoffs: Replacing 50% of Portland cement with supplementary cementitious materials cuts A1–A3 embodied carbon by 38% while matching 28-day strength, with slightly slower early-age strength gain in cold weather.
+
+  - id: product.nrmca.ready-mix-4000.opc
+    kind: productVariant
+    label: NRMCA 4,000 psi Pure OPC Concrete (0% SCM)
+    links:
+      - predicate: isVariantOf
+        target: product.nrmca.ready-mix-4000
+      - predicate: realizesDesign
+        target: substructure.foundations.concrete
+      - predicate: madeOf
+        target: material.ready-mix-concrete
+        qualifiers: { role: pure Portland cement concrete }
+    properties:
+      - property: gwp
+        scope: A1-A3
+        basis: measured
+        quantity: { value: 383.60, unit: "kg CO2e/m³", basis: "1 m³ 4,000 psi ready-mixed concrete (0% SCM benchmark)" }
+        method: "TRACI 2.1"
+
+  - id: product.nrmca.ready-mix-4000.scm-50
+    kind: productVariant
+    label: NRMCA 4,000 psi Low-Carbon Concrete (50% Fly Ash/Slag SCM)
+    links:
+      - predicate: isVariantOf
+        target: product.nrmca.ready-mix-4000
+      - predicate: realizesDesign
+        target: substructure.foundations.concrete
+      - predicate: madeOf
+        target: material.ready-mix-concrete
+        qualifiers: { role: 50% SCM low-carbon concrete }
+    properties:
+      - property: gwp
+        scope: A1-A3
+        basis: measured
+        quantity: { value: 238.71, unit: "kg CO2e/m³", basis: "1 m³ 4,000 psi ready-mixed concrete (50% FA/SL SCM)" }
+        method: "TRACI 2.1"

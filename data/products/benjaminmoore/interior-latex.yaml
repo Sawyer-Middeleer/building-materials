@@ -1,0 +1,123 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.benjaminmoore.ecospec-epd
+      locator: { page: 10, table: "Table 7" }
+
+entities:
+  - id: product.benjaminmoore.ecospec
+    kind: productModel
+    label: Benjamin Moore Eco Spec Zero-VOC Interior Latex Paint
+    identifiers:
+      - { namespace: masterformat, value: "09 91 23" }
+      - { namespace: uniformat2, value: C3010 }
+      - { namespace: epd, value: SCS-EPD-07972 }
+    links:
+      - predicate: manufacturedBy
+        target: actor.benjaminmoore
+      - predicate: realizesDesign
+        target: interiors.finishes.architectural-coatings
+      - predicate: compatibleWith
+        target: interiors.walls.gypsum-board
+        qualifiers: { interface: interior-finish-return, role: zero-voc-interior-primer-topcoat }
+    properties:
+      - property: vocContent
+        scope: material
+        quantity: { value: 0, unit: "g/L" }
+        method: EPA Method 24
+        conditions: "Zero VOCs (0 g/L) including zero-VOC colorants per Eco Spec EPD."
+        evidence:
+          - source: source.benjaminmoore.ecospec-epd
+            locator: { page: 3, section: "Product Description" }
+      - property: serviceLife
+        scope: whole-assembly
+        quantity: { value: 15, unit: years }
+        conditions: "15-year design-based coating lifetime within the 60-year building functional unit."
+        evidence:
+          - source: source.benjaminmoore.ecospec-epd
+            locator: { page: 10, table: "Table 7" }
+      - property: gwp
+        scope: A1-A3
+        basis: measured
+        quantity: { value: 1.12, unit: "kg CO2e/m²", basis: "1 m² of covered substrate over 60 years (Eco Spec Primer, Product Manufacture)" }
+        method: "TRACI 2.1"
+    guide:
+      summary: Zero-VOC, low-odor waterborne acrylic interior primer/paint (0 g/L VOC, 15-yr design repaint cycle, 1.12 kg CO₂e/m² product-manufacture GWP over 60 yrs).
+      tradeoffs: Meets strict LEED/WELL indoor air quality and occupied-space repainting standards; requires repainting roughly every 15 years in commercial spaces.
+
+  - id: product.benjaminmoore.ecospec.primer
+    kind: productVariant
+    label: Benjamin Moore Eco Spec Interior Latex Primer (Zero-VOC)
+    links:
+      - predicate: isVariantOf
+        target: product.benjaminmoore.ecospec
+      - predicate: realizesDesign
+        target: interiors.finishes.architectural-coatings
+      - predicate: madeOf
+        target: material.acrylic-latex-paint
+        qualifiers: { role: zero-VOC acrylic latex coating }
+        evidence:
+          - source: source.benjaminmoore.ecospec-epd
+            locator: { page: 3, section: "Product Description" }
+
+  - id: product.benjaminmoore.ultraspec-500
+    kind: productModel
+    label: Benjamin Moore Ultra Spec 500 Zero-VOC Interior Latex Paint
+    identifiers:
+      - { namespace: masterformat, value: "09 91 23" }
+      - { namespace: uniformat2, value: C3010 }
+      - { namespace: epd, value: EPD10100 }
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.benjaminmoore.ultraspec-500-epd
+          locator: { page: 10, table: "Table 5" }
+    links:
+      - predicate: manufacturedBy
+        target: actor.benjaminmoore
+      - predicate: realizesDesign
+        target: interiors.finishes.architectural-coatings
+      - predicate: compatibleWith
+        target: interiors.walls.gypsum-board
+        qualifiers: { interface: interior-finish-return, role: commercial-interior-latex-topcoat }
+    properties:
+      - property: vocContent
+        scope: material
+        quantity: { value: 0, unit: "g/L" }
+        method: EPA Method 24
+        conditions: "Zero VOC according to EPA Method 24."
+        evidence:
+          - source: source.benjaminmoore.ultraspec-500-epd
+            locator: { page: 1, section: "Product Information" }
+      - property: serviceLife
+        scope: whole-assembly
+        quantity: { value: 60, unit: years }
+        conditions: "60-year building functional unit covering maintenance recoating cycles."
+        evidence:
+          - source: source.benjaminmoore.ultraspec-500-epd
+            locator: { page: 1, section: "Functional Unit" }
+      - property: gwp
+        scope: A1-A5+B1-B7+C1-C4
+        basis: measured
+        quantity: { value: 0.77, unit: "kg CO2e/m²", basis: "1 m² of covered substrate over 60-year building life (N53701 flat, cradle-to-grave)" }
+        method: "TRACI 2.1"
+    guide:
+      summary: Commercial-grade zero-VOC waterborne interior latex coating (0 g/L VOC, 0.77 kg CO₂e/m² cradle-to-grave GWP for N53701 flat over 60 yrs).
+      tradeoffs: Lower lifecycle carbon and cost for high-volume commercial interiors than specialty architectural lines while maintaining zero-VOC indoor air compliance.
+
+  - id: product.benjaminmoore.ultraspec-500.flat
+    kind: productVariant
+    label: Benjamin Moore Ultra Spec 500 Interior Flat (N53701)
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.benjaminmoore.ultraspec-500-epd
+          locator: { page: 1, section: "Product Information" }
+    links:
+      - predicate: isVariantOf
+        target: product.benjaminmoore.ultraspec-500
+      - predicate: realizesDesign
+        target: interiors.finishes.architectural-coatings
+      - predicate: madeOf
+        target: material.acrylic-latex-paint
+        qualifiers: { role: commercial zero-VOC interior latex }

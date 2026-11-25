@@ -1,0 +1,84 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.gp.toughrock-fireguard-x-epd
+      locator: { page: 5, table: "Table 2" }
+
+entities:
+  - id: product.gp.toughrock-fireguard-x
+    kind: productModel
+    label: Georgia-Pacific 5/8-in ToughRock Fireguard X Mold-Guard Gypsum Panel
+    identifiers:
+      - { namespace: masterformat, value: "09 29 00" }
+      - { namespace: uniformat2, value: C1010 }
+      - { namespace: epd, value: EPD10314 }
+    parameters:
+      thickness:
+        values: [0.625]
+        unit: in
+        evidence:
+          - source: source.gp.toughrock-fireguard-x-epd
+            locator: { page: 3, section: "Product Description" }
+    links:
+      - predicate: manufacturedBy
+        target: actor.gp
+      - predicate: realizesDesign
+        target: interiors.walls.gypsum-board
+      - predicate: compatibleWith
+        target: envelope.walls.wood-framing
+        qualifiers: { interface: framing-bearing, role: interior-type-x-gypsum-lining }
+      - predicate: compatibleWith
+        target: envelope.walls.steel-framing
+        qualifiers: { interface: framing-bearing, role: fire-rated-steel-stud-lining }
+    properties:
+      - property: flameSpreadIndex
+        scope: surface
+        basis: measured
+        quantity: { value: 15, unit: "1" }
+        method: ASTM E84
+      - property: smokeDevelopedIndex
+        scope: surface
+        basis: measured
+        quantity: { value: 0, unit: "1" }
+        method: ASTM E84
+      - property: recycledContent
+        scope: material
+        basis: inferred
+        quantity: { value: 5, unit: "%" }
+        conditions: "Sum of 1% pre-consumer + 4% post-consumer recycled paper content by weight (EPD p. 5)."
+        evidence:
+          - source: source.gp.toughrock-fireguard-x-epd
+            locator: { page: 5, section: "Material Content" }
+      - property: serviceLife
+        scope: whole-assembly
+        quantity: { value: 60, unit: years }
+        conditions: "Reference service life of 60 years for building interior gypsum panels."
+        evidence:
+          - source: source.gp.toughrock-fireguard-x-epd
+            locator: { page: 3, section: "Product Description" }
+      - property: gwp
+        scope: A1-A3
+        basis: measured
+        quantity: { value: 292, unit: "kg CO2e", basis: "1,000 ft² (1 MSF / 92.9 m²) of 5/8-in ToughRock Fireguard X" }
+        method: "TRACI 2.1"
+        evidence:
+          - source: source.gp.toughrock-fireguard-x-epd
+            locator: { page: 9, table: "Table 4" }
+    guide:
+      summary: ASTM C1396 5/8-in Type X interior mold-resistant gypsum wallboard (FSI 15 / SDI 0, 60-yr RSL, 292 kg CO₂e per MSF A1–A3).
+      tradeoffs: Standard economical fire-rated interior board with smooth paper finish; requires primed latex paint in humid interiors and cannot withstand prolonged bulk water exposure.
+
+  - id: product.gp.toughrock-fireguard-x.5-8in
+    kind: productVariant
+    label: Georgia-Pacific ToughRock Fireguard X (5/8-in Tapered Edge)
+    links:
+      - predicate: isVariantOf
+        target: product.gp.toughrock-fireguard-x
+      - predicate: realizesDesign
+        target: interiors.walls.gypsum-board
+      - predicate: madeOf
+        target: material.interior-gypsum-board
+        qualifiers: { role: paper-faced Type X gypsum wallboard }
+        evidence:
+          - source: source.gp.toughrock-fireguard-x-epd
+            locator: { page: 5, section: "Material Content" }

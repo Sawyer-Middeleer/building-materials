@@ -1,0 +1,42 @@
+defaults:
+  basis: specification
+  evidence:
+    - source: source.gp.toughrock-fireguard-x-epd
+      locator: { page: 3, section: "Product Description" }
+
+entities:
+  - id: interiors.walls.gypsum-board
+    kind: referenceDesign
+    label: Interior gypsum wallboard
+    identifiers:
+      - { namespace: uniformat2, value: C1010 }
+      - { namespace: masterformat, value: "09 29 00" }
+      - { namespace: ifc, value: IfcCovering }
+    expectedProfile:
+      properties:
+        - flameSpreadIndex
+        - smokeDevelopedIndex
+        - recycledContent
+        - gwp
+        - installedCostPerArea
+        - serviceLife
+      parameters:
+        - thickness
+      interfaces:
+        - interior-finish-return
+        - vapor-control-layer
+      materialRoles:
+        - board
+    links:
+      - predicate: compatibleWith
+        target: envelope.walls.wood-framing
+        qualifiers: { interface: framing-bearing, role: interior-partition-lining }
+      - predicate: compatibleWith
+        target: envelope.walls.steel-framing
+        qualifiers: { interface: framing-bearing, role: commercial-fire-rated-lining }
+      - predicate: compatibleWith
+        target: envelope.openings.window
+        qualifiers: { interface: interior-finish-return, role: drywall-jamb-return }
+    guide:
+      summary: Paper-faced calcium sulfate dihydrate gypsum panels fastened to wood or steel studs to create fire-resistant, paintable interior walls and ceilings.
+      howItWorks: Chemically bound crystal water in the 5/8-in Type X gypsum core absorbs heat via endothermic calcination during a fire while glass fibers hold the core intact.
