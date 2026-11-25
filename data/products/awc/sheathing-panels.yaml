@@ -1,0 +1,131 @@
+entities:
+  - id: product.awc.osb
+    kind: productModel
+    label: North American Oriented Strand Board (OSB) — Industry Average
+    identifiers:
+      - { namespace: masterformat, value: "06 16 00" }
+      - { namespace: uniformat2, value: B2010 }
+    defaults:
+      basis: measured
+      evidence:
+        - source: source.awc.osb-epd
+          locator: { page: 8, section: "2.2 Functional or Declared Unit" }
+    parameters:
+      thickness:
+        values: [9.5]
+        unit: mm
+        evidence:
+          - source: source.awc.osb-epd
+            locator: { page: 8, table: "Table 5" }
+    links:
+      - predicate: manufacturedBy
+        target: actor.awc
+      - predicate: realizesDesign
+        target: envelope.walls.sheathing
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: drainage-plane, role: structural-wood-substrate }
+      - predicate: compatibleWith
+        target: envelope.walls.sheathing
+        qualifiers: { interface: sheathing-seam, role: panel-butt-joint }
+    properties:
+      - property: density
+        scope: material
+        quantity: { value: 620, unit: "kg/m³" }
+        conditions: "Average panel density for 1 m³ declared unit (9.5 mm basis)."
+      - property: gwp
+        scope: A1-A3
+        quantity: { value: 242.58, unit: "kg CO2e/m³", basis: "1 m³ of oriented strand board" }
+        method: "TRACI 2.1"
+        evidence:
+          - source: source.awc.osb-epd
+            locator: { page: 12, table: "Table 8" }
+      - property: gwpBiogenic
+        scope: A1-A3
+        quantity: { value: -1092.66, unit: "kg CO2e/m³", basis: "1 m³ OSB biogenic carbon content (596 oven-dry kg)" }
+        method: "ISO 21930"
+        evidence:
+          - source: source.awc.osb-epd
+            locator: { page: 15, section: "Biogenic Carbon Accounting" }
+    guide:
+      summary: Industry-average North American structural Oriented Strand Board (OSB) backed by the AWC/CWC ISO 21930 cradle-to-gate EPD.
+      tradeoffs: Stores 1,092.66 kg CO₂e/m³ of biogenic carbon against 242.58 kg CO₂e/m³ fossil manufacturing GWP; lower cost than plywood, though slower to dry after bulk wetting.
+
+  - id: product.awc.osb.standard
+    kind: productVariant
+    label: North American Structural OSB (1 m³ Declared Unit)
+    defaults:
+      basis: typical-reference
+      evidence:
+        - source: source.awc.osb-epd
+          locator: { page: 8, section: "2.2 Functional or Declared Unit" }
+    links:
+      - predicate: isVariantOf
+        target: product.awc.osb
+      - predicate: realizesDesign
+        target: envelope.walls.sheathing
+      - predicate: madeOf
+        target: material.osb-sheathing
+        qualifiers: { role: structural OSB wood panel core }
+
+  - id: product.awc.softwood-plywood
+    kind: productModel
+    label: North American Softwood Plywood — Industry Average
+    identifiers:
+      - { namespace: masterformat, value: "06 16 00" }
+      - { namespace: uniformat2, value: B2010 }
+    defaults:
+      basis: measured
+      evidence:
+        - source: source.awc.softwood-plywood-epd
+          locator: { page: 8, section: "2.2 Functional or Declared Unit" }
+    parameters:
+      thickness:
+        values: [9.5]
+        unit: mm
+        evidence:
+          - source: source.awc.softwood-plywood-epd
+            locator: { page: 8, table: "Table 5" }
+    links:
+      - predicate: manufacturedBy
+        target: actor.awc
+      - predicate: realizesDesign
+        target: envelope.walls.sheathing
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: drainage-plane, role: structural-wood-substrate }
+      - predicate: compatibleWith
+        target: envelope.walls.sheathing
+        qualifiers: { interface: sheathing-seam, role: panel-butt-joint }
+    properties:
+      - property: density
+        scope: material
+        quantity: { value: 484, unit: "kg/m³" }
+        conditions: "Average panel density for 1 m³ declared unit (9.5 mm basis)."
+      - property: gwp
+        scope: A1-A3
+        quantity: { value: 219.32, unit: "kg CO2e/m³", basis: "1 m³ of softwood plywood" }
+        method: "TRACI 2.1"
+        evidence:
+          - source: source.awc.softwood-plywood-epd
+            locator: { page: 12, table: "Table 8" }
+    guide:
+      summary: Industry-average North American structural softwood plywood backed by the AWC/CWC ISO 21930 cradle-to-gate EPD.
+      tradeoffs: Lower fossil GWP (219.32 vs. 242.58 kg CO₂e/m³), lower density (484 vs. 620 kg/m³), and superior wet-dry resilience compared to OSB, at higher sheet cost.
+
+  - id: product.awc.softwood-plywood.standard
+    kind: productVariant
+    label: North American Structural Softwood Plywood (1 m³ Declared Unit)
+    defaults:
+      basis: typical-reference
+      evidence:
+        - source: source.awc.softwood-plywood-epd
+          locator: { page: 8, section: "2.2 Functional or Declared Unit" }
+    links:
+      - predicate: isVariantOf
+        target: product.awc.softwood-plywood
+      - predicate: realizesDesign
+        target: envelope.walls.sheathing
+      - predicate: madeOf
+        target: material.softwood-plywood
+        qualifiers: { role: cross-laminated softwood veneer panel core }

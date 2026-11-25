@@ -1,0 +1,40 @@
+defaults:
+  basis: specification
+  evidence:
+    - source: source.bia.clay-brick-epd
+      locator: { page: 6, section: "Functional Unit" }
+
+entities:
+  - id: envelope.walls.masonry-veneer
+    kind: referenceDesign
+    label: Masonry veneer & unit masonry assembly
+    identifiers:
+      - { namespace: uniformat2, value: B2010 }
+      - { namespace: masterformat, value: "04 21 00" }
+      - { namespace: ifc, value: IfcWall }
+    expectedProfile:
+      properties:
+        - compressiveStrength
+        - density
+        - arealMass
+        - gwp
+        - installedCostPerArea
+        - serviceLife
+      parameters:
+        - thickness
+      interfaces:
+        - cladding-attachment
+        - drainage-plane
+      materialRoles:
+        - masonry-unit
+        - mortar
+    links:
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: drainage-plane, role: drained-ventilated-air-cavity }
+      - predicate: compatibleWith
+        target: envelope.walls.sheathing
+        qualifiers: { interface: cladding-attachment, role: masonry-veneer-ties }
+    guide:
+      summary: Drained, ventilated exterior clay brick or concrete masonry unit (CMU) veneer laid in ASTM C270 mortar and anchored across an air cavity to backup framing.
+      howItWorks: Sheds bulk rain and absorbs thermal swings while an air space, base flashing, and weep holes drain penetrating moisture harmlessly back to the exterior.

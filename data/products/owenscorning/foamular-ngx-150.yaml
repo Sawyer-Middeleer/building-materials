@@ -1,0 +1,91 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.owenscorning.foamular-150-tds
+      locator: { page: 1, table: "Physical Properties" }
+
+entities:
+  - id: product.owenscorning.foamular-ngx-150
+    kind: productModel
+    label: Owens Corning FOAMULAR NGX 150 XPS Insulation
+    identifiers:
+      - { namespace: masterformat, value: "07 21 13" }
+      - { namespace: uniformat2, value: B2010 }
+      - { namespace: epd, value: "SCS-EPD-09753" }
+    links:
+      - predicate: manufacturedBy
+        target: actor.owenscorning
+      - predicate: realizesDesign
+        target: envelope.walls.continuous-insulation
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: drainage-plane, role: closed-cell-moisture-resistant-board }
+      - predicate: compatibleWith
+        target: envelope.openings.window
+        qualifiers: { interface: thermal-envelope-continuity, role: rigid-xps-sheathing }
+    properties:
+      - property: rValue
+        scope: material
+        basis: measured
+        quantity: { value: 5.0, unit: "h·ft²·°F/Btu" }
+        method: ASTM C518
+        conditions: "R-5.0 per inch (RSI 0.88) at 75°F mean temperature (LTTR CAN/ULC S770-03 = 5.0)."
+      - property: compressiveStrength
+        scope: material
+        basis: measured
+        quantity: { value: 15, unit: psi }
+        method: ASTM D1621
+        conditions: "Minimum 15 psi (104 kPa) at yield or 10% deflection."
+      - property: flexuralStrength
+        scope: material
+        basis: measured
+        quantity: { value: 40, unit: psi }
+        method: ASTM C203
+        conditions: "Minimum 40 psi (276 kPa) at yield or 5% deflection."
+      - property: waterAbsorption
+        scope: material
+        basis: measured
+        quantity: { value: 0.3, unit: "%" }
+        method: ASTM C272
+        conditions: "Maximum 0.3% by volume water absorption."
+      - property: waterVaporPermeance
+        scope: material
+        basis: measured
+        quantity: { value: 1.5, unit: perm }
+        method: ASTM E96
+        conditions: "Maximum 1.5 perm (86 ng/(Pa·s·m²)) for 1-in thickness."
+      - property: flameSpreadIndex
+        scope: material
+        basis: measured
+        quantity: { value: 10, unit: "1" }
+        method: ASTM E84
+        conditions: "Flame spread 10 / Smoke developed 175 (requires 15-min thermal barrier indoors)."
+      - property: smokeDevelopedIndex
+        scope: material
+        basis: measured
+        quantity: { value: 175, unit: "1" }
+        method: ASTM E84
+        conditions: "Flame spread 10 / Smoke developed 175."
+      - property: gwp
+        scope: A1-A3
+        basis: measured
+        quantity: { value: 9.85, unit: "kg CO2e/m²", basis: "1 m² at RSI=1 (FOAMULAR NGX network average)" }
+        method: "TRACI 2.1 / GWP 100"
+        evidence:
+          - source: source.owenscorning.foamular-ngx-epd
+            locator: { page: 23, section: "GWP 100" }
+    guide:
+      summary: Closed-cell ASTM C578 Type X extruded polystyrene rigid foam blown with low-GWP HFO agent (R-5.0/in, 15 psi compressive, 0.3% water absorption).
+      tradeoffs: High moisture immunity for below-grade and damp wall conditions with >80% lower blowing-agent GWP than legacy HFC XPS; still combustible and semi-impermeable (1.5 perm at 1 in).
+
+  - id: product.owenscorning.foamular-ngx-150.standard
+    kind: productVariant
+    label: Owens Corning FOAMULAR NGX 150 Board (1 in basis)
+    links:
+      - predicate: isVariantOf
+        target: product.owenscorning.foamular-ngx-150
+      - predicate: realizesDesign
+        target: envelope.walls.continuous-insulation
+      - predicate: madeOf
+        target: material.xps-foam-board
+        qualifiers: { role: closed-cell HFO-blown XPS rigid foam insulation }

@@ -1,0 +1,55 @@
+entities:
+  - id: material.osb-sheathing
+    kind: material
+    label: Oriented Strand Board (OSB) structural sheathing
+    scale: micro
+    guide:
+      summary: Cross-oriented wood strands bonded under heat and pressure with exterior waterproof resin (pMDI/PF) into structural wall and roof sheathing panels.
+      tradeoffs: Lower cost and higher small-diameter timber utilization than plywood, with biogenic carbon storage, but slower to dry after bulk wetting and more prone to edge swelling.
+    links:
+      - predicate: hasComposition
+        target: chem.cellulose
+        qualifiers: { role: cross-oriented lignocellulosic wood strands }
+        basis: typical-reference
+        evidence:
+          - source: source.awc.osb-epd
+            locator: { page: 8, section: "2.2 Functional or Declared Unit" }
+      - predicate: hasComposition
+        target: chem.mdi-resin
+        qualifiers: { role: waterproof exterior structural binder }
+        basis: typical-reference
+        evidence:
+          - source: source.awc.osb-epd
+            locator: { page: 8, section: "2.2 Functional or Declared Unit" }
+
+  - id: material.softwood-plywood
+    kind: material
+    label: Structural softwood plywood sheathing
+    scale: micro
+    guide:
+      summary: Cross-laminated rotary-peeled softwood veneers bonded with exterior phenolic resin; higher wet-dry dimensional stability and faster drying than OSB.
+      tradeoffs: More forgiving of incidental jobsite wetting and higher nail-holding resilience than OSB, at higher material cost per sheet.
+    links:
+      - predicate: hasComposition
+        target: chem.cellulose
+        qualifiers: { role: cross-laminated softwood wood veneers }
+        basis: typical-reference
+        evidence:
+          - source: source.awc.softwood-plywood-epd
+            locator: { page: 8, section: "2.2 Functional or Declared Unit" }
+
+  - id: material.zip-integrated-osb
+    kind: material
+    label: Integrated WRB-faced OSB structural sheathing
+    scale: micro
+    guide:
+      summary: Exposure 1 structural OSB panel factory-laminated with a vapor-permeable phenolic-impregnated exterior water-resistive and air-barrier overlay.
+      tradeoffs: Eliminates separate housewrap installation and delivers very tight air-barrier performance when seams are taped, but relies completely on continuous seam-tape adhesion.
+    links:
+      - predicate: hasComposition
+        target: chem.cellulose
+        qualifiers: { role: Exposure 1 structural OSB wood substrate }
+        basis: specification
+        evidence:
+          - source: source.icces.esr-1474-zip-sheathing
+            locator: { page: 1, section: "Product Description" }

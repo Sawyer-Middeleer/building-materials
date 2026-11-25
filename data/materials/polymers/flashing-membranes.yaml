@@ -118,3 +118,35 @@ entities:
       - predicate: produces
         target: material.asphalt-bitumen-flashing
         qualifiers: { role: asphaltic flashing roll }
+
+  - id: material.stpe-liquid-flashing
+    kind: material
+    label: Fluid-applied silyl-terminated polyether (STPE) flashing membrane
+    scale: micro
+    guide:
+      summary: Single-component moisture-curing elastomeric STPE paste gun-applied at 12–15 wet mils into rough openings; bonds to damp substrates without primers and remains vapor-permeable (21 perms).
+      tradeoffs: Eliminates tape fishmouths and corner folds with 12-month UV exposure and low VOC (<=30 g/L), but requires careful wet-mil gauge thickness control during application.
+    links:
+      - predicate: hasComposition
+        target: chem.stpe
+        qualifiers: { role: moisture-curing elastomeric polymer matrix }
+        basis: manufacturer-declared
+        evidence:
+          - source: source.prosoco.r-guard-fastflash-pds
+            locator: { page: 1, section: "Product description" }
+
+  - id: material.spunbonded-hdpe-wrb
+    kind: material
+    label: Flash-spunbonded HDPE weather-resistive barrier sheet
+    scale: micro
+    guide:
+      summary: Non-woven continuous-filament high-density polyethylene fiber web engineered to block bulk liquid water and air leakage while remaining highly vapor-permeable (54–56 perms).
+      tradeoffs: High tear resistance and outward drying potential (>50 perms), but mechanically fastened seams must be taped to perform as a continuous air barrier and surfactants (wood tannins/soaps) can reduce liquid holdout.
+    links:
+      - predicate: hasComposition
+        target: chem.hdpe
+        qualifiers: { role: flash-spunbonded non-woven polyolefin fiber web }
+        basis: manufacturer-declared
+        evidence:
+          - source: source.dupont.tyvek-homewrap-tds
+            locator: { page: 1, section: "DuPont Tyvek HomeWrap overview" }

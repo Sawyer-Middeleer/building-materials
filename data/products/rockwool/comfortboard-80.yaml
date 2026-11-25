@@ -1,0 +1,98 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.rockwool.comfortboard-80-tds
+      locator: { page: 2, section: "Performance Test Standard" }
+
+entities:
+  - id: product.rockwool.comfortboard-80
+    kind: productModel
+    label: ROCKWOOL Comfortboard 80 Rigid Stone Wool
+    identifiers:
+      - { namespace: masterformat, value: "07 21 13" }
+      - { namespace: uniformat2, value: B2010 }
+    parameters:
+      thickness:
+        values: [1, 1.25, 1.5, 2, 2.5, 3, 4, 5]
+        unit: in
+        evidence:
+          - source: source.rockwool.comfortboard-80-tds
+            locator: { page: 2, section: "Dimensions" }
+    links:
+      - predicate: manufacturedBy
+        target: actor.rockwool
+      - predicate: realizesDesign
+        target: envelope.walls.continuous-insulation
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: drainage-plane, role: vapor-open-exterior-insulation }
+      - predicate: compatibleWith
+        target: envelope.openings.window
+        qualifiers: { interface: thermal-envelope-continuity, role: noncombustible-perimeter-overcladding }
+    properties:
+      - property: rValue
+        scope: material
+        basis: measured
+        quantity: { value: 4.2, unit: "h·ft²·°F/Btu" }
+        method: ASTM C518
+        conditions: "R-4.2 per inch (RSI 0.74 per 25.4 mm) at 75°F mean temperature."
+      - property: density
+        scope: material
+        basis: measured
+        quantity: { value: 128, unit: "kg/m³" }
+        method: ASTM C303
+        conditions: "Actual density 8 lb/ft³ (128 kg/m³)."
+      - property: compressiveStrength
+        scope: material
+        basis: measured
+        quantity: { value: 20, unit: kPa }
+        method: ASTM C165
+        conditions: "Compressive resistance 416 psf (20 kPa) at 10% compression."
+      - property: flameSpreadIndex
+        scope: material
+        basis: measured
+        quantity: { value: 0, unit: "1" }
+        method: ASTM E84
+        conditions: "Noncombustible per ASTM E136; Class A 0/0 flame/smoke."
+      - property: smokeDevelopedIndex
+        scope: material
+        basis: measured
+        quantity: { value: 0, unit: "1" }
+        method: ASTM E84
+        conditions: "Noncombustible per ASTM E136; Class A 0/0 flame/smoke."
+      - property: noiseReductionCoefficient
+        scope: material
+        basis: measured
+        quantity: { value: 0.75, unit: "1" }
+        method: ASTM C423
+        conditions: "NRC 0.75 at 1-in thickness (up to 1.00 at 3–5 in)."
+      - property: serviceLife
+        scope: whole-assembly
+        quantity: { value: 75, unit: years }
+        conditions: "Reference service life 75 years per ROCKWOOL Stone Wool EPD."
+        evidence:
+          - source: source.rockwool.stone-wool-epd
+            locator: { page: 8, section: "Reference Service Life" }
+      - property: gwp
+        scope: A1-A3
+        basis: measured
+        quantity: { value: 1.29, unit: "kg CO2e/m²", basis: "1 m² at RSI=1 reference product (Comfortboard 80 scaling factor 3.6)" }
+        method: "TRACI 2.1 / GWP 100"
+        evidence:
+          - source: source.rockwool.stone-wool-epd
+            locator: { page: 17, section: "GWP 100" }
+    guide:
+      summary: High-density (8 lb/ft³) noncombustible rigid basalt stone wool continuous insulation board with R-4.2/in, 0/0 flame/smoke, and vapor-open outward drying.
+      tradeoffs: Best-in-class fire safety, acoustic absorption (NRC 0.75–1.00), and wall drying compared to rigid foams, at lower R-per-inch (4.2 vs. 5.0–6.5).
+
+  - id: product.rockwool.comfortboard-80.standard
+    kind: productVariant
+    label: ROCKWOOL Comfortboard 80 Board (1 in – 5 in)
+    links:
+      - predicate: isVariantOf
+        target: product.rockwool.comfortboard-80
+      - predicate: realizesDesign
+        target: envelope.walls.continuous-insulation
+      - predicate: madeOf
+        target: material.stone-wool-board
+        qualifiers: { role: rigid stone wool continuous insulation }

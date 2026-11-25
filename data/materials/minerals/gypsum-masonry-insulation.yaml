@@ -1,0 +1,117 @@
+entities:
+  - id: material.glass-mat-gypsum
+    kind: material
+    label: Fiberglass-mat faced exterior gypsum sheathing
+    scale: micro
+    guide:
+      summary: Moisture-resistant gypsum core surfaced front and back with inorganic coated fiberglass mats (ASTM C1177), rated 0/0 flame spread/smoke developed and up to 12 months weather exposure.
+      tradeoffs: Noncombustible, mold-resistant, and vapor-open (>17–23 perms), but non-structural for lateral shear compared to wood sheathing unless specifically engineered.
+    links:
+      - predicate: hasComposition
+        target: chem.gypsum
+        qualifiers: { role: moisture-resistant calcium sulfate dihydrate core }
+        basis: manufacturer-declared
+        evidence:
+          - source: source.gp.densglass-sheathing-submittal
+            locator: { page: 1, section: "Product Overview" }
+      - predicate: hasComposition
+        target: chem.sio2
+        qualifiers: { role: inorganic fiberglass mat facing }
+        basis: manufacturer-declared
+        evidence:
+          - source: source.gp.densglass-sheathing-submittal
+            locator: { page: 1, section: "Product Overview" }
+
+  - id: material.stone-wool-board
+    kind: material
+    label: Rigid basalt stone wool continuous insulation board
+    scale: micro
+    guide:
+      summary: High-density (8 lb/ft³ / 128 kg/m³) rigid noncombustible mineral wool board spun from volcanic basalt and slag; vapor-open, hydrophobic, and zero flame/smoke spread (0/0).
+      tradeoffs: Superior fire safety (noncombustible to 1,000 °C), acoustic absorption (NRC 0.75–1.00), and outward drying vs. foam plastics, at lower R-per-inch (R-4.2/in vs. R-5.0–6.5/in).
+    links:
+      - predicate: hasComposition
+        target: chem.basalt-wool
+        qualifiers: { role: spun basalt & recycled slag mineral fibers }
+        basis: manufacturer-declared
+        evidence:
+          - source: source.rockwool.comfortboard-80-tds
+            locator: { page: 2, section: "Performance Test Standard" }
+
+  - id: material.xps-foam-board
+    kind: material
+    label: Extruded polystyrene (XPS) rigid foam board (low-GWP HFO)
+    scale: micro
+    guide:
+      summary: Closed-cell extruded polystyrene foam blown with low-GWP hydrofluoroolefin (HFO) agent; delivers R-5.0/in, high moisture resistance (0.3% water absorption), and 15+ psi compressive strength.
+      tradeoffs: Excellent below-grade moisture durability and R-5/in, but combustible (requires 15-min interior thermal barrier) and semi-impermeable (~1.5 perm at 1 in).
+    links:
+      - predicate: hasComposition
+        target: chem.polystyrene
+        qualifiers: { role: closed-cell extruded polystyrene foam matrix }
+        basis: manufacturer-declared
+        evidence:
+          - source: source.owenscorning.foamular-150-tds
+            locator: { page: 1, section: "Product Overview" }
+
+  - id: material.polyiso-foil-board
+    kind: material
+    label: Foil-faced polyisocyanurate (polyiso) rigid insulation board
+    scale: micro
+    guide:
+      summary: Closed-cell thermoset polyisocyanurate foam blown with pentane and laminated between aluminum foil/kraft facers; delivers the highest R-per-inch (~R-6.5/in) among common rigid boards.
+      tradeoffs: Maximizes R-value in thin wall profiles with low blowing-agent GWP, but foil facers are vapor-impermeable (Class I) and polyiso R-value drops slightly at sub-freezing mean temperatures.
+    links:
+      - predicate: hasComposition
+        target: chem.mdi-resin
+        qualifiers: { role: polyisocyanurate thermoset foam core }
+        basis: typical-reference
+        evidence:
+          - source: source.pima.polyiso-wall-epd
+            locator: { page: 3, section: "Product Description" }
+      - predicate: hasComposition
+        target: chem.al
+        qualifiers: { role: aluminum foil laminated kraft facer }
+        basis: typical-reference
+        evidence:
+          - source: source.pima.polyiso-wall-epd
+            locator: { page: 8, section: "Material Content" }
+
+  - id: material.fired-clay-brick
+    kind: material
+    label: Fired clay masonry face brick
+    scale: micro
+    guide:
+      summary: Kiln-vitrified clay and shale masonry unit (98.5% mined clay/shale) providing a 150-year service-life rainscreen veneer with high thermal mass and noncombustibility.
+      tradeoffs: Exceptional 150-year durability and zero maintenance, but high kiln-firing embodied energy and dead load requiring structural shelf angles and stainless/galvanized veneer ties.
+    links:
+      - predicate: hasComposition
+        target: chem.kaolin-clay
+        qualifiers: { role: mined clay and shale body, quantity: { value: 98.52, unit: "%" } }
+        basis: typical-reference
+        evidence:
+          - source: source.bia.clay-brick-epd
+            locator: { page: 5, section: "Material Composition" }
+
+  - id: material.concrete-masonry-unit
+    kind: material
+    label: Normal-weight concrete masonry unit (CMU)
+    scale: micro
+    guide:
+      summary: Molded hydraulic concrete block (8.7% Portland/PLC cement, 90.4% crushed/natural aggregates, 0.9% SCMs) providing structural bearing, fire resistance, and 75+ year durability.
+      tradeoffs: Noncombustible, high compressive strength (>=15 MPa), and acoustic mass, but porous without integral water-repellent/coatings and heavy to handle.
+    links:
+      - predicate: hasComposition
+        target: chem.portland-cement
+        qualifiers: { role: hydraulic Portland/limestone cement binder, quantity: { value: 8.73, unit: "%" } }
+        basis: typical-reference
+        evidence:
+          - source: source.ccmpa.cmu-industry-epd
+            locator: { page: 9, section: "Table 2: Material Properties of Block CMU Products" }
+      - predicate: hasComposition
+        target: chem.sio2
+        qualifiers: { role: coarse and fine mineral aggregates }
+        basis: typical-reference
+        evidence:
+          - source: source.ccmpa.cmu-industry-epd
+            locator: { page: 9, section: "Table 2: Material Properties of Block CMU Products" }

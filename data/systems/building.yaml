@@ -66,6 +66,33 @@ entities:
       - predicate: hasPart
         target: envelope.openings
         qualifiers: { role: taxonomy-division, sequence: 1 }
+      - predicate: hasPart
+        target: envelope.walls
+        qualifiers: { role: taxonomy-division, sequence: 2 }
+
+  - id: envelope.walls
+    kind: referenceDesign
+    label: Exterior Wall Assemblies
+    identifiers:
+      - { namespace: uniformat2, value: B2010 }
+      - { namespace: uniclass, value: Ss_25_10 }
+      - { namespace: masterformat, value: "07 25 00" }
+      - { namespace: ifc, value: IfcWall }
+    links:
+      - predicate: hasPart
+        target: envelope.walls.wrb
+        qualifiers: { role: weather-air-control-layer, sequence: 1 }
+      - predicate: hasPart
+        target: envelope.walls.sheathing
+        qualifiers: { role: exterior-wall-sheathing, sequence: 2 }
+      - predicate: hasPart
+        target: envelope.walls.continuous-insulation
+        qualifiers: { role: exterior-thermal-control-layer, sequence: 3 }
+      - predicate: hasPart
+        target: envelope.walls.masonry-veneer
+        qualifiers: { role: exterior-masonry-rainscreen, sequence: 4 }
+    guide:
+      summary: Exterior wall control layers—weather-resistive barrier, structural sheathing, continuous insulation, and masonry veneer—meeting window openings at the rough-opening perimeter.
 
   - id: envelope.openings
     kind: referenceDesign

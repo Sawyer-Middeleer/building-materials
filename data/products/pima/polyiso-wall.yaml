@@ -1,0 +1,69 @@
+defaults:
+  basis: measured
+  evidence:
+    - source: source.pima.polyiso-wall-epd
+      locator: { page: 9, section: "LCIA Results" }
+
+entities:
+  - id: product.pima.polyiso-wall
+    kind: productModel
+    label: PIMA Foil-Faced Polyiso Wall Insulation — Industry Average
+    identifiers:
+      - { namespace: masterformat, value: "07 21 13" }
+      - { namespace: uniformat2, value: B2010 }
+      - { namespace: epd, value: "EPD10042" }
+    parameters:
+      thickness:
+        values: [1.5]
+        unit: in
+        evidence:
+          - source: source.pima.polyiso-wall-epd
+            locator: { page: 7, section: "Functional Unit" }
+    links:
+      - predicate: manufacturedBy
+        target: actor.pima
+      - predicate: realizesDesign
+        target: envelope.walls.continuous-insulation
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: drainage-plane, role: taped-foil-facer-wrb }
+      - predicate: compatibleWith
+        target: envelope.openings.window
+        qualifiers: { interface: thermal-envelope-continuity, role: high-r-thin-profile-ci }
+    properties:
+      - property: rValue
+        scope: material
+        quantity: { value: 9.8, unit: "h·ft²·°F/Btu" }
+        conditions: "Typical 1.5-in foil-faced polyiso wall board (R-9.8)."
+        evidence:
+          - source: source.pima.polyiso-wall-epd
+            locator: { page: 7, section: "Functional Unit" }
+      - property: serviceLife
+        scope: whole-assembly
+        quantity: { value: 60, unit: years }
+        conditions: "Reference service life 60 years per PIMA Wall EPD."
+        evidence:
+          - source: source.pima.polyiso-wall-epd
+            locator: { page: 6, section: "Functional Unit" }
+      - property: gwp
+        scope: A1-A3
+        quantity: { value: 2.32, unit: "kg CO2e/m²", basis: "1 m² at RSI=1 (R-5.68) with 60-year service life" }
+        method: "TRACI 2.1"
+    guide:
+      summary: Industry-average North American aluminum-foil-faced polyisocyanurate rigid wall insulation board blown with low-GWP pentane (R-9.8 at 1.5 in, 2.32 kg CO₂e/m² at RSI-1).
+      tradeoffs: Delivers the highest R-per-inch and lower embodied carbon than XPS; foil facer acts as a Class I vapor retarder so wall drying must be verified inward.
+
+  - id: product.pima.polyiso-wall.standard
+    kind: productVariant
+    label: PIMA Foil-Faced Polyiso Wall Board (1.5 in, R-9.8)
+    links:
+      - predicate: isVariantOf
+        target: product.pima.polyiso-wall
+      - predicate: realizesDesign
+        target: envelope.walls.continuous-insulation
+      - predicate: madeOf
+        target: material.polyiso-foil-board
+        qualifiers: { role: foil-faced polyisocyanurate rigid insulation }
+        evidence:
+          - source: source.pima.polyiso-wall-epd
+            locator: { page: 3, section: "Product Description" }

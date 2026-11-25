@@ -1,0 +1,56 @@
+defaults:
+  basis: specification
+  evidence:
+    - source: source.icces.esr-1474-zip-sheathing
+      locator: { page: 1, section: "Evaluation Subject" }
+
+entities:
+  - id: product.huber.zip-sheathing
+    kind: productModel
+    label: Huber ZIP System Wall Sheathing
+    identifiers:
+      - { namespace: masterformat, value: "06 16 00" }
+      - { namespace: uniformat2, value: B2010 }
+    parameters:
+      thickness:
+        values: [0.4375, 0.5, 0.625]
+        unit: in
+        evidence:
+          - source: source.icces.esr-1474-zip-sheathing
+            locator: { page: 1, section: "Product Description" }
+    links:
+      - predicate: manufacturedBy
+        target: actor.huber
+      - predicate: realizesDesign
+        target: envelope.walls.sheathing
+      - predicate: compatibleWith
+        target: product.huber.zip-flashing-tape
+        qualifiers: { interface: sheathing-seam, role: taped-wrb-and-air-barrier-seam }
+      - predicate: compatibleWith
+        target: envelope.openings.flashing
+        qualifiers: { interface: drainage-plane, role: integrated-wrb-facer }
+    properties:
+      - property: airInfiltration
+        scope: whole-assembly
+        basis: measured
+        quantity: { value: 0.008, unit: "cfm/ft²" }
+        method: ASTM E2357
+        conditions: "Maximum assembly air leakage 0.008 cfm/ft² (0.039 L/(s·m²)) infiltration with taped seams."
+        evidence:
+          - source: source.icces.esr-1474-zip-sheathing
+            locator: { page: 3, section: "Air Barrier Assembly" }
+    guide:
+      summary: Exposure 1 structural OSB wall sheathing with factory-laminated WRB overlay recognized under ICC-ES ESR-1474 as structural sheathing, WRB, and continuous air barrier when seams are taped.
+      tradeoffs: Combines sheathing and WRB in one pass with exceptionally tight ASTM E2357 air leakage (0.008 cfm/ft²); requires diligent roller-pressed acrylic tape at every panel seam.
+
+  - id: product.huber.zip-sheathing.standard
+    kind: productVariant
+    label: Huber ZIP System Wall Sheathing (7/16 in / 1/2 in / 5/8 in)
+    links:
+      - predicate: isVariantOf
+        target: product.huber.zip-sheathing
+      - predicate: realizesDesign
+        target: envelope.walls.sheathing
+      - predicate: madeOf
+        target: material.zip-integrated-osb
+        qualifiers: { role: integrated WRB-faced structural OSB panel core }

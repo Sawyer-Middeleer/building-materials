@@ -1,0 +1,69 @@
+defaults:
+  basis: measured
+  evidence:
+    - source: source.bia.clay-brick-epd
+      locator: { page: 6, section: "Functional Unit" }
+
+entities:
+  - id: product.bia.clay-brick
+    kind: productModel
+    label: North American Fired Clay Face Brick — Industry Average
+    identifiers:
+      - { namespace: masterformat, value: "04 21 00" }
+      - { namespace: uniformat2, value: B2010 }
+      - { namespace: epd, value: "EPD11101" }
+    links:
+      - predicate: manufacturedBy
+        target: actor.bia
+      - predicate: realizesDesign
+        target: envelope.walls.masonry-veneer
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: drainage-plane, role: drained-masonry-cavity }
+      - predicate: compatibleWith
+        target: envelope.walls.sheathing
+        qualifiers: { interface: cladding-attachment, role: stainless-or-galvanized-brick-ties }
+    properties:
+      - property: arealMass
+        scope: whole-assembly
+        quantity: { value: 112.18, unit: "kg/m²" }
+        conditions: "1 m² of vertically installed clay brick with 3/8-in mortar joints."
+      - property: density
+        scope: material
+        quantity: { value: 1670, unit: "kg/m³" }
+        conditions: "Gross density of transported clay brick."
+        evidence:
+          - source: source.bia.clay-brick-epd
+            locator: { page: 9, section: "Transport" }
+      - property: serviceLife
+        scope: whole-assembly
+        quantity: { value: 150, unit: years }
+        conditions: "Reference service life of properly installed clay brick (75-yr building ESL)."
+      - property: gwp
+        scope: A1-A3
+        quantity: { value: 31.8, unit: "kg CO2e/m²", basis: "1 m² of vertically installed clay brick" }
+        method: "TRACI 2.2"
+        evidence:
+          - source: source.bia.clay-brick-epd
+            locator: { page: 12, table: "LCIA Results" }
+    guide:
+      summary: Industry-average North American fired clay brick veneer backed by the BIA/NSF cradle-to-grave EPD (150-year service life, 112.18 kg/m², 31.8 kg CO₂e/m² A1–A3).
+      tradeoffs: Unmatched 150-year durability, noncombustibility, and zero-repaint maintenance; high dead load and alkaline mortar requires isolating bare aluminum flashings/frames.
+
+  - id: product.bia.clay-brick.standard
+    kind: productVariant
+    label: North American Clay Face Brick Veneer (1 m² Installed Basis)
+    links:
+      - predicate: isVariantOf
+        target: product.bia.clay-brick
+      - predicate: realizesDesign
+        target: envelope.walls.masonry-veneer
+      - predicate: madeOf
+        target: material.fired-clay-brick
+        qualifiers: { role: fired clay masonry-unit }
+        evidence:
+          - source: source.bia.clay-brick-epd
+            locator: { page: 5, section: "Material Composition" }
+      - predicate: madeOf
+        target: material.portland-cement-mortar
+        qualifiers: { role: 3/8-in masonry mortar joint }

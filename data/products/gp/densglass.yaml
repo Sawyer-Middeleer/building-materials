@@ -1,0 +1,87 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.gp.densglass-sheathing-submittal
+      locator: { page: 2, table: "Physical Properties" }
+
+entities:
+  - id: product.gp.densglass
+    kind: productModel
+    label: Georgia-Pacific DensGlass Fireguard Exterior Sheathing
+    identifiers:
+      - { namespace: masterformat, value: "06 16 43" }
+      - { namespace: uniformat2, value: B2010 }
+    parameters:
+      thickness:
+        values: [0.5, 0.625]
+        unit: in
+        evidence:
+          - source: source.gp.densglass-sheathing-submittal
+            locator: { page: 1, section: "Product Description" }
+    links:
+      - predicate: manufacturedBy
+        target: actor.gp
+      - predicate: realizesDesign
+        target: envelope.walls.sheathing
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: drainage-plane, role: noncombustible-exterior-substrate }
+      - predicate: compatibleWith
+        target: envelope.walls.sheathing
+        qualifiers: { interface: sheathing-seam, role: square-edge-joint }
+    properties:
+      - property: waterVaporPermeance
+        scope: material
+        basis: measured
+        quantity: { value: 17, unit: perm }
+        method: ASTM E96
+        conditions: "5/8-in Type X panel (>17 perms / 970 ng/(Pa·s·m²)); 1/2-in panel >23 perms."
+      - property: flameSpreadIndex
+        scope: material
+        basis: measured
+        quantity: { value: 0, unit: "1" }
+        method: ASTM E84
+        conditions: "0/0 flame spread and smoke developed per ASTM E84."
+      - property: smokeDevelopedIndex
+        scope: material
+        basis: measured
+        quantity: { value: 0, unit: "1" }
+        method: ASTM E84
+        conditions: "0/0 flame spread and smoke developed per ASTM E84."
+      - property: arealMass
+        scope: material
+        quantity: { value: 12, unit: "kg/m²" }
+        conditions: "5/8-in Fireguard panel nominal weight 2.5 lb/ft² (12 kg/m²)."
+      - property: serviceLife
+        scope: whole-assembly
+        quantity: { value: 75, unit: years }
+        conditions: "Reference service life per 5/8-in DensGlass Fireguard EPD."
+        evidence:
+          - source: source.gp.densglass-fireguard-epd
+            locator: { page: 7, section: "Reference Service Life" }
+      - property: gwp
+        scope: A1-A3
+        basis: measured
+        quantity: { value: 504, unit: "kg CO2e", basis: "1000 sqft (92.9 m²) of 5/8-in DensGlass Fireguard" }
+        method: "IPCC AR6"
+        evidence:
+          - source: source.gp.densglass-fireguard-epd
+            locator: { page: 16, table: "LCIA Results" }
+    guide:
+      summary: Inorganic fiberglass-mat faced gypsum exterior sheathing (ASTM C1177) with 0/0 flame/smoke rating, >17 perm vapor openness, and 12-month weather-exposure warranty.
+      tradeoffs: Noncombustible commercial/multi-family gold standard that resists mold and delamination, but carries higher embodied carbon (504 kg CO₂e per 1,000 ft²) than wood sheathing and is non-structural for shear.
+
+  - id: product.gp.densglass.5-8-fireguard
+    kind: productVariant
+    label: Georgia-Pacific 5/8-in DensGlass Fireguard Type X Sheathing
+    links:
+      - predicate: isVariantOf
+        target: product.gp.densglass
+      - predicate: realizesDesign
+        target: envelope.walls.sheathing
+      - predicate: madeOf
+        target: material.glass-mat-gypsum
+        qualifiers: { role: fiberglass-mat gypsum core }
+        evidence:
+          - source: source.gp.densglass-sheathing-submittal
+            locator: { page: 1, section: "Product Description" }

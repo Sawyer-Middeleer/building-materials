@@ -1,0 +1,63 @@
+defaults:
+  basis: measured
+  evidence:
+    - source: source.ccmpa.cmu-industry-epd
+      locator: { page: 9, table: "Table 2: Material Properties of Block CMU Products" }
+
+entities:
+  - id: product.ccmpa.cmu
+    kind: productModel
+    label: Normal-Weight Concrete Masonry Unit (CMU) — Industry Average
+    identifiers:
+      - { namespace: masterformat, value: "04 22 00" }
+      - { namespace: uniformat2, value: B2010 }
+    links:
+      - predicate: manufacturedBy
+        target: actor.ccmpa
+      - predicate: realizesDesign
+        target: envelope.walls.masonry-veneer
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: drainage-plane, role: masonry-cavity-drainage }
+      - predicate: compatibleWith
+        target: envelope.walls.sheathing
+        qualifiers: { interface: cladding-attachment, role: masonry-anchor-ties }
+    properties:
+      - property: density
+        scope: material
+        quantity: { value: 2186.12, unit: "kg/m³" }
+        conditions: "Industry-average normal-weight concrete block density (lightweight = 1,722.56 kg/m³)."
+      - property: compressiveStrength
+        scope: material
+        quantity: { value: 15, unit: MPa }
+        method: CSA A165.1
+        conditions: "Minimum 15 MPa net-area compressive strength."
+      - property: serviceLife
+        scope: whole-assembly
+        quantity: { value: 75, unit: years }
+        conditions: "Recommended default reference service life per PCR."
+      - property: gwp
+        scope: A1-A3
+        quantity: { value: 205.38, unit: "kg CO2e/m³", basis: "1 m³ normal-weight block CMU (East GU SCM mix)" }
+        method: "TRACI 2.1"
+        evidence:
+          - source: source.ccmpa.cmu-industry-epd
+            locator: { page: 18, table: "Table 8" }
+    guide:
+      summary: Industry-average normal-weight concrete masonry unit (CMU) backed by the CCMPA cradle-to-gate EPD (2,186 kg/m³, >=15 MPa compressive strength, 205.38 kg CO₂e/m³ A1–A3).
+      tradeoffs: Structural load-bearing, fire-rated, and lower GWP when using Type GUL limestone cement (190.58 kg CO₂e/m³); requires moisture control and joint reinforcement.
+
+  - id: product.ccmpa.cmu.normal-weight
+    kind: productVariant
+    label: Normal-Weight Block CMU (1 m³ Declared Unit)
+    links:
+      - predicate: isVariantOf
+        target: product.ccmpa.cmu
+      - predicate: realizesDesign
+        target: envelope.walls.masonry-veneer
+      - predicate: madeOf
+        target: material.concrete-masonry-unit
+        qualifiers: { role: normal-weight concrete masonry-unit }
+      - predicate: madeOf
+        target: material.portland-cement-mortar
+        qualifiers: { role: masonry mortar bed }

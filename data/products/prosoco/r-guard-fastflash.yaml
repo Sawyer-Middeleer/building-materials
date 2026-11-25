@@ -1,0 +1,76 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.prosoco.r-guard-fastflash-pds
+      locator: { page: 2, section: "Typical Technical Data" }
+
+entities:
+  - id: product.prosoco.r-guard-fastflash
+    kind: productModel
+    label: PROSOCO R-Guard FastFlash Fluid-Applied Flashing
+    identifiers:
+      - { namespace: masterformat, value: "07 65 00" }
+      - { namespace: uniformat2, value: B2020 }
+      - { namespace: epd, value: "SmartEPD-2026-104-1113-01" }
+    parameters:
+      thickness:
+        values: [12, 15]
+        unit: mil
+        evidence:
+          - source: source.prosoco.r-guard-fastflash-pds
+            locator: { page: 1, section: "Advantages" }
+    links:
+      - predicate: manufacturedBy
+        target: actor.prosoco
+      - predicate: realizesDesign
+        target: envelope.openings.flashing
+      - predicate: compatibleWith
+        target: envelope.openings.window
+        qualifiers: { interface: rough-opening, role: monolithic-sill-and-jamb-flashing }
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: drainage-plane, role: wrb-tie-in }
+    properties:
+      - property: performanceClass
+        scope: whole-assembly
+        value: "AAMA 714-19 Compliant"
+        method: AAMA 714-19
+        evidence:
+          - source: source.prosoco.r-guard-fastflash-pds
+            locator: { page: 6, section: "AAMA 714-19" }
+      - property: waterVaporPermeance
+        scope: material
+        basis: measured
+        quantity: { value: 21, unit: perm }
+        method: ASTM E96
+        conditions: "Vapor-permeable fluid-applied film (21 perms)."
+      - property: vocContent
+        scope: material
+        quantity: { value: 30, unit: "g/L" }
+        conditions: "Maximum VOC content (<=30 g/L)."
+      - property: gwp
+        scope: A1-A3
+        basis: measured
+        quantity: { value: 2.67, unit: "kg CO2e/kg", basis: "1 kg of product and its packaging" }
+        method: "IPCC AR6 GWP 100"
+        evidence:
+          - source: source.prosoco.r-guard-fastflash-epd
+            locator: { page: 13, table: "Environmental Impact Assessment Results" }
+    guide:
+      summary: Gun-applied, moisture-curing silyl-terminated polyether (STPE) liquid flashing applied at 12–15 wet mils for monolithic, pinhole-free rough-opening waterproofing.
+      tradeoffs: Vapor-permeable (21 perms), bonds to damp substrates, and tolerates up to 12 months of UV exposure; requires wet-mil gauge verification during application.
+
+  - id: product.prosoco.r-guard-fastflash.standard
+    kind: productVariant
+    label: PROSOCO R-Guard FastFlash (20-oz Sausage / 29-oz Tube)
+    links:
+      - predicate: isVariantOf
+        target: product.prosoco.r-guard-fastflash
+      - predicate: realizesDesign
+        target: envelope.openings.flashing
+      - predicate: madeOf
+        target: material.stpe-liquid-flashing
+        qualifiers: { role: fluid-applied STPE flashing membrane }
+        evidence:
+          - source: source.prosoco.r-guard-fastflash-pds
+            locator: { page: 1, section: "Product Description" }

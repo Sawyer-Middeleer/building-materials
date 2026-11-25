@@ -1,0 +1,89 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.dupont.tyvek-homewrap-tds
+      locator: { page: 2, section: "Physical Properties" }
+
+entities:
+  - id: product.dupont.tyvek-homewrap
+    kind: productModel
+    label: DuPont Tyvek HomeWrap (Style 1055B)
+    identifiers:
+      - { namespace: masterformat, value: "07 25 00" }
+      - { namespace: uniformat2, value: B2010 }
+    parameters:
+      nominalWidth:
+        min: 3
+        max: 9
+        unit: ft
+        evidence:
+          - source: source.dupont.tyvek-homewrap-tds
+            locator: { page: 2, table: "Roll Sizes" }
+      nominalLength:
+        min: 100
+        max: 200
+        unit: ft
+        evidence:
+          - source: source.dupont.tyvek-homewrap-tds
+            locator: { page: 2, table: "Roll Sizes" }
+    links:
+      - predicate: manufacturedBy
+        target: actor.dupont
+      - predicate: realizesDesign
+        target: envelope.walls.wrb
+      - predicate: compatibleWith
+        target: envelope.openings.flashing
+        qualifiers: { interface: drainage-plane, role: primary-wrb-sheet }
+      - predicate: compatibleWith
+        target: envelope.openings.window
+        qualifiers: { interface: rough-opening, role: perimeter-air-water-lap }
+    properties:
+      - property: waterVaporPermeance
+        scope: material
+        basis: measured
+        quantity: { value: 56, unit: perm }
+        method: ASTM E96 Method A
+        conditions: "Desiccant method (56 perms); Water method 54 perms."
+        evidence:
+          - source: source.dupont.tyvek-homewrap-tds
+            locator: { page: 3, section: "ASTM E96" }
+      - property: airInfiltration
+        scope: material
+        basis: measured
+        quantity: { value: 0.02, unit: "L/(s·m²)" }
+        method: ASTM E2178
+        conditions: "Air leakage rate not exceeding 0.02 L/(s·m²) at 75 Pa (1.57 psf)."
+        evidence:
+          - source: source.icces.esr-2375-tyvek
+            locator: { page: 2, section: "Air Barrier Material" }
+      - property: flameSpreadIndex
+        scope: material
+        basis: measured
+        quantity: { value: 0, unit: "1" }
+        method: ASTM E84
+        conditions: "Class A surface burning (FSI = 0 per TDS; <25 per ESR-2375)."
+      - property: uvExposureLimit
+        scope: material
+        quantity: { value: 120, unit: d }
+        conditions: "Up to 4 months (120 days) uncovered UV exposure prior to cladding."
+        evidence:
+          - source: source.dupont.tyvek-homewrap-tds
+            locator: { page: 1, section: "Product Overview" }
+    guide:
+      summary: Mechanically fastened flash-spunbonded HDPE weather-resistive and Type I air barrier sheet with very high vapor permeance (56 perms) and >90% drainage efficiency.
+      tradeoffs: Excellent outward wall drying and tear strength at low cost; requires taped seams and cap-fastener detailing to match fully adhered air-barrier tightness.
+
+  - id: product.dupont.tyvek-homewrap.standard
+    kind: productVariant
+    label: DuPont Tyvek HomeWrap Roll (Style 1055B)
+    links:
+      - predicate: isVariantOf
+        target: product.dupont.tyvek-homewrap
+      - predicate: realizesDesign
+        target: envelope.walls.wrb
+      - predicate: madeOf
+        target: material.spunbonded-hdpe-wrb
+        qualifiers: { role: spunbonded HDPE weather-resistive membrane }
+        evidence:
+          - source: source.dupont.tyvek-homewrap-tds
+            locator: { page: 1, section: "Product Overview" }

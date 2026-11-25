@@ -12,7 +12,7 @@ ontologySource:
 rings:
   ring1_envelope_boundary:
     - id: envelope.openings.flashing
-      status: in-progress
+      status: ingested
       openepdCategory: FlashingAndSheetMetal
       openepdPath: "ThermalMoistureProtection >> FlashingAndSheetMetal"
       declaredUnit: "1.0 m^2"
@@ -34,7 +34,7 @@ rings:
           sources: [smacna-architectural-sheet-metal, astm-a240]
 
     - id: envelope.walls.wrb
-      status: queued
+      status: ingested
       openepdCategory: WeatherBarriers
       openepdPath: "ThermalMoistureProtection >> WeatherBarriers"
       declaredUnit: "1.0 m^2"
@@ -54,7 +54,7 @@ rings:
           sources: [icces-esr, prosoco-tds, ul-epd, hpd-repo]
 
     - id: envelope.walls.sheathing
-      status: queued
+      status: ingested
       openepdCategory: SheathingPanels
       openepdPath: "Wood >> SheathingPanels"
       declaredUnit: "1.0 m^3"
@@ -76,7 +76,7 @@ rings:
           sources: [source.gp.densglass-sheathing-submittal, source.gp.densglass-fireguard-epd]
 
     - id: envelope.walls.continuous-insulation
-      status: queued
+      status: ingested
       openepdCategory: BoardInsulation
       openepdPath: "ThermalMoistureProtection >> Insulation >> BoardInsulation"
       declaredUnit: "1.0 m^2"
@@ -98,7 +98,7 @@ rings:
           sources: [timberhp-tds, timberhp-epd]
 
     - id: envelope.walls.masonry-veneer
-      status: queued
+      status: ingested
       openepdCategory: Brick
       openepdPath: "Masonry >> Brick"
       declaredUnit: "1.0 t"

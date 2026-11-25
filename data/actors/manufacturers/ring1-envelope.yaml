@@ -1,0 +1,72 @@
+entities:
+  - id: actor.prosoco
+    kind: actor
+    label: PROSOCO
+    guide:
+      summary: Building-envelope chemistry manufacturer producing R-Guard fluid-applied STPE air and water-resistive barriers and rough-opening flashings.
+      firm:
+        segment: Fluid-Applied Envelope & Flashing Manufacturer
+        website: https://prosoco.com
+
+  - id: actor.awc
+    kind: actor
+    label: American Wood Council / Canadian Wood Council
+    guide:
+      summary: North American wood-products industry associations publishing third-party verified industry-average EPDs for OSB, softwood plywood, softwood lumber, and LVL.
+      firm:
+        segment: Wood Products Industry Association
+        website: https://awc.org
+
+  - id: actor.gp
+    kind: actor
+    label: Georgia-Pacific Gypsum
+    guide:
+      summary: Gypsum building-products manufacturer producing DensGlass fiberglass-mat exterior sheathing and ToughRock interior gypsum wallboard.
+      firm:
+        segment: Gypsum Sheathing & Wallboard Manufacturer
+        website: https://www.buildgp.com
+
+  - id: actor.rockwool
+    kind: actor
+    label: ROCKWOOL
+    guide:
+      summary: Mineral-wool insulation manufacturer spinning molten basalt rock and recycled slag into noncombustible, vapor-open continuous and cavity insulation boards.
+      firm:
+        segment: Stone Wool Insulation Manufacturer
+        website: https://www.rockwool.com
+
+  - id: actor.owenscorning
+    kind: actor
+    label: Owens Corning
+    guide:
+      summary: Insulation and building-envelope manufacturer producing FOAMULAR NGX low-GWP HFO-blown XPS rigid foam and EcoTouch fiberglass batts.
+      firm:
+        segment: Thermal Insulation Manufacturer
+        website: https://www.owenscorning.com
+
+  - id: actor.pima
+    kind: actor
+    label: Polyisocyanurate Insulation Manufacturers Association (PIMA)
+    guide:
+      summary: North American trade association publishing third-party verified industry-average EPDs for foil- and glass-mat-faced polyiso wall and roof insulation.
+      firm:
+        segment: Polyiso Insulation Industry Association
+        website: https://www.polyiso.org
+
+  - id: actor.bia
+    kind: actor
+    label: Brick Industry Association (BIA)
+    guide:
+      summary: North American clay-brick trade association publishing industry-average cradle-to-grave EPDs and technical notes for fired clay masonry.
+      firm:
+        segment: Clay Masonry Industry Association
+        website: https://www.gobrick.com
+
+  - id: actor.ccmpa
+    kind: actor
+    label: Canadian Concrete Masonry Producers Association (CCMPA)
+    guide:
+      summary: Concrete masonry trade association publishing third-party verified industry-average EPDs for normal-weight and lightweight concrete masonry units (CMU).
+      firm:
+        segment: Concrete Masonry Industry Association
+        website: https://ccmpa.ca

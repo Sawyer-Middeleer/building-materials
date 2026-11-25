@@ -103,3 +103,42 @@ entities:
         formula: "CxHy (hydrocarbon blend)"
         category: Hydrocarbon binder
         role: Legacy waterproofing adhesive
+
+  - id: chem.stpe
+    kind: chemicalEntity
+    label: Silyl-terminated polyether (STPE) polymer
+    identifiers:
+      - namespace: cas
+        value: "75009-88-0"
+    guide:
+      summary: Moisture-curing hybrid polyether polymer with terminal alkoxysilane groups that cross-link into a tough, vapor-permeable, solvent-free elastomeric flashing film.
+      chemistry:
+        formula: "(RO)3Si-R'-O-[CH2-CH(CH3)-O]n-R'-Si(OR)3"
+        category: Moisture-cure hybrid elastomer
+        role: Fluid-applied rough-opening flashing & WRB binder
+
+  - id: chem.polystyrene
+    kind: chemicalEntity
+    label: Polystyrene thermoplastic
+    identifiers:
+      - namespace: cas
+        value: "9003-53-6"
+    guide:
+      summary: Closed-cell aromatic thermoplastic polymer extruded with low-GWP hydrofluoroolefin (HFO) blowing agents into rigid XPS continuous insulation boards.
+      chemistry:
+        formula: "(C8H8)n"
+        category: Thermoplastic polymer
+        role: Closed-cell rigid foam insulation matrix
+
+  - id: chem.mdi-resin
+    kind: chemicalEntity
+    label: Polymeric methylene diphenyl diisocyanate (pMDI) resin
+    identifiers:
+      - namespace: cas
+        value: "9016-87-9"
+    guide:
+      summary: Formaldehyde-free polyurethane/polyisocyanurate thermoset binder used both to bond structural OSB wood strands and to form closed-cell polyisocyanurate insulation foam.
+      chemistry:
+        formula: "C15H10N2O2 (oligomeric)"
+        category: Thermoset isocyanate resin
+        role: Structural wood-panel binder & PIR foam precursor

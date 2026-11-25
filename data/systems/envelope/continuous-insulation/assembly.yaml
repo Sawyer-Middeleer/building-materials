@@ -1,0 +1,41 @@
+defaults:
+  basis: specification
+  evidence:
+    - source: source.rockwool.comfortboard-80-tds
+      locator: { page: 2, section: "Performance Test Standard" }
+
+entities:
+  - id: envelope.walls.continuous-insulation
+    kind: referenceDesign
+    label: Continuous exterior insulation (ci)
+    identifiers:
+      - { namespace: uniformat2, value: B2010 }
+      - { namespace: masterformat, value: "07 21 13" }
+      - { namespace: ifc, value: IfcCovering }
+    expectedProfile:
+      properties:
+        - rValue
+        - waterVaporPermeance
+        - compressiveStrength
+        - flameSpreadIndex
+        - smokeDevelopedIndex
+        - gwp
+        - installedCostPerArea
+        - serviceLife
+      parameters:
+        - thickness
+      interfaces:
+        - thermal-envelope-continuity
+        - drainage-plane
+      materialRoles:
+        - insulation
+    links:
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: drainage-plane, role: outboard-thermal-control }
+      - predicate: compatibleWith
+        target: envelope.openings.window
+        qualifiers: { interface: thermal-envelope-continuity, role: thermal-bridge-mitigation }
+    guide:
+      summary: Uninterrupted outboard rigid insulation layer (mineral wool, XPS, or polyiso) installed over exterior sheathing/WRB to break thermal bridging through wall studs and keep sheathing warm above dew point.
+      howItWorks: Raises the winter temperature of the structural sheathing, dramatically reducing cavity condensation risk while cutting whole-wall heat loss.

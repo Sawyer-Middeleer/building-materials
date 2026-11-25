@@ -1,0 +1,269 @@
+entities:
+  # --- Flashing & WRB Processes ---
+  - id: process.fabrication.stpe-compounding
+    kind: process
+    label: Moisture-cure STPE liquid flashing compounding
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.prosoco.r-guard-fastflash-epd
+          locator: { page: 8, section: "System Boundary" }
+    links:
+      - predicate: performedBy
+        target: actor.prosoco
+        qualifiers: { role: fluid-applied flashing manufacturer }
+      - predicate: uses
+        target: chem.stpe
+        qualifiers: { role: silyl-terminated polyether resin }
+      - predicate: produces
+        target: material.stpe-liquid-flashing
+        qualifiers: { role: moisture-cure STPE paste }
+      - predicate: produces
+        target: product.prosoco.r-guard-fastflash
+        qualifiers: { role: packaged FastFlash cartridges and sausages }
+
+  - id: process.fabrication.tyvek-flash-spinning
+    kind: process
+    label: Flash-spunbonded HDPE sheet extrusion & thermal bonding
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.dupont.tyvek-homewrap-tds
+          locator: { page: 1, section: "Product Overview" }
+    links:
+      - predicate: performedBy
+        target: actor.dupont
+        qualifiers: { role: spunbonded WRB manufacturer }
+      - predicate: uses
+        target: chem.hdpe
+        qualifiers: { role: high-density polyethylene resin }
+      - predicate: produces
+        target: material.spunbonded-hdpe-wrb
+        qualifiers: { role: flash-spun HDPE web }
+      - predicate: produces
+        target: product.dupont.tyvek-homewrap
+        qualifiers: { role: Tyvek HomeWrap rolls }
+
+  # --- Sheathing Processes ---
+  - id: process.fabrication.osb-hot-pressing
+    kind: process
+    label: Oriented strand board stranding, resin blending & hot pressing
+    stage: fabrication
+    defaults:
+      basis: typical-reference
+      evidence:
+        - source: source.awc.osb-epd
+          locator: { page: 8, section: "2.2 Functional or Declared Unit" }
+    links:
+      - predicate: performedBy
+        target: actor.awc
+        qualifiers: { role: North American OSB mills }
+      - predicate: uses
+        target: chem.cellulose
+        qualifiers: { role: oriented wood strands }
+      - predicate: uses
+        target: chem.mdi-resin
+        qualifiers: { role: pMDI structural resin binder }
+      - predicate: produces
+        target: material.osb-sheathing
+        qualifiers: { role: structural OSB panel }
+      - predicate: produces
+        target: product.awc.osb
+        qualifiers: { role: finished structural OSB sheathing }
+
+  - id: process.fabrication.plywood-veneer-lamination
+    kind: process
+    label: Softwood rotary veneer peeling & cross-lamination pressing
+    stage: fabrication
+    defaults:
+      basis: typical-reference
+      evidence:
+        - source: source.awc.softwood-plywood-epd
+          locator: { page: 8, section: "2.2 Functional or Declared Unit" }
+    links:
+      - predicate: performedBy
+        target: actor.awc
+        qualifiers: { role: North American plywood mills }
+      - predicate: uses
+        target: chem.cellulose
+        qualifiers: { role: rotary-peeled softwood veneers }
+      - predicate: produces
+        target: material.softwood-plywood
+        qualifiers: { role: cross-laminated plywood panel }
+      - predicate: produces
+        target: product.awc.softwood-plywood
+        qualifiers: { role: finished structural softwood plywood }
+
+  - id: process.fabrication.zip-overlay-lamination
+    kind: process
+    label: Integrated WRB overlay lamination onto structural OSB
+    stage: fabrication
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.icces.esr-1474-zip-sheathing
+          locator: { page: 1, section: "Product Description" }
+    links:
+      - predicate: performedBy
+        target: actor.huber
+        qualifiers: { role: integrated sheathing manufacturer }
+      - predicate: uses
+        target: material.osb-sheathing
+        qualifiers: { role: Exposure 1 OSB core }
+      - predicate: produces
+        target: material.zip-integrated-osb
+        qualifiers: { role: WRB-faced structural OSB }
+      - predicate: produces
+        target: product.huber.zip-sheathing
+        qualifiers: { role: ZIP System Wall Sheathing panels }
+
+  - id: process.fabrication.glass-mat-gypsum-calcination
+    kind: process
+    label: Gypsum calcination, slurry casting & fiberglass-mat lamination
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.gp.densglass-fireguard-epd
+          locator: { page: 7, section: "Manufacturing" }
+    links:
+      - predicate: performedBy
+        target: actor.gp
+        qualifiers: { role: gypsum sheathing manufacturer }
+      - predicate: uses
+        target: chem.gypsum
+        qualifiers: { role: calcium sulfate dihydrate core }
+      - predicate: uses
+        target: chem.sio2
+        qualifiers: { role: coated fiberglass mat facing }
+      - predicate: produces
+        target: material.glass-mat-gypsum
+        qualifiers: { role: fiberglass-mat exterior gypsum board }
+      - predicate: produces
+        target: product.gp.densglass
+        qualifiers: { role: DensGlass Fireguard sheathing panels }
+
+  # --- Continuous Insulation Processes ---
+  - id: process.fabrication.stone-wool-cupola-spinning
+    kind: process
+    label: Basalt cupola melting, fiber spinning & rigid board curing
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.rockwool.stone-wool-epd
+          locator: { page: 12, section: "Manufacturing" }
+    links:
+      - predicate: performedBy
+        target: actor.rockwool
+        qualifiers: { role: stone wool insulation manufacturer }
+      - predicate: uses
+        target: chem.basalt-wool
+        qualifiers: { role: spun volcanic basalt and slag fibers }
+      - predicate: produces
+        target: material.stone-wool-board
+        qualifiers: { role: high-density rigid stone wool board }
+      - predicate: produces
+        target: product.rockwool.comfortboard-80
+        qualifiers: { role: Comfortboard 80 continuous insulation }
+
+  - id: process.fabrication.xps-hfo-extrusion
+    kind: process
+    label: Continuous closed-cell XPS foam extrusion with HFO blowing agent
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.owenscorning.foamular-ngx-epd
+          locator: { page: 24, section: "Manufacturing" }
+    links:
+      - predicate: performedBy
+        target: actor.owenscorning
+        qualifiers: { role: XPS insulation manufacturer }
+      - predicate: uses
+        target: chem.polystyrene
+        qualifiers: { role: polystyrene resin }
+      - predicate: produces
+        target: material.xps-foam-board
+        qualifiers: { role: closed-cell HFO XPS board }
+      - predicate: produces
+        target: product.owenscorning.foamular-ngx-150
+        qualifiers: { role: FOAMULAR NGX 150 rigid boards }
+
+  - id: process.fabrication.polyiso-continuous-lamination
+    kind: process
+    label: Pentane-blown polyisocyanurate foaming & foil facer lamination
+    stage: fabrication
+    defaults:
+      basis: typical-reference
+      evidence:
+        - source: source.pima.polyiso-wall-epd
+          locator: { page: 3, section: "Manufacturing" }
+    links:
+      - predicate: performedBy
+        target: actor.pima
+        qualifiers: { role: North American polyiso laminators }
+      - predicate: uses
+        target: chem.mdi-resin
+        qualifiers: { role: pMDI foam precursor }
+      - predicate: uses
+        target: chem.al
+        qualifiers: { role: aluminum foil kraft facer }
+      - predicate: produces
+        target: material.polyiso-foil-board
+        qualifiers: { role: foil-faced polyiso board }
+      - predicate: produces
+        target: product.pima.polyiso-wall
+        qualifiers: { role: finished polyiso wall insulation }
+
+  # --- Masonry Veneer Processes ---
+  - id: process.fabrication.clay-brick-kiln-firing
+    kind: process
+    label: Clay extrusion, drying & high-temperature tunnel kiln firing
+    stage: fabrication
+    defaults:
+      basis: typical-reference
+      evidence:
+        - source: source.bia.clay-brick-epd
+          locator: { page: 5, section: "Product Stage" }
+    links:
+      - predicate: performedBy
+        target: actor.bia
+        qualifiers: { role: North American brick kilns }
+      - predicate: uses
+        target: chem.kaolin-clay
+        qualifiers: { role: mined clay and shale }
+      - predicate: produces
+        target: material.fired-clay-brick
+        qualifiers: { role: vitrified clay brick }
+      - predicate: produces
+        target: product.bia.clay-brick
+        qualifiers: { role: palletized clay face brick }
+
+  - id: process.fabrication.cmu-vibro-compaction
+    kind: process
+    label: Dry-cast concrete batching, vibro-compaction molding & kiln curing
+    stage: fabrication
+    defaults:
+      basis: typical-reference
+      evidence:
+        - source: source.ccmpa.cmu-industry-epd
+          locator: { page: 9, section: "4. Material Content" }
+    links:
+      - predicate: performedBy
+        target: actor.ccmpa
+        qualifiers: { role: concrete masonry block plants }
+      - predicate: uses
+        target: chem.portland-cement
+        qualifiers: { role: hydraulic Portland/limestone cement }
+      - predicate: uses
+        target: chem.sio2
+        qualifiers: { role: coarse and fine mineral aggregates }
+      - predicate: produces
+        target: material.concrete-masonry-unit
+        qualifiers: { role: cured normal-weight CMU block }
+      - predicate: produces
+        target: product.ccmpa.cmu
+        qualifiers: { role: palletized normal-weight CMU }

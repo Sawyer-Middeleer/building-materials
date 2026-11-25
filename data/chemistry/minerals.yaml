@@ -1,0 +1,52 @@
+entities:
+  - id: chem.gypsum
+    kind: chemicalEntity
+    label: Calcium sulfate dihydrate (gypsum)
+    identifiers:
+      - namespace: cas
+        value: "10101-41-4"
+    guide:
+      summary: Hydrated mineral core of gypsum sheathing and wallboard; chemically bound water (21% by weight) absorbs intense heat during fires, providing passive fire resistance.
+      chemistry:
+        formula: "CaSO4·2H2O"
+        category: Hydrated sulfate mineral
+        role: Fire-resistant gypsum board core
+
+  - id: chem.basalt-wool
+    kind: chemicalEntity
+    label: Basalt / diabase stone wool mineral fiber
+    identifiers:
+      - namespace: cas
+        value: "65997-17-3"
+    guide:
+      summary: Noncombustible vitreous aluminosilicate fibers spun from molten volcanic basalt rock and recycled steel slag; retains dimensional stability above 1,000 °C.
+      chemistry:
+        formula: "SiO2-Al2O3-CaO-MgO-FeO (amorphous)"
+        category: Synthetic vitreous mineral fiber
+        role: Noncombustible vapor-open thermal & acoustic insulation
+
+  - id: chem.kaolin-clay
+    kind: chemicalEntity
+    label: Aluminosilicate clay & shale ceramic matrix
+    identifiers:
+      - namespace: cas
+        value: "1332-58-7"
+    guide:
+      summary: Naturally mined hydrous aluminosilicate clay and shale vitrified in high-temperature kilns (950–1,150 °C) into durable fired clay masonry brick.
+      chemistry:
+        formula: "Al2Si2O5(OH)4 -> mullite/quartz"
+        category: Ceramic aluminosilicate
+        role: Fired clay masonry body
+
+  - id: chem.portland-cement
+    kind: chemicalEntity
+    label: Hydraulic Portland cement clinker
+    identifiers:
+      - namespace: cas
+        value: "65997-15-1"
+    guide:
+      summary: Calcium silicate hydraulic binder (C3S/C2S) that hydrates with water into C-S-H gel and alkaline calcium hydroxide, binding aggregates in concrete masonry and mortar.
+      chemistry:
+        formula: "3CaO·SiO2 / 2CaO·SiO2"
+        category: Hydraulic mineral binder
+        role: Concrete & masonry structural binder
