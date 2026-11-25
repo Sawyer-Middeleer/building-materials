@@ -1,0 +1,9 @@
+id: source.prosoco.r-guard-fastflash-pds
+kind: source
+label: PROSOCO R-Guard FastFlash Product Data Sheet
+source:
+  origin: https://prosoco.com/Content/Documents/Product/RG_FastFlash_PDS.pdf
+  mediaType: application/pdf
+  sha256: 36d872461e5d6b40aa11ca963d1c348be173d6cc0ebd72f469e136d5d754738f
+  retrievedAt: 2026-11-25T00:13:50.063883+00:00
+  issuer: PROSOCO

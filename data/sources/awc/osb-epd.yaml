@@ -1,0 +1,9 @@
+id: source.awc.osb-epd
+kind: source
+label: North American Oriented Strand Board (OSB) Environmental Product Declaration
+source:
+  origin: https://awc.org/wp-content/uploads/2021/11/AWC_EPD_NorthAmericanOrientedStrandBoard_20200605.pdf
+  mediaType: application/pdf
+  sha256: ea7ed6f5c63b0a21b0c5503a6cf40c42ed953b7114868e966a004ef6b52c8920
+  retrievedAt: 2026-11-25T00:14:10.070268+00:00
+  issuer: American Wood Council / Canadian Wood Council

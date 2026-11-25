@@ -1,0 +1,9 @@
+id: source.bia.clay-brick-epd
+kind: source
+label: Brick Industry Association Clay Brick Environmental Product Declaration (EPD11101)
+source:
+  origin: https://info.nsf.org/Certified/Sustain/ProdCert/EPD11101.pdf
+  mediaType: application/pdf
+  sha256: c57cd743be8a35e5a6c7893a228664ab3286cc3b86bca32415169f0c75986747
+  retrievedAt: 2026-11-25T00:14:34.590715+00:00
+  issuer: Brick Industry Association / NSF

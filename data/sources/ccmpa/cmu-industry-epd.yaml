@@ -1,0 +1,9 @@
+id: source.ccmpa.cmu-industry-epd
+kind: source
+label: Concrete Masonry Units Industry-Average Environmental Product Declaration
+source:
+  origin: https://ccmpa.ca/wp-content/uploads/2023/03/CCMPA-EPD-20230228.pdf
+  mediaType: application/pdf
+  sha256: 7afaa89b0811ecf869e04a878743a35863cef47e7f5122cc62286a7f90abfd58
+  retrievedAt: 2026-11-25T00:15:08.723134+00:00
+  issuer: Canadian Concrete Masonry Producers Association (CCMPA)

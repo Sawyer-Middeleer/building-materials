@@ -1,0 +1,9 @@
+id: source.prosoco.r-guard-fastflash-epd
+kind: source
+label: PROSOCO R-Guard FastFlash Environmental Product Declaration
+source:
+  origin: https://prosoco.com/Content/Documents/Product/RG_FastFlash_EPD.pdf
+  mediaType: application/pdf
+  sha256: a946303856f35e00812f212501498f3e30efd89175adf61f781c582abb6f9a03
+  retrievedAt: 2026-11-25T00:13:52.129592+00:00
+  issuer: PROSOCO

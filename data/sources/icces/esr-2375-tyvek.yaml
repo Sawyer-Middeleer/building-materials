@@ -1,0 +1,9 @@
+id: source.icces.esr-2375-tyvek
+kind: source
+label: 'ICC-ES Evaluation Report ESR-2375: DuPont Tyvek Water-Resistive and Air Barriers'
+source:
+  origin: https://icc-es.org/wp-content/uploads/report-directory/ESR-2375.pdf
+  mediaType: application/pdf
+  sha256: 1a77cc5027fe1d88a871a7fa374ebc5e8b5fe2decda51692b79201e9c2b79d9d
+  retrievedAt: 2026-11-25T00:13:54.102698+00:00
+  issuer: ICC Evaluation Service (ICC-ES)

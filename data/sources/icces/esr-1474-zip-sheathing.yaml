@@ -1,0 +1,9 @@
+id: source.icces.esr-1474-zip-sheathing
+kind: source
+label: 'ICC-ES Evaluation Report ESR-1474: Huber ZIP System Wall Sheathing'
+source:
+  origin: https://icc-es.org/wp-content/uploads/report-directory/ESR-1474.pdf
+  mediaType: application/pdf
+  sha256: d0cfb33ab6333baa097990e9b739c0c625741cd7b66a55cfab40b88962c82167
+  retrievedAt: 2026-11-25T00:14:11.702568+00:00
+  issuer: ICC Evaluation Service (ICC-ES)

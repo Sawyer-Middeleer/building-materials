@@ -1,0 +1,9 @@
+id: source.awc.softwood-lumber-epd
+kind: source
+label: North American Softwood Lumber Environmental Product Declaration
+source:
+  origin: https://awc.org/wp-content/uploads/2021/11/AWC_EPD_NorthAmericanSoftwoodLumber_20200605.pdf
+  mediaType: application/pdf
+  sha256: 501081e5aa5adc06beb0089b21fce5893376451f2b5c019374ff5d4600dd7c94
+  retrievedAt: 2026-11-25T00:15:07.451936+00:00
+  issuer: American Wood Council / Canadian Wood Council

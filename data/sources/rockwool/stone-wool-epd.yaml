@@ -1,0 +1,9 @@
+id: source.rockwool.stone-wool-epd
+kind: source
+label: ROCKWOOL Stone Wool Insulation Environmental Product Declaration
+source:
+  origin: https://www.rockwool.com/siteassets/o2-rockwool/documentation/epd/rockwool-stone-wool-environmental-product-declaration-epd.pdf
+  mediaType: application/pdf
+  sha256: db99ac5079a46987666fc67a42b18049384fbeaeffbd1c80ff55d5dc48d31c09
+  retrievedAt: 2026-11-25T00:14:18.732715+00:00
+  issuer: ROCKWOOL

@@ -1,0 +1,10 @@
+id: source.pima.polyiso-wall-epd
+kind: source
+label: PIMA Polyiso Wall Insulation Industry-Wide Environmental Product Declaration
+  (EPD10042)
+source:
+  origin: https://info.nsf.org/Certified/Sustain/ProdCert/EPD10042.pdf
+  mediaType: application/pdf
+  sha256: 3f66a423dfc7531e8a9968db7673b5502b2a7938ce70340433d51e205e4c97f4
+  retrievedAt: 2026-11-25T00:14:58.526049+00:00
+  issuer: PIMA / NSF

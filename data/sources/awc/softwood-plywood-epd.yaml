@@ -1,0 +1,9 @@
+id: source.awc.softwood-plywood-epd
+kind: source
+label: North American Softwood Plywood Environmental Product Declaration
+source:
+  origin: https://awc.org/wp-content/uploads/2021/11/AWC_EPD_NorthAmericanSoftwoodPlywood_20200605.pdf
+  mediaType: application/pdf
+  sha256: 2eada33462af4c91885c786a1dfb320148056c8c50c2c8358cdbfcef76340292
+  retrievedAt: 2026-11-25T00:14:10.809750+00:00
+  issuer: American Wood Council / Canadian Wood Council

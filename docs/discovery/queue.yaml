@@ -29,7 +29,7 @@ rings:
         - name: Acrylic PSA on polyolefin film (Huber ZIP Flashing Tape)
           sources: [icces-esr-2227-archived, huber-tds-epd-pending]
         - name: Fluid-applied STPE flashing (Prosoco R-Guard FastFlash)
-          sources: [prosoco-tds, prosoco-hpd, prosoco-epd]
+          sources: [source.prosoco.r-guard-fastflash-pds, source.prosoco.r-guard-fastflash-epd]
         - name: Rigid metal head drip cap (Aluminum / Stainless 304)
           sources: [smacna-architectural-sheet-metal, astm-a240]
 
@@ -47,7 +47,7 @@ rings:
         materialRoles: [membrane]
       archetypes:
         - name: Spunbonded HDPE housewrap (DuPont Tyvek HomeWrap)
-          sources: [icces-esr-2375, dupont-tyvek-tds, scs-epd]
+          sources: [source.icces.esr-2375-tyvek, source.dupont.tyvek-homewrap-tds]
         - name: Self-adhered vapor-permeable membrane (Henry Blueskin VP100)
           sources: [icces-esr, henry-tds, hpd-repo]
         - name: Fluid-applied vapor-permeable STPE (Prosoco R-Guard Cat 5)
@@ -67,13 +67,13 @@ rings:
         materialRoles: [core, facing]
       archetypes:
         - name: Structural OSB (APA Industry-Wide)
-          sources: [awc-cwc-osb-ul-epd, apa-ps2]
+          sources: [source.awc.osb-epd]
         - name: Structural CDX Plywood (APA Industry-Wide)
-          sources: [awc-cwc-plywood-ul-epd, apa-ps1]
+          sources: [source.awc.softwood-plywood-epd]
         - name: Integrated WRB-faced OSB (Huber ZIP System Sheathing)
-          sources: [icces-esr-1474, huber-tds, huber-epd]
+          sources: [source.icces.esr-1474-zip-sheathing]
         - name: Exterior Glass-Mat Gypsum (GP DensGlass)
-          sources: [astm-c1177, gp-densglass-ul-epd, gp-hpd]
+          sources: [source.gp.densglass-sheathing-submittal, source.gp.densglass-fireguard-epd]
 
     - id: envelope.walls.continuous-insulation
       status: queued
@@ -89,11 +89,11 @@ rings:
         materialRoles: [insulation, facing]
       archetypes:
         - name: Rigid Mineral Wool (ROCKWOOL Comfortboard 80)
-          sources: [rockwool-tds, rockwool-ul-epd, rockwool-hpd]
+          sources: [source.rockwool.comfortboard-80-tds, source.rockwool.stone-wool-epd]
         - name: Polyiso Rigid Foam (PIMA Industry-Wide + Hunter Xci)
-          sources: [pima-ul-epd, astm-c1289, hunter-tds]
+          sources: [source.pima.polyiso-wall-epd]
         - name: Low-GWP HFO XPS (Owens Corning FOAMULAR NGX)
-          sources: [oc-ngx-tds, oc-ngx-ul-epd, oc-hpd]
+          sources: [source.owenscorning.foamular-150-tds, source.owenscorning.foamular-ngx-epd]
         - name: Rigid Wood-Fiber Board (TimberHP TimberBoard)
           sources: [timberhp-tds, timberhp-epd]
 
@@ -111,11 +111,11 @@ rings:
         materialRoles: [masonry-unit, mortar, anchor-tie]
       archetypes:
         - name: Fired Clay Face Brick (BIA Industry-Wide)
-          sources: [bia-clay-brick-epd, astm-c216]
-        - name: Architectural CMU (NCMA Industry-Wide)
-          sources: [ncma-cmu-epd, astm-c90]
+          sources: [source.bia.clay-brick-epd]
+        - name: Architectural CMU (CCMPA Industry-Wide)
+          sources: [source.ccmpa.cmu-industry-epd]
         - name: Type N / Type S Portland-Lime Mortar (SPEC MIX)
-          sources: [specmix-tds-archived, astm-c270]
+          sources: [source.manufacturers.specmix.portland-lime-mortar]
 
   ring2_structure_interiors_roof_foundation:
     - id: envelope.walls.wood-framing
@@ -132,7 +132,7 @@ rings:
         materialRoles: [stud, plate]
       archetypes:
         - name: SPF No. 2 Dimensional Lumber (AWC/CWC)
-          sources: [awc-softwood-lumber-ul-epd, awc-nds]
+          sources: [source.awc.softwood-lumber-epd]
         - name: LVL Engineered Header (Weyerhaeuser Microllam)
           sources: [weyerhaeuser-lvl-ul-epd, icces-esr]
         - name: Pressure-Treated Sill Plate (AWPA UC3B/UC4A)

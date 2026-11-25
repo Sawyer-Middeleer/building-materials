@@ -1,0 +1,10 @@
+id: source.gp.densglass-fireguard-epd
+kind: source
+label: Georgia-Pacific 5/8-in DensGlass Fireguard Sheathing Environmental Product
+  Declaration
+source:
+  origin: https://www.buildgp.com/mv-proxy/bFlJS1hVWTctMDJfVHJ2U1hYZVA3US9MVExwTDhqV1ZrcUJoWlQzS2R0Tm1BL09yaWdpbmFsLzUlMkY4JTIyJTIwRGVuc0dsYXNzJUMyJUFFJTIwRmlyZWd1YXJkJUMyJUFFJTIwU2hlYXRoaW5nJTIwUGFuZWwlMjAtJTIwRVBELnBkZg==
+  mediaType: application/pdf
+  sha256: 6a28346dee87759836767b6df97b1b8e0be3fb8bc3b8ed24d653e7d3059a3c37
+  retrievedAt: 2026-11-25T00:14:13.164844+00:00
+  issuer: Georgia-Pacific Gypsum

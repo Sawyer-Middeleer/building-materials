@@ -1,0 +1,9 @@
+id: source.gp.densglass-sheathing-submittal
+kind: source
+label: Georgia-Pacific DensGlass Sheathing Submittal Sheet
+source:
+  origin: https://www.buildgp.com/mv-proxy/V1J0MWdodTduMEd2OWYxUzExdS10US9iTVJqeldVUGQwdTBpaHNmSTVWalZRL09yaWdpbmFsL0RlbnNHbGFzcyUyMFNoZWF0aGluZyUyMFN1Ym1pdHRhbC5wZGY=
+  mediaType: application/pdf
+  sha256: 3bc2c3a8fe1c18bd651a8b29be52d810a80eb14bdf7e2e82f06afb23f702fd36
+  retrievedAt: 2026-11-25T00:14:12.400927+00:00
+  issuer: Georgia-Pacific Gypsum

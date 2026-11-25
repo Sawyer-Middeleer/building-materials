@@ -1,0 +1,9 @@
+id: source.rockwool.comfortboard-80-tds
+kind: source
+label: ROCKWOOL Comfortboard 80 Technical Data Sheet
+source:
+  origin: https://www.rockwool.com/siteassets/o2-rockwool/documentation/technical-data-sheets/residential/comfortboard-80-non-structural-sheathing-continuous-insulation-techdata.pdf
+  mediaType: application/pdf
+  sha256: fd44762c3241aa494fe7124c1b96dd839b7f8bbbcba31b29d03029074fed84bb
+  retrievedAt: 2026-11-25T00:14:17.250266+00:00
+  issuer: ROCKWOOL

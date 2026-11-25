@@ -1,0 +1,10 @@
+id: source.owenscorning.foamular-ngx-epd
+kind: source
+label: Owens Corning FOAMULAR NGX XPS Insulation Environmental Product Declaration
+  (SCS-EPD-09753)
+source:
+  origin: https://cdn.scscertified.com/products/cert_pdfs/SCS-EPD-09753_OwensCorning_FOAMULAR-NGX_121925.pdf
+  mediaType: application/pdf
+  sha256: 19eca3499810f3dd16755574eb259ce3bc5824873e02bfbc54c62aa36eab4922
+  retrievedAt: 2026-11-25T00:14:20.317308+00:00
+  issuer: Owens Corning / SCS Global Services

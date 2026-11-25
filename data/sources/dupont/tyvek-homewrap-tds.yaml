@@ -1,0 +1,9 @@
+id: source.dupont.tyvek-homewrap-tds
+kind: source
+label: DuPont Tyvek HomeWrap Technical Data Sheet
+source:
+  origin: https://www.dupont.com/content/dam/dupont/amer/us/en/performance-building-solutions/public/documents/en/tyvek-homewrap.pdf
+  mediaType: application/pdf
+  sha256: 877c13888c6db246c8dc7dc14d8228153a39c13d82c0161086df78eed874dbfd
+  retrievedAt: 2026-11-25T00:13:53.142306+00:00
+  issuer: DuPont Performance Building Solutions

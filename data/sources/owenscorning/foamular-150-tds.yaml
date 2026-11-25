@@ -1,0 +1,9 @@
+id: source.owenscorning.foamular-150-tds
+kind: source
+label: Owens Corning FOAMULAR 150 XPS Insulation Product Data Sheet
+source:
+  origin: https://dcpd6wotaa0mb.cloudfront.net/mdms/dms/EIS/23513/23513-FOAMULAR-150-XPS-Insulation-Product-Data-Sheet.pdf
+  mediaType: application/pdf
+  sha256: 5d01a92c48933fb7d9381979d69937b46ec2aeea0042530b5b1fd338a2e9172e
+  retrievedAt: 2026-11-25T00:14:19.593306+00:00
+  issuer: Owens Corning
