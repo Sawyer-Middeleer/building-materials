@@ -10,10 +10,10 @@ propertyGuides:
       standard: ASTM E96
       ifcPset: Pset_MaterialHygroscopic.VaporPermeability
     bands:
-      - { label: vapor-impermeable, max: 5.72,            meaning: "Class I vapor retarder (<=0.1 perm); blocks drying in both directions." }
-      - { label: semi-impermeable,  min: 5.72, max: 57.2, meaning: "Class II vapor retarder (0.1-1.0 perm); typical self-adhered flashing or XPS." }
-      - { label: semi-permeable,    min: 57.2, max: 572,  meaning: "Class III semi-permeable (1-10 perm); slow drying potential." }
-      - { label: vapor-open,        min: 572,             meaning: "High outward drying potential (>10 perm); typical modern WRB or mineral wool." }
+      - { label: vapor-impermeable, max: 5.73,             meaning: "Class I vapor retarder (<=0.1 perm); blocks drying in both directions." }
+      - { label: semi-impermeable,  min: 5.73, max: 57.22, meaning: "Class II vapor retarder (0.1-1.0 perm); typical self-adhered flashing or XPS." }
+      - { label: semi-permeable,    min: 57.22, max: 572.14, meaning: "Class III semi-permeable (1-10 perm); slow drying potential." }
+      - { label: vapor-open,        min: 572.14,           meaning: "High outward drying potential (>10 perm); typical modern WRB or mineral wool." }
 
   waterAbsorption:
     title: Water Absorption

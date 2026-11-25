@@ -75,10 +75,13 @@ entities:
             locator: { page: 8, section: "Reference Service Life" }
       - property: gwp
         scope: A1-A3
-        basis: measured
-        quantity: { value: 1.29, unit: "kg CO2e/m²", basis: "1 m² at RSI=1 reference product (Comfortboard 80 scaling factor 3.6)" }
+        basis: inferred
+        quantity: { value: 4.64, unit: "kg CO2e/m²", basis: "1 m² of Comfortboard 80 at RSI=1" }
         method: "TRACI 2.1 / GWP 100"
+        conditions: "Scaled per EPD Section 1.8 formula: 1.29 kg CO2e/m² (reference product, p. 17) × 3.6 (Comfortboard 80 scaling factor, p. 7) = 4.64 kg CO2e/m²."
         evidence:
+          - source: source.rockwool.stone-wool-epd
+            locator: { page: 7, section: "Table 2" }
           - source: source.rockwool.stone-wool-epd
             locator: { page: 17, section: "GWP 100" }
     guide:

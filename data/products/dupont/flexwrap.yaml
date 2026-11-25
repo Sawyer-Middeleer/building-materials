@@ -45,9 +45,9 @@ entities:
       - property: waterVaporPermeance
         scope: material
         basis: measured
-        quantity: { value: 60, unit: "ng/(Pa·s·m²)" }
+        quantity: { value: 1, unit: perm }
         method: ASTM E96
-        conditions: "Water vapor permeability < 1 perm (< 60 ng/(Pa·s·m²))."
+        conditions: "Water vapor permeability < 1 perm (< 60 ng/(Pa·s·m²)); Class II vapor retarder."
     guide:
       summary: Extendable 100% butyl-adhesive flashing laminated to micro-creped Tyvek HDPE for seamless, one-piece window sill pans and curved openings.
       tradeoffs: Asphalt-free butyl formulation avoids vinyl-flange staining and oozing and stretches cleanly into sill corners without cuts; higher cost per linear foot than flat acrylic tape.

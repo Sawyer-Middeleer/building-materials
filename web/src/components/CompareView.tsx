@@ -62,13 +62,10 @@ export function CompareView({ onNavigateNode }: CompareViewProps) {
 
   useEffect(() => {
     Promise.all([
-      api.nodes({ kind: "productVariant", limit: 100 }),
+      api.nodes({ kind: "productVariant", limit: 150 }),
       api.nodes({ kind: "requirement", limit: 50 }),
     ]).then(([v, p]) => {
-      const windowVars = v.items.filter(
-        (n) => n.id.startsWith("product.andersen.") || n.id.startsWith("product.winco.")
-      );
-      setVariants(windowVars);
+      setVariants(v.items);
       setProfiles(p.items);
     });
   }, []);
@@ -131,6 +128,18 @@ export function CompareView({ onNavigateNode }: CompareViewProps) {
               {data.facts.map((row) => {
                 const lStatus = statusFor("left", row.property);
                 const rStatus = statusFor("right", row.property);
+                const unitsDiffer =
+                  Boolean(row.left?.quantity?.unit) &&
+                  Boolean(row.right?.quantity?.unit) &&
+                  row.left?.quantity?.unit !== row.right?.quantity?.unit;
+                const formatSiSub = (s: Statement | null) => {
+                  if (!unitsDiffer || !s?.siQuantity || s.siQuantity.unit === s.quantity?.unit) {
+                    return null;
+                  }
+                  const sq = s.siQuantity;
+                  const v = sq.value !== undefined ? Number(sq.value.toPrecision(4)) : `${sq.min}–${sq.max}`;
+                  return `≈ ${v} ${sq.unit}`;
+                };
                 return (
                   <tr key={`${row.property}-${row.scope ?? ""}`}>
                     <td style={{ fontFamily: "var(--font-mono)", fontSize: "11px" }}>
@@ -147,6 +156,13 @@ export function CompareView({ onNavigateNode }: CompareViewProps) {
                       />
                       {lStatus === "pass" && <span className="stamp stamp-pass">Pass</span>}
                       {lStatus === "fail" && <span className="stamp stamp-fail">Fail</span>}
+                      {(row.left?.quantity?.basis || formatSiSub(row.left)) && (
+                        <div style={{ fontSize: "9.5px", color: "var(--ink-soft)", marginTop: "2px" }}>
+                          {[formatSiSub(row.left), row.left?.quantity?.basis ? `per ${row.left.quantity.basis}` : null]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </div>
+                      )}
                     </td>
                     <td style={{ fontFamily: "var(--font-mono)", fontSize: "11.5px" }}>
                       <span className={row.right?.state ? "spec-unknown" : undefined}>
@@ -159,6 +175,13 @@ export function CompareView({ onNavigateNode }: CompareViewProps) {
                       />
                       {rStatus === "pass" && <span className="stamp stamp-pass">Pass</span>}
                       {rStatus === "fail" && <span className="stamp stamp-fail">Fail</span>}
+                      {(row.right?.quantity?.basis || formatSiSub(row.right)) && (
+                        <div style={{ fontSize: "9.5px", color: "var(--ink-soft)", marginTop: "2px" }}>
+                          {[formatSiSub(row.right), row.right?.quantity?.basis ? `per ${row.right.quantity.basis}` : null]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </div>
+                      )}
                     </td>
                   </tr>
                 );

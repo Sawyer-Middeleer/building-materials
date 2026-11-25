@@ -240,16 +240,17 @@ def run_audit(store: MaterialStore, assets: Path) -> dict:
                 )
                 continue
             txt = get_page_text(sid, pg)
-            for v in qty_vals:
-                if not number_in_text(v, txt):
-                    record(
-                        warnings,
-                        "quantity-not-on-page",
-                        f"Numeric value {v} not found in extracted text of page {pg}",
-                        statement=row,
-                        source=sid,
-                        page=pg,
-                    )
+            if row.get("basis") != "inferred":
+                for v in qty_vals:
+                    if not number_in_text(v, txt):
+                        record(
+                            warnings,
+                            "quantity-not-on-page",
+                            f"Numeric value {v} not found in extracted text of page {pg}",
+                            statement=row,
+                            source=sid,
+                            page=pg,
+                        )
             if "quote" in loc and " ".join(loc["quote"].lower().split()) not in txt:
                 record(
                     warnings,
