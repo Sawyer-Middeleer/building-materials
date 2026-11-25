@@ -1,0 +1,9 @@
+id: source.stego.stego-wrap-15mil-tds
+kind: source
+label: Stego Wrap 15-Mil Under-Slab Vapor Barrier Technical Specifications
+source:
+  origin: https://cdn.prod.website-files.com/614281e060be62f0c5338a65/69b8546bb119e711c51470e0_STEGO%20WRAP%20TECH%20SPECS.pdf
+  mediaType: application/pdf
+  sha256: 584c8d7c0b1963f741a82ce7317efe411fc645857a1abf0effc71870fc17645a
+  retrievedAt: 2026-11-25T00:20:09.462092+00:00
+  issuer: Stego Industries

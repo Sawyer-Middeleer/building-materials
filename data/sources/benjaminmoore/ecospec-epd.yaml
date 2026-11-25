@@ -1,0 +1,10 @@
+id: source.benjaminmoore.ecospec-epd
+kind: source
+label: Benjamin Moore Eco Spec Interior Latex Paint Environmental Product Declaration
+  (SCS-EPD-07972)
+source:
+  origin: https://cdn.scscertified.com/products/cert_pdfs/SCS-EPD-07972_BenjaminMoore_EcoSpec_061422.pdf
+  mediaType: application/pdf
+  sha256: d66da46287e84fa3d0a0fbf1c112c1ce9871036cc13fd740a8c20840375bdc6a
+  retrievedAt: 2026-11-25T00:20:58.950641+00:00
+  issuer: Benjamin Moore / SCS Global Services

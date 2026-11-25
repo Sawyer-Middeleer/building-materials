@@ -1,0 +1,10 @@
+id: source.spri.epdm-roofing-epd
+kind: source
+label: SPRI Reinforced EPDM Single-Ply Roofing Membrane Industry-Wide Environmental
+  Product Declaration
+source:
+  origin: https://www.jm.com/content/dam/jm/global/en/commercial-roofing/environmental-product-declarations/Environmental-Product-Declaration-EPDM-Reinforced.pdf
+  mediaType: application/pdf
+  sha256: 2042bcde7a4245599f1171eb988f8e37c8c484e9645fe9a097790eb2ef67d313
+  retrievedAt: 2026-11-25T00:20:08.770697+00:00
+  issuer: Single Ply Roofing Industry (SPRI) / ASTM

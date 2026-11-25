@@ -1,0 +1,10 @@
+id: source.benjaminmoore.ultraspec-500-epd
+kind: source
+label: Benjamin Moore Ultra Spec 500 Interior Latex Paint Environmental Product Declaration
+  (EPD10100)
+source:
+  origin: https://info.nsf.org/Certified/Sustain/ProdCert/EPD10100.pdf
+  mediaType: application/pdf
+  sha256: 91e0e0599b103cf0b7c525ef972e38ff3bfeac53109d1ea7ea4564bd29bceadd
+  retrievedAt: 2026-11-25T00:20:59.974878+00:00
+  issuer: Benjamin Moore / NSF

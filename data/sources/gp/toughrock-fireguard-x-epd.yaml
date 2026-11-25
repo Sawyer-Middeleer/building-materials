@@ -1,0 +1,10 @@
+id: source.gp.toughrock-fireguard-x-epd
+kind: source
+label: Georgia-Pacific 5/8-in ToughRock Fireguard X Gypsum Board Environmental Product
+  Declaration (EPD10314)
+source:
+  origin: https://www.buildgp.com/wp-content/uploads/2022/09/5_8-TR-FG-X-Mold-Gypsum-Panel-EPD10314-1.pdf
+  mediaType: application/pdf
+  sha256: 3e63e49ba7f7c6b810de702a72873bef7bff8d4c12e307455bc5678de37f9355
+  retrievedAt: 2026-11-25T00:20:08.068354+00:00
+  issuer: Georgia-Pacific Gypsum / NSF

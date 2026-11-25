@@ -1,0 +1,9 @@
+id: source.jm.tpo-roofing-epd
+kind: source
+label: Johns Manville TPO Single-Ply Roofing Membrane Environmental Product Declaration
+source:
+  origin: https://www.jm.com/content/dam/jm/global/en/commercial-roofing/products/assets/environmental-product-declaration/rs-9390-jm-tpo-roofing-membrane-epd.pdf
+  mediaType: application/pdf
+  sha256: 0d2138274554d7a5784a8819a48d5a000d48b08aa2d468fb422e8b1097009739
+  retrievedAt: 2026-11-25T00:21:01.076138+00:00
+  issuer: Johns Manville

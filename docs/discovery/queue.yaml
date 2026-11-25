@@ -133,8 +133,8 @@ rings:
       archetypes:
         - name: SPF No. 2 Dimensional Lumber (AWC/CWC)
           sources: [source.awc.softwood-lumber-epd]
-        - name: LVL Engineered Header (Weyerhaeuser Microllam)
-          sources: [weyerhaeuser-lvl-ul-epd, icces-esr]
+        - name: LVL Engineered Header (AWC/CWC Industry-Wide)
+          sources: [source.awc.lvl-epd]
         - name: Pressure-Treated Sill Plate (AWPA UC3B/UC4A)
           sources: [awpa-u1, preservative-compatibility-guide]
 
@@ -151,8 +151,8 @@ rings:
         interfaces: [framing-bearing, cladding-attachment]
         materialRoles: [stud]
       archetypes:
-        - name: Galvanized Cold-Formed Steel Stud (SFIA / ClarkDietrich)
-          sources: [sfia-cfs-ul-epd, clarkdietrich-submittal]
+        - name: Galvanized Cold-Formed Steel Stud (ClarkDietrich)
+          sources: [source.clarkdietrich.cfs-framing-epd]
 
     - id: envelope.walls.cavity-insulation
       status: queued
@@ -167,10 +167,10 @@ rings:
         interfaces: [vapor-control-layer, thermal-envelope-continuity]
         materialRoles: [insulation]
       archetypes:
-        - name: Unfaced Fiberglass Batt (Owens Corning EcoTouch)
-          sources: [oc-ecotouch-ul-epd, oc-hpd]
-        - name: Mineral Wool Batt (ROCKWOOL Comfortbatt)
-          sources: [rockwool-comfortbatt-ul-epd, rockwool-hpd]
+        - name: Unfaced Fiberglass Batt (Owens Corning)
+          sources: [source.owenscorning.fiberglass-epd]
+        - name: Mineral Wool Batt (ROCKWOOL)
+          sources: [source.rockwool.stone-wool-epd]
         - name: Dense-Pack Cellulose (CIMA Industry-Wide)
           sources: [cima-cellulose-epd, cima-hpd]
         - name: HFO Closed-Cell Spray Foam (SPFA Industry-Wide)
@@ -191,8 +191,8 @@ rings:
       archetypes:
         - name: 1/2-in Regular Gypsum Board (USG Sheetrock)
           sources: [usg-sheetrock-ul-epd, usg-hpd, astm-c1396]
-        - name: 5/8-in Type X Fire-Rated Gypsum Board (USG Firecode X)
-          sources: [usg-firecode-ul-epd, usg-hpd, ga-216]
+        - name: 5/8-in Type X Fire-Rated Gypsum Board (GP ToughRock Fireguard X)
+          sources: [source.gp.toughrock-fireguard-x-epd]
         - name: Mold-Resistant Gypsum Board (USG Mold Tough)
           sources: [usg-moldtough-ul-epd, usg-hpd]
 
@@ -209,8 +209,8 @@ rings:
         interfaces: [interior-finish-return, vapor-control-layer]
         materialRoles: [binder, pigment]
       archetypes:
-        - name: Zero-VOC Acrylic Latex (Benjamin Moore Eco Spec / SW ProMar 200)
-          sources: [paint-ul-epd, paint-hpd]
+        - name: Zero-VOC Acrylic Latex (Benjamin Moore Eco Spec / Ultra Spec 500)
+          sources: [source.benjaminmoore.ecospec-epd, source.benjaminmoore.ultraspec-500-epd]
         - name: Breathable Mineral Silicate Coating (KEIM)
           sources: [keim-epd, keim-hpd]
 
@@ -227,10 +227,10 @@ rings:
         interfaces: [drainage-plane, thermal-envelope-continuity]
         materialRoles: [membrane]
       archetypes:
-        - name: 60-mil TPO Single-Ply (Carlisle Sure-Weld)
-          sources: [carlisle-tpo-ul-epd, carlisle-hpd]
-        - name: 60-mil EPDM Single-Ply (ERA Industry-Wide)
-          sources: [era-epdm-epd, astm-d4637]
+        - name: 60-mil TPO Single-Ply (Johns Manville)
+          sources: [source.jm.tpo-roofing-epd]
+        - name: 60-mil EPDM Single-Ply (SPRI Industry-Wide)
+          sources: [source.spri.epdm-roofing-epd]
         - name: Standing-Seam Galvalume Steel (MCA Industry-Wide)
           sources: [mca-steel-roof-epd]
 
@@ -247,7 +247,7 @@ rings:
         interfaces: [framing-bearing, drainage-plane]
         materialRoles: [binder, aggregate, reinforcement]
       archetypes:
-        - name: Ready-Mix Concrete 4000 psi OPC vs SCM (NRMCA Benchmarks)
-          sources: [nrmca-regional-epd-benchmarks, astm-c94]
+        - name: Ready-Mix Concrete 4000 psi OPC vs SCM (NRMCA Industry-Wide)
+          sources: [source.nrmca.ready-mix-concrete-epd]
         - name: 15-mil Polyolefin Under-Slab Vapor Barrier (Stego Wrap)
-          sources: [stego-tds, stego-hpd, astm-e1745]
+          sources: [source.stego.stego-wrap-15mil-tds]

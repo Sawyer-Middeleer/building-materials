@@ -1,0 +1,10 @@
+id: source.awc.lvl-epd
+kind: source
+label: North American Laminated Veneer Lumber (LVL) Environmental Product Declaration
+  (2025)
+source:
+  origin: https://web-media.awc.org/wp-content/uploads/2021/12/11163423/LVL-EPD-2025.pdf
+  mediaType: application/pdf
+  sha256: 9312b5b8ede303631326e3ab6b0e588b96dd941fb8d25a4745f6393dc97fd21b
+  retrievedAt: 2026-11-25T00:20:06.530016+00:00
+  issuer: American Wood Council / Canadian Wood Council

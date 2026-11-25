@@ -1,0 +1,10 @@
+id: source.owenscorning.fiberglass-epd
+kind: source
+label: Owens Corning Fiberglass Blanket Insulation Product-Specific Environmental
+  Product Declaration
+source:
+  origin: https://dcpd6wotaa0mb.cloudfront.net/mdms/dms/Commercial%20Insulation/10025827/MBI-Newark-EPD---Product-Specific.pdf?v=1673276609000
+  mediaType: application/pdf
+  sha256: 75f2916f9365ca404d219b42ff1ef3dbce90e514a7cb438fc45e28a4f57655c0
+  retrievedAt: 2026-11-25T00:20:07.365049+00:00
+  issuer: Owens Corning

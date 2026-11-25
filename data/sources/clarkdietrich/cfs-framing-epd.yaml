@@ -1,0 +1,9 @@
+id: source.clarkdietrich.cfs-framing-epd
+kind: source
+label: ClarkDietrich Cold-Formed Steel Framing Systems Environmental Product Declaration
+source:
+  origin: https://www.buildsite.com/pdf/clarkdietrich/ClarkDietrich-Environmental-Product-Declaration-2975931.pdf
+  mediaType: application/pdf
+  sha256: ce6f778d0dfc70b8ba16ca2aa99a2440c3076ca0e51fa29e05019e4866b750af
+  retrievedAt: 2026-11-25T00:20:58.220287+00:00
+  issuer: ClarkDietrich Building Systems

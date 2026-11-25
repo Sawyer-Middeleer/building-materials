@@ -1,0 +1,10 @@
+id: source.nrmca.ready-mix-concrete-epd
+kind: source
+label: NRMCA Member Industry-Wide Ready-Mixed Concrete Environmental Product Declaration
+  (EPD10294)
+source:
+  origin: https://info.nsf.org/Certified/Sustain/ProdCert/EPD10294.pdf
+  mediaType: application/pdf
+  sha256: 87b696b154aca819bfc81076ed72b9f114a3d9e23f69cf69d9d62de52adb510c
+  retrievedAt: 2026-11-25T00:21:29.512161+00:00
+  issuer: NRMCA / NSF
