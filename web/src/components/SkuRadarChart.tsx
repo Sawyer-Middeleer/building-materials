@@ -5,6 +5,8 @@ export interface SkuMetricPoint {
   shgc?: number; // lower blocks more heat (0.15..0.55)
   vlt?: number; // higher admits more daylight (0.25..0.75)
   dp?: number; // higher resists more wind (20..70)
+  gwp?: number;
+  gwpUnit?: string;
 }
 
 interface SkuRadarChartProps {

@@ -1,14 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { buildBuildingCutaway } from "./buildingGeometry";
+import { buildFlashingAssembly } from "./flashingGeometry";
+import { buildFoundationAssembly } from "./foundationGeometry";
 import {
   VERMILION,
   VERMILION_HOVER,
   type CameraPreset,
   type MaterialArchetype,
+  type PlateBuildResult,
   type PlateMode,
 } from "./plateTypes";
+import { buildRoofAssembly } from "./roofGeometry";
 import { buildAtomicNetwork } from "./silicateGeometry";
+import { buildWallSection } from "./wallSectionGeometry";
 import { buildWindowAssembly } from "./windowGeometry";
 
 export type { CameraPreset, MaterialArchetype, PlateMode };
@@ -16,6 +22,7 @@ export type { CameraPreset, MaterialArchetype, PlateMode };
 interface ProjectedCallout {
   id: string;
   label: string;
+  nodeId: string;
   x: number;
   y: number;
   labelX: number;
@@ -29,6 +36,48 @@ interface PlotterPlate3DProps {
   explode: number;
   preset: CameraPreset;
   presetTick: number;
+}
+
+function buildPlateScene(
+  root: THREE.Group,
+  mode: PlateMode,
+  archetype: MaterialArchetype
+): PlateBuildResult {
+  switch (mode) {
+    case "building":
+      return buildBuildingCutaway(root);
+    case "flashing":
+      return buildFlashingAssembly(root, archetype);
+    case "wall":
+      return buildWallSection(root, archetype);
+    case "roof":
+      return buildRoofAssembly(root, archetype);
+    case "foundation":
+      return buildFoundationAssembly(root, archetype);
+    case "atomic":
+      return buildAtomicNetwork(root);
+    case "window":
+    default:
+      return buildWindowAssembly(root, archetype);
+  }
+}
+
+function frustumForMode(mode: PlateMode): number {
+  switch (mode) {
+    case "building":
+      return 4.75;
+    case "wall":
+      return 4.6;
+    case "roof":
+    case "foundation":
+    case "flashing":
+      return 4.35;
+    case "atomic":
+      return 3.5;
+    case "window":
+    default:
+      return 4.25;
+  }
 }
 
 export function PlotterPlate3D({
@@ -68,8 +117,7 @@ export function PlotterPlate3D({
     const root = new THREE.Group();
     scene.add(root);
 
-    const { groups, specs } =
-      mode === "atomic" ? buildAtomicNetwork(root) : buildWindowAssembly(root, materialArchetype);
+    const { groups, specs } = buildPlateScene(root, mode, materialArchetype);
 
     const pickableMeshes: THREE.Mesh[] = [];
     root.traverse((obj) => {
@@ -87,7 +135,7 @@ export function PlotterPlate3D({
     const width = container.clientWidth || 720;
     const height = container.clientHeight || 420;
     const aspect = width / height;
-    const frustum = mode === "atomic" ? 3.5 : 4.25;
+    const frustum = frustumForMode(mode);
 
     const camera = new THREE.OrthographicCamera(
       (-frustum * aspect) / 2,
@@ -112,7 +160,11 @@ export function PlotterPlate3D({
 
     const applyPreset = (p: CameraPreset) => {
       if (p === "section") {
-        camera.position.set(0.01, 0.05, 8);
+        if (mode === "wall") {
+          camera.position.set(8, 0.05, 0.01);
+        } else {
+          camera.position.set(0.01, 0.05, 8);
+        }
       } else if (p === "plan") {
         camera.position.set(0.01, 8, 0.01);
       } else {
@@ -225,7 +277,12 @@ export function PlotterPlate3D({
         lastProjectionTime = now;
         const w = container.clientWidth || 720;
         const h = container.clientHeight || 420;
-        const pad = 64;
+        const pad =
+          specs.length <= 4
+            ? Math.min(112, Math.max(88, w * 0.13))
+            : specs.length <= 5
+              ? Math.min(96, Math.max(76, w * 0.11))
+              : Math.min(72, Math.max(58, w * 0.08));
         const span = Math.max(120, w - pad * 2);
         const projected = specs.map((spec, idx) => {
           const g = groups.get(spec.id);
@@ -235,7 +292,7 @@ export function PlotterPlate3D({
           const x = ((world.x + 1) / 2) * w;
           const y = ((-world.y + 1) / 2) * h;
           const labelX = specs.length > 1 ? pad + (idx / (specs.length - 1)) * span : w / 2;
-          return { id: spec.id, label: spec.label, x, y, labelX };
+          return { id: spec.id, label: spec.label, nodeId: spec.nodeId, x, y, labelX };
         });
         setCallouts(projected);
       }
@@ -270,15 +327,17 @@ export function PlotterPlate3D({
                 y1={34}
                 x2={c.x}
                 y2={c.y}
-                stroke={active ? "#c93d24" : hov ? "#d87d6b" : "#a8a296"}
-                strokeWidth={active ? 1.15 : 0.75}
-                strokeDasharray="2 3"
+                stroke={active ? "#c93d24" : hov ? "#c93d24" : "#787268"}
+                strokeWidth={active ? 1.25 : 0.9}
+                strokeDasharray="2.5 3"
               />
               <circle
                 cx={c.x}
                 cy={c.y}
-                r={active ? 3.2 : 2}
+                r={active ? 3.8 : 2.6}
                 fill={active ? "#c93d24" : "#181715"}
+                stroke="#f7f4ed"
+                strokeWidth={1.6}
               />
             </g>
           );
@@ -294,11 +353,7 @@ export function PlotterPlate3D({
             style={{ left: `${c.labelX}px`, top: "10px" }}
             onMouseEnter={() => setHoveredId(c.id)}
             onMouseLeave={() => setHoveredId(null)}
-            onClick={() => {
-              const target =
-                mode === "atomic" ? c.id : `envelope.openings.window.${c.id}`;
-              onSelectPart(c.id, target);
-            }}
+            onClick={() => onSelectPart(c.id, c.nodeId)}
           >
             {c.label}
           </button>

@@ -6,11 +6,13 @@ import type { PlateRegistration } from "./registry";
 interface ResolvedSlot {
   partId: string;
   label: string;
+  targetNodeId: string;
   partNode?: GraphNode;
   materialNode?: GraphNode;
   cas?: string;
   summary: string;
   drillId?: string;
+  drillLabel: string;
 }
 
 interface InteractivePlatePanelProps {
@@ -26,7 +28,6 @@ export function InteractivePlatePanel({
   partsWalk,
   onNavigate,
 }: InteractivePlatePanelProps) {
-  // Default Explode = 0% (assembled on load)
   const [explode, setExplode] = useState(0);
   const [preset, setPreset] = useState<CameraPreset>("axon");
   const [presetTick, setPresetTick] = useState(0);
@@ -39,42 +40,42 @@ export function InteractivePlatePanel({
   }, [activeId, plate.defaultSelectedPartId]);
 
   const resolvedSlots: ResolvedSlot[] = useMemo(() => {
-    if (!partsWalk) return [];
-    const nodeMap = new Map(partsWalk.nodes.map((n) => [n.id, n]));
+    const nodeMap = new Map((partsWalk?.nodes ?? []).map((n) => [n.id, n]));
+    const stmts = partsWalk?.statements ?? [];
 
-    if (plate.mode === "atomic" && plate.atomicSlots) {
-      return plate.atomicSlots.map((slot) => {
+    if (plate.mode === "atomic") {
+      return plate.slots.map((slot) => {
         const chem = nodeMap.get(slot.nodeId);
         const cas = chem?.identifiers?.find((i) => i.namespace === "cas")?.value;
         return {
           partId: slot.partId,
           label: slot.label,
+          targetNodeId: slot.nodeId,
           materialNode: chem,
           cas,
           summary:
             chem?.guide?.summary ??
             "Atomic species in the disordered silicate glass network.",
-          drillId: chem?.id,
+          drillId: chem?.id ?? slot.nodeId,
+          drillLabel: "Open Species →",
         };
       });
     }
 
-    if (plate.mode === "window" && plate.windowSlots) {
-      const madeOfStmts = partsWalk.statements.filter(
-        (s) => s.predicate === "madeOf" && s.target
-      );
-      return plate.windowSlots.map((slot) => {
-        const partNode = nodeMap.get(slot.partNodeId);
+    if (plate.mode === "window") {
+      const madeOfStmts = stmts.filter((s) => s.predicate === "madeOf" && s.target);
+      return plate.slots.map((slot) => {
+        const partNode = nodeMap.get(slot.nodeId);
         let matchedStmt: Statement | undefined;
-        for (const matcher of slot.roleMatchers) {
+        for (const matcher of slot.roleMatchers ?? []) {
           const hits = madeOfStmts.filter((s) => {
             const role = (s.qualifiers?.role ?? "").toLowerCase();
-            return s.subject === slot.partNodeId || role.includes(matcher);
+            return s.subject === slot.nodeId || role.includes(matcher);
           });
           if (hits.length > 0) {
             matchedStmt =
               hits.find((h) => h.subject.startsWith("product.")) ??
-              hits.find((h) => h.subject === slot.partNodeId) ??
+              hits.find((h) => h.subject === slot.nodeId) ??
               hits[0];
             break;
           }
@@ -84,6 +85,7 @@ export function InteractivePlatePanel({
         return {
           partId: slot.partId,
           label: slot.label,
+          targetNodeId: mat?.id ?? slot.nodeId,
           partNode,
           materialNode: mat,
           cas,
@@ -92,36 +94,89 @@ export function InteractivePlatePanel({
             partNode?.guide?.summary ??
             "Material varies by product archetype; choose a product line on the left to inspect.",
           drillId: mat?.id,
+          drillLabel: "Inspect Material →",
         };
       });
     }
 
-    return [];
-  }, [partsWalk, plate]);
+    // Multi-system architectural plates: building, flashing, wall, roof, foundation
+    const isProductActive = activeId.startsWith("product.");
+    const activeMadeOf = isProductActive
+      ? stmts.find(
+          (s) =>
+            s.predicate === "madeOf" &&
+            (s.subject === activeId || s.subject.startsWith(`${activeId}.`)) &&
+            s.target &&
+            nodeMap.has(s.target)
+        ) ??
+        stmts.find(
+          (s) =>
+            s.predicate === "madeOf" &&
+            s.subject.startsWith("product.") &&
+            s.target &&
+            nodeMap.has(s.target)
+        )
+      : undefined;
+    const activeMaterial = activeMadeOf?.target ? nodeMap.get(activeMadeOf.target) : undefined;
+
+    return plate.slots.map((slot) => {
+      const isCurrentLayer = slot.partId === plate.defaultSelectedPartId;
+      const mat = isCurrentLayer ? activeMaterial : undefined;
+      const partNode = nodeMap.get(slot.nodeId);
+      const cas = mat?.identifiers?.find((i) => i.namespace === "cas")?.value;
+      const drillTarget =
+        mat && mat.id !== activeId
+          ? mat.id
+          : slot.nodeId !== activeId
+            ? slot.nodeId
+            : undefined;
+      return {
+        partId: slot.partId,
+        label: slot.label,
+        targetNodeId: mat?.id ?? slot.nodeId,
+        partNode,
+        materialNode: mat,
+        cas,
+        summary:
+          mat?.guide?.summary ??
+          partNode?.guide?.summary ??
+          "Click to inspect this assembly layer in the building graph.",
+        drillId: drillTarget,
+        drillLabel: mat && drillTarget === mat.id ? "Inspect Material →" : "Open System →",
+      };
+    });
+  }, [partsWalk, plate, activeId]);
 
   const activeSlot = useMemo(
     () => resolvedSlots.find((s) => s.partId === selectedPartId) ?? null,
     [resolvedSlots, selectedPartId]
   );
 
-  // Hydrate full node guide + chemistry/process detail for the currently selected plate component
+  // Hydrate full node guide + chemistry/process detail for the currently selected plate layer
   const [selectedDetail, setSelectedDetail] = useState<GraphNode | null>(null);
   const [selectedChems, setSelectedChems] = useState<
     { id: string; label: string; cas?: string; share?: string }[]
   >([]);
   const [selectedProcess, setSelectedProcess] = useState<string | null>(null);
+  const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
 
   useEffect(() => {
-    const targetId = activeSlot?.materialNode?.id ?? activeSlot?.partNode?.id;
+    const targetId = activeSlot?.targetNodeId;
     if (!targetId) {
       setSelectedDetail(null);
       setSelectedChems([]);
       setSelectedProcess(null);
+      setSelectedProducts([]);
       return;
     }
     let cancelled = false;
-    Promise.all([api.node(targetId), api.parts(targetId), api.trace(targetId)])
-      .then(([n, p, t]) => {
+    Promise.all([
+      api.node(targetId),
+      api.parts(targetId),
+      api.trace(targetId),
+      api.statements({ target: targetId, predicate: "realizesDesign", limit: 12 }),
+    ])
+      .then(async ([n, p, t, rStmts]) => {
         if (cancelled) return;
         setSelectedDetail(n);
         const nmap = new Map(p.nodes.map((x) => [x.id, x]));
@@ -145,12 +200,30 @@ export function InteractivePlatePanel({
         setSelectedChems(chems.slice(0, 4));
         const prodProc = t.nodes.find((x) => x.kind === "process" && x.stage === "fabrication");
         setSelectedProcess(prodProc?.label ?? null);
+
+        if (n.kind === "referenceDesign" && rStmts.items.length > 0) {
+          const modelIds = Array.from(new Set(rStmts.items.map((s) => s.subject))).slice(0, 4);
+          const modelNodes = await Promise.all(modelIds.map((id) => api.node(id)));
+          if (!cancelled) {
+            setSelectedProducts(
+              modelNodes.filter((x) => x.kind === "productModel").map((x) => x.label)
+            );
+          }
+        } else {
+          setSelectedProducts([]);
+        }
       })
       .catch(() => {});
     return () => {
       cancelled = true;
     };
-  }, [activeSlot?.materialNode?.id, activeSlot?.partNode?.id]);
+  }, [activeSlot?.targetNodeId]);
+
+  const detailHeading =
+    activeSlot?.materialNode?.label ??
+    selectedDetail?.label ??
+    activeSlot?.partNode?.label ??
+    "Varies by product line";
 
   return (
     <>
@@ -201,11 +274,7 @@ export function InteractivePlatePanel({
           <div className="plate-detail-strip">
             <div>
               <div className="plate-detail-eyebrow">{activeSlot.label}</div>
-              <h2 className="plate-detail-title">
-                {activeSlot.materialNode
-                  ? activeSlot.materialNode.label
-                  : "Varies by product line"}
-              </h2>
+              <h2 className="plate-detail-title">{detailHeading}</h2>
               <p className="plate-detail-summary">
                 {selectedDetail?.guide?.summary ?? activeSlot.summary}
               </p>
@@ -222,6 +291,15 @@ export function InteractivePlatePanel({
                         {c.share ? ` (${c.share})` : ""}
                         {c.cas ? ` · ${c.cas}` : ""}
                       </span>
+                    ))}
+                  </div>
+                </>
+              ) : selectedProducts.length > 0 ? (
+                <>
+                  <div className="plate-detail-chem-label">Verified Product Lines</div>
+                  <div className="plate-detail-chem-list">
+                    {selectedProducts.slice(0, 3).map((lbl) => (
+                      <span key={lbl}>{lbl}</span>
                     ))}
                   </div>
                 </>
@@ -256,11 +334,11 @@ export function InteractivePlatePanel({
                   className="plate-drill-btn"
                   onClick={() => onNavigate(activeSlot.drillId!)}
                 >
-                  {plate.mode === "atomic" ? "Open Species →" : "Inspect Material →"}
+                  {activeSlot.drillLabel}
                 </button>
               ) : (
                 <button type="button" className="plate-drill-btn" disabled>
-                  Generic Slot
+                  Active Layer
                 </button>
               )}
             </div>

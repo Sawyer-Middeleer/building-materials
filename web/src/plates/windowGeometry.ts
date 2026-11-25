@@ -15,7 +15,7 @@ import {
 } from "./plateTypes";
 
 const ARCHETYPE_PALETTE: Record<
-  MaterialArchetype,
+  string,
   { frame: number; sash: number; fin: number; thermalBreak?: number }
 > = {
   generic: { frame: 0xeae3d6, sash: 0xf2ede3, fin: 0xeae3d6 },
@@ -31,7 +31,7 @@ export function buildWindowAssembly(
   groups: Map<string, THREE.Group>;
   specs: PlatePartSpec[];
 } {
-  const pal = ARCHETYPE_PALETTE[archetype];
+  const pal = ARCHETYPE_PALETTE[archetype] ?? ARCHETYPE_PALETTE.generic;
   const groups = new Map<string, THREE.Group>();
   const makeGroup = (id: string) => {
     const g = new THREE.Group();

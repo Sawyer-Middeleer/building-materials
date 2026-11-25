@@ -5,7 +5,7 @@ import { AncestryTrail } from "../ui/AncestryTrail";
 import { SourceLinks } from "../ui/SourceLinks";
 import { SpecTable } from "../ui/SpecTable";
 import type { NodeDossier } from "../hooks/useNodeDossier";
-import type { PlateRegistration, VerifiedFigure } from "../plates/registry";
+import { resolveLocatorZone, type PlateRegistration, type VerifiedFigure } from "../plates/registry";
 
 const ID_LABELS: Record<string, string> = {
   masterformat: "MasterFormat",
@@ -26,6 +26,26 @@ interface SpreadLeftColumnProps {
   onNavigate: (nodeId: string) => void;
 }
 
+function formatHeadlineParam(node: GraphNode | null): string | null {
+  const params = node?.parameters;
+  if (!params) return null;
+  if (params.jambDepth?.values?.[0] !== undefined) {
+    return `Jamb ${params.jambDepth.values[0]} ${params.jambDepth.unit ?? "in"}`;
+  }
+  if (params.nominalRValue?.values?.length) {
+    const vals = params.nominalRValue.values;
+    const label = vals.length > 1 ? `R-${vals[0]}–${vals[vals.length - 1]}` : `R-${vals[0]}`;
+    return label;
+  }
+  if (params.thickness?.values?.length) {
+    const vals = params.thickness.values;
+    const u = params.thickness.unit ?? "";
+    const span = vals.length > 1 ? `${vals[0]}–${vals[vals.length - 1]}` : `${vals[0]}`;
+    return `Thickness ${span}${u ? ` ${u}` : ""}`;
+  }
+  return null;
+}
+
 export function SpreadLeftColumn({
   dossier,
   plate,
@@ -34,11 +54,12 @@ export function SpreadLeftColumn({
   visualBand,
   onNavigate,
 }: SpreadLeftColumnProps) {
-  const { node, manufacturer, facts, citedSources, ancestry } = dossier;
+  const { node, manufacturer, realizedDesign, facts, citedSources, ancestry } = dossier;
 
   const uniformatCode = node?.identifiers?.find((i) => i.namespace === "uniformat2")?.value;
   const visibleIds = (node?.identifiers ?? []).filter((i) => i.namespace !== "uniformat2");
-  const jambDepth = node?.parameters?.jambDepth?.values?.[0];
+  const headlineParam = formatHeadlineParam(node);
+  const locatorZone = plate?.locatorZone ?? resolveLocatorZone(node, realizedDesign?.id);
 
   const displayName = (() => {
     if (!node) return "";
@@ -62,7 +83,7 @@ export function SpreadLeftColumn({
       <div className="title-block">
         <div className="manufacturer-eyebrow">
           <span className="manufacturer-name">{eyebrowText}</span>
-          {jambDepth !== undefined && <span>Jamb {jambDepth} in</span>}
+          {headlineParam && <span>{headlineParam}</span>}
         </div>
 
         <h1 className="display-title">
@@ -113,7 +134,7 @@ export function SpreadLeftColumn({
 
       <div className="locator-block">
         <LocatorDiagram
-          mode={plate?.locatorMode ?? "building"}
+          zone={locatorZone}
           caption={plate?.locatorCaption ?? (node?.label ?? "Building system")}
         />
         <AncestryTrail ancestry={ancestry} onNavigate={onNavigate} />

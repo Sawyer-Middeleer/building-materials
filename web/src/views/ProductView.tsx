@@ -1,4 +1,5 @@
 import { SkuRadarChart } from "../components/SkuRadarChart";
+import { VariantComparisonBar } from "../components/VariantComparisonBar";
 import type { NodeDossier } from "../hooks/useNodeDossier";
 import { InteractivePlatePanel } from "../plates/InteractivePlatePanel";
 import { resolvePlate, resolveVerifiedFigure } from "../plates/registry";
@@ -37,7 +38,9 @@ export function ProductView({ activeId, dossier, onNavigate }: ProductViewProps)
     processes,
   } = dossier;
 
-  const plate = resolvePlate(node, realizedDesign?.id);
+  const plateNode =
+    node && selectedVariantId ? { ...node, id: selectedVariantId } : node;
+  const plate = resolvePlate(plateNode, realizedDesign?.id);
   const verifiedFigure = resolveVerifiedFigure(node?.id);
   const finishColors = (node?.parameters?.finishColor?.values ?? []).map(String);
 
@@ -89,9 +92,22 @@ export function ProductView({ activeId, dossier, onNavigate }: ProductViewProps)
       />
     ) : undefined;
 
+  const hasWindowMetrics = skuMetrics.some(
+    (s) =>
+      [s.uFactor, s.shgc, s.vlt, s.dp].filter((v) => v !== undefined).length >= 2
+  );
+  const hasGwpVariants =
+    skuMetrics.filter((s) => s.gwp !== undefined).length > 1;
+
   const visualBand =
-    skuMetrics.length > 1 ? (
+    skuMetrics.length > 1 && hasWindowMetrics ? (
       <SkuRadarChart
+        skus={skuMetrics}
+        selectedId={selectedVariantId}
+        onSelectSku={(id) => setSelectedVariantId(id)}
+      />
+    ) : hasGwpVariants ? (
+      <VariantComparisonBar
         skus={skuMetrics}
         selectedId={selectedVariantId}
         onSelectSku={(id) => setSelectedVariantId(id)}

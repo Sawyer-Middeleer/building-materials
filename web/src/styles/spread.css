@@ -249,8 +249,9 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--ink-mid);
-  padding: 5px 8px 5px 0;
+  padding: 5px 10px 5px 0;
   vertical-align: top;
+  white-space: nowrap;
 }
 
 .spec-table td {
@@ -540,9 +541,15 @@
 .plate-canvas-stage {
   position: relative;
   flex: 1;
-  min-height: 360px;
+  min-height: 340px;
   overflow: hidden;
   cursor: grab;
+}
+
+.plate-canvas-stage > canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
 }
 
 .plate-canvas-stage:active {

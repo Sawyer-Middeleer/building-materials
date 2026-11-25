@@ -31,7 +31,7 @@ export function IndexDrawer({ open, activeId, onClose, onSelect }: IndexDrawerPr
         .nodes({
           q: query.trim() || undefined,
           kind: kind || undefined,
-          limit: 120,
+          limit: 200,
         })
         .then((res) => {
           if (!cancelled) {
@@ -97,6 +97,11 @@ export function IndexDrawer({ open, activeId, onClose, onSelect }: IndexDrawerPr
               <span className="drawer-row-kind">{node.kind}</span>
             </button>
           ))}
+          {total > items.length && (
+            <div className="drawer-footer-hint">
+              Showing {items.length} of {total} nodes — type to search or pick a kind filter
+            </div>
+          )}
         </div>
       </aside>
     </>

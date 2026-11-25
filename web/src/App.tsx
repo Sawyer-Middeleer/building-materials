@@ -13,7 +13,7 @@ import { SystemView } from "./views/SystemView";
 
 type ViewMode = "atlas" | "compare";
 
-const DEFAULT_NODE_ID = "envelope.openings.window";
+const DEFAULT_NODE_ID = "building";
 
 function parseHash(): { view: ViewMode; nodeId: string } {
   const raw = window.location.hash.replace(/^#\/?/, "");
@@ -41,7 +41,7 @@ export default function App() {
 
   useEffect(() => {
     api
-      .nodes({ kind: "source", limit: 150 })
+      .nodes({ kind: "source", limit: 200 })
       .then((res) => {
         const m: Record<string, GraphNode> = {};
         res.items.forEach((s) => (m[s.id] = s));
@@ -50,17 +50,17 @@ export default function App() {
       .catch(() => {});
 
     api
-      .nodes({ kind: "productModel", limit: 150 })
+      .nodes({ kind: "productModel", limit: 200 })
       .then((res) => setAllProducts(res.items))
       .catch(() => {});
 
     api
-      .nodes({ kind: "material", limit: 150 })
+      .nodes({ kind: "material", limit: 200 })
       .then((res) => setAllMaterials(res.items))
       .catch(() => {});
 
     api
-      .nodes({ kind: "chemicalEntity", limit: 150 })
+      .nodes({ kind: "chemicalEntity", limit: 200 })
       .then((res) => setAllChemicals(res.items))
       .catch(() => {});
   }, []);

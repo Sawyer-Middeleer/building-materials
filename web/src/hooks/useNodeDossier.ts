@@ -266,6 +266,7 @@ export function useNodeDossier(
               const stmts = vFactsList[idx]?.statements ?? [];
               const num = (prop: string) =>
                 stmts.find((s) => s.property === prop)?.quantity?.value;
+              const gwpStmt = stmts.find((s) => s.property === "gwp");
               return {
                 id: vn.id,
                 label: vn.label,
@@ -273,6 +274,8 @@ export function useNodeDossier(
                 shgc: num("solarHeatGainCoefficient"),
                 vlt: num("visibleLightTransmittance"),
                 dp: num("structuralDesignPressure"),
+                gwp: gwpStmt?.quantity?.value,
+                gwpUnit: gwpStmt?.quantity?.unit,
               };
             });
             setSkuMetrics(pts);
