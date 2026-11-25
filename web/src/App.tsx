@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, type GraphNode } from "./api/client";
-import { CompareView } from "./components/CompareView";
+import { CompareView } from "./views/CompareView";
 import { IndexDrawer } from "./components/IndexDrawer";
 import { PaperGround } from "./components/PaperGround";
 import { useNodeDossier } from "./hooks/useNodeDossier";

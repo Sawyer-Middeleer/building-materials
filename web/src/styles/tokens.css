@@ -1,0 +1,230 @@
+:root {
+  --paper: #f5f2ea;
+  --paper-warm: #ede9de;
+  --paper-plate: #f7f4ed;
+  --ink: #181715;
+  --ink-mid: #4a4741;
+  --ink-muted: #78736a;
+  --rule: #cfc9bc;
+  --rule-strong: #181715;
+  --rule-dotted: #b9b2a4;
+  --vermilion: #c93d24;
+  --vermilion-soft: rgba(201, 61, 36, 0.08);
+  --pass: #25573b;
+  --pass-soft: rgba(37, 87, 59, 0.08);
+
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --spine-w: 38px;
+  --topbar-h: 44px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Subtle matte cotton-paper tooth overlay (non-interactive, print-like) */
+.paper-grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+}
+
+.paper-shader-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.42;
+}
+
+/* App Shell */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: var(--topbar-h) 1fr;
+  grid-template-columns: 1fr var(--spine-w);
+}
+
+/* Top Running Folio Bar */
+.folio-bar {
+  grid-column: 1 / 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--rule-strong);
+  background: rgba(245, 242, 234, 0.88);
+  backdrop-filter: blur(4px);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.folio-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.folio-brand-sep {
+  color: var(--ink-muted);
+}
+
+.folio-scale-trail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.scale-stop {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  cursor: pointer;
+  color: var(--ink-muted);
+  transition: color 0.15s ease;
+}
+
+.scale-stop:hover {
+  color: var(--ink);
+}
+
+.scale-stop.active {
+  color: var(--ink);
+  font-weight: 500;
+  border-bottom: 1.5px solid var(--vermilion);
+}
+
+.scale-dot {
+  color: var(--rule);
+  user-select: none;
+}
+
+.folio-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.folio-link {
+  background: none;
+  border: none;
+  padding: 4px 0;
+  cursor: pointer;
+  color: var(--ink-mid);
+  letter-spacing: 0.04em;
+  border-bottom: 1.5px solid transparent;
+}
+
+.folio-link:hover,
+.folio-link.active {
+  color: var(--ink);
+  border-bottom-color: var(--vermilion);
+}
+
+/* Spine-edge vertical INDEX tab (inspired by Swiss architectural monographs) */
+.spine-rail {
+  grid-column: 2 / 3;
+  grid-row: 1 / 3;
+  border-left: 1px solid var(--rule-strong);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 16px;
+  z-index: 35;
+}
+
+.spine-tab-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding: 12px 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.spine-tab-btn:hover {
+  color: var(--vermilion);
+}
+
+.spine-tick {
+  width: 1px;
+  height: 18px;
+  background: var(--ink);
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 1px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+

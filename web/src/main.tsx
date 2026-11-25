@@ -1,6 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./styles/monograph.css";
+import "./styles/tokens.css";
+import "./styles/spread.css";
+import "./styles/components.css";
 import App from "./App";
 
 createRoot(document.getElementById("root")!).render(

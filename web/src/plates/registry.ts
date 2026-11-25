@@ -1,5 +1,5 @@
 import type { GraphNode } from "../api/client";
-import type { MaterialArchetype, PlateMode } from "../components/PlotterPlate3D";
+import type { MaterialArchetype, PlateMode } from "./plateTypes";
 
 export interface WindowSlotDef {
   partId: string;

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { api, type GraphNode, type Statement, type WalkResponse } from "../api/client";
-import { PlotterPlate3D, type CameraPreset } from "../components/PlotterPlate3D";
+import { PlotterPlate3D, type CameraPreset } from "./PlotterPlate3D";
 import type { PlateRegistration } from "./registry";
 
 interface ResolvedSlot {
