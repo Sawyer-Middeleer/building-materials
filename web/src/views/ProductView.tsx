@@ -20,9 +20,15 @@ interface ProductViewProps {
   activeId: string;
   dossier: NodeDossier;
   onNavigate: (nodeId: string) => void;
+  onBackToCatalog: () => void;
 }
 
-export function ProductView({ activeId, dossier, onNavigate }: ProductViewProps) {
+export function ProductView({
+  activeId,
+  dossier,
+  onNavigate,
+  onBackToCatalog,
+}: ProductViewProps) {
   const {
     node,
     partsWalk,
@@ -51,46 +57,52 @@ export function ProductView({ activeId, dossier, onNavigate }: ProductViewProps)
     ...siblingProducts.map((p) => ({ value: p.id, label: p.label })),
   ];
 
-  const switcher =
-    productOptions.length > 0 || variants.length > 0 ? (
-      <CatalogSwitcher
-        label="Product Line"
-        value={node?.id ?? activeId}
-        options={
-          productOptions.length > 0
-            ? productOptions
-            : node
-              ? [{ value: node.id, label: node.label }]
-              : []
-        }
-        onChange={onNavigate}
-        secondary={
-          variants.length > 0
-            ? {
-                label: `SKU (${variants.length})`,
-                value: selectedVariantId ?? "",
-                options: variants.map((v) => ({ value: v.id, label: v.label })),
-                onChange: (id) => setSelectedVariantId(id),
-              }
-            : undefined
-        }
-        footer={
-          finishColors.length > 0 ? (
-            <div className="swatch-row">
-              {finishColors.map((c) => (
-                <span key={c} className="swatch-item">
-                  <span
-                    className="swatch-chip"
-                    style={{ backgroundColor: SWATCH_HEX[c] ?? "#d8d3c8" }}
-                  />
-                  {c}
-                </span>
-              ))}
-            </div>
-          ) : undefined
-        }
-      />
-    ) : undefined;
+  const switcher = (
+    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+      <button type="button" className="catalog-back-btn" onClick={onBackToCatalog}>
+        ← All Products
+      </button>
+      {(productOptions.length > 0 || variants.length > 0) && (
+        <CatalogSwitcher
+          label="Product Line"
+          value={node?.id ?? activeId}
+          options={
+            productOptions.length > 0
+              ? productOptions
+              : node
+                ? [{ value: node.id, label: node.label }]
+                : []
+          }
+          onChange={onNavigate}
+          secondary={
+            variants.length > 0
+              ? {
+                  label: `SKU (${variants.length})`,
+                  value: selectedVariantId ?? "",
+                  options: variants.map((v) => ({ value: v.id, label: v.label })),
+                  onChange: (id) => setSelectedVariantId(id),
+                }
+              : undefined
+          }
+          footer={
+            finishColors.length > 0 ? (
+              <div className="swatch-row">
+                {finishColors.map((c) => (
+                  <span key={c} className="swatch-item">
+                    <span
+                      className="swatch-chip"
+                      style={{ backgroundColor: SWATCH_HEX[c] ?? "#d8d3c8" }}
+                    />
+                    {c}
+                  </span>
+                ))}
+              </div>
+            ) : undefined
+          }
+        />
+      )}
+    </div>
+  );
 
   const hasWindowMetrics = skuMetrics.some(
     (s) =>

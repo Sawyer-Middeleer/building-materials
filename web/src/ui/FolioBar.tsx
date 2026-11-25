@@ -15,8 +15,13 @@ const KIND_TABS: KindTabDef[] = [
   { id: "compare", label: "Compare" },
 ];
 
-export function inferKindTab(view: "atlas" | "compare", node: GraphNode | null): KindTabId {
+export function inferKindTab(
+  view: "atlas" | "catalog" | "compare",
+  node: GraphNode | null,
+  catalogKind?: "products" | "materials" | "chemistry"
+): KindTabId {
   if (view === "compare") return "compare";
+  if (view === "catalog" && catalogKind) return catalogKind;
   if (!node) return "systems";
   if (node.kind === "productModel" || node.kind === "productVariant") return "products";
   if (node.kind === "material") return "materials";

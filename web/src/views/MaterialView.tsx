@@ -1,38 +1,34 @@
-import type { GraphNode } from "../api/client";
 import type { NodeDossier } from "../hooks/useNodeDossier";
 import { InteractivePlatePanel } from "../plates/InteractivePlatePanel";
 import { resolvePlate, resolveVerifiedFigure } from "../plates/registry";
 import { AtlasGrid } from "../ui/AtlasGrid";
-import { CatalogSwitcher } from "../ui/CatalogSwitcher";
 import { IncompatibilityBanner } from "../ui/IncompatibilityBanner";
 import { DossierShell, SpreadLeftColumn, ValueChainSection } from "./SpreadLeftColumn";
 
 interface MaterialViewProps {
   activeId: string;
   dossier: NodeDossier;
-  allMaterials: GraphNode[];
+  totalMaterials: number;
   onNavigate: (nodeId: string) => void;
+  onBackToCatalog: () => void;
 }
 
 export function MaterialView({
   activeId,
   dossier,
-  allMaterials,
+  totalMaterials,
   onNavigate,
+  onBackToCatalog,
 }: MaterialViewProps) {
   const { node, partsWalk, directCompositions, usedByList, incompatibilities, processes } = dossier;
   const plate = resolvePlate(node, null);
   const verifiedFigure = resolveVerifiedFigure(node?.id);
 
-  const switcher =
-    allMaterials.length > 0 ? (
-      <CatalogSwitcher
-        label={`Material Catalog (${allMaterials.length} materials)`}
-        value={activeId}
-        options={allMaterials.map((m) => ({ value: m.id, label: m.label }))}
-        onChange={onNavigate}
-      />
-    ) : undefined;
+  const switcher = (
+    <button type="button" className="catalog-back-btn" onClick={onBackToCatalog}>
+      ← All Materials ({totalMaterials})
+    </button>
+  );
 
   const usedInItems = usedByList
     .filter(

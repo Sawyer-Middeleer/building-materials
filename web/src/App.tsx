@@ -1,36 +1,44 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, type GraphNode } from "./api/client";
-import { CompareView } from "./views/CompareView";
 import { IndexDrawer } from "./components/IndexDrawer";
 import { PaperGround } from "./components/PaperGround";
 import { useNodeDossier } from "./hooks/useNodeDossier";
 import { FolioBar, inferKindTab, type KindTabId } from "./ui/FolioBar";
+import { CatalogView, type CatalogKind } from "./views/CatalogView";
 import { ChemistryView } from "./views/ChemistryView";
+import { CompareView } from "./views/CompareView";
 import { MaterialView } from "./views/MaterialView";
 import { ProcessView } from "./views/ProcessView";
 import { ProductView } from "./views/ProductView";
 import { SystemView } from "./views/SystemView";
 
-type ViewMode = "atlas" | "compare";
+type ViewMode = "atlas" | "catalog" | "compare";
 
 const DEFAULT_NODE_ID = "building";
 
-function parseHash(): { view: ViewMode; nodeId: string } {
+function parseHash(): { view: ViewMode; nodeId: string; catalogKind: CatalogKind } {
   const raw = window.location.hash.replace(/^#\/?/, "");
   if (raw.startsWith("compare")) {
-    return { view: "compare", nodeId: DEFAULT_NODE_ID };
+    return { view: "compare", nodeId: DEFAULT_NODE_ID, catalogKind: "products" };
+  }
+  if (raw.startsWith("catalog/")) {
+    const kind = raw.slice("catalog/".length) as CatalogKind;
+    if (kind === "products" || kind === "materials" || kind === "chemistry") {
+      return { view: "catalog", nodeId: DEFAULT_NODE_ID, catalogKind: kind };
+    }
   }
   if (raw.startsWith("node/")) {
     const id = decodeURIComponent(raw.slice("node/".length));
-    if (id) return { view: "atlas", nodeId: id };
+    if (id) return { view: "atlas", nodeId: id, catalogKind: "products" };
   }
-  return { view: "atlas", nodeId: DEFAULT_NODE_ID };
+  return { view: "atlas", nodeId: DEFAULT_NODE_ID, catalogKind: "products" };
 }
 
 export default function App() {
   const initial = parseHash();
   const [view, setView] = useState<ViewMode>(initial.view);
   const [activeId, setActiveId] = useState<string>(initial.nodeId);
+  const [catalogKind, setCatalogKind] = useState<CatalogKind>(initial.catalogKind);
   const [indexOpen, setIndexOpen] = useState(false);
 
   // Global catalogs loaded once (domain-agnostic by graph `kind`)
@@ -70,6 +78,7 @@ export default function App() {
     const onHashChange = () => {
       const next = parseHash();
       setView(next.view);
+      setCatalogKind(next.catalogKind);
       if (next.view === "atlas") setActiveId(next.nodeId);
     };
     window.addEventListener("hashchange", onHashChange);
@@ -85,6 +94,15 @@ export default function App() {
     }
   }, []);
 
+  const navigateToCatalog = useCallback((kind: CatalogKind) => {
+    setView("catalog");
+    setCatalogKind(kind);
+    const nextHash = `#/catalog/${kind}`;
+    if (window.location.hash !== nextHash) {
+      window.location.hash = nextHash;
+    }
+  }, []);
+
   const navigateToCompare = useCallback(() => {
     setView("compare");
     if (window.location.hash !== "#/compare") {
@@ -93,7 +111,7 @@ export default function App() {
   }, []);
 
   const dossier = useNodeDossier(activeId, sourcesMap);
-  const activeTab = inferKindTab(view, dossier.node);
+  const activeTab = inferKindTab(view, dossier.node, catalogKind);
 
   const handleSelectTab = (tab: KindTabId) => {
     if (tab === "compare") {
@@ -104,25 +122,19 @@ export default function App() {
       navigateToNode("building");
       return;
     }
-    if (tab === "products") {
-      navigateToNode(allProducts[0]?.id ?? "product.andersen.100-series");
-      return;
-    }
-    if (tab === "materials") {
-      navigateToNode(allMaterials[0]?.id ?? "material.fibrex-composite");
-      return;
-    }
-    if (tab === "chemistry") {
-      navigateToNode(allChemicals[0]?.id ?? "chem.sio2");
-      return;
-    }
+    navigateToCatalog(tab);
   };
 
   const renderKindView = () => {
     const kind = dossier.node?.kind;
     if (kind === "productModel" || kind === "productVariant") {
       return (
-        <ProductView activeId={activeId} dossier={dossier} onNavigate={navigateToNode} />
+        <ProductView
+          activeId={activeId}
+          dossier={dossier}
+          onNavigate={navigateToNode}
+          onBackToCatalog={() => navigateToCatalog("products")}
+        />
       );
     }
     if (kind === "material") {
@@ -130,8 +142,9 @@ export default function App() {
         <MaterialView
           activeId={activeId}
           dossier={dossier}
-          allMaterials={allMaterials}
+          totalMaterials={allMaterials.length}
           onNavigate={navigateToNode}
+          onBackToCatalog={() => navigateToCatalog("materials")}
         />
       );
     }
@@ -140,8 +153,9 @@ export default function App() {
         <ChemistryView
           activeId={activeId}
           dossier={dossier}
-          allChemicals={allChemicals}
+          totalChemicals={allChemicals.length}
           onNavigate={navigateToNode}
+          onBackToCatalog={() => navigateToCatalog("chemistry")}
         />
       );
     }
@@ -150,6 +164,13 @@ export default function App() {
     }
     return <SystemView activeId={activeId} dossier={dossier} onNavigate={navigateToNode} />;
   };
+
+  const catalogItems =
+    catalogKind === "products"
+      ? allProducts
+      : catalogKind === "materials"
+        ? allMaterials
+        : allChemicals;
 
   return (
     <>
@@ -175,6 +196,12 @@ export default function App() {
 
         {view === "compare" ? (
           <CompareView onNavigateNode={navigateToNode} />
+        ) : view === "catalog" ? (
+          <CatalogView
+            kind={catalogKind}
+            items={catalogItems}
+            onSelectNode={navigateToNode}
+          />
         ) : (
           renderKindView()
         )}

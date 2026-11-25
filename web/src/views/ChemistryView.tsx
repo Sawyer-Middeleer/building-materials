@@ -1,48 +1,32 @@
-import type { GraphNode } from "../api/client";
 import type { NodeDossier } from "../hooks/useNodeDossier";
 import { InteractivePlatePanel } from "../plates/InteractivePlatePanel";
 import { resolvePlate } from "../plates/registry";
 import { AtlasGrid } from "../ui/AtlasGrid";
-import { CatalogSwitcher } from "../ui/CatalogSwitcher";
 import { DossierShell, SpreadLeftColumn, ValueChainSection } from "./SpreadLeftColumn";
 
 interface ChemistryViewProps {
   activeId: string;
   dossier: NodeDossier;
-  allChemicals: GraphNode[];
+  totalChemicals: number;
   onNavigate: (nodeId: string) => void;
+  onBackToCatalog: () => void;
 }
 
 export function ChemistryView({
   activeId,
   dossier,
-  allChemicals,
+  totalChemicals,
   onNavigate,
+  onBackToCatalog,
 }: ChemistryViewProps) {
   const { node, partsWalk, usedByList, processes } = dossier;
   const plate = resolvePlate(node, null);
 
-  const switcher =
-    allChemicals.length > 0 ? (
-      <CatalogSwitcher
-        label={`Chemistry & Atomic Catalog (${allChemicals.length + 1} entries)`}
-        value={activeId}
-        options={[
-          {
-            value: "material.soda-lime-glass",
-            label: "Soda-Lime Glass — 3D Amorphous Silicate Network",
-          },
-          ...allChemicals.map((c) => {
-            const cas = c.identifiers?.find((i) => i.namespace === "cas")?.value;
-            return {
-              value: c.id,
-              label: `${c.label}${cas ? ` (CAS ${cas})` : ""}`,
-            };
-          }),
-        ]}
-        onChange={onNavigate}
-      />
-    ) : undefined;
+  const switcher = (
+    <button type="button" className="catalog-back-btn" onClick={onBackToCatalog}>
+      ← All Chemistry ({totalChemicals})
+    </button>
+  );
 
   const usedInItems = usedByList.slice(0, 12).map((u) => ({
     id: u.node.id,

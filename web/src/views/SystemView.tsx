@@ -28,6 +28,32 @@ export function SystemView({ activeId, dossier, onNavigate }: SystemViewProps) {
         ]}
         onChange={onNavigate}
       />
+    ) : plate && directParts.length > 0 ? (
+      <div className="system-index-block">
+        <div className="sku-strip-head">
+          <span>{node?.id === "building" ? "Building Divisions" : "Sub-Systems"}</span>
+          <span>{directParts.length}</span>
+        </div>
+        <div className="system-index-list">
+          {directParts.map(({ node: child }) => {
+            const code = child.identifiers?.find((i) => i.namespace === "uniformat2")?.value;
+            return (
+              <button
+                key={child.id}
+                type="button"
+                className="system-index-row"
+                onClick={() => onNavigate(child.id)}
+              >
+                <span className="system-index-label">
+                  {code && <span className="system-index-code">{code}</span>}
+                  {child.label}
+                </span>
+                <span className="system-index-arrow">→</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
     ) : undefined;
 
   return (
