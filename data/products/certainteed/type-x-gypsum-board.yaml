@@ -1,0 +1,141 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+  - source: source.smartepd.certainteed-gypsum-f2648eeb
+    locator:
+      section: LCA Results
+      anchor: SmartEPD-2025-071-0509-02
+entities:
+- id: product.certainteed.type-x-gypsum-board
+  kind: productModel
+  label: CertainTeed 5/8-in Type X Interior Gypsum Wallboard
+  description: CertainTeed Saint-Gobain facility-specific 5/8-in (15.9 mm) ASTM C1396
+    Type X fire-resistant interior gypsum wallboard across 11 North American manufacturing
+    plants (Smart EPD ISO 21930 / EN 15804+A2 declarations per 1,000 ft²).
+  identifiers:
+  - namespace: masterformat
+    value: 09 29 00
+  - namespace: uniformat2
+    value: C1010
+  parameters:
+    thickness:
+      values:
+      - 0.625
+      unit: in
+      evidence:
+      - source: source.smartepd.certainteed-gypsum-f2648eeb
+        locator:
+          section: Product Description
+          anchor: SmartEPD-2025-071-0509-02
+  links:
+  - predicate: manufacturedBy
+    target: actor.certainteed
+    evidence:
+    - source: source.smartepd.certainteed-library-index
+      locator:
+        section: CertainTeed Saint-Gobain
+        anchor: certainteed
+  - predicate: realizesDesign
+    target: interiors.walls.gypsum-board
+  - predicate: compatibleWith
+    target: envelope.walls.wood-framing
+    qualifiers:
+      interface: framing-bearing
+      role: interior-type-x-gypsum-lining
+  - predicate: compatibleWith
+    target: envelope.walls.steel-framing
+    qualifiers:
+      interface: framing-bearing
+      role: commercial-fire-rated-lining
+  - predicate: compatibleWith
+    target: envelope.openings.window
+    qualifiers:
+      interface: interior-finish-return
+      role: drywall-jamb-return
+  properties:
+  - property: flameSpreadIndex
+    scope: surface
+    state: unknown
+    conditions: ASTM E84 flame spread index is not published in the archived Smart
+      EPD HTML records; requires product technical datasheet.
+  - property: smokeDevelopedIndex
+    scope: surface
+    state: unknown
+    conditions: ASTM E84 smoke developed index is not published in the archived Smart
+      EPD HTML records; requires product technical datasheet.
+  - property: recycledContent
+    scope: material
+    state: unknown
+    conditions: Pre-/post-consumer recycled mass fraction is not reported as a structured
+      field in the archived Smart EPD HTML records.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed pricing is not published in primary Smart EPD declarations.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not declared in the archived cradle-to-gate/grave
+      Smart EPD HTML records.
+  guide:
+    summary: Facility-specific North American 5/8-in Type X interior gypsum wallboard
+      from CertainTeed Saint-Gobain across 11 U.S. and Canadian plants, spanning 86.7–217
+      kg CO2e per 1,000 ft² (A1-A3).
+    tradeoffs: Plant-specific EPDs reveal a 2.5x regional A1-A3 carbon spread (86.7
+      kg CO2e/MSF in Nashville vs. 217 kg CO2e/MSF in Montreal) driven by kiln fuel
+      mix and gypsum feedstock; ASTM E84 and recycled content require pairing with
+      product submittals.
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      scope: A1-A3
+      method: ISO 21930 / EN 15804+A2
+      evidence:
+      - source: source.smartepd.certainteed-gypsum-f2648eeb
+        locator:
+          section: LCA Results
+          anchor: SmartEPD-2025-071-0509-02
+    links:
+    - predicate: realizesDesign
+      target: interiors.walls.gypsum-board
+    - predicate: madeOf
+      target: material.interior-gypsum-board
+      qualifiers:
+        role: board
+  variantsTable:
+    csv: type-x-gypsum-board-skus.csv
+    idTemplate: product.certainteed.type-x-gypsum-board.{sku_slug}
+    labelTemplate: CertainTeed {product_name} ({epd_id})
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: manufacturer-declared
+      scope: A1-A3
+      method: ISO 21930 / EN 15804+A2
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: LCA Results
+          anchor: '{epd_id}'
+    columns:
+      gwp_a1_a3:
+        property: gwp
+        unit: kg CO2e
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: ISO 21930 / EN 15804+A2
+        geography: '{geography_code}'
+        pcr: '{pcr_summary}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      gwp_biogenic_a1_a3:
+        property: gwpBiogenic
+        unit: kg CO2e
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: ISO 21930 / EN 15804+A2
+        geography: '{geography_code}'
+        pcr: '{pcr_summary}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'

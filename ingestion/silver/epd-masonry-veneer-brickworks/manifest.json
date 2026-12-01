@@ -1,0 +1,129 @@
+{
+  "batch_id": "epd-masonry-veneer-brickworks",
+  "created_at": "2026-12-01T21:28:12.694652+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.environdec.brickworks-bb9135e7",
+      "origin": "https://data.environdec.com/resource/processes/bb9135e7-d8cb-4c49-a293-08dbc3ea2324?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "8356108c21a773e1a2da525e8919cdc4f653d32c0b26be0416b597bab7c67089",
+      "asset_path": ".materials/blobs/8356108c21a773e1a2da525e8919cdc4f653d32c0b26be0416b597bab7c67089.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.brickworks-d36d6747",
+      "origin": "https://data.environdec.com/resource/processes/d36d6747-fa56-4c22-a294-08dbc3ea2324?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "20b09134f988566e496a21afb29edc0139ffa0edfd8139c540e02c4e210128e6",
+      "asset_path": ".materials/blobs/20b09134f988566e496a21afb29edc0139ffa0edfd8139c540e02c4e210128e6.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.brickworks-0bc53ccb",
+      "origin": "https://data.environdec.com/resource/processes/0bc53ccb-c555-449a-a295-08dbc3ea2324?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "c27981ef8df27b8663f56676f8748651b612ba370771a0b9624145eaf857554d",
+      "asset_path": ".materials/blobs/c27981ef8df27b8663f56676f8748651b612ba370771a0b9624145eaf857554d.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.brickworks-2c133c8a",
+      "origin": "https://data.environdec.com/resource/processes/2c133c8a-1568-4b71-a296-08dbc3ea2324?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "92b2d4f7141098d1db12db70f265f7fef6de3a2f8cc8c02f923aeaaea86a7bcd",
+      "asset_path": ".materials/blobs/92b2d4f7141098d1db12db70f265f7fef6de3a2f8cc8c02f923aeaaea86a7bcd.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.brickworks-b0670c37",
+      "origin": "https://data.environdec.com/resource/processes/b0670c37-6d21-4d2c-a297-08dbc3ea2324?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "524a69f0dd92aadc118fe5e2ea36c5d92f20fba21b664ad98b502981b1725ffe",
+      "asset_path": ".materials/blobs/524a69f0dd92aadc118fe5e2ea36c5d92f20fba21b664ad98b502981b1725ffe.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.brickworks-00128337",
+      "origin": "https://data.environdec.com/resource/processes/00128337-70ba-4356-a298-08dbc3ea2324?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "f9960efadaabb5d90534cf4e71d6865ce0d9f8561aed23d955a718d02a447c8b",
+      "asset_path": ".materials/blobs/f9960efadaabb5d90534cf4e71d6865ce0d9f8561aed23d955a718d02a447c8b.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.brickworks-19765676",
+      "origin": "https://data.environdec.com/resource/processes/19765676-3595-4d31-a299-08dbc3ea2324?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "ebc5d1b93333350affa14eb245a2200e05a084bc16011e5aa0c567aed55c9211",
+      "asset_path": ".materials/blobs/ebc5d1b93333350affa14eb245a2200e05a084bc16011e5aa0c567aed55c9211.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO2 eq."
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "EPD International (Environdec)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.environdec.brickworks-search-p1",
+    "denominator_source_ids": [
+      "source.environdec.brickworks-search-p1"
+    ],
+    "target_category": "Brick",
+    "registry_total_epds": 21855,
+    "category_total_epds": 7,
+    "total_certified_skus_in_scope": 7,
+    "manufacturers_in_batch": [
+      "Brickworks Building Products Pty Ltd"
+    ],
+    "target_brand": "Brickworks Building Products Pty Ltd",
+    "coverage_notes": "Extracted 7 verbatim EPD record(s) from 7 archived Bronze source(s) (EPD International (Environdec))."
+  }
+}

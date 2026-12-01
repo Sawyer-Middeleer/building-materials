@@ -1,0 +1,11 @@
+id: source.oekobaudat.holcim-ecopact-8b65af4e
+kind: source
+label: ÖKOBAUDAT (BMWSB) EPD — Beton C20/25 XC1 XC2 F3 16 M EcoPact, Rezept Nummer
+  DI3234-BHFS Version 1, Transportbetonwerk Mainz, Germany (IBU-CEI-HOL-2205120-DE2023000560-1SUG001-DE)
+source:
+  origin: https://oekobaudat.de/OEKOBAU.DAT/resource/processes/8b65af4e-4aa6-4ce2-bb6c-59b42e9d4b6a?format=json&view=extended
+  mediaType: application/json
+  sha256: 11e23fed2a58e7cbddd8191636a9257afbe9a95ff777aae03241d6ef77b0eff4
+  retrievedAt: 2026-12-01T21:24:05.436912+00:00
+  issuer: German Federal Ministry for Housing, Urban Development and Building (BMWSB)
+revision: '2023'

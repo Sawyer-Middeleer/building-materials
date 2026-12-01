@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.epdnorway.moelven-plywood-ffb7acdd
+      locator: { section: "processInformation / technology", anchor: "NEPD-5399-4713-SE" }
+
+entities:
+  - id: process.fabrication.moelven-vanerply-plywood
+    kind: process
+    label: Moelven Vänerply rotary-peeled Nordic spruce veneer layup and plywood pressing
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.moelven
+        qualifiers: { role: structural plywood manufacturer }
+      - predicate: uses
+        target: material.softwood-plywood
+        qualifiers: { role: cross-laminated softwood plywood structural core }
+      - predicate: produces
+        target: product.moelven.vanerply-plywood
+        qualifiers: { role: structural softwood plywood sheathing line }

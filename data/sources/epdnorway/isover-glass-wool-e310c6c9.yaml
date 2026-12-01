@@ -1,0 +1,10 @@
+id: source.epdnorway.isover-glass-wool-e310c6c9
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Isover Duo 34 Sort + Isover Duo 34 Hvid (NEPD-11437-11369)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/e310c6c9-a43a-4335-9d96-21728b857d3d?format=json&view=extended
+  mediaType: application/json
+  sha256: bce750e06ca3bc455f4931b224290a348bc51bf97108dcdf2b9c67bfdad189e6
+  retrievedAt: 2026-12-01T21:26:03.967616+00:00
+  issuer: EPD-Norway
+revision: '2026'

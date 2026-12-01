@@ -1,0 +1,10 @@
+id: source.epdnorway.carlisle-roofing-cd0bad23
+kind: source
+label: EPD-Norway (EPD Norge) EPD — EU 1.2mm FR NR EPDM (NEPD-11025-11025-2)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/cd0bad23-ec08-40cd-9174-0d2dbc86ba34?format=json&view=extended
+  mediaType: application/json
+  sha256: b021208dbb46e53c5a2c10b1f00bb7e326e157b58213a141c0eeb738fb7f1249
+  retrievedAt: 2026-12-01T21:30:31.112597+00:00
+  issuer: EPD-Norway
+revision: '2026'

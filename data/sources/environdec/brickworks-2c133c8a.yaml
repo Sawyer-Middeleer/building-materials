@@ -1,0 +1,10 @@
+id: source.environdec.brickworks-2c133c8a
+kind: source
+label: EPD International (Environdec) EPD — Longford Bricks (EPD-IES-0010933:002 (S-P-10933))
+source:
+  origin: https://data.environdec.com/resource/processes/2c133c8a-1568-4b71-a296-08dbc3ea2324?format=json&view=extended
+  mediaType: application/json
+  sha256: 92b2d4f7141098d1db12db70f265f7fef6de3a2f8cc8c02f923aeaaea86a7bcd
+  retrievedAt: 2026-12-01T21:27:01.527919+00:00
+  issuer: EPD International AB
+revision: '2025'

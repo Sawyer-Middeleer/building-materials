@@ -1,0 +1,10 @@
+id: source.environdec.pro-clima-flashing-4463d803
+kind: source
+label: EPD International (Environdec) EPD — CONTEGA SOLIDO SL-D (EPD-IES-0032699:001)
+source:
+  origin: https://data.environdec.com/resource/processes/4463d803-d8f3-4d56-7f58-08decd61070c?format=json&view=extended
+  mediaType: application/json
+  sha256: 7920dbd582877cd5d778778c23002e4f1f7500651cb5db8a2393470ba5776874
+  retrievedAt: 2026-12-01T21:30:17.462345+00:00
+  issuer: EPD International AB
+revision: '2026'

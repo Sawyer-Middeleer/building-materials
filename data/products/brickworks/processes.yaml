@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.environdec.brickworks-0bc53ccb
+      locator: { section: "LCIAResults", anchor: "EPD-IES-0010932:002 (S-P-10932)" }
+
+entities:
+  - id: process.fabrication.brickworks-clay-brick
+    kind: process
+    label: Brickworks clay extrusion, drying, and tunnel-kiln firing of face brick
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.brickworks
+        qualifiers: { role: fired clay brick manufacturer }
+      - predicate: uses
+        target: material.fired-clay-brick
+        qualifiers: { role: kiln-fired clay masonry unit }
+      - predicate: produces
+        target: product.brickworks.clay-brick
+        qualifiers: { role: fired clay face brick masonry veneer line }

@@ -1,0 +1,266 @@
+schemaVersion: 1
+specId: epd-wrb-walki-v1
+targetDesign: envelope.walls.wrb
+
+productModel:
+  id: product.walki.wall-wrb-membranes
+  label: "Walki Wall & Roof WRB / Vapor Control Membranes"
+  description: "Walki Group Oy coextrusion-laminated weather-resistive barriers, breathable wall/roof underlays, and vapor control membranes (WalkiWall, WalkiActive, WalkiRoof) with third-party verified EN 15804+A2 EPDs published on EPD International (Environdec)."
+  manufacturedBy: actor.walki
+  masterformat: "07 25 00"
+  uniformat2: B2010
+  variantIdTemplate: "product.walki.wall-wrb-membranes.{sku_slug}"
+  variantLabelTemplate: "{product_name} ({epd_id})"
+  csvFile: wall-wrb-membranes-skus.csv
+  identifiers:
+    - namespace: epd
+      value: "{epd_id}"
+  links:
+    - predicate: manufacturedBy
+      target: actor.walki
+      evidence:
+        - source: source.environdec.walki-wrb-search-p1
+          locator: { section: "Catalog Search Results", anchor: "Walki Group Oy" }
+    - predicate: realizesDesign
+      target: envelope.walls.wrb
+    - predicate: compatibleWith
+      target: envelope.openings.flashing
+      qualifiers: { interface: drainage-plane, role: primary-wrb-sheet }
+    - predicate: compatibleWith
+      target: envelope.openings.window
+      qualifiers: { interface: rough-opening, role: perimeter-air-water-lap }
+  properties:
+    - property: waterVaporPermeance
+      scope: material
+      state: unknown
+      conditions: "ASTM E96 water vapor permeance not declared in Environdec ILCD+EPD XML/JSON; technical datasheet required."
+    - property: airInfiltration
+      scope: material
+      state: unknown
+      conditions: "ASTM E2178 air permeance rate not declared in Environdec ILCD+EPD dataset."
+    - property: flameSpreadIndex
+      scope: material
+      state: unknown
+      conditions: "ASTM E84 flame spread index not declared in European EN 15804+A2 EPD dataset."
+    - property: uvExposureLimit
+      scope: material
+      state: unknown
+      conditions: "Maximum uncovered UV exposure duration not declared in Environdec EPD dataset."
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Installed pricing not published in EPD International registry."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life not populated in structured ILCD+EPD dataset fields."
+  guide:
+    summary: "Coextrusion-laminated polyolefin and bio-based WRB, breathable underlay, and vapor control membranes from Walki Group Oy (13 verified EN 15804+A2 EPDs, A1–A3 GWP -0.026 to 1.69 kg CO₂e/m², areal mass 0.056–0.276 kg/m²)."
+    tradeoffs: "Broad portfolio spanning low-weight breathable WRBs to reflective aluminum-faced and negative-A1–A3-carbon bio-based WalkiWall Eco VCL sheets; hygrothermal perm ratings and UV exposure limits require separate manufacturer technical datasheets."
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.environdec.walki-wrb-dcf15b6f
+          locator: { section: "ILCD+EPD Process Summary", anchor: "EPD-IES-0027551:001" }
+    links:
+      - predicate: realizesDesign
+        target: envelope.walls.wrb
+      - predicate: madeOf
+        target: material.spunbonded-hdpe-wrb
+        qualifiers: { role: polyolefin weather-resistive barrier membrane }
+
+derivedColumns:
+  sku_slug:
+    fromContext: epd_id_slug
+  en15804_scope:
+    fromContext: en15804_scope
+  geography_code:
+    fromContext: geography_code
+  pcr_summary:
+    fromContext: pcr_summary
+  valid_until_iso:
+    fromContext: valid_until_iso
+  quantity_basis:
+    fromContext: quantity_basis
+
+sourceRef:
+  sourceIdColumn: source_id
+  locatorTemplate:
+    section: "ILCD+EPD LCIAResults"
+    anchor: "{epd_id}"
+
+columns:
+  epd_id:
+    disposition: mapped
+    target: identifier
+    namespace: epd
+    csvColumn: epd_id
+    transforms: [strip]
+  source_uuid:
+    disposition: unmapped_residual
+    reason: "Registry internal ILCD dataset UUID; canonical EPD registration number is mapped as epd identifier."
+  product_name:
+    disposition: mapped
+    target: label
+    csvColumn: product_name
+    transforms: [strip]
+  manufacturer:
+    disposition: unmapped_residual
+    reason: "Modeled at productModel level via manufacturedBy link to actor.walki."
+  plant:
+    disposition: unmapped_residual
+    reason: "Manufacturing plant string not separately populated in these Environdec ILCD datasets."
+  category:
+    disposition: unmapped_residual
+    reason: "Registry classification string; mapped to envelope.walls.wrb referenceDesign."
+  sub_type:
+    disposition: unmapped_residual
+    reason: "ILCD dataset representativeness subtype retained in Silver."
+  declared_unit:
+    disposition: unmapped_residual
+    reason: "Normalized declared unit basis emitted on GWP quantity.basis via context.quantity_basis."
+  declared_unit_value:
+    disposition: unmapped_residual
+    reason: "Normalized declared unit quantity validated via context.declared_unit_norm."
+  declared_unit_unit:
+    disposition: unmapped_residual
+    reason: "Normalized declared unit symbol validated via context.declared_unit_norm."
+  pcr:
+    disposition: unmapped_residual
+    reason: "Normalized PCR summary emitted on EPD statements via context.pcr_summary."
+  compliance_standard:
+    disposition: unmapped_residual
+    reason: "EN 15804+A2 compliance standard encoded in statement method."
+  program_operator:
+    disposition: unmapped_residual
+    reason: "Program operator provenance captured on archived source issuer metadata."
+  geography:
+    disposition: unmapped_residual
+    reason: "Normalized geography code emitted on EPD statements via context.geography_code."
+  reference_year:
+    disposition: unmapped_residual
+    reason: "Reference year captured on archived source revision metadata."
+  valid_until:
+    disposition: unmapped_residual
+    reason: "Normalized ISO date emitted on EPD statements via context.valid_until_iso."
+  service_life:
+    disposition: unmapped_residual
+    reason: "Not populated in structured ILCD fields; declared state: unknown on productModel."
+  gwp_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwp
+    csvColumn: gwp_a1_a3
+    unit: "kg CO2e/m²"
+    scope: "{en15804_scope}"
+    basis: manufacturer-declared
+    method: "EN 15804+A2"
+    geography: "{geography_code}"
+    pcr: "{pcr_summary}"
+    validUntil: "{valid_until_iso}"
+    quantityBasis: "{quantity_basis}"
+    transforms: [strip, parse_float]
+  gwp_fossil_a1_a3:
+    disposition: unmapped_residual
+    reason: "GWP-fossil sub-indicator not registered in data/guides/properties/; retained verbatim in Silver."
+  gwp_biogenic_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwpBiogenic
+    csvColumn: gwp_biogenic_a1_a3
+    unit: "kg CO2e/m²"
+    scope: "{en15804_scope}"
+    basis: manufacturer-declared
+    method: "EN 15804+A2"
+    geography: "{geography_code}"
+    pcr: "{pcr_summary}"
+    validUntil: "{valid_until_iso}"
+    quantityBasis: "{quantity_basis}"
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  gwp_luluc_a1_a3:
+    disposition: unmapped_residual
+    reason: "GWP-luluc sub-indicator not registered in data/guides/properties/; retained verbatim in Silver."
+  gwp_a4:
+    disposition: unmapped_residual
+    reason: "Transport module A4 retained in Silver; cradle-to-gate A1-A3 is primary comparison scope."
+  gwp_a5:
+    disposition: unmapped_residual
+    reason: "Installation module A5 retained in Silver."
+  gwp_c1:
+    disposition: unmapped_residual
+    reason: "End-of-life module C1 retained in Silver."
+  gwp_c2:
+    disposition: unmapped_residual
+    reason: "End-of-life module C2 retained in Silver."
+  gwp_c3:
+    disposition: unmapped_residual
+    reason: "End-of-life module C3 retained in Silver."
+  gwp_c4:
+    disposition: unmapped_residual
+    reason: "End-of-life module C4 retained in Silver."
+  gwp_d:
+    disposition: unmapped_residual
+    reason: "Beyond-system-boundary module D retained in Silver."
+  gwp_unit:
+    disposition: unmapped_residual
+    reason: "Verified kg CO2e unit mapped via context.gwp_si_unit."
+  density:
+    disposition: unmapped_residual
+    reason: "Not declared on thin sheet WRB EPDs; areal mass mapped instead."
+  areal_mass:
+    disposition: mapped
+    target: property
+    property: arealMass
+    csvColumn: areal_mass
+    unit: "kg/m²"
+    scope: material
+    basis: manufacturer-declared
+    method: "EN 15804+A2"
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  thickness:
+    disposition: unmapped_residual
+    reason: "thickness is a registered productModel parameter, not a variant propertyGuide; retained verbatim in Silver."
+  thermal_conductivity:
+    disposition: unmapped_residual
+    reason: "Not applicable to thin WRB membranes."
+  r_value:
+    disposition: unmapped_residual
+    reason: "Not applicable to thin WRB membranes."
+  compressive_strength:
+    disposition: unmapped_residual
+    reason: "Not applicable to thin WRB membranes."
+  sri:
+    disposition: unmapped_residual
+    reason: "Not declared in Environdec WRB EPDs."
+  voc_content:
+    disposition: unmapped_residual
+    reason: "Not declared in Environdec WRB EPDs."
+  recycled_content:
+    disposition: unmapped_residual
+    reason: "Not declared in structured ILCD material properties."
+  mass_per_declared_unit:
+    disposition: unmapped_residual
+    reason: "Redundant with areal_mass for 1 m² declared unit; retained verbatim in Silver."
+
+quarantineRules:
+  contextPredicates:
+    declared_unit_norm_not_in: ["1 m²"]
+  rawPredicates:
+    product_name_in:
+      - "Walki®Wall Tight FR Tape"
+  standardPredicates:
+    en15804_scope_not_in: ["A1-A3"]
+    gwp_si_unit_not_in: ["kg CO2e/m²"]
+  requiredMetrics: ["gwp_a1_a3"]
+  sentinelToUnknownColumns: ["gwp_biogenic_a1_a3", "areal_mass"]
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD", "ND", "MND", "INA"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  gwp: { hardMin: -5.0, hardMax: 50.0, softMin: -1.0, softMax: 10.0, unit: "kg CO2e/m²" }
+  gwpBiogenic: { hardMin: -10.0, hardMax: 10.0, softMin: -2.0, softMax: 2.0, unit: "kg CO2e/m²" }
+  arealMass: { hardMin: 0.01, hardMax: 10.0, softMin: 0.03, softMax: 2.0, unit: "kg/m²" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

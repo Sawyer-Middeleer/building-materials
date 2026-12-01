@@ -1,0 +1,10 @@
+id: source.environdec.dulux-enviro2-search
+kind: source
+label: EPD International (Environdec) Catalog Search (envirO2) Page 1
+source:
+  origin: https://data.environdec.com/resource/processes?format=json&pageSize=200&search=true&name=envirO2&startIndex=0
+  mediaType: application/json
+  sha256: 681fa08610b549c53a796188fe3b0e455ff509cb0587f3d91e0a1ac50a222fee
+  retrievedAt: 2026-12-01T21:24:02.882486+00:00
+  issuer: EPD International AB
+revision: 2026-12-01

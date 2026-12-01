@@ -1,0 +1,10 @@
+id: source.environdec.knauf-insulation-wool-69bf39a4
+kind: source
+label: EPD International (Environdec) EPD — Climowool BOARD 035, DF 35 (EPD-IES-0022246:001)
+source:
+  origin: https://data.environdec.com/resource/processes/69bf39a4-566e-4a14-e109-08dde61ddf93?format=json&view=extended
+  mediaType: application/json
+  sha256: 423a29762fcbc7d14533f472e36cb563df82c8817cafd6ceefa0b5891483ad40
+  retrievedAt: 2026-12-01T21:25:51.516193+00:00
+  issuer: EPD International AB
+revision: '2025'

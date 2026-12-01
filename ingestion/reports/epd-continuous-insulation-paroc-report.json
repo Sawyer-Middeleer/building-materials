@@ -1,0 +1,177 @@
+{
+  "batch_id": "epd-continuous-insulation-paroc",
+  "spec_id": "epd-continuous-insulation-paroc-v1",
+  "target_design": "envelope.walls.continuous-insulation",
+  "generated_at": "2026-12-01T21:41:48.995004+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 6,
+    "silver_rows": 6,
+    "gold_mapped_rows": 6,
+    "quarantined_rows": 0,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 39,
+    "mapped": [
+      "epd_id",
+      "gwp_a1_a3",
+      "gwp_biogenic_a1_a3"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "areal_mass",
+      "category",
+      "compliance_standard",
+      "compressive_strength",
+      "declared_unit",
+      "declared_unit_unit",
+      "declared_unit_value",
+      "density",
+      "geography",
+      "gwp_a4",
+      "gwp_a5",
+      "gwp_c1",
+      "gwp_c2",
+      "gwp_c3",
+      "gwp_c4",
+      "gwp_d",
+      "gwp_fossil_a1_a3",
+      "gwp_luluc_a1_a3",
+      "gwp_unit",
+      "manufacturer",
+      "mass_per_declared_unit",
+      "pcr",
+      "plant",
+      "product_name",
+      "program_operator",
+      "r_value",
+      "recycled_content",
+      "reference_year",
+      "service_life",
+      "source_uuid",
+      "sri",
+      "sub_type",
+      "thermal_conductivity",
+      "thickness",
+      "valid_until",
+      "voc_content"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "gwp",
+        "scope": "A1-A3",
+        "count": 16,
+        "median": 2.63,
+        "q1": 1.3075,
+        "q3": 4.9275,
+        "iqr": 3.62,
+        "mad": 1.67,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "gwpBiogenic",
+        "scope": "A1-A3",
+        "count": 13,
+        "median": 0.007411,
+        "q1": -0.0657,
+        "q3": 0.155,
+        "iqr": 0.2207,
+        "mad": 0.115411,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "EPD-Norway (EPD Norge)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.epdnorway.paroc-stone-wool-search-p1",
+    "denominator_source_ids": [
+      "source.epdnorway.paroc-stone-wool-search-p1"
+    ],
+    "target_category": "BoardInsulation (PAROC Stone Wool)",
+    "registry_total_epds": 14303,
+    "category_total_epds": 15,
+    "total_certified_skus_in_scope": 15,
+    "manufacturers_in_batch": [
+      "Paroc Group Oy"
+    ],
+    "target_brand": "Paroc Group Oy",
+    "coverage_notes": "Extracted 6 verbatim EPD record(s) from 6 archived Bronze source(s) (EPD-Norway (EPD Norge)).",
+    "scope_filter": "realizesDesign == envelope.walls.continuous-insulation",
+    "silver_extracted_skus": 6,
+    "ingested_skus": 6,
+    "quarantined_skus": 0
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 6,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.paroc.stone-wool-board.nepd-4337-3565-en",
+        "source_id": "source.epdnorway.paroc-stone-wool-d1924117",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.paroc.stone-wool-board.nepd-4338-3565-en",
+        "source_id": "source.epdnorway.paroc-stone-wool-696ecb0f",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.paroc.stone-wool-board.nepd-4340-3565-en",
+        "source_id": "source.epdnorway.paroc-stone-wool-3e607a35",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.paroc.stone-wool-board.nepd-4335-3565-en",
+        "source_id": "source.epdnorway.paroc-stone-wool-6f21df6a",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.paroc.stone-wool-board.nepd-4607-3858-en",
+        "source_id": "source.epdnorway.paroc-stone-wool-96f1eeeb",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.paroc.stone-wool-board.nepd-4339-3565-en",
+        "source_id": "source.epdnorway.paroc-stone-wool-c898b335",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

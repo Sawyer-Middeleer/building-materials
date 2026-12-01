@@ -1,0 +1,24 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.oekobaudat.velux-flashing-58c12dc2
+      locator: { section: "Technology Description", anchor: "EPD-VEL-20250108-CBI2-EN" }
+
+entities:
+  - id: process.fabrication.velux-flashing-forming
+    kind: process
+    label: VELUX perimeter flashing sheet forming and underfelt collar assembly
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.velux
+        qualifiers: { role: perimeter flashing system manufacturer }
+      - predicate: uses
+        target: material.aluminum-6063-t6
+        qualifiers: { role: formed aluminum perimeter flashing apron }
+      - predicate: uses
+        target: material.spunbonded-hdpe-wrb
+        qualifiers: { role: breathable polypropylene/polyolefin underfelt collar membrane }
+      - predicate: produces
+        target: product.velux.perimeter-flashing-sets
+        qualifiers: { role: finished roof-window perimeter flashing sets and collars }

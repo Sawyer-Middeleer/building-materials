@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.epdnorway.jotun-lady-9db152e0
+      locator: { section: "Process Information", anchor: "NEPD-3390-2010-NO" }
+
+entities:
+  - id: process.fabrication.jotun-interior-paint-compounding
+    kind: process
+    label: Jotun waterborne interior paint dispersion, pigment grinding & letdown
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.jotun
+        qualifiers: { role: architectural coatings manufacturer }
+      - predicate: uses
+        target: material.acrylic-latex-paint
+        qualifiers: { role: waterborne acrylic polymer binder and pigment dispersion }
+      - predicate: produces
+        target: product.jotun.lady-interior-paint
+        qualifiers: { role: Jotun LADY and Fenomastic interior architectural paints }

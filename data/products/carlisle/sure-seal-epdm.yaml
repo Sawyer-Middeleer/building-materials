@@ -1,0 +1,133 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+  - source: source.epdnorway.carlisle-roofing-bdb5e166
+    locator:
+      section: ILCD+EPD Process Summary
+      anchor: NEPD-11469-11469-2
+entities:
+- id: product.carlisle.sure-seal-epdm
+  kind: productModel
+  label: Carlisle Sure-Seal / Sure-Tough EPDM Single-Ply Roofing Membranes
+  description: Carlisle Construction Materials US-manufactured vulcanized EPDM single-ply
+    roofing membranes (Sure-Seal non-reinforced, Sure-Tough reinforced, Sure-White,
+    FleeceBACK AFX-90/FB-100/FB-115, and EU NR grades; 1.2–2.92 mm) with EN 15804+A2
+    EPDs published on EPD-Norway.
+  identifiers:
+  - namespace: masterformat
+    value: 07 53 23
+  - namespace: uniformat2
+    value: B3010
+  parameters:
+    thickness:
+      values:
+      - 1.2
+      - 1.5
+      - 1.8
+      - 2.29
+      - 2.54
+      - 2.92
+      unit: mm
+      evidence:
+      - source: source.epdnorway.carlisle-roofing-bdb5e166
+        locator:
+          section: ILCD+EPD Material Properties
+          anchor: NEPD-11469-11469-2
+      - source: source.epdnorway.carlisle-roofing-dce888be
+        locator:
+          section: ILCD+EPD Material Properties
+          anchor: NEPD-11473-11473-2
+  links:
+  - predicate: manufacturedBy
+    target: actor.carlisle
+    evidence:
+    - source: source.epdnorway.carlisle-roofing-search-p1
+      locator:
+        section: Catalog Search Results
+        anchor: Carlisle Construction Materials GmbH
+  - predicate: realizesDesign
+    target: envelope.roofing.membrane
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: parapet-roof-to-wall-waterproofing
+  - predicate: compatibleWith
+    target: envelope.walls.continuous-insulation
+    qualifiers:
+      interface: thermal-envelope-continuity
+      role: low-slope-roof-insulation-substrate
+  properties:
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed commercial roofing pricing not published in EPD-Norway registry.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life not populated in structured ILCD+EPD dataset
+      fields.
+  guide:
+    summary: US-manufactured vulcanized EPDM single-ply low-slope roofing membranes
+      from Carlisle Construction Materials across 1.2–2.92 mm gauges (17 verified
+      EN 15804+A2 EPDs on EPD-Norway, A1–A3 GWP 4.10–7.33 kg CO₂e/m², areal mass 1.48–2.52
+      kg/m²).
+    tradeoffs: Proven cold-climate flexibility and hail/puncture durability across
+      non-reinforced, reinforced, and FleeceBACK membranes; higher A1–A3 GWP (4.10–7.33
+      kg CO₂e/m²) than comparable FPO/TPO membranes.
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+      - source: source.epdnorway.carlisle-roofing-bdb5e166
+        locator:
+          section: ILCD+EPD Process Summary
+          anchor: NEPD-11469-11469-2
+    links:
+    - predicate: realizesDesign
+      target: envelope.roofing.membrane
+    - predicate: madeOf
+      target: material.epdm-roofing-membrane
+      qualifiers:
+        role: vulcanized EPDM single-ply roofing membrane
+  variantsTable:
+    csv: sure-seal-epdm-skus.csv
+    idTemplate: product.carlisle.sure-seal-epdm.{sku_slug}
+    labelTemplate: '{product_name} ({epd_id})'
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: ILCD+EPD LCIAResults
+          anchor: '{epd_id}'
+    columns:
+      gwp_a1_a3:
+        property: gwp
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geography_code}'
+        pcr: '{pcr_summary}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      gwp_biogenic_a1_a3:
+        property: gwpBiogenic
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geography_code}'
+        pcr: '{pcr_summary}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      areal_mass:
+        property: arealMass
+        unit: kg/m²
+        basis: manufacturer-declared
+        scope: whole-assembly
+        method: EN 15804+A2

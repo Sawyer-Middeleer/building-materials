@@ -1,0 +1,10 @@
+id: source.epdnorway.carlisle-roofing-54026265
+kind: source
+label: EPD-Norway (EPD Norge) EPD — EU 1.5mm FR NR EPDM Membrane (NEPD-11024-11024-2)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/54026265-4824-4ff3-b7f0-ba20468a57e4?format=json&view=extended
+  mediaType: application/json
+  sha256: f56340ce1831d9bbf771d87b7df1da0c7898fd54845b60155b14b7291d246e3a
+  retrievedAt: 2026-12-01T21:30:32.936317+00:00
+  issuer: EPD-Norway
+revision: '2026'

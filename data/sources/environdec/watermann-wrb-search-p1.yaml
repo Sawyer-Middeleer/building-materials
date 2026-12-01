@@ -1,0 +1,10 @@
+id: source.environdec.watermann-wrb-search-p1
+kind: source
+label: EPD International (Environdec) Catalog Search (Waterproofing membrane) Page
+  1
+source:
+  origin: https://data.environdec.com/resource/processes?format=json&pageSize=200&search=true&name=Waterproofing+membrane&startIndex=0
+  mediaType: application/json
+  sha256: 98a98993ff2195f7df48552dd6c6dab22dd60ac13943bb1a43d75dd365c2f774
+  retrievedAt: 2026-12-01T21:30:05.726955+00:00
+  issuer: EPD International AB

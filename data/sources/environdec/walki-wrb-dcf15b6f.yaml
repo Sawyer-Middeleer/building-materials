@@ -1,0 +1,10 @@
+id: source.environdec.walki-wrb-dcf15b6f
+kind: source
+label: EPD International (Environdec) EPD — Walki®Active (EPD-IES-0027551:001)
+source:
+  origin: https://data.environdec.com/resource/processes/dcf15b6f-b9d1-434d-f68c-08de412a645a?format=json&view=extended
+  mediaType: application/json
+  sha256: d6c9380491bc278ebac03f2d600b72a8f62175a76319ca94782dcc92cd07e533
+  retrievedAt: 2026-12-01T21:29:54.670208+00:00
+  issuer: EPD International AB
+revision: '2025'

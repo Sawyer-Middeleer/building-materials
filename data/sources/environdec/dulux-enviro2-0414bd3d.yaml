@@ -1,0 +1,11 @@
+id: source.environdec.dulux-enviro2-0414bd3d
+kind: source
+label: EPD International (Environdec) EPD — Dulux® envirO2™ Acrylic Sealer Undercoat
+  (EPD-IES-0025874:001)
+source:
+  origin: https://data.environdec.com/resource/processes/0414bd3d-5bed-4664-5876-08ddf71a7c25?format=json&view=extended
+  mediaType: application/json
+  sha256: d2dc3a9f16d6510dace0c97d9cfa0221893ea07195ad1587965aec03ebaf8eb3
+  retrievedAt: 2026-12-01T21:23:58.409329+00:00
+  issuer: EPD International AB
+revision: '2025'

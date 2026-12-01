@@ -1,0 +1,9 @@
+id: source.oekobaudat.sika-roofing-search-p1
+kind: source
+label: ÖKOBAUDAT (BMWSB) Catalog Search (Sika) Page 1
+source:
+  origin: https://oekobaudat.de/OEKOBAU.DAT/resource/datastocks/bca3670a-8dcf-44d0-be1f-0633d9ba1a75/processes?format=json&pageSize=200&search=true&name=Sika&startIndex=0
+  mediaType: application/json
+  sha256: 122d288b56e734a544f6be433afb7f732f5fc1d00396abeae11f551da5289437
+  retrievedAt: 2026-12-01T21:30:46.728899+00:00
+  issuer: German Federal Ministry for Housing, Urban Development and Building (BMWSB)

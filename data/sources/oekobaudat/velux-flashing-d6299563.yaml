@@ -1,0 +1,10 @@
+id: source.oekobaudat.velux-flashing-d6299563
+kind: source
+label: ÖKOBAUDAT (BMWSB) EPD — Flashing EDN (EPD-VEL-20220114-CBB2-EN)
+source:
+  origin: https://oekobaudat.de/OEKOBAU.DAT/resource/processes/d6299563-2b60-48d8-b759-9b5167f9d950?format=json&view=extended
+  mediaType: application/json
+  sha256: 1701250c6c9cbeaa66fff747653eebed48cff73522baec0985950a19f577e7ad
+  retrievedAt: 2026-12-01T21:30:27.998040+00:00
+  issuer: German Federal Ministry for Housing, Urban Development and Building (BMWSB)
+revision: '2022'

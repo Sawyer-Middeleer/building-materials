@@ -1,0 +1,132 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+  - source: source.oekobaudat.velux-flashing-58c12dc2
+    locator:
+      section: ILCD+EPD Process Summary
+      anchor: EPD-VEL-20250108-CBI2-EN
+entities:
+- id: product.velux.perimeter-flashing-sets
+  kind: productModel
+  label: VELUX Roof-Window Perimeter Flashing Sets & Underfelt Collars
+  description: VELUX Group engineered metal perimeter flashing sets (EDN, EDW, Pro,
+    Pro+ for flat and profiled roofing) and perimeter sealing/underfelt/insulation
+    collars (BFX, BDX, BBX) with third-party verified EN 15804+A2 EPDs published in
+    ÖKOBAUDAT (OBD_2024_III).
+  identifiers:
+  - namespace: masterformat
+    value: 07 65 00
+  - namespace: uniformat2
+    value: B2020
+  links:
+  - predicate: manufacturedBy
+    target: actor.velux
+    evidence:
+    - source: source.oekobaudat.velux-flashing-search-p1
+      locator:
+        section: Catalog Search Results
+        anchor: VELUX Group
+  - predicate: realizesDesign
+    target: envelope.openings.flashing
+  - predicate: compatibleWith
+    target: envelope.openings.window
+    qualifiers:
+      interface: rough-opening
+      role: perimeter-water-seal
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: shingling-water-shed
+  properties:
+  - property: performanceClass
+    scope: whole-assembly
+    state: unknown
+    conditions: AAMA 711 / EN flashing performance class not populated in ÖKOBAUDAT
+      ILCD+EPD dataset.
+  - property: airInfiltration
+    scope: whole-assembly
+    state: unknown
+    conditions: Air leakage rate not declared in ÖKOBAUDAT ILCD+EPD dataset.
+  - property: waterVaporPermeance
+    scope: material
+    state: unknown
+    conditions: ASTM E96 water vapor permeance not populated in structured ILCD+EPD
+      dataset.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed pricing not published in ÖKOBAUDAT registry.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life not populated in structured ILCD+EPD dataset
+      fields.
+  guide:
+    summary: Engineered roof-window perimeter flashing sets (EDW, EDN, Pro, Pro+)
+      and sealing collars (BFX, BDX, BBX) from VELUX Group (9 verified EN 15804+A2
+      EPDs in ÖKOBAUDAT, A1–A3 GWP 4.39–54.05 kg CO₂e/m², areal mass 0.89–11.24 kg/m²).
+    tradeoffs: Prefabricated aluminum aprons and integrated underfelt/insulation collars
+      deliver repeatable water-shedding geometry around roof openings, with substantially
+      higher per-m² metal embodied carbon (23–54 kg CO₂e/m² for full Pro/Pro+ kits)
+      than polymer collar sheets alone (4.4–6.7 kg CO₂e/m²).
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+      - source: source.oekobaudat.velux-flashing-58c12dc2
+        locator:
+          section: ILCD+EPD Process Summary
+          anchor: EPD-VEL-20250108-CBI2-EN
+    links:
+    - predicate: realizesDesign
+      target: envelope.openings.flashing
+    - predicate: madeOf
+      target: material.aluminum-6063-t6
+      qualifiers:
+        role: formed metal perimeter flashing apron
+    - predicate: madeOf
+      target: material.spunbonded-hdpe-wrb
+      qualifiers:
+        role: breathable polyolefin underfelt collar membrane
+  variantsTable:
+    csv: perimeter-flashing-sets-skus.csv
+    idTemplate: product.velux.perimeter-flashing-sets.{sku_slug}
+    labelTemplate: '{product_name} ({epd_id})'
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: ILCD+EPD LCIAResults
+          anchor: '{epd_id}'
+    columns:
+      gwp_a1_a3:
+        property: gwp
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geography_code}'
+        pcr: '{pcr_summary}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      gwp_biogenic_a1_a3:
+        property: gwpBiogenic
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geography_code}'
+        pcr: '{pcr_summary}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      areal_mass:
+        property: arealMass
+        unit: kg/m²
+        basis: manufacturer-declared
+        scope: whole-assembly
+        method: EN 15804+A2

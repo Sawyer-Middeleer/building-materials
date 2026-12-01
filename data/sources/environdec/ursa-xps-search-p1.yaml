@@ -1,0 +1,10 @@
+id: source.environdec.ursa-xps-search-p1
+kind: source
+label: EPD International (Environdec) Catalog Search — URSA (Page 1)
+source:
+  origin: https://data.environdec.com/resource/processes?format=json&pageSize=200&search=true&name=URSA&startIndex=0
+  mediaType: application/json
+  sha256: 407a3cdb1ff6b2645d2092f1516e09eab58b4261ccfb73e766b7709c9c6f16ef
+  retrievedAt: 2026-12-01T21:25:26.691997+00:00
+  issuer: EPD International AB
+revision: 2026-12-01

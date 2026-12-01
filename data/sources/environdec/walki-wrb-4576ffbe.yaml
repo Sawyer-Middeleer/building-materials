@@ -1,0 +1,10 @@
+id: source.environdec.walki-wrb-4576ffbe
+kind: source
+label: EPD International (Environdec) EPD — Walki®Active Pro (EPD-IES-0028072:001)
+source:
+  origin: https://data.environdec.com/resource/processes/4576ffbe-5a32-4c98-a528-08de4f5da45b?format=json&view=extended
+  mediaType: application/json
+  sha256: fb28d744dbffdc81275762242f57cf61e45b5adb625a2ff06327ecc67477e6e5
+  retrievedAt: 2026-12-01T21:29:55.424041+00:00
+  issuer: EPD International AB
+revision: '2026'

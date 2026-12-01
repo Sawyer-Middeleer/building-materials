@@ -1,0 +1,10 @@
+id: source.environdec.ursa-xps-90bdae20
+kind: source
+label: EPD International (Environdec) EPD — URSA XPS N-W E (EPD-IES-0009720:001 (S-P-09720))
+source:
+  origin: https://data.environdec.com/resource/processes/90bdae20-4d28-4cdc-45b6-08db71fe4796?format=json&view=extended
+  mediaType: application/json
+  sha256: 0081a5fa58ca27354cfd53b6e471c3adb48e22ea17f8486ff7868e393fb23b72
+  retrievedAt: 2026-12-01T21:25:44.462955+00:00
+  issuer: EPD International AB
+revision: '2023'

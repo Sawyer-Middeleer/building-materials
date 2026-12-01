@@ -1,0 +1,11 @@
+id: source.environdec.siniat-plasterboard-a44fde84
+kind: source
+label: EPD International (Environdec) EPD — SINIAT GKB Scan / Standard plasterboard
+  (EPD-IES-0024793:007)
+source:
+  origin: https://data.environdec.com/resource/processes/a44fde84-adf4-4533-fd2d-08ddb6f55b36?format=json&view=extended
+  mediaType: application/json
+  sha256: 97dcf108a7be492f20ab10837bbb11e62970995b428fb7ae516073a25519d76a
+  retrievedAt: 2026-12-01T21:23:42.629170+00:00
+  issuer: EPD International AB
+revision: '2026'

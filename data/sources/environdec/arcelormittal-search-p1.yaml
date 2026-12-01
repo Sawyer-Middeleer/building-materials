@@ -1,0 +1,10 @@
+id: source.environdec.arcelormittal-search-p1
+kind: source
+label: EPD International (Environdec) Catalog Search (profile) Page 1
+source:
+  origin: https://data.environdec.com/resource/processes?format=json&pageSize=200&search=true&name=profile&startIndex=0
+  mediaType: application/json
+  sha256: e77ed1b5afe13514932fe198607000c9818687580c921812afa7d12ff5915768
+  retrievedAt: 2026-12-01T21:26:53.608985+00:00
+  issuer: EPD International AB
+revision: 2026-12-01

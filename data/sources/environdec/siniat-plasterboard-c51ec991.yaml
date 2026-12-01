@@ -1,0 +1,10 @@
+id: source.environdec.siniat-plasterboard-c51ec991
+kind: source
+label: EPD International (Environdec) EPD — SINIAT Rehab plasterboard (EPD-IES-0024790:005)
+source:
+  origin: https://data.environdec.com/resource/processes/c51ec991-a027-4bda-fd2c-08ddb6f55b36?format=json&view=extended
+  mediaType: application/json
+  sha256: e2f933ede0aa031abbbf2d4d8dbeda06a654182f05ccb9c6ec66e9b3d25c8635
+  retrievedAt: 2026-12-01T21:23:46.523849+00:00
+  issuer: EPD International AB
+revision: '2026'

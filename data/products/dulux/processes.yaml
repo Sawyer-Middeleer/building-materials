@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.environdec.dulux-enviro2-0414bd3d
+      locator: { section: "Process Information", anchor: "EPD-IES-0025874:001" }
+
+entities:
+  - id: process.fabrication.dulux-enviro2-compounding
+    kind: process
+    label: Dulux envirO2 waterborne acrylic dispersion, tinting & packaging
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.dulux
+        qualifiers: { role: architectural coatings manufacturer }
+      - predicate: uses
+        target: material.acrylic-latex-paint
+        qualifiers: { role: waterborne low-VOC acrylic polymer coating base }
+      - predicate: produces
+        target: product.dulux.enviro2-interior-paint
+        qualifiers: { role: Dulux envirO2 interior architectural waterborne paints }

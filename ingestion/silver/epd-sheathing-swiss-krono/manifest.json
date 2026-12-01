@@ -1,0 +1,115 @@
+{
+  "batch_id": "epd-sheathing-swiss-krono",
+  "created_at": "2026-12-01T21:26:36.022431+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.epdnorway.swiss-krono-osb-48a44b21",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/48a44b21-ee21-4b43-bfed-131c746d4ff9?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "a46fd4ed4890e914f286e4914503d185fd285cc2df807e19bee83c214ae2e21e",
+      "asset_path": ".materials/blobs/a46fd4ed4890e914f286e4914503d185fd285cc2df807e19bee83c214ae2e21e.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.swiss-krono-osb-ee6c2f49",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/ee6c2f49-db48-4058-8d43-ffa9437d56d0?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "e5b5a1f5a208eda04bf8cbff4e68326429032c32cc421c272a0aa7cfef4c61ad",
+      "asset_path": ".materials/blobs/e5b5a1f5a208eda04bf8cbff4e68326429032c32cc421c272a0aa7cfef4c61ad.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.ibu.swiss-krono-osb-1cb94463",
+      "origin": "https://ibudata.lca-data.com/resource/processes/1cb94463-8401-44cf-8d36-d49c3b82a72b?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "bbb3c215b391b8ce37d6b40371b5d726d401abc167b4f1934820450ddd8263ae",
+      "asset_path": ".materials/blobs/bbb3c215b391b8ce37d6b40371b5d726d401abc167b4f1934820450ddd8263ae.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.ibu.swiss-krono-particleboard-6131d735",
+      "origin": "https://ibudata.lca-data.com/resource/processes/6131d735-223a-4160-b485-02d2d4b8e4f5?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "5ef1c13ea9f24b73eaec8e8f1c60403bfab9dbf4f3837623a6a8e2fba2110c0e",
+      "asset_path": ".materials/blobs/5ef1c13ea9f24b73eaec8e8f1c60403bfab9dbf4f3837623a6a8e2fba2110c0e.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit",
+    "spec_mass_reference",
+    "spec_conversion_factor",
+    "spec_conversion_factor_mass_declared_unit"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO2-Eq",
+    "density": "kg/m^3",
+    "spec_mass_reference": "kg/m^3",
+    "spec_conversion_factor": "-",
+    "thickness": "m",
+    "spec_conversion_factor_mass_declared_unit": "-",
+    "areal_mass": "kg/m^2"
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "EPD-Norway & IBU.data",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.epdnorway.swiss-krono-osb-search-p1",
+    "denominator_source_ids": [
+      "source.epdnorway.swiss-krono-osb-search-p1"
+    ],
+    "target_category": "SheathingPanels (SWISS KRONO OSB)",
+    "registry_total_epds": 21248,
+    "category_total_epds": 9,
+    "total_certified_skus_in_scope": 9,
+    "manufacturers_in_batch": [
+      "SWISS KRONO AG",
+      "SWISS KRONO TEX GmbH & Co. KG"
+    ],
+    "target_brand": "SWISS KRONO AG, SWISS KRONO TEX GmbH & Co. KG",
+    "coverage_notes": "Extracted 4 verbatim EPD record(s) from 4 archived Bronze source(s) (EPD-Norway & IBU.data)."
+  }
+}

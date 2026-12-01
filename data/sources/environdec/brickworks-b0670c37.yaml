@@ -1,0 +1,11 @@
+id: source.environdec.brickworks-b0670c37
+kind: source
+label: EPD International (Environdec) EPD — Punchbowl Bricks (EPD-IES-0010934:002
+  (S-P-10934))
+source:
+  origin: https://data.environdec.com/resource/processes/b0670c37-6d21-4d2c-a297-08dbc3ea2324?format=json&view=extended
+  mediaType: application/json
+  sha256: 524a69f0dd92aadc118fe5e2ea36c5d92f20fba21b664ad98b502981b1725ffe
+  retrievedAt: 2026-12-01T21:27:02.269109+00:00
+  issuer: EPD International AB
+revision: '2025'

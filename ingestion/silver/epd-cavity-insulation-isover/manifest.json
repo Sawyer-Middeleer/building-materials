@@ -1,0 +1,161 @@
+{
+  "batch_id": "epd-cavity-insulation-isover",
+  "created_at": "2026-12-01T21:26:35.690154+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.epdnorway.isover-glass-wool-de006a2a",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/de006a2a-99f6-43c6-bd24-09e61b7761ed?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "5f943beb0cc4763ce582fcb151e5269ed1421f31e7b6df1e37e55e97884f61b0",
+      "asset_path": ".materials/blobs/5f943beb0cc4763ce582fcb151e5269ed1421f31e7b6df1e37e55e97884f61b0.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.isover-glass-wool-5186aec9",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/5186aec9-8a38-4d05-97d9-e970e815cb15?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "b81772384abf1a47b4d9b79d24ab344de9647640809e81cf76eefdc946ddce17",
+      "asset_path": ".materials/blobs/b81772384abf1a47b4d9b79d24ab344de9647640809e81cf76eefdc946ddce17.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.isover-glass-wool-aac1ffa1",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/aac1ffa1-7cbc-4f56-85b2-c66b9b0adf44?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "2d02749b42862ca3f3a1f2607d691a6ce72493d84afd182e398590c1128c586f",
+      "asset_path": ".materials/blobs/2d02749b42862ca3f3a1f2607d691a6ce72493d84afd182e398590c1128c586f.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.isover-glass-wool-e466cf07",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/e466cf07-41c6-4174-8820-93f8720ed3a5?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "174fa8699b6efbd5d11028aebabaebd44423f3e4d54568aa78f4f27918c0d8d5",
+      "asset_path": ".materials/blobs/174fa8699b6efbd5d11028aebabaebd44423f3e4d54568aa78f4f27918c0d8d5.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.isover-glass-wool-9e4666cf",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/9e4666cf-3dd3-4d87-bf86-9b727faf72d0?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "59a9ffc3db783a651f84dcdc4203b04df428a1ea810df998e7cef88c734fc98f",
+      "asset_path": ".materials/blobs/59a9ffc3db783a651f84dcdc4203b04df428a1ea810df998e7cef88c734fc98f.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.isover-glass-wool-eff14b07",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/eff14b07-491e-4ec8-9fbe-896f1ab44a84?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "dddab61931845f81071890dc5a62c2599b9f09f93806e5794943fc010ca8747b",
+      "asset_path": ".materials/blobs/dddab61931845f81071890dc5a62c2599b9f09f93806e5794943fc010ca8747b.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.isover-glass-wool-e310c6c9",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/e310c6c9-a43a-4335-9d96-21728b857d3d?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "bce750e06ca3bc455f4931b224290a348bc51bf97108dcdf2b9c67bfdad189e6",
+      "asset_path": ".materials/blobs/bce750e06ca3bc455f4931b224290a348bc51bf97108dcdf2b9c67bfdad189e6.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.isover-glass-wool-8e019361",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/8e019361-65cb-4413-8f06-bbaa9476bd13?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "32842a0f3fbfdad3f1dd580463f7b1a7360830706ce72464801f3f9ec0182b1c",
+      "asset_path": ".materials/blobs/32842a0f3fbfdad3f1dd580463f7b1a7360830706ce72464801f3f9ec0182b1c.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.isover-glass-wool-a1607518",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/a1607518-9000-411b-9ae9-0d410cd596e5?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "a2eb94cd1876fffb139e152f4c3f2a0379647f3d4318b05aaee77c3d4713eeff",
+      "asset_path": ".materials/blobs/a2eb94cd1876fffb139e152f4c3f2a0379647f3d4318b05aaee77c3d4713eeff.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.isover-glass-wool-2c8bea7a",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/2c8bea7a-d20b-4ec0-8800-26f0de40bc2a?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "95871a1fdd02c3508ec16bd741b5d302c04a60f79aad01c2050065972e85651d",
+      "asset_path": ".materials/blobs/95871a1fdd02c3508ec16bd741b5d302c04a60f79aad01c2050065972e85651d.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.isover-glass-wool-1e45b439",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/1e45b439-981e-456e-a89c-f28442fc9f4a?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "494f96ebadf7a07849c72131fdef965b70d6990c0d0bed4b3d77e0bebdad28a7",
+      "asset_path": ".materials/blobs/494f96ebadf7a07849c72131fdef965b70d6990c0d0bed4b3d77e0bebdad28a7.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO2 eqv."
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "EPD-Norway (EPD Norge)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.epdnorway.isover-glass-wool-search-p1",
+    "denominator_source_ids": [
+      "source.epdnorway.isover-glass-wool-search-p1"
+    ],
+    "target_category": "BlanketInsulation (Saint-Gobain ISOVER Glass Wool)",
+    "registry_total_epds": 14303,
+    "category_total_epds": 95,
+    "total_certified_skus_in_scope": 95,
+    "manufacturers_in_batch": [
+      "Saint-Gobain Denmark A/S, ISOVER"
+    ],
+    "target_brand": "Saint-Gobain Denmark A/S, ISOVER",
+    "coverage_notes": "Extracted 11 verbatim EPD record(s) from 11 archived Bronze source(s) (EPD-Norway (EPD Norge))."
+  }
+}

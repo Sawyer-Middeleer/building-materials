@@ -1,0 +1,10 @@
+id: source.smartepd.certainteed-library-index
+kind: source
+label: Smart EPD Public EPD Library Index
+source:
+  origin: https://app.smartepd.com/epd-library/all
+  mediaType: text/html
+  sha256: 6895962ba2360c794bec8be6d8ce2760ea8570cfe93261223937baa66a6326f2
+  retrievedAt: 2026-12-01T21:23:41.832286+00:00
+  issuer: Smart EPD
+revision: 2026-12-01

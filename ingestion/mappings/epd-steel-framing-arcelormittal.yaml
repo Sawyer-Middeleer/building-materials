@@ -1,0 +1,248 @@
+schemaVersion: 1
+specId: epd-steel-framing-arcelormittal-v1
+targetDesign: envelope.walls.steel-framing
+
+productModel:
+  id: product.arcelormittal.steel-profiles
+  label: "ArcelorMittal Cold-Formed Galvanized Steel Building Profiles"
+  description: "ArcelorMittal Building Solutions European cold-formed galvanized steel wall, facade, roof-deck, and composite floor profiles (conventional and XCarb recycled and renewably produced steel) backed by EPD International EN 15804+A2 EPDs (1 m² declared unit)."
+  manufacturedBy: actor.arcelormittal
+  masterformat: "05 40 00"
+  uniformat2: B1010
+  variantIdTemplate: "product.arcelormittal.steel-profiles.{sku_slug}"
+  variantLabelTemplate: "{product_name} ({epd_id})"
+  csvFile: steel-profiles-skus.csv
+  identifiers:
+    - namespace: epd
+      value: "{epd_id}"
+  links:
+    - predicate: manufacturedBy
+      target: actor.arcelormittal
+      evidence:
+        - source: source.environdec.arcelormittal-search-p1
+          locator: { section: "Catalog Search Results", anchor: "ArcelorMittal Building Solutions" }
+    - predicate: realizesDesign
+      target: envelope.walls.steel-framing
+    - predicate: compatibleWith
+      target: envelope.walls.sheathing
+      qualifiers: { interface: framing-bearing, role: structural-steel-stud-framing }
+  properties:
+    - property: tensileStrength
+      scope: material
+      state: unknown
+      conditions: "Steel grade yield/tensile strength is not published as a structured materialProperty in the archived EPD International JSON records."
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Installed framing/profile cost is not published in EPD International ILCD+EPD declarations."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life is not declared in the archived ArcelorMittal ILCD+EPD JSON records."
+  guide:
+    summary: "European cold-formed steel wall, facade, deck, and composite floor profiles from ArcelorMittal Building Solutions (5.58–8.89 kg/m² areal mass; 5.57–8.47 kg CO₂e/m² A1–A3 for XCarb recycled-steel profiles vs. 23.0 kg CO₂e/m² for conventional profiles)."
+    tradeoffs: "XCarb EAF recycled-steel profiles achieve ~64–75% lower upfront embodied carbon per m² than conventional blast-furnace steel profiles at identical areal mass and gauge."
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+        - source: source.environdec.arcelormittal-b501bbb6
+          locator: { section: "LCIAResults", anchor: "EPD-IES-0031707:002" }
+    links:
+      - predicate: realizesDesign
+        target: envelope.walls.steel-framing
+      - predicate: madeOf
+        target: material.galvanized-cfs
+        qualifiers: { role: galvanized cold-formed steel stud and building profile }
+
+derivedColumns:
+  sku_slug:
+    from: epd_id
+    transforms: [strip, slugify]
+  en15804_scope:
+    fromContext: en15804_scope
+    transforms: [strip]
+  qty_basis:
+    fromContext: quantity_basis
+    transforms: [strip]
+  geo_code:
+    fromContext: geography_code
+    transforms: [strip]
+  pcr_str:
+    fromContext: pcr_summary
+    transforms: [strip]
+  valid_until_iso:
+    fromContext: valid_until_iso
+    transforms: [strip]
+
+sourceRef:
+  sourceIdColumn: source_id
+  locatorTemplate:
+    section: "LCIAResults"
+    anchor: "{epd_id}"
+
+columns:
+  epd_id:
+    disposition: mapped
+    target: identifier
+    namespace: epd
+    csvColumn: epd_id
+    transforms: [strip]
+  source_uuid:
+    disposition: unmapped_residual
+    reason: "Internal ILCD+EPD dataset UUID retained in Silver; registration number (epd_id) is the canonical unique EPD identifier."
+  product_name:
+    disposition: mapped
+    target: label
+    csvColumn: product_name
+    transforms: [strip]
+  manufacturer:
+    disposition: unmapped_residual
+    reason: "Normalized to productModel.manufacturedBy (actor.arcelormittal)."
+  plant:
+    disposition: unmapped_residual
+    reason: "Plant address not separately populated in ILCD+EPD JSON; geographic scope captured via statement geography."
+  category:
+    disposition: unmapped_residual
+    reason: "Registry classification string retained in Silver; product realizes envelope.walls.steel-framing."
+  sub_type:
+    disposition: unmapped_residual
+    reason: "ILCD dataset specificity descriptor retained in Silver."
+  declared_unit:
+    disposition: unmapped_residual
+    reason: "Verbatim declared unit string; enforced via context.declared_unit_norm and emitted via quantityBasis."
+  declared_unit_value:
+    disposition: unmapped_residual
+    reason: "Numeric component of declared unit; enforced via context.declared_unit_norm."
+  declared_unit_unit:
+    disposition: unmapped_residual
+    reason: "Unit token of declared unit; enforced via context.declared_unit_norm."
+  pcr:
+    disposition: unmapped_residual
+    reason: "PCR string emitted onto GWP statements via derivedColumns.pcr_str from context.pcr_summary."
+  compliance_standard:
+    disposition: unmapped_residual
+    reason: "EN 15804 compliance declaration retained in Silver."
+  program_operator:
+    disposition: unmapped_residual
+    reason: "Program operator captured on archived source issuer metadata (EPD International AB)."
+  geography:
+    disposition: unmapped_residual
+    reason: "Geographic code emitted onto GWP statements via derivedColumns.geo_code from context.geography_code."
+  reference_year:
+    disposition: unmapped_residual
+    reason: "EPD reference year captured on archived source revision metadata."
+  valid_until:
+    disposition: unmapped_residual
+    reason: "Normalized ISO expiry date emitted onto GWP statements via derivedColumns.valid_until_iso."
+  service_life:
+    disposition: unmapped_residual
+    reason: "Not populated in archived ArcelorMittal ILCD+EPD records; tracked honestly as state: unknown on productModel."
+  gwp_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwp
+    csvColumn: gwp_a1_a3
+    unit: "kg CO2e/m²"
+    scope: "{en15804_scope}"
+    basis: measured
+    method: "EN 15804+A2 (GWP-total)"
+    quantityBasis: "{qty_basis}"
+    geography: "{geo_code}"
+    pcr: "{pcr_str}"
+    validUntil: "{valid_until_iso}"
+    conditions: "A1-A3 cradle-to-gate GWP-total per 1 m² cold-formed galvanized steel profile."
+    transforms: [strip, parse_float]
+  gwp_fossil_a1_a3:
+    disposition: unmapped_residual
+    reason: "Sub-indicator GWP-fossil retained in Silver alongside mapped EN 15804+A2 GWP-total."
+  gwp_biogenic_a1_a3:
+    disposition: unmapped_residual
+    reason: "Minor packaging biogenic carbon component retained in Silver; steel profiles are non-bio-based."
+  gwp_luluc_a1_a3:
+    disposition: unmapped_residual
+    reason: "GWP-luluc has no registered propertyGuide in data/guides/properties/lifecycle-cost.yaml; retained in Silver."
+  gwp_a4:
+    disposition: unmapped_residual
+    reason: "Transport module A4 retained in Silver."
+  gwp_a5:
+    disposition: unmapped_residual
+    reason: "Installation module A5 retained in Silver."
+  gwp_c1:
+    disposition: unmapped_residual
+    reason: "Deconstruction module C1 retained in Silver."
+  gwp_c2:
+    disposition: unmapped_residual
+    reason: "End-of-life transport module C2 retained in Silver."
+  gwp_c3:
+    disposition: unmapped_residual
+    reason: "Waste processing module C3 retained in Silver."
+  gwp_c4:
+    disposition: unmapped_residual
+    reason: "Disposal module C4 retained in Silver."
+  gwp_d:
+    disposition: unmapped_residual
+    reason: "Beyond-system-boundary module D retained in Silver."
+  gwp_unit:
+    disposition: unmapped_residual
+    reason: "LCIA unit validated via context.gwp_unit_is_kg_co2e and context.gwp_si_unit."
+  density:
+    disposition: unmapped_residual
+    reason: "Not declared in archived ArcelorMittal profile ILCD+EPD records."
+  areal_mass:
+    disposition: mapped
+    target: property
+    property: arealMass
+    csvColumn: areal_mass
+    unit: "kg/m²"
+    scope: whole-assembly
+    basis: manufacturer-declared
+    conditions: "Areal mass (grammage) per 1 m² steel profile from ILCD+EPD materialProperties."
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  thickness:
+    disposition: unmapped_residual
+    reason: "Upstream ILCD thickness entries mix sheet gauge (6.3E-4 m) and mis-scaled units (0.8 m on Deck profiles); retained in Silver without guessing."
+  thermal_conductivity:
+    disposition: unmapped_residual
+    reason: "Not declared in archived ArcelorMittal ILCD+EPD records."
+  r_value:
+    disposition: unmapped_residual
+    reason: "Not declared in archived ArcelorMittal ILCD+EPD records."
+  compressive_strength:
+    disposition: unmapped_residual
+    reason: "Not declared in archived ArcelorMittal ILCD+EPD records."
+  sri:
+    disposition: unmapped_residual
+    reason: "Not applicable to steel framing profiles."
+  voc_content:
+    disposition: unmapped_residual
+    reason: "Not declared in archived ArcelorMittal ILCD+EPD records."
+  recycled_content:
+    disposition: unmapped_residual
+    reason: "Not declared as a structured materialProperty in archived ArcelorMittal ILCD+EPD records."
+  mass_per_declared_unit:
+    disposition: unmapped_residual
+    reason: "Redundant with mapped arealMass for 1 m² declared unit; retained in Silver."
+
+quarantineRules:
+  contextPredicates:
+    declared_unit_norm_not_in: ["1 m²"]
+  rawPredicates:
+    epd_id_in:
+      values: ["EPD-IES-0017790:003"]
+      reason_code: design-scope-mismatch
+  standardPredicates:
+    en15804_scope_not_equals: "A1-A3"
+    gwp_unit_is_kg_co2e_not_equals: true
+    gwp_si_unit_not_equals: "kg CO2e/m²"
+  requiredMetrics: ["gwp_a1_a3"]
+  sentinelToUnknownColumns: ["areal_mass"]
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD", "ND", "MND", "INA"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  gwp: { hardMin: 0.0, hardMax: 200.0, softMin: 2.0, softMax: 60.0, unit: "kg CO2e/m²" }
+  arealMass: { hardMin: 0.5, hardMax: 100.0, softMin: 2.0, softMax: 30.0, unit: "kg/m²" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

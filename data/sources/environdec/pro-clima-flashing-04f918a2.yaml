@@ -1,0 +1,11 @@
+id: source.environdec.pro-clima-flashing-04f918a2
+kind: source
+label: EPD International (Environdec) EPD — TESCON EXTORA, Weathertight sealing tape
+  (EPD-IES-0017293:001)
+source:
+  origin: https://data.environdec.com/resource/processes/04f918a2-f6c6-4484-c686-08dcf28c667a?format=json&view=extended
+  mediaType: application/json
+  sha256: fe44b1898f1dd375ccc7ef169fa178a6b48e9187221fec22a01ce71b28ed3ebd
+  retrievedAt: 2026-12-01T21:30:12.168026+00:00
+  issuer: EPD International AB
+revision: '2024'

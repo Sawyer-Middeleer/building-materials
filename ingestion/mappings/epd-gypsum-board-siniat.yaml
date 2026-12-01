@@ -1,0 +1,268 @@
+schemaVersion: 1
+specId: epd-gypsum-board-siniat-v1
+targetDesign: interiors.walls.gypsum-board
+
+productModel:
+  id: product.siniat.plasterboard
+  label: "Siniat Interior Gypsum Plasterboard Line"
+  description: "Siniat (Etex / Pladur Gypsum S.A.U.) EN 520 interior paper-faced gypsum plasterboards (Standard, GKB Scan, GKBI moisture-resistant, GKF fire-resistant, Heavy/Robust, and Rehab) verified under EPD International EN 15804+A2 per 1 m²."
+  manufacturedBy: actor.siniat
+  masterformat: "09 29 00"
+  uniformat2: C1010
+  variantIdTemplate: "product.siniat.plasterboard.{sku_slug}"
+  variantLabelTemplate: "{product_name} ({epd_id})"
+  csvFile: plasterboard-skus.csv
+  identifiers:
+    - namespace: epd
+      value: "{epd_id}"
+  links:
+    - predicate: manufacturedBy
+      target: actor.siniat
+      evidence:
+        - source: source.environdec.siniat-plasterboard-search
+          locator: { section: "Search Results", anchor: "Siniat" }
+    - predicate: realizesDesign
+      target: interiors.walls.gypsum-board
+    - predicate: compatibleWith
+      target: envelope.walls.wood-framing
+      qualifiers: { interface: framing-bearing, role: interior-partition-lining }
+    - predicate: compatibleWith
+      target: envelope.walls.steel-framing
+      qualifiers: { interface: framing-bearing, role: commercial-fire-rated-lining }
+    - predicate: compatibleWith
+      target: envelope.openings.window
+      qualifiers: { interface: interior-finish-return, role: drywall-jamb-return }
+  properties:
+    - property: flameSpreadIndex
+      scope: surface
+      state: unknown
+      conditions: "ASTM E84 flame spread index is not published in European EN 15804+A2 Environdec ILCD+EPD JSON records."
+    - property: smokeDevelopedIndex
+      scope: surface
+      state: unknown
+      conditions: "ASTM E84 smoke developed index is not published in European EN 15804+A2 Environdec ILCD+EPD JSON records."
+    - property: recycledContent
+      scope: material
+      state: unknown
+      conditions: "Recycled gypsum/paper mass fraction is not reported as a structured property in the archived ILCD+EPD JSON records."
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Installed pricing is not published in EPD International declarations."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life is not declared as a structured field in the archived Environdec ILCD+EPD JSON records."
+  guide:
+    summary: "EN 520 Siniat interior gypsum plasterboards (5.5–13.7 kg/m² areal mass) with EN 15804+A2 cradle-to-gate GWP-total (-1.30 to -0.78 kg CO2e/m²) driven by temporary biogenic carbon uptake in recycled cellulose paper facers (-2.32 to -1.66 kg CO2e/m²)."
+    tradeoffs: "Negative A1-A3 GWP-total reflects biogenic carbon stored in the cellulose paper facing during production (released in C3/C4); evaluate alongside gwpBiogenic and fossil emissions (~0.79–1.46 kg CO2e/m²)."
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      scope: A1-A3
+      method: "EN 15804+A2 (EF 3.1)"
+      evidence:
+        - source: source.environdec.siniat-plasterboard-a44fde84
+          locator: { section: "LCIAResults", anchor: "EPD-IES-0024793:007" }
+    links:
+      - predicate: realizesDesign
+        target: interiors.walls.gypsum-board
+      - predicate: madeOf
+        target: material.interior-gypsum-board
+        qualifiers: { role: board }
+
+derivedColumns:
+  sku_slug:
+    from: epd_id
+    transforms: [strip, slugify]
+  en15804_scope:
+    fromContext: en15804_scope
+  quantity_basis:
+    fromContext: quantity_basis
+  geography_code:
+    fromContext: geography_code
+  pcr_summary:
+    fromContext: pcr_summary
+  valid_until_iso:
+    fromContext: valid_until_iso
+
+sourceRef:
+  sourceIdColumn: source_id
+  locatorTemplate:
+    section: "LCIAResults"
+    anchor: "{epd_id}"
+
+columns:
+  epd_id:
+    disposition: mapped
+    target: identifier
+    namespace: epd
+    csvColumn: epd_id
+    transforms: [strip]
+  source_uuid:
+    disposition: unmapped_residual
+    reason: "ILCD+EPD process UUID retained in Silver; registration number (epd_id) is the canonical EPD identifier."
+  product_name:
+    disposition: mapped
+    target: label
+    csvColumn: product_name
+    transforms: [strip]
+  manufacturer:
+    disposition: unmapped_residual
+    reason: "Modeled via manufacturedBy link to actor.siniat."
+  plant:
+    disposition: unmapped_residual
+    reason: "Not populated separately in Environdec ILCD JSON."
+  category:
+    disposition: unmapped_residual
+    reason: "Environdec high-level category maps to targetDesign interiors.walls.gypsum-board."
+  sub_type:
+    disposition: unmapped_residual
+    reason: "Used by quarantineRules.rawPredicates to isolate Environdec template datasets from verified product EPDs."
+  declared_unit:
+    disposition: unmapped_residual
+    reason: "Captured in normalized context quantity_basis ('1.0 m2 (...)') on GWP statements."
+  declared_unit_value:
+    disposition: unmapped_residual
+    reason: "Numeric component of declared_unit; retained in Silver."
+  declared_unit_unit:
+    disposition: unmapped_residual
+    reason: "Unit component of declared_unit; retained in Silver."
+  pcr:
+    disposition: unmapped_residual
+    reason: "Normalized into statement-level pcr via derived context column pcr_summary."
+  compliance_standard:
+    disposition: unmapped_residual
+    reason: "EN 15804+A2 (EF 3.1) compliance captured in statement method and Silver."
+  program_operator:
+    disposition: unmapped_residual
+    reason: "Program operator (EPD International AB) is archived on Bronze source manifests."
+  geography:
+    disposition: unmapped_residual
+    reason: "Mapped via normalized context geography_code on EPD statements."
+  reference_year:
+    disposition: unmapped_residual
+    reason: "EPD reference year retained in Silver and Bronze source revision metadata."
+  valid_until:
+    disposition: unmapped_residual
+    reason: "Normalized to ISO YYYY-MM-DD in statement-level validUntil via context valid_until_iso."
+  service_life:
+    disposition: unmapped_residual
+    reason: "Not populated in archived Environdec ILCD JSON records."
+  gwp_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwp
+    csvColumn: gwp_a1_a3
+    unit: "kg CO2e/m²"
+    scope: "{en15804_scope}"
+    basis: manufacturer-declared
+    method: "EN 15804+A2 (EF 3.1)"
+    quantityBasis: "{quantity_basis}"
+    geography: "{geography_code}"
+    pcr: "{pcr_summary}"
+    validUntil: "{valid_until_iso}"
+    transforms: [strip, strip_thousands, parse_float]
+  gwp_fossil_a1_a3:
+    disposition: unmapped_residual
+    reason: "gwpFossil is not registered in data/guides/properties/; verbatim fossil GWP retained in Silver."
+  gwp_biogenic_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwpBiogenic
+    csvColumn: gwp_biogenic_a1_a3
+    unit: "kg CO2e/m²"
+    scope: "{en15804_scope}"
+    basis: manufacturer-declared
+    method: "EN 15804+A2 (EF 3.1)"
+    quantityBasis: "{quantity_basis}"
+    geography: "{geography_code}"
+    pcr: "{pcr_summary}"
+    validUntil: "{valid_until_iso}"
+    transforms: [strip, sentinel_to_unknown, strip_thousands, parse_float]
+  gwp_luluc_a1_a3:
+    disposition: unmapped_residual
+    reason: "gwpLuluc is not registered in data/guides/properties/; verbatim LULUC GWP retained in Silver."
+  gwp_a4:
+    disposition: unmapped_residual
+    reason: "Transport module A4 GWP retained in Silver."
+  gwp_a5:
+    disposition: unmapped_residual
+    reason: "Installation module A5 GWP retained in Silver."
+  gwp_c1:
+    disposition: unmapped_residual
+    reason: "Deconstruction module C1 GWP retained in Silver."
+  gwp_c2:
+    disposition: unmapped_residual
+    reason: "End-of-life transport module C2 GWP retained in Silver."
+  gwp_c3:
+    disposition: unmapped_residual
+    reason: "Waste processing module C3 GWP retained in Silver."
+  gwp_c4:
+    disposition: unmapped_residual
+    reason: "Disposal module C4 GWP retained in Silver."
+  gwp_d:
+    disposition: unmapped_residual
+    reason: "Beyond-system-boundary module D GWP retained in Silver."
+  gwp_unit:
+    disposition: unmapped_residual
+    reason: "Raw unit label ('kg CO2 eq.') verified via context gwp_si_unit ('kg CO2e/m²')."
+  density:
+    disposition: unmapped_residual
+    reason: "Not populated separately in Siniat Environdec ILCD JSON (grammage/areal_mass is provided)."
+  areal_mass:
+    disposition: mapped
+    target: property
+    property: arealMass
+    csvColumn: areal_mass
+    unit: "kg/m²"
+    scope: material
+    basis: manufacturer-declared
+    method: "EN 520 / ILCD+EPD materialProperties"
+    transforms: [strip, sentinel_to_unknown, strip_thousands, parse_float]
+  thickness:
+    disposition: unmapped_residual
+    reason: "Board thickness is a parameter rather than a propertyGuide term; retained verbatim in Silver."
+  thermal_conductivity:
+    disposition: unmapped_residual
+    reason: "Not declared in Siniat Environdec ILCD JSON records."
+  r_value:
+    disposition: unmapped_residual
+    reason: "Not declared in Siniat Environdec ILCD JSON records."
+  compressive_strength:
+    disposition: unmapped_residual
+    reason: "Not applicable / not declared in gypsum plasterboard EPDs."
+  sri:
+    disposition: unmapped_residual
+    reason: "Not applicable to interior gypsum plasterboard."
+  voc_content:
+    disposition: unmapped_residual
+    reason: "Not applicable / not declared in gypsum plasterboard EPDs."
+  recycled_content:
+    disposition: unmapped_residual
+    reason: "Not populated as a structured field in archived Environdec ILCD JSON records."
+  mass_per_declared_unit:
+    disposition: unmapped_residual
+    reason: "Captured via mapped areal_mass (kg/m²) for 1 m² declared unit; retained in Silver."
+
+quarantineRules:
+  rawPredicates:
+    sub_type_equals:
+      value: "template dataset"
+      reason_code: "standard-or-scope-conflict"
+  standardPredicates:
+    en15804_scope_not_equals: "A1-A3"
+    declared_unit_norm_not_equals: "1 m²"
+    gwp_si_unit_not_equals: "kg CO2e/m²"
+  requiredMetrics: ["gwp_a1_a3"]
+  sentinelToUnknownColumns: ["gwp_biogenic_a1_a3", "areal_mass"]
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD", "ND", "MND", "INA"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  gwp: { hardMin: -10.0, hardMax: 20.0, softMin: -3.0, softMax: 8.0, unit: "kg CO2e/m²" }
+  gwpBiogenic: { hardMin: -10.0, hardMax: 5.0, softMin: -4.0, softMax: 1.0, unit: "kg CO2e/m²" }
+  arealMass: { hardMin: 2.0, hardMax: 40.0, softMin: 4.0, softMax: 20.0, unit: "kg/m²" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

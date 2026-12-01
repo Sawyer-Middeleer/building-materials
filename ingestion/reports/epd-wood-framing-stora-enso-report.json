@@ -1,0 +1,199 @@
+{
+  "batch_id": "epd-wood-framing-stora-enso",
+  "spec_id": "epd-wood-framing-stora-enso-v1",
+  "target_design": "envelope.walls.wood-framing",
+  "generated_at": "2026-12-01T21:43:14.734211+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 10,
+    "silver_rows": 10,
+    "gold_mapped_rows": 6,
+    "quarantined_rows": 4,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 39,
+    "mapped": [
+      "density",
+      "epd_id",
+      "gwp_biogenic_a1_a3",
+      "gwp_fossil_a1_a3",
+      "product_name"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "areal_mass",
+      "category",
+      "compliance_standard",
+      "compressive_strength",
+      "declared_unit",
+      "declared_unit_unit",
+      "declared_unit_value",
+      "geography",
+      "gwp_a1_a3",
+      "gwp_a4",
+      "gwp_a5",
+      "gwp_c1",
+      "gwp_c2",
+      "gwp_c3",
+      "gwp_c4",
+      "gwp_d",
+      "gwp_luluc_a1_a3",
+      "gwp_unit",
+      "manufacturer",
+      "mass_per_declared_unit",
+      "pcr",
+      "plant",
+      "program_operator",
+      "r_value",
+      "recycled_content",
+      "reference_year",
+      "service_life",
+      "source_uuid",
+      "sri",
+      "sub_type",
+      "thermal_conductivity",
+      "thickness",
+      "valid_until",
+      "voc_content"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [
+      {
+        "variant_id": "product.stora-enso.structural-timber.epd-ies-0009942-003-s-p-09942",
+        "property": "gwp",
+        "scope": "A1-A3",
+        "si_value": 120.5,
+        "si_unit": "kg CO2e/m³",
+        "median": 37.1,
+        "modified_z": 7.1562,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      }
+    ],
+    "skipped_small_peer_groups": [
+      {
+        "property": "density",
+        "scope": "material",
+        "count": 4,
+        "reason": "skipped_small_peer_group"
+      }
+    ],
+    "peer_group_stats": [
+      {
+        "property": "gwp",
+        "scope": "A1-A3",
+        "count": 15,
+        "median": 37.1,
+        "q1": 29.75,
+        "q3": 57.85524,
+        "iqr": 28.10524,
+        "mad": 7.860739,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "gwpBiogenic",
+        "scope": "A1-A3",
+        "count": 15,
+        "median": -800.0,
+        "q1": -807.70595,
+        "q3": -738.417964,
+        "iqr": 69.287986,
+        "mad": 38.249029,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "EPD International (Environdec)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.environdec.stora-enso-search-p1",
+    "denominator_source_ids": [
+      "source.environdec.stora-enso-search-p1"
+    ],
+    "target_category": "WoodFraming",
+    "registry_total_epds": 21855,
+    "category_total_epds": 10,
+    "total_certified_skus_in_scope": 10,
+    "manufacturers_in_batch": [
+      "Stora Enso Oyj"
+    ],
+    "target_brand": "Stora Enso Oyj",
+    "coverage_notes": "Extracted 10 verbatim EPD record(s) from 10 archived Bronze source(s) (EPD International (Environdec)).",
+    "scope_filter": "realizesDesign == envelope.walls.wood-framing",
+    "silver_extracted_skus": 10,
+    "ingested_skus": 6,
+    "quarantined_skus": 4
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 6,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.stora-enso.structural-timber.epd-ies-0024511-001",
+        "source_id": "source.environdec.stora-enso-24bb4a5c",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.stora-enso.structural-timber.epd-ies-0009942-003-s-p-09942",
+        "source_id": "source.environdec.stora-enso-fc03f77d",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.stora-enso.structural-timber.epd-ies-0028395-004",
+        "source_id": "source.environdec.stora-enso-d4299707",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.stora-enso.structural-timber.epd-ies-0026095-002",
+        "source_id": "source.environdec.stora-enso-c5e504bf",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.stora-enso.structural-timber.epd-ies-0009949-003-s-p-09949",
+        "source_id": "source.environdec.stora-enso-914bfac2",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.stora-enso.structural-timber.epd-ies-0024512-001",
+        "source_id": "source.environdec.stora-enso-c9afbe7b",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+id: source.environdec.stora-enso-search-p1
+kind: source
+label: EPD International (Environdec) Catalog Search (Stora Enso) Page 1
+source:
+  origin: https://data.environdec.com/resource/processes?format=json&pageSize=200&search=true&name=Stora+Enso&startIndex=0
+  mediaType: application/json
+  sha256: 2ece0ecbbe6b501fda567d7299e0f4280d3a921d5aa660ca76ea9188ae761b94
+  retrievedAt: 2026-12-01T21:27:21.925892+00:00
+  issuer: EPD International AB
+revision: 2026-12-01

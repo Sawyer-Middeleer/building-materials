@@ -1,0 +1,10 @@
+id: source.environdec.ursa-xps-70a743dc
+kind: source
+label: EPD International (Environdec) EPD — URSA XPS NV L (EPD-IES-0009727:002 (S-P-09727))
+source:
+  origin: https://data.environdec.com/resource/processes/70a743dc-0450-4917-45b8-08db71fe4796?format=json&view=extended
+  mediaType: application/json
+  sha256: 77cb520b4e2249cd176a8c8d736fffa187547748e675fc02cd7382372ea706a6
+  retrievedAt: 2026-12-01T21:25:45.145022+00:00
+  issuer: EPD International AB
+revision: '2026'

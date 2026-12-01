@@ -1,0 +1,10 @@
+id: source.epdnorway.isover-glass-wool-a1607518
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Isover InsulSafe® (NEPD-11440-11369)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/a1607518-9000-411b-9ae9-0d410cd596e5?format=json&view=extended
+  mediaType: application/json
+  sha256: a2eb94cd1876fffb139e152f4c3f2a0379647f3d4318b05aaee77c3d4713eeff
+  retrievedAt: 2026-12-01T21:26:05.352842+00:00
+  issuer: EPD-Norway
+revision: '2025'

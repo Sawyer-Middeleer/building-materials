@@ -1,0 +1,11 @@
+id: source.epdnorway.carlisle-roofing-bdb5e166
+kind: source
+label: EPD-Norway (EPD Norge) EPD — SURE-SEAL 1,2 mm Non-reinforced EPDM Membrane
+  (NEPD-11469-11469-2)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/bdb5e166-0798-4d56-98c6-7dc8785c6965?format=json&view=extended
+  mediaType: application/json
+  sha256: 0e9f075cbe64b51cd16a8bffb40ce882b3e1697cae8e4950d08f4ddd269095c4
+  retrievedAt: 2026-12-01T21:30:34.711910+00:00
+  issuer: EPD-Norway
+revision: '2026'

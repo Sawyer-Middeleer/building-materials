@@ -1,0 +1,11 @@
+id: source.environdec.watermann-wrb-4e42e0d8
+kind: source
+label: EPD International (Environdec) EPD — PP Waterproofing membrane extruded A1
+  of 200 μm (EPD-IES-0010796:001 (S-P-10796))
+source:
+  origin: https://data.environdec.com/resource/processes/4e42e0d8-21a8-4405-748f-08dbb6589a9d?format=json&view=extended
+  mediaType: application/json
+  sha256: dbacf89c40da8979424823a9cda071a3235ef16ceed9f396191e71cf1da6499f
+  retrievedAt: 2026-12-01T21:30:09.721686+00:00
+  issuer: EPD International AB
+revision: '2023'

@@ -1,0 +1,145 @@
+{
+  "batch_id": "epd-architectural-coatings-jotun",
+  "created_at": "2026-12-01T21:25:45.852235+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.epdnorway.jotun-lady-9db152e0",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/9db152e0-b0d4-4c4b-b034-6ed5ea471cf7?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "e263f86cc1f014f0b9651c935dcc28c9fc609a93db862004e9de06fdf5e33209",
+      "asset_path": ".materials/blobs/e263f86cc1f014f0b9651c935dcc28c9fc609a93db862004e9de06fdf5e33209.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.jotun-lady-c2054e2e",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/c2054e2e-ad50-4fbe-a305-fa3df7d78e07?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "690b54f28249e0fe8262f08b3cedd4b5de10e147a9a0fc3e23865bc751160ba1",
+      "asset_path": ".materials/blobs/690b54f28249e0fe8262f08b3cedd4b5de10e147a9a0fc3e23865bc751160ba1.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.jotun-lady-bb2c746c",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/bb2c746c-9c1f-40ec-ad6a-0f3d069c34ad?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "66f233a706065448b2c05fda73cc2c1478a8d2b68c6a0d94e6f740da97d45308",
+      "asset_path": ".materials/blobs/66f233a706065448b2c05fda73cc2c1478a8d2b68c6a0d94e6f740da97d45308.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.jotun-lady-338e26d9",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/338e26d9-f93e-4bca-a1ce-e2117a127b5c?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "b96a90117bc232b6ebbb6349d714b2a8a08153404a22afda883771259eb24160",
+      "asset_path": ".materials/blobs/b96a90117bc232b6ebbb6349d714b2a8a08153404a22afda883771259eb24160.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.jotun-lady-7d200f4b",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/7d200f4b-5198-4313-970a-73191bcd54b6?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "efce2f2793fc17613d9c4ce6fa4e2c03932410eda09b6ebb048584bcca5b9b59",
+      "asset_path": ".materials/blobs/efce2f2793fc17613d9c4ce6fa4e2c03932410eda09b6ebb048584bcca5b9b59.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.jotun-lady-388ade42",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/388ade42-860f-4f61-baa7-757538231c37?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "3209b2668c64a26a1eef09b0b54790ccf9606b31e60fd2155123d1ab7457612b",
+      "asset_path": ".materials/blobs/3209b2668c64a26a1eef09b0b54790ccf9606b31e60fd2155123d1ab7457612b.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.jotun-lady-280dc665",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/280dc665-1906-4d39-b5c3-1ca68ae5e48e?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "bcf05d3d99743f0e06c4da9b0d719fbb5e3393853c1c84dd9adb426f4cdc6d33",
+      "asset_path": ".materials/blobs/bcf05d3d99743f0e06c4da9b0d719fbb5e3393853c1c84dd9adb426f4cdc6d33.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.jotun-lady-0c484644",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/0c484644-a78d-432b-803f-ae83d7c5be5f?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "aa3b669d88fe46448298c87f07ac605461950a9ae69eb7239439009c7bb87954",
+      "asset_path": ".materials/blobs/aa3b669d88fe46448298c87f07ac605461950a9ae69eb7239439009c7bb87954.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.jotun-lady-91902bac",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/91902bac-8090-47b6-856d-1f09989be92f?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "231b7e53a1f58f9f21a030151b40c6854944e0326d165b4b5507056006cb7966",
+      "asset_path": ".materials/blobs/231b7e53a1f58f9f21a030151b40c6854944e0326d165b4b5507056006cb7966.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO2-Äqv."
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "EPD-Norway (EPD Norge)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.epdnorway.jotun-lady-search",
+    "denominator_source_ids": [
+      "source.epdnorway.jotun-lady-search"
+    ],
+    "target_category": "PaintingAndCoating",
+    "registry_total_epds": 14303,
+    "category_total_epds": 23,
+    "total_certified_skus_in_scope": 23,
+    "manufacturers_in_batch": [
+      "Jotun A/S"
+    ],
+    "target_brand": "Jotun A/S",
+    "coverage_notes": "Extracted 9 verbatim EPD record(s) from 9 archived Bronze source(s) (EPD-Norway (EPD Norge))."
+  }
+}

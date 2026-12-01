@@ -1,0 +1,129 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+  - source: source.oekobaudat.holcim-ecopact-75db1c10
+    locator:
+      section: LCIAResults
+      anchor: IBU-CEI-HOL-2205120-DE2023000548-1SUG001-DE
+entities:
+- id: product.holcim.ecopact-ready-mix
+  kind: productModel
+  label: Holcim ECOPact Structural Ready-Mixed Concrete (C20/25–C30/37)
+  description: Holcim (Deutschland) GmbH plant-specific low-carbon ECOPact structural
+    ready-mixed concrete across EN 206 strength classes C20/25, C25/30, and C30/37
+    from German batching plants, verified in ÖKOBAUDAT OBD_2024_III (IBU EN 15804+A2)
+    per 1 m³.
+  identifiers:
+  - namespace: masterformat
+    value: 03 30 00
+  - namespace: uniformat2
+    value: A1010
+  links:
+  - predicate: manufacturedBy
+    target: actor.holcim
+    evidence:
+    - source: source.oekobaudat.holcim-ecopact-search
+      locator:
+        section: Search Results
+        anchor: ECOPact
+  - predicate: realizesDesign
+    target: substructure.foundations.concrete
+  - predicate: compatibleWith
+    target: envelope.walls.wood-framing
+    qualifiers:
+      interface: framing-bearing
+      role: cast-in-place-foundation-bearing
+  - predicate: compatibleWith
+    target: envelope.walls.steel-framing
+    qualifiers:
+      interface: framing-bearing
+      role: anchor-bolt-track-bearing
+  properties:
+  - property: compressiveStrength
+    scope: material
+    state: unknown
+    conditions: EN 206 compressive strength classes (C20/25, C25/30, C30/37) appear
+      in mix names but are not published as a structured numeric property in ÖKOBAUDAT
+      ILCD+EPD JSON.
+  - property: waterVaporPermeance
+    scope: whole-assembly
+    state: unknown
+    conditions: Under-slab vapor control is delivered by a paired ASTM E1745 vapor
+      barrier membrane rather than declared in ready-mix concrete EPDs.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Ready-mix concrete is priced per cubic meter/yard by local batch plant;
+      installed cost is not published in ÖKOBAUDAT EPDs.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not declared as a structured field in the
+      archived ÖKOBAUDAT ILCD+EPD JSON records.
+  guide:
+    summary: Plant-specific Holcim ECOPact low-carbon ready-mixed concrete (12 mixes
+      across C20/25, C25/30, and C30/37; 122.6–267.0 kg CO2e/m³ A1-A3; 2,244–2,376
+      kg/m³ gross density).
+    tradeoffs: High-SCM ECOPact mixes achieve 123–176 kg CO2e/m³ (a >50% reduction
+      vs. pure OPC benchmarks) across German batch plants; aggressive exposure classes
+      (XC4/XD1/XS1/XF1/XA1) require higher binder content (267 kg CO2e/m³).
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      scope: A1-A3
+      method: EN 15804+A2 / IBU PCR
+      evidence:
+      - source: source.oekobaudat.holcim-ecopact-75db1c10
+        locator:
+          section: LCIAResults
+          anchor: IBU-CEI-HOL-2205120-DE2023000548-1SUG001-DE
+    links:
+    - predicate: realizesDesign
+      target: substructure.foundations.concrete
+    - predicate: madeOf
+      target: material.ready-mix-concrete
+      qualifiers:
+        role: concrete
+  variantsTable:
+    csv: ecopact-ready-mix-skus.csv
+    idTemplate: product.holcim.ecopact-ready-mix.{sku_slug}
+    labelTemplate: Holcim {product_name} ({epd_id})
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: manufacturer-declared
+      scope: A1-A3
+      method: EN 15804+A2 / IBU PCR
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: LCIAResults
+          anchor: '{epd_id}'
+    columns:
+      gwp_a1_a3:
+        property: gwp
+        unit: kg CO2e/m³
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2 / IBU PCR
+        geography: '{geography_code}'
+        pcr: '{pcr_summary}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      gwp_biogenic_a1_a3:
+        property: gwpBiogenic
+        unit: kg CO2e/m³
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2 / IBU PCR
+        geography: '{geography_code}'
+        pcr: '{pcr_summary}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      density:
+        property: density
+        unit: kg/m³
+        basis: manufacturer-declared
+        scope: material
+        method: EN 206 / ÖKOBAUDAT materialProperties

@@ -1,0 +1,8 @@
+{
+  "batch_id": "epd-continuous-insulation-ursa",
+  "quarantined_count": 1,
+  "by_reason": {
+    "design-scope-mismatch": 1
+  },
+  "deduplicated_count": 0
+}

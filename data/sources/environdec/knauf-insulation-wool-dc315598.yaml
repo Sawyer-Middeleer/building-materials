@@ -1,0 +1,10 @@
+id: source.environdec.knauf-insulation-wool-dc315598
+kind: source
+label: EPD International (Environdec) EPD — Climowool FD2/V, SSP2/V, KD2/V (EPD-IES-0024481:001)
+source:
+  origin: https://data.environdec.com/resource/processes/dc315598-be8a-4b4a-dc12-08ddae42a492?format=json&view=extended
+  mediaType: application/json
+  sha256: 29b18417b28dde7d35b9641c727dc77f111c31701f7037dc51b37e8b7100a630
+  retrievedAt: 2026-12-01T21:25:53.583391+00:00
+  issuer: EPD International AB
+revision: '2025'

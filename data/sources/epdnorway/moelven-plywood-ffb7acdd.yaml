@@ -1,0 +1,10 @@
+id: source.epdnorway.moelven-plywood-ffb7acdd
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Moelven Vänerply Plywood (NEPD-5399-4713-SE)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/ffb7acdd-6faf-4f99-b8d1-3dad7c47e3b0?format=json&view=extended
+  mediaType: application/json
+  sha256: 1232f0f2d024378b1b5c49c80d0fc5150ff3cff1ec03a5cd171b02c03ee26c94
+  retrievedAt: 2026-12-01T21:26:10.310292+00:00
+  issuer: EPD-Norway
+revision: '2024'

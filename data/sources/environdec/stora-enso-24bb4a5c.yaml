@@ -1,0 +1,10 @@
+id: source.environdec.stora-enso-24bb4a5c
+kind: source
+label: EPD International (Environdec) EPD — Classic Sawn by Stora Enso (EPD-IES-0024511:001)
+source:
+  origin: https://data.environdec.com/resource/processes/24bb4a5c-4e44-4c8f-715a-08ddad6bc956?format=json&view=extended
+  mediaType: application/json
+  sha256: 6414de91973a920cb935dde3fdffff5bbcf449f0092c2027f527f2c81057454e
+  retrievedAt: 2026-12-01T21:27:23.431218+00:00
+  issuer: EPD International AB
+revision: '2025'

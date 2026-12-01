@@ -1,0 +1,259 @@
+schemaVersion: 1
+specId: epd-roofing-sika-v1
+targetDesign: envelope.roofing.membrane
+
+productModel:
+  id: product.sika.sarnafil-tpo-roofing
+  label: "Sika Sarnafil AT & Sikaplan TM FPO/TPO Single-Ply Roofing Membranes"
+  description: "Sika AG reinforced flexible polyolefin (FPO/TPO) single-ply commercial roofing membranes (Sarnafil AT E, Sarnafil AT / SikaRoof AT, Sikaplan TM; 1.5–1.8 mm) verified under EN 15804+A2 in ÖKOBAUDAT (OBD_2024_III). Non-roofing Sika products in the catalog capture (concrete admixture SikaRapid-500 HX and under-tile wet-room membrane Schönox WSF/SikaCeram W) are quarantined."
+  manufacturedBy: actor.sika
+  masterformat: "07 54 23"
+  uniformat2: B3010
+  variantIdTemplate: "product.sika.sarnafil-tpo-roofing.{sku_slug}"
+  variantLabelTemplate: "{product_name} ({epd_id})"
+  csvFile: sarnafil-tpo-roofing-skus.csv
+  identifiers:
+    - namespace: epd
+      value: "{epd_id}"
+  parameters:
+    thickness:
+      values: [1.5, 1.8]
+      unit: mm
+      evidence:
+        - source: source.oekobaudat.sika-roofing-f6e69768
+          locator: { section: "ILCD+EPD Material Properties", anchor: "EPD-SIK-20240386-CBA2-EN" }
+        - source: source.oekobaudat.sika-roofing-b083b849
+          locator: { section: "ILCD+EPD Material Properties", anchor: "EPD-SIK-20240387-CBA2-EN" }
+  links:
+    - predicate: manufacturedBy
+      target: actor.sika
+      evidence:
+        - source: source.oekobaudat.sika-roofing-search-p1
+          locator: { section: "Catalog Search Results", anchor: "Sika Services AG" }
+    - predicate: realizesDesign
+      target: envelope.roofing.membrane
+    - predicate: compatibleWith
+      target: envelope.walls.wrb
+      qualifiers: { interface: drainage-plane, role: parapet-roof-to-wall-waterproofing }
+    - predicate: compatibleWith
+      target: envelope.walls.continuous-insulation
+      qualifiers: { interface: thermal-envelope-continuity, role: low-slope-roof-insulation-substrate }
+  properties:
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Installed commercial roofing pricing not published in ÖKOBAUDAT registry."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life not populated in structured ILCD+EPD dataset fields."
+  guide:
+    summary: "Heat-weldable flexible polyolefin (FPO/TPO) single-ply roofing membranes from Sika AG (Sarnafil AT E, Sarnafil AT, Sikaplan TM; 3 verified EN 15804+A2 EPDs in ÖKOBAUDAT, A1–A3 GWP 3.09–5.68 kg CO₂e/m², areal mass 1.60–2.36 kg/m²); 2 non-roofing Sika products quarantined."
+    tradeoffs: "Plasticizer-free FPO/TPO formulation with hot-air welded seams and lower A1–A3 GWP (3.09–5.68 kg CO₂e/m²) than thicker EPDM sheets; requires specialized hot-air welding equipment at seams and terminations."
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.oekobaudat.sika-roofing-b083b849
+          locator: { section: "ILCD+EPD Process Summary", anchor: "EPD-SIK-20240387-CBA2-EN" }
+    links:
+      - predicate: realizesDesign
+        target: envelope.roofing.membrane
+      - predicate: madeOf
+        target: material.tpo-roofing-membrane
+        qualifiers: { role: flexible polyolefin TPO single-ply roofing membrane }
+
+derivedColumns:
+  sku_slug:
+    fromContext: epd_id_slug
+  en15804_scope:
+    fromContext: en15804_scope
+  geography_code:
+    fromContext: geography_code
+  pcr_summary:
+    fromContext: pcr_summary
+  valid_until_iso:
+    fromContext: valid_until_iso
+  quantity_basis:
+    fromContext: quantity_basis
+
+sourceRef:
+  sourceIdColumn: source_id
+  locatorTemplate:
+    section: "ILCD+EPD LCIAResults"
+    anchor: "{epd_id}"
+
+columns:
+  epd_id:
+    disposition: mapped
+    target: identifier
+    namespace: epd
+    csvColumn: epd_id
+    transforms: [strip]
+  source_uuid:
+    disposition: unmapped_residual
+    reason: "Registry internal ILCD dataset UUID; canonical EPD registration number is mapped as epd identifier."
+  product_name:
+    disposition: mapped
+    target: label
+    csvColumn: product_name
+    transforms: [strip]
+  manufacturer:
+    disposition: unmapped_residual
+    reason: "Modeled at productModel level via manufacturedBy link to actor.sika."
+  plant:
+    disposition: unmapped_residual
+    reason: "Manufacturing plant string not separately populated in these ÖKOBAUDAT ILCD datasets."
+  category:
+    disposition: unmapped_residual
+    reason: "ÖKOBAUDAT classification used in quarantineRules.rawPredicates to isolate TPO-Dachbahnen (FPO) from non-roofing products."
+  sub_type:
+    disposition: unmapped_residual
+    reason: "ILCD dataset representativeness subtype retained in Silver."
+  declared_unit:
+    disposition: unmapped_residual
+    reason: "Normalized declared unit basis emitted on GWP quantity.basis via context.quantity_basis."
+  declared_unit_value:
+    disposition: unmapped_residual
+    reason: "Normalized declared unit quantity validated via context.declared_unit_norm."
+  declared_unit_unit:
+    disposition: unmapped_residual
+    reason: "Normalized declared unit symbol validated via context.declared_unit_norm."
+  pcr:
+    disposition: unmapped_residual
+    reason: "Normalized PCR summary emitted on EPD statements via context.pcr_summary."
+  compliance_standard:
+    disposition: unmapped_residual
+    reason: "EN 15804+A2 compliance standard encoded in statement method."
+  program_operator:
+    disposition: unmapped_residual
+    reason: "Program operator provenance captured on archived source issuer metadata."
+  geography:
+    disposition: unmapped_residual
+    reason: "Normalized geography code emitted on EPD statements via context.geography_code."
+  reference_year:
+    disposition: unmapped_residual
+    reason: "Reference year captured on archived source revision metadata."
+  valid_until:
+    disposition: unmapped_residual
+    reason: "Normalized ISO date emitted on EPD statements via context.valid_until_iso."
+  service_life:
+    disposition: unmapped_residual
+    reason: "Not populated in structured ILCD fields; declared state: unknown on productModel."
+  gwp_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwp
+    csvColumn: gwp_a1_a3
+    unit: "kg CO2e/m²"
+    scope: "{en15804_scope}"
+    basis: manufacturer-declared
+    method: "EN 15804+A2"
+    geography: "{geography_code}"
+    pcr: "{pcr_summary}"
+    validUntil: "{valid_until_iso}"
+    quantityBasis: "{quantity_basis}"
+    transforms: [strip, parse_float]
+  gwp_fossil_a1_a3:
+    disposition: unmapped_residual
+    reason: "GWP-fossil sub-indicator not registered in data/guides/properties/; retained verbatim in Silver."
+  gwp_biogenic_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwpBiogenic
+    csvColumn: gwp_biogenic_a1_a3
+    unit: "kg CO2e/m²"
+    scope: "{en15804_scope}"
+    basis: manufacturer-declared
+    method: "EN 15804+A2"
+    geography: "{geography_code}"
+    pcr: "{pcr_summary}"
+    validUntil: "{valid_until_iso}"
+    quantityBasis: "{quantity_basis}"
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  gwp_luluc_a1_a3:
+    disposition: unmapped_residual
+    reason: "GWP-luluc sub-indicator not registered in data/guides/properties/; retained verbatim in Silver."
+  gwp_a4:
+    disposition: unmapped_residual
+    reason: "Transport module A4 retained in Silver."
+  gwp_a5:
+    disposition: unmapped_residual
+    reason: "Installation module A5 retained in Silver."
+  gwp_c1:
+    disposition: unmapped_residual
+    reason: "End-of-life module C1 retained in Silver."
+  gwp_c2:
+    disposition: unmapped_residual
+    reason: "End-of-life module C2 retained in Silver."
+  gwp_c3:
+    disposition: unmapped_residual
+    reason: "End-of-life module C3 retained in Silver."
+  gwp_c4:
+    disposition: unmapped_residual
+    reason: "End-of-life module C4 retained in Silver."
+  gwp_d:
+    disposition: unmapped_residual
+    reason: "Beyond-system-boundary module D retained in Silver."
+  gwp_unit:
+    disposition: unmapped_residual
+    reason: "Verified kg CO2e unit mapped via context.gwp_si_unit."
+  density:
+    disposition: unmapped_residual
+    reason: "Populated only on quarantined concrete admixture; roofing membranes declare areal_mass."
+  areal_mass:
+    disposition: mapped
+    target: property
+    property: arealMass
+    csvColumn: areal_mass
+    unit: "kg/m²"
+    scope: whole-assembly
+    basis: manufacturer-declared
+    method: "EN 15804+A2"
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  thickness:
+    disposition: unmapped_residual
+    reason: "Modeled as productModel.parameters.thickness (1.5–1.8 mm); per-variant raw thickness retained verbatim in Silver."
+  thermal_conductivity:
+    disposition: unmapped_residual
+    reason: "Not applicable to single-ply roofing membranes."
+  r_value:
+    disposition: unmapped_residual
+    reason: "Not applicable to single-ply roofing membranes."
+  compressive_strength:
+    disposition: unmapped_residual
+    reason: "Not applicable to single-ply roofing membranes."
+  sri:
+    disposition: unmapped_residual
+    reason: "Solar Reflectance Index not populated in structured ÖKOBAUDAT material properties."
+  voc_content:
+    disposition: unmapped_residual
+    reason: "Not declared in ÖKOBAUDAT roofing membrane datasets."
+  recycled_content:
+    disposition: unmapped_residual
+    reason: "Not declared in structured ILCD material properties."
+  mass_per_declared_unit:
+    disposition: unmapped_residual
+    reason: "Redundant with areal_mass for 1 m² declared unit; retained verbatim in Silver."
+
+quarantineRules:
+  contextPredicates:
+    declared_unit_norm_not_in: ["1 m²"]
+  rawPredicates:
+    category_not_in:
+      - "Kunststoffe / Dachbahnen / TPO-Dachbahnen (FPO)"
+  standardPredicates:
+    en15804_scope_not_in: ["A1-A3"]
+    gwp_si_unit_not_in: ["kg CO2e/m²"]
+  requiredMetrics: ["gwp_a1_a3"]
+  sentinelToUnknownColumns: ["gwp_biogenic_a1_a3", "areal_mass"]
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD", "ND", "MND", "INA"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  gwp: { hardMin: 0.01, hardMax: 50.0, softMin: 1.0, softMax: 15.0, unit: "kg CO2e/m²" }
+  gwpBiogenic: { hardMin: -10.0, hardMax: 10.0, softMin: -2.0, softMax: 2.0, unit: "kg CO2e/m²" }
+  arealMass: { hardMin: 0.2, hardMax: 15.0, softMin: 0.8, softMax: 5.0, unit: "kg/m²" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

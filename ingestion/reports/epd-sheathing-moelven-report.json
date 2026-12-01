@@ -1,0 +1,157 @@
+{
+  "batch_id": "epd-sheathing-moelven",
+  "spec_id": "epd-sheathing-moelven-v1",
+  "target_design": "envelope.walls.sheathing",
+  "generated_at": "2026-12-01T21:42:20.271853+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 3,
+    "silver_rows": 3,
+    "gold_mapped_rows": 3,
+    "quarantined_rows": 0,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 39,
+    "mapped": [
+      "epd_id",
+      "gwp_a1_a3",
+      "gwp_biogenic_a1_a3"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "areal_mass",
+      "category",
+      "compliance_standard",
+      "compressive_strength",
+      "declared_unit",
+      "declared_unit_unit",
+      "declared_unit_value",
+      "density",
+      "geography",
+      "gwp_a4",
+      "gwp_a5",
+      "gwp_c1",
+      "gwp_c2",
+      "gwp_c3",
+      "gwp_c4",
+      "gwp_d",
+      "gwp_fossil_a1_a3",
+      "gwp_luluc_a1_a3",
+      "gwp_unit",
+      "manufacturer",
+      "mass_per_declared_unit",
+      "pcr",
+      "plant",
+      "product_name",
+      "program_operator",
+      "r_value",
+      "recycled_content",
+      "reference_year",
+      "service_life",
+      "source_uuid",
+      "sri",
+      "sub_type",
+      "thermal_conductivity",
+      "thickness",
+      "valid_until",
+      "voc_content"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "gwp",
+        "scope": "A1-A3",
+        "count": 9,
+        "median": -607.286008,
+        "q1": -743.28205,
+        "q3": 219.32,
+        "iqr": 962.60205,
+        "mad": 185.356999,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "gwpBiogenic",
+        "scope": "A1-A3",
+        "count": 6,
+        "median": -894.58431,
+        "q1": -1010.936358,
+        "q3": -777.230419,
+        "iqr": 233.70594,
+        "mad": 120.579136,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "EPD-Norway (EPD Norge)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.epdnorway.moelven-plywood-search-p1",
+    "denominator_source_ids": [
+      "source.epdnorway.moelven-plywood-search-p1"
+    ],
+    "target_category": "SheathingPanels (Moelven Vanerply Softwood Plywood)",
+    "registry_total_epds": 14303,
+    "category_total_epds": 4,
+    "total_certified_skus_in_scope": 4,
+    "manufacturers_in_batch": [
+      "Moelven",
+      "Moelven Industrier ASA"
+    ],
+    "target_brand": "Moelven, Moelven Industrier ASA",
+    "coverage_notes": "Extracted 3 verbatim EPD record(s) from 3 archived Bronze source(s) (EPD-Norway (EPD Norge)).",
+    "scope_filter": "realizesDesign == envelope.walls.sheathing",
+    "silver_extracted_skus": 3,
+    "ingested_skus": 3,
+    "quarantined_skus": 0
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 3,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.moelven.vanerply-plywood.nepd-14455-14908",
+        "source_id": "source.epdnorway.moelven-plywood-b1740eff",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.moelven.vanerply-plywood.nepd-5399-4713-se",
+        "source_id": "source.epdnorway.moelven-plywood-ffb7acdd",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.moelven.vanerply-plywood.nepd-8913-8576",
+        "source_id": "source.epdnorway.moelven-plywood-9cd2c1eb",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

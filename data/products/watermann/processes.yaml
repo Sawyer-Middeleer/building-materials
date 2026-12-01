@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.environdec.watermann-wrb-dc1d6de7
+      locator: { section: "Technology Description", anchor: "EPD-IES-0019858:001" }
+
+entities:
+  - id: process.fabrication.watermann-membrane-extrusion
+    kind: process
+    label: Watermann continuous polyolefin membrane extrusion, lamination, and converting
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.watermann
+        qualifiers: { role: polymer membrane manufacturer }
+      - predicate: uses
+        target: material.spunbonded-hdpe-wrb
+        qualifiers: { role: extruded polyethylene and polypropylene membrane sheet }
+      - predicate: produces
+        target: product.watermann.polyolefin-wrb-membranes
+        qualifiers: { role: finished polymeric WRB and waterproofing membrane rolls }

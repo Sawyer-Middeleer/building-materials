@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.oekobaudat.holcim-ecopact-75db1c10
+      locator: { section: "Process Information", anchor: "IBU-CEI-HOL-2205120-DE2023000548-1SUG001-DE" }
+
+entities:
+  - id: process.fabrication.holcim-ecopact-batching
+    kind: process
+    label: Holcim ECOPact low-carbon ready-mixed concrete batching & transit mixing
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.holcim
+        qualifiers: { role: German ready-mixed concrete batching plants }
+      - predicate: uses
+        target: material.ready-mix-concrete
+        qualifiers: { role: low-clinker Portland/SCM hydraulic cement and graded aggregates }
+      - predicate: produces
+        target: product.holcim.ecopact-ready-mix
+        qualifiers: { role: Holcim ECOPact C20/25 to C30/37 structural ready-mixed concrete }

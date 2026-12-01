@@ -1,0 +1,10 @@
+id: source.epdnorway.derome-3d9e9b97
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Sawn timber made of pine, u 18% (NEPD-6371-5629)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/3d9e9b97-50a8-42fe-8cb1-f945fc5eba99?format=json&view=extended
+  mediaType: application/json
+  sha256: c752885305cc8dee205b7a984ff3e967cb628766d884771e5eea0c1dc9cc497a
+  retrievedAt: 2026-12-01T21:27:06.579185+00:00
+  issuer: EPD-Norway
+revision: '2024'

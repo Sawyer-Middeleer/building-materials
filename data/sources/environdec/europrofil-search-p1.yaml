@@ -1,0 +1,10 @@
+id: source.environdec.europrofil-search-p1
+kind: source
+label: EPD International (Environdec) Catalog Search (steel profile) Page 1
+source:
+  origin: https://data.environdec.com/resource/processes?format=json&pageSize=200&search=true&name=steel+profile&startIndex=0
+  mediaType: application/json
+  sha256: 0810c903f79c1fbad3be6c04de97d11ffde32d223b7d102dbc8e02765af4b8be
+  retrievedAt: 2026-12-01T21:27:10.241375+00:00
+  issuer: EPD International AB
+revision: 2026-12-01

@@ -1,0 +1,11 @@
+id: source.oekobaudat.velux-flashing-58c12dc2
+kind: source
+label: ÖKOBAUDAT (BMWSB) EPD — VELUX Pro flashing set for flat roofing material (incl.
+  BFX) - roof flashing kit (EPD-VEL-20250108-CBI2-EN)
+source:
+  origin: https://oekobaudat.de/OEKOBAU.DAT/resource/processes/58c12dc2-55e2-4899-b5f9-7df772964815?format=json&view=extended
+  mediaType: application/json
+  sha256: 5b2901df997a7cbe1ef3fd1f4e7bcd9753368813ae01cf45f15918f6a21c584b
+  retrievedAt: 2026-12-01T21:30:21.196291+00:00
+  issuer: German Federal Ministry for Housing, Urban Development and Building (BMWSB)
+revision: '2025'

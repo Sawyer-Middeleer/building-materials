@@ -1,0 +1,10 @@
+id: source.epdnorway.carlisle-roofing-4374219b
+kind: source
+label: EPD-Norway (EPD Norge) EPD — EU 1.2mm NR EPDM Membrane (NEPD-11023-11023-2)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/4374219b-fe06-4643-b3a6-dcd1486df312?format=json&view=extended
+  mediaType: application/json
+  sha256: f605f3f88ecf0bb69d28b2203360c10cb75f4dc330f3a6e9a68555971e425725
+  retrievedAt: 2026-12-01T21:30:31.988653+00:00
+  issuer: EPD-Norway
+revision: '2026'

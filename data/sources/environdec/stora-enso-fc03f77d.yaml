@@ -1,0 +1,11 @@
+id: source.environdec.stora-enso-fc03f77d
+kind: source
+label: EPD International (Environdec) EPD — LVL (Laminated Veneer Lumber) by Stora
+  Enso (EPD-IES-0009942:003 (S-P-09942))
+source:
+  origin: https://data.environdec.com/resource/processes/fc03f77d-0d59-4bee-af45-08db7e36184f?format=json&view=extended
+  mediaType: application/json
+  sha256: af3fe3082cdfa0c1582bda17f5d5ae5a4e26f9d9517b70697cf903212c78a62c
+  retrievedAt: 2026-12-01T21:27:27.083043+00:00
+  issuer: EPD International AB
+revision: '2024'

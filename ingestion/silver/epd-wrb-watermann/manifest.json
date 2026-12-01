@@ -1,0 +1,123 @@
+{
+  "batch_id": "epd-wrb-watermann",
+  "created_at": "2026-12-01T21:30:10.728343+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.environdec.watermann-wrb-dc1d6de7",
+      "origin": "https://data.environdec.com/resource/processes/dc1d6de7-613b-4384-0a56-08dd4c18508e?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "11b60f44c20afe3549b079a43a61ebfcf71e828984312c80153830fb3875fbb9",
+      "asset_path": ".materials/blobs/11b60f44c20afe3549b079a43a61ebfcf71e828984312c80153830fb3875fbb9.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.watermann-wrb-413d49cc",
+      "origin": "https://data.environdec.com/resource/processes/413d49cc-ee6a-437a-748e-08dbb6589a9d?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "f51b995235d24bfc16863d280ead68d3f6e7425434991f89da6facdf4e858659",
+      "asset_path": ".materials/blobs/f51b995235d24bfc16863d280ead68d3f6e7425434991f89da6facdf4e858659.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.watermann-wrb-39e4a7eb",
+      "origin": "https://data.environdec.com/resource/processes/39e4a7eb-83a7-495d-748d-08dbb6589a9d?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "9dbb5f3bc807a136fa728a56cad49e492e83721df8f6b65333c2febe1393b5b2",
+      "asset_path": ".materials/blobs/9dbb5f3bc807a136fa728a56cad49e492e83721df8f6b65333c2febe1393b5b2.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.watermann-wrb-c36be566",
+      "origin": "https://data.environdec.com/resource/processes/c36be566-474c-4a18-af61-08db7e36184f?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "85cb9ceaabf20aac700960e89473e8afe95a013a5608827d2c4d6d2180f77805",
+      "asset_path": ".materials/blobs/85cb9ceaabf20aac700960e89473e8afe95a013a5608827d2c4d6d2180f77805.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.watermann-wrb-4e42e0d8",
+      "origin": "https://data.environdec.com/resource/processes/4e42e0d8-21a8-4405-748f-08dbb6589a9d?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "dbacf89c40da8979424823a9cda071a3235ef16ceed9f396191e71cf1da6499f",
+      "asset_path": ".materials/blobs/dbacf89c40da8979424823a9cda071a3235ef16ceed9f396191e71cf1da6499f.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.watermann-wrb-82cdfea4",
+      "origin": "https://data.environdec.com/resource/processes/82cdfea4-c45a-46d0-87a9-08db60df0aea?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "33ed73352e72ca490c1e4fbdcadb43837ea866a3d14811126dbba0894654bc41",
+      "asset_path": ".materials/blobs/33ed73352e72ca490c1e4fbdcadb43837ea866a3d14811126dbba0894654bc41.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO2 eq.",
+    "thickness": "m",
+    "areal_mass": "kg/m^2"
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "EPD International (Environdec)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.environdec.watermann-wrb-search-p1",
+    "denominator_source_ids": [
+      "source.environdec.watermann-wrb-search-p1"
+    ],
+    "target_category": "WeatherBarriers",
+    "registry_total_epds": 21855,
+    "category_total_epds": 71,
+    "total_certified_skus_in_scope": 71,
+    "manufacturers_in_batch": [
+      "Watermann Polyworks GmbH"
+    ],
+    "target_brand": "Watermann Polyworks GmbH",
+    "coverage_notes": "Extracted 6 verbatim EPD record(s) from 6 archived Bronze source(s) (EPD International (Environdec))."
+  }
+}

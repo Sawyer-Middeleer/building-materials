@@ -1,0 +1,10 @@
+id: source.environdec.walki-wrb-9b27e71d
+kind: source
+label: EPD International (Environdec) EPD — Walki®Wall Breath, medium weight (EPD-IES-0028082:001)
+source:
+  origin: https://data.environdec.com/resource/processes/9b27e71d-b771-49af-a532-08de4f5da45b?format=json&view=extended
+  mediaType: application/json
+  sha256: 427e139781ba9e37e26ca58d1071c317d15a6d172254a5cbab5bd686a5dad613
+  retrievedAt: 2026-12-01T21:29:58.511311+00:00
+  issuer: EPD International AB
+revision: '2026'

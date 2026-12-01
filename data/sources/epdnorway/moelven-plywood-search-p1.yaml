@@ -1,0 +1,10 @@
+id: source.epdnorway.moelven-plywood-search-p1
+kind: source
+label: EPD-Norway Catalog Search — Plywood / Moelven (Page 1)
+source:
+  origin: https://epdnorway.lca-data.com/resource/datastocks/91413340-7bf0-4f88-a952-0f91cba685df/processes?format=json&pageSize=200&search=true&name=plywood&startIndex=0
+  mediaType: application/json
+  sha256: c81eca4cc568a72ddcbdd5e7de61d02467674c5e3c09ed0d0aefa8af3f56e311
+  retrievedAt: 2026-12-01T21:25:40.870048+00:00
+  issuer: EPD-Norway
+revision: 2026-12-01

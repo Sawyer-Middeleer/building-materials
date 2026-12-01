@@ -1,0 +1,11 @@
+id: source.epdnorway.paroc-stone-wool-6f21df6a
+kind: source
+label: EPD-Norway (EPD Norge) EPD — PAROC Natura Stone Wool Thermal Insulation (including
+  an Appendix) (NEPD-4335-3565-EN)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/6f21df6a-465b-4965-a484-bd52aed1cd62?format=json&view=extended
+  mediaType: application/json
+  sha256: 00fbc609425007cb11e525870c31b85d8f75c68017de78c66592473d79455922
+  retrievedAt: 2026-12-01T21:25:48.711071+00:00
+  issuer: EPD-Norway
+revision: '2023'

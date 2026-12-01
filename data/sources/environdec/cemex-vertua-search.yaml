@@ -1,0 +1,10 @@
+id: source.environdec.cemex-vertua-search
+kind: source
+label: EPD International (Environdec) Catalog Search (Vertua) Page 1
+source:
+  origin: https://data.environdec.com/resource/processes?format=json&pageSize=200&search=true&name=Vertua&startIndex=0
+  mediaType: application/json
+  sha256: ad938a003cb97da81ccb534fe1a129860380db3badb721b0830c87965e50f253
+  retrievedAt: 2026-12-01T21:24:15.448512+00:00
+  issuer: EPD International AB
+revision: 2026-12-01

@@ -1,0 +1,10 @@
+id: source.environdec.walki-wrb-8e0a92ab
+kind: source
+label: EPD International (Environdec) EPD — Walki®Wall Eco (EPD-IES-0028075:001)
+source:
+  origin: https://data.environdec.com/resource/processes/8e0a92ab-43a9-41a2-a52b-08de4f5da45b?format=json&view=extended
+  mediaType: application/json
+  sha256: 59d68259cab6f8a06d309a0f9be67c27f91ff77ce46884e6ae16daf2c7fddfa8
+  retrievedAt: 2026-12-01T21:29:59.288766+00:00
+  issuer: EPD International AB
+revision: '2026'

@@ -1,0 +1,116 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.epdnorway.marlon-9fffcc00
+    locator:
+      section: LCIAResults
+      anchor: NEPD-6559-5827
+entities:
+- id: product.marlon.masonry-mortar
+  kind: productModel
+  label: Marlon Dry-Mix Masonry & Element Joint Mortars
+  description: Marlon Tørmørtel A/S Danish dry-mix cementitious and natural hydraulic
+    lime (NHL) masonry mortars, element joint mortars, and beam/grouting mortars backed
+    by EPD-Norway EN 15804+A2 EPDs (1 kg declared unit).
+  identifiers:
+  - namespace: masterformat
+    value: 04 05 13
+  - namespace: uniformat2
+    value: B2010
+  links:
+  - predicate: manufacturedBy
+    target: actor.marlon
+    evidence:
+    - source: source.epdnorway.marlon-search-p1
+      locator:
+        section: Catalog Search Results
+        anchor: Marlon Tørmørtel A/S
+  - predicate: realizesDesign
+    target: envelope.walls.masonry-veneer
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: masonry-mortar-bed-behind-cavity
+  - predicate: compatibleWith
+    target: envelope.walls.sheathing
+    qualifiers:
+      interface: cladding-attachment
+      role: mortar-bedded-masonry-ties
+  properties:
+  - property: compressiveStrength
+    scope: material
+    state: unknown
+    conditions: 28-day mortar compressive strength classes (e.g., M5, 35–90 MPa) are
+      indicated in product names but not published as structured materialProperties
+      in the archived EPD-Norway JSON records.
+  - property: density
+    scope: material
+    state: unknown
+    conditions: Dry/hardened mortar density is not published as a structured materialProperty
+      in the archived EPD-Norway JSON records.
+  - property: arealMass
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed mortar areal mass depends on unit format and joint width
+      and is not published in 1 kg dry-mix EPDs.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed masonry mortar cost is not published in EPD-Norway ILCD+EPD
+      declarations.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not declared in the archived Marlon EPD-Norway
+      ILCD+EPD JSON records.
+  guide:
+    summary: Danish factory-batched dry-mix masonry and element joint mortars from
+      Marlon Tørmørtel A/S spanning 0.103 kg CO₂e/kg (Funktionsmørtel M5 masonry mortar)
+      up to 0.466 kg CO₂e/kg (high-strength winter flow/joint mortars) A1–A3.
+    tradeoffs: Standard M5 masonry mortar achieves the lowest clinker intensity (0.103
+      kg CO₂e/kg), whereas high-early-strength winter and high-compressive-strength
+      element joint mortars carry 2.5–4.5× higher upfront GWP due to higher cement
+      binder ratios.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.epdnorway.marlon-9fffcc00
+        locator:
+          section: LCIAResults
+          anchor: NEPD-6559-5827
+    links:
+    - predicate: realizesDesign
+      target: envelope.walls.masonry-veneer
+    - predicate: madeOf
+      target: material.portland-cement-mortar
+      qualifiers:
+        role: dry-mix masonry mortar
+  variantsTable:
+    csv: masonry-mortar-skus.csv
+    idTemplate: product.marlon.masonry-mortar.{sku_slug}
+    labelTemplate: '{product_name} ({epd_id})'
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: measured
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: LCIAResults
+          anchor: '{epd_id}'
+    columns:
+      gwp_a1_a3:
+        property: gwp
+        unit: kg CO2e/kg
+        basis: measured
+        scope: '{en15804_scope}'
+        method: EN 15804+A2 (GWP-total)
+        geography: '{geo_code}'
+        pcr: '{pcr_str}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{qty_basis}'
+        conditions: A1-A3 cradle-to-gate GWP-total per 1 kg dry-mix masonry or element
+          joint mortar.

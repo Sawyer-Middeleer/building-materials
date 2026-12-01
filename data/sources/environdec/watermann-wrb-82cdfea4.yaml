@@ -1,0 +1,11 @@
+id: source.environdec.watermann-wrb-82cdfea4
+kind: source
+label: EPD International (Environdec) EPD — Waterproofing membrane PP 200 um (EPD-IES-0009487:001
+  (S-P-09487))
+source:
+  origin: https://data.environdec.com/resource/processes/82cdfea4-c45a-46d0-87a9-08db60df0aea?format=json&view=extended
+  mediaType: application/json
+  sha256: 33ed73352e72ca490c1e4fbdcadb43837ea866a3d14811126dbba0894654bc41
+  retrievedAt: 2026-12-01T21:30:10.440551+00:00
+  issuer: EPD International AB
+revision: '2023'

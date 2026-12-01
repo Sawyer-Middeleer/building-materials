@@ -1,0 +1,129 @@
+{
+  "batch_id": "epd-wood-framing-derome",
+  "created_at": "2026-12-01T21:28:11.548096+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.epdnorway.derome-68011c84",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/68011c84-4b92-485f-87ff-c1e344a0c2c4?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "4efa10c1c73d8e4eeab90188d991be5197522ab8396acd2825579917530ad313",
+      "asset_path": ".materials/blobs/4efa10c1c73d8e4eeab90188d991be5197522ab8396acd2825579917530ad313.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.derome-b14da68c",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/b14da68c-0a30-4ec8-aa9e-135b6122b2f9?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "d3a692505a225c06d69120360179f7c8f10823c322128d6ef469700c5ecca73a",
+      "asset_path": ".materials/blobs/d3a692505a225c06d69120360179f7c8f10823c322128d6ef469700c5ecca73a.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.derome-3d9e9b97",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/3d9e9b97-50a8-42fe-8cb1-f945fc5eba99?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "c752885305cc8dee205b7a984ff3e967cb628766d884771e5eea0c1dc9cc497a",
+      "asset_path": ".materials/blobs/c752885305cc8dee205b7a984ff3e967cb628766d884771e5eea0c1dc9cc497a.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.derome-f46e294a",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/f46e294a-b5d0-4cd7-a40c-c7891bb84a3d?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "a787126f2780d9cdae0e6544ddda1beb813d3afc9a4d8fc86fb022e016486307",
+      "asset_path": ".materials/blobs/a787126f2780d9cdae0e6544ddda1beb813d3afc9a4d8fc86fb022e016486307.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.derome-7a7d375a",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/7a7d375a-c9ba-4527-99c8-956ee60552d7?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "6ce9783e44fd4fed5fcd270294f3a12d1a8aa685f0550fbf7afc4e3c0cb5a07e",
+      "asset_path": ".materials/blobs/6ce9783e44fd4fed5fcd270294f3a12d1a8aa685f0550fbf7afc4e3c0cb5a07e.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.derome-bb878fce",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/bb878fce-9941-45c6-85ea-0d768387d55b?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "a0a9dd0797f2c9570e3896643c102b1effdb0dc59f4a2608c8fda464d066ee92",
+      "asset_path": ".materials/blobs/a0a9dd0797f2c9570e3896643c102b1effdb0dc59f4a2608c8fda464d066ee92.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.derome-9a607a96",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/9a607a96-bb8e-4858-bfb8-b24517403b73?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "c195b26d88c60d186911f49522ae0c59ec79a3437461147a1d717c7ce24a8564",
+      "asset_path": ".materials/blobs/c195b26d88c60d186911f49522ae0c59ec79a3437461147a1d717c7ce24a8564.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO2 eqv."
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "EPD-Norway (EPD Norge)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.epdnorway.derome-search-p1",
+    "denominator_source_ids": [
+      "source.epdnorway.derome-search-p1"
+    ],
+    "target_category": "WoodFraming",
+    "registry_total_epds": 14303,
+    "category_total_epds": 7,
+    "total_certified_skus_in_scope": 7,
+    "manufacturers_in_batch": [
+      "Derome Timber AB"
+    ],
+    "target_brand": "Derome Timber AB",
+    "coverage_notes": "Extracted 7 verbatim EPD record(s) from 7 archived Bronze source(s) (EPD-Norway (EPD Norge))."
+  }
+}

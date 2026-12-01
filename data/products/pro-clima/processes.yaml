@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.environdec.pro-clima-flashing-cea027e1
+      locator: { section: "Technology Description", anchor: "EPD-IES-0017291:001" }
+
+entities:
+  - id: process.fabrication.pro-clima-tape-coating
+    kind: process
+    label: pro clima solid acrylic adhesive coating and flashing tape slitting
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.pro-clima
+        qualifiers: { role: sealing and flashing tape manufacturer }
+      - predicate: uses
+        target: material.acrylic-flashing-tape
+        qualifiers: { role: acrylic-adhesive polyolefin fleece flashing tape web }
+      - predicate: produces
+        target: product.pro-clima.tescon-flashing-tapes
+        qualifiers: { role: finished TESCON and CONTEGA SOLIDO flashing tape rolls }

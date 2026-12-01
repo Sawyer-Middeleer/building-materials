@@ -1,0 +1,132 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+  - source: source.environdec.walki-wrb-dcf15b6f
+    locator:
+      section: ILCD+EPD Process Summary
+      anchor: EPD-IES-0027551:001
+entities:
+- id: product.walki.wall-wrb-membranes
+  kind: productModel
+  label: Walki Wall & Roof WRB / Vapor Control Membranes
+  description: Walki Group Oy coextrusion-laminated weather-resistive barriers, breathable
+    wall/roof underlays, and vapor control membranes (WalkiWall, WalkiActive, WalkiRoof)
+    with third-party verified EN 15804+A2 EPDs published on EPD International (Environdec).
+  identifiers:
+  - namespace: masterformat
+    value: 07 25 00
+  - namespace: uniformat2
+    value: B2010
+  links:
+  - predicate: manufacturedBy
+    target: actor.walki
+    evidence:
+    - source: source.environdec.walki-wrb-search-p1
+      locator:
+        section: Catalog Search Results
+        anchor: Walki Group Oy
+  - predicate: realizesDesign
+    target: envelope.walls.wrb
+  - predicate: compatibleWith
+    target: envelope.openings.flashing
+    qualifiers:
+      interface: drainage-plane
+      role: primary-wrb-sheet
+  - predicate: compatibleWith
+    target: envelope.openings.window
+    qualifiers:
+      interface: rough-opening
+      role: perimeter-air-water-lap
+  properties:
+  - property: waterVaporPermeance
+    scope: material
+    state: unknown
+    conditions: ASTM E96 water vapor permeance not declared in Environdec ILCD+EPD
+      XML/JSON; technical datasheet required.
+  - property: airInfiltration
+    scope: material
+    state: unknown
+    conditions: ASTM E2178 air permeance rate not declared in Environdec ILCD+EPD
+      dataset.
+  - property: flameSpreadIndex
+    scope: material
+    state: unknown
+    conditions: ASTM E84 flame spread index not declared in European EN 15804+A2 EPD
+      dataset.
+  - property: uvExposureLimit
+    scope: material
+    state: unknown
+    conditions: Maximum uncovered UV exposure duration not declared in Environdec
+      EPD dataset.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed pricing not published in EPD International registry.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life not populated in structured ILCD+EPD dataset
+      fields.
+  guide:
+    summary: Coextrusion-laminated polyolefin and bio-based WRB, breathable underlay,
+      and vapor control membranes from Walki Group Oy (13 verified EN 15804+A2 EPDs,
+      A1–A3 GWP -0.026 to 1.69 kg CO₂e/m², areal mass 0.056–0.276 kg/m²).
+    tradeoffs: Broad portfolio spanning low-weight breathable WRBs to reflective aluminum-faced
+      and negative-A1–A3-carbon bio-based WalkiWall Eco VCL sheets; hygrothermal perm
+      ratings and UV exposure limits require separate manufacturer technical datasheets.
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+      - source: source.environdec.walki-wrb-dcf15b6f
+        locator:
+          section: ILCD+EPD Process Summary
+          anchor: EPD-IES-0027551:001
+    links:
+    - predicate: realizesDesign
+      target: envelope.walls.wrb
+    - predicate: madeOf
+      target: material.spunbonded-hdpe-wrb
+      qualifiers:
+        role: polyolefin weather-resistive barrier membrane
+  variantsTable:
+    csv: wall-wrb-membranes-skus.csv
+    idTemplate: product.walki.wall-wrb-membranes.{sku_slug}
+    labelTemplate: '{product_name} ({epd_id})'
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: ILCD+EPD LCIAResults
+          anchor: '{epd_id}'
+    columns:
+      gwp_a1_a3:
+        property: gwp
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geography_code}'
+        pcr: '{pcr_summary}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      gwp_biogenic_a1_a3:
+        property: gwpBiogenic
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geography_code}'
+        pcr: '{pcr_summary}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      areal_mass:
+        property: arealMass
+        unit: kg/m²
+        basis: manufacturer-declared
+        scope: material
+        method: EN 15804+A2

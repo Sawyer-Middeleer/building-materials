@@ -1,0 +1,11 @@
+id: source.environdec.pro-clima-flashing-ce257b38
+kind: source
+label: EPD International (Environdec) EPD — TESCON INVIS, black all-round adhesive
+  tape for interior and exterior use (EPD-IES-0017292:001)
+source:
+  origin: https://data.environdec.com/resource/processes/ce257b38-f17a-45c2-c685-08dcf28c667a?format=json&view=extended
+  mediaType: application/json
+  sha256: 1580dc0c522a5203821114591c28b70c460f8371353b77fed0a1cd91cd0e225d
+  retrievedAt: 2026-12-01T21:30:12.903673+00:00
+  issuer: EPD International AB
+revision: '2024'

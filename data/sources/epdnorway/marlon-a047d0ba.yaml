@@ -1,0 +1,10 @@
+id: source.epdnorway.marlon-a047d0ba
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Flydemørtel EKF 802LM / 804LM vinter (NEPD-7710-7085)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/a047d0ba-5add-4229-afd2-10705ad34cc1?format=json&view=extended
+  mediaType: application/json
+  sha256: 4de43da2f9db35bb61f42a9990540d58f59f6d350a6cbf6901c490d24f02e2b5
+  retrievedAt: 2026-12-01T21:27:19.732013+00:00
+  issuer: EPD-Norway
+revision: '2024'

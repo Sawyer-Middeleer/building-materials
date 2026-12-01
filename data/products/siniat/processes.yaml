@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.environdec.siniat-plasterboard-a44fde84
+      locator: { section: "Process Information", anchor: "EPD-IES-0024793:007" }
+
+entities:
+  - id: process.fabrication.siniat-plasterboard-casting
+    kind: process
+    label: Siniat EN 520 interior gypsum plasterboard slurry casting & kiln drying
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.siniat
+        qualifiers: { role: European gypsum plasterboard manufacturer }
+      - predicate: uses
+        target: material.interior-gypsum-board
+        qualifiers: { role: paper-faced gypsum plasterboard core and recycled liner }
+      - predicate: produces
+        target: product.siniat.plasterboard
+        qualifiers: { role: EN 520 interior gypsum plasterboard panels }

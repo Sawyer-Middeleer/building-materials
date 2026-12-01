@@ -1,0 +1,10 @@
+id: source.smartepd.certainteed-gypsum-f263cd67
+kind: source
+label: Smart EPD — Type X 5/8” Gypsum Board - Las Vegas (SmartEPD-2025-071-0516-02)
+source:
+  origin: https://app.smartepd.com/epd-library/692f337cd1c3f6c4f263cd67
+  mediaType: text/html
+  sha256: 1332a3d4278c783e0bb0fa761dae8d8403c4529a4b0a933114b70b90091f088b
+  retrievedAt: 2026-12-01T21:23:35.334082+00:00
+  issuer: Smart EPD
+revision: '2025'

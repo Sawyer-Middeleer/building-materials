@@ -1,0 +1,121 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+  - source: source.epdnorway.moelven-plywood-ffb7acdd
+    locator:
+      section: processInformation
+      anchor: NEPD-5399-4713-SE
+entities:
+- id: product.moelven.vanerply-plywood
+  kind: productModel
+  label: Moelven Vänerply Structural Softwood Plywood Sheathing
+  description: Moelven Industrier ASA Nordic spruce structural softwood plywood panels
+    (Vänerply, manufactured in Sweden), verified via 3 EN 15804+A2 EPDs on EPD-Norway
+    at 1 m³ declared unit.
+  identifiers:
+  - namespace: masterformat
+    value: 06 16 00
+  - namespace: uniformat2
+    value: B2010
+  links:
+  - predicate: manufacturedBy
+    target: actor.moelven
+    evidence:
+    - source: source.epdnorway.moelven-plywood-search-p1
+      locator:
+        section: Catalog Search Results
+        anchor: Vänerply
+  - predicate: realizesDesign
+    target: envelope.walls.sheathing
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: structural-wood-substrate
+  - predicate: compatibleWith
+    target: envelope.walls.sheathing
+    qualifiers:
+      interface: sheathing-seam
+      role: panel-butt-joint
+  properties:
+  - property: waterVaporPermeance
+    scope: material
+    state: unknown
+    conditions: Water vapor permeance not published in archived ILCD+EPD JSONs.
+  - property: flameSpreadIndex
+    scope: material
+    state: unknown
+    conditions: ASTM E84 flame spread index not published in European EN 15804 ILCD+EPD
+      JSONs.
+  - property: arealMass
+    scope: material
+    state: unknown
+    conditions: Panel areal mass per unit area varies by sheet thickness and is not
+      published in 1 m³ structural wood EPDs.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed pricing not published in EPD registries.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life not populated in structured ILCD technology
+      metadata for this batch.
+  guide:
+    summary: Nordic structural softwood spruce plywood sheathing from Moelven (Vänerply)
+      verified across 3 EN 15804+A2 EPDs (-581.4 to -714.6 kg CO₂e/m³ net A1–A3 GWP-total
+      driven by -773 to -789 kg CO₂e/m³ biogenic timber carbon storage).
+    tradeoffs: Superior wet-dry dimensional stability and faster drying than OSB with
+      strong biogenic carbon uptake, at higher per-sheet cost than OSB.
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      method: EN 15804+A2
+      evidence:
+      - source: source.epdnorway.moelven-plywood-ffb7acdd
+        locator:
+          section: processInformation
+          anchor: NEPD-5399-4713-SE
+    links:
+    - predicate: realizesDesign
+      target: envelope.walls.sheathing
+    - predicate: madeOf
+      target: material.softwood-plywood
+      qualifiers:
+        role: core
+  variantsTable:
+    csv: vanerply-plywood-skus.csv
+    idTemplate: product.moelven.vanerply-plywood.{sku_slug}
+    labelTemplate: '{variant_name} ({epd_id})'
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: manufacturer-declared
+      method: EN 15804+A2
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: LCIAResults (EN 15804 A1-A3)
+          anchor: '{epd_id}'
+    columns:
+      gwp_a1_a3:
+        property: gwp
+        unit: kg CO2e/m³
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geo_code}'
+        pcr: '{pcr_val}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      gwp_biogenic_a1_a3:
+        property: gwpBiogenic
+        unit: kg CO2e/m³
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geo_code}'
+        pcr: '{pcr_val}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'

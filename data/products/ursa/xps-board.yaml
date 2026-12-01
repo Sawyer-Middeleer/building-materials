@@ -1,0 +1,153 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+  - source: source.environdec.ursa-xps-82212668
+    locator:
+      section: processInformation
+      anchor: EPD-IES-0032358:002
+entities:
+- id: product.ursa.xps-board
+  kind: productModel
+  label: URSA XPS Extruded Polystyrene Continuous Insulation Board
+  description: URSA Insulation European extruded polystyrene (XPS) rigid continuous
+    exterior insulation boards (ECO D N-III-PZ, N-III, N-W E, F N-V L, F N-VII L,
+    NV L, NVII L) verified via 7 EN 15804+A2 EPDs on EPD International (Environdec)
+    at 1 m² declared unit.
+  identifiers:
+  - namespace: masterformat
+    value: 07 21 13
+  - namespace: uniformat2
+    value: B2010
+  parameters:
+    thickness:
+      values:
+      - 20
+      - 100
+      unit: mm
+      evidence:
+      - source: source.environdec.ursa-xps-82212668
+        locator:
+          section: exchanges / materialProperties
+          anchor: EPD-IES-0032358:002
+      - source: source.environdec.ursa-xps-70a743dc
+        locator:
+          section: exchanges / materialProperties
+          anchor: EPD-IES-0009727:002 (S-P-09727)
+  links:
+  - predicate: manufacturedBy
+    target: actor.ursa
+    evidence:
+    - source: source.environdec.ursa-xps-search-p1
+      locator:
+        section: Catalog Search Results
+        anchor: URSA
+  - predicate: realizesDesign
+    target: envelope.walls.continuous-insulation
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: outboard-thermal-control
+  - predicate: compatibleWith
+    target: envelope.openings.window
+    qualifiers:
+      interface: thermal-envelope-continuity
+      role: thermal-bridge-mitigation
+  properties:
+  - property: rValue
+    scope: material
+    state: unknown
+    conditions: Thermal resistance per unit thickness not published as a structured
+      field in archived ILCD+EPD JSONs.
+  - property: waterVaporPermeance
+    scope: material
+    state: unknown
+    conditions: Water vapor permeance not published in archived ILCD+EPD JSONs.
+  - property: compressiveStrength
+    scope: material
+    state: unknown
+    conditions: Compressive strength not published in archived ILCD+EPD JSONs.
+  - property: flameSpreadIndex
+    scope: material
+    state: unknown
+    conditions: ASTM E84 flame spread index not published in European EN 15804 ILCD+EPD
+      JSONs.
+  - property: smokeDevelopedIndex
+    scope: material
+    state: unknown
+    conditions: ASTM E84 smoke developed index not published in European EN 15804
+      ILCD+EPD JSONs.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed pricing not published in EPD registries.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life not populated in structured ILCD technology
+      metadata for this batch.
+  guide:
+    summary: Closed-cell extruded polystyrene (XPS) continuous rigid exterior insulation
+      boards from URSA Insulation spanning 7 EN 15804+A2 verified EPDs (1.85–8.39
+      kg CO₂e/m² A1–A3 across 20–100 mm thicknesses and compressive grades).
+    tradeoffs: High moisture resistance and compressive strength for below-grade,
+      perimeter, and exterior continuous wall insulation, at higher embodied fossil
+      GWP per m² than vapor-open stone wool boards.
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      method: EN 15804+A2
+      evidence:
+      - source: source.environdec.ursa-xps-82212668
+        locator:
+          section: processInformation
+          anchor: EPD-IES-0032358:002
+    links:
+    - predicate: realizesDesign
+      target: envelope.walls.continuous-insulation
+    - predicate: madeOf
+      target: material.xps-foam-board
+      qualifiers:
+        role: insulation
+  variantsTable:
+    csv: xps-board-skus.csv
+    idTemplate: product.ursa.xps-board.{sku_slug}
+    labelTemplate: '{variant_name} ({epd_id})'
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: manufacturer-declared
+      method: EN 15804+A2
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: LCIAResults (EN 15804 A1-A3)
+          anchor: '{epd_id}'
+    columns:
+      areal_mass:
+        property: arealMass
+        unit: kg/m²
+        basis: manufacturer-declared
+        scope: material
+        method: EN 15804+A2
+      gwp_a1_a3:
+        property: gwp
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geo_code}'
+        pcr: '{pcr_val}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      gwp_biogenic_a1_a3:
+        property: gwpBiogenic
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geo_code}'
+        pcr: '{pcr_val}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'

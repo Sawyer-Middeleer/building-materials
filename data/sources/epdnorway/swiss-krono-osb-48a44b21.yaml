@@ -1,0 +1,10 @@
+id: source.epdnorway.swiss-krono-osb-48a44b21
+kind: source
+label: EPD-Norway (EPD Norge) EPD — SKDE OSB (NEPD-30106-30106-2)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/48a44b21-ee21-4b43-bfed-131c746d4ff9?format=json&view=extended
+  mediaType: application/json
+  sha256: a46fd4ed4890e914f286e4914503d185fd285cc2df807e19bee83c214ae2e21e
+  retrievedAt: 2026-12-01T21:26:07.415817+00:00
+  issuer: EPD-Norway
+revision: '2026'

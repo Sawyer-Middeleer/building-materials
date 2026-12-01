@@ -1,0 +1,10 @@
+id: source.environdec.knauf-insulation-wool-c4be8859
+kind: source
+label: EPD International (Environdec) EPD — Climowool SSP2 (EPD-IES-0024592:001)
+source:
+  origin: https://data.environdec.com/resource/processes/c4be8859-bccb-467c-ce74-08ddae51845d?format=json&view=extended
+  mediaType: application/json
+  sha256: 12ef5d3e5d19255bb4cf512e2c8509427e0d158604e7220118b64edf3168ef8c
+  retrievedAt: 2026-12-01T21:25:57.011680+00:00
+  issuer: EPD International AB
+revision: '2025'

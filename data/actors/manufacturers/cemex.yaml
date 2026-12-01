@@ -1,0 +1,8 @@
+id: actor.cemex
+kind: actor
+label: CEMEX
+guide:
+  summary: Global concrete and building materials producer supplying Vertua low-carbon structural ready-mixed concrete blends with supplementary cementitious materials (fly ash, GGBS, micro silica).
+  firm:
+    segment: Ready-mixed concrete and low-carbon cementitious materials
+    website: https://www.cemex.com/

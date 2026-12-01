@@ -1,0 +1,10 @@
+id: source.epdnorway.marlon-8e63f425
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Bjælkemørtel (NEPD-6792-6114)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/8e63f425-35a4-48f8-8c2f-6f8cfc45bb53?format=json&view=extended
+  mediaType: application/json
+  sha256: d38aab434f2e8f834dd3167353c23ba885e0153e5e3eb708a35acf70b21d0c0f
+  retrievedAt: 2026-12-01T21:27:14.662967+00:00
+  issuer: EPD-Norway
+revision: '2024'

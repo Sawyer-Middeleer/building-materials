@@ -1,0 +1,10 @@
+id: source.epdnorway.carlisle-roofing-c23898ba
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Sure-White® Non-Reinforced EPDM Membrane (NEPD-11477-11477-2)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/c23898ba-e582-4312-a654-da12b8a808d1?format=json&view=extended
+  mediaType: application/json
+  sha256: 2440c4d008ac1b8d7fe6b86aaa3703f2bdf300b1ecb2387ce7345cbead5c9585
+  retrievedAt: 2026-12-01T21:30:45.392259+00:00
+  issuer: EPD-Norway
+revision: '2026'

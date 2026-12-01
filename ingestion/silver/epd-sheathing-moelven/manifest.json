@@ -1,0 +1,98 @@
+{
+  "batch_id": "epd-sheathing-moelven",
+  "created_at": "2026-12-01T21:26:36.357344+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.epdnorway.moelven-plywood-ffb7acdd",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/ffb7acdd-6faf-4f99-b8d1-3dad7c47e3b0?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "1232f0f2d024378b1b5c49c80d0fc5150ff3cff1ec03a5cd171b02c03ee26c94",
+      "asset_path": ".materials/blobs/1232f0f2d024378b1b5c49c80d0fc5150ff3cff1ec03a5cd171b02c03ee26c94.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.moelven-plywood-b1740eff",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/b1740eff-1610-4ee2-b827-bb2dde42537a?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "1ab44e887c1cadebae3472f1e8ce9a5bd070fffb68953dc1aedf07b51421c25c",
+      "asset_path": ".materials/blobs/1ab44e887c1cadebae3472f1e8ce9a5bd070fffb68953dc1aedf07b51421c25c.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.moelven-plywood-9cd2c1eb",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/9cd2c1eb-d72b-406e-91c8-45ab24a75cd4?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "c433029bdf17331e17246d4ab9266f98e810d533f3cb17e24b3f41d8ea3bd4e1",
+      "asset_path": ".materials/blobs/c433029bdf17331e17246d4ab9266f98e810d533f3cb17e24b3f41d8ea3bd4e1.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO2 eqv."
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "EPD-Norway (EPD Norge)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.epdnorway.moelven-plywood-search-p1",
+    "denominator_source_ids": [
+      "source.epdnorway.moelven-plywood-search-p1"
+    ],
+    "target_category": "SheathingPanels (Moelven Vanerply Softwood Plywood)",
+    "registry_total_epds": 14303,
+    "category_total_epds": 4,
+    "total_certified_skus_in_scope": 4,
+    "manufacturers_in_batch": [
+      "Moelven",
+      "Moelven Industrier ASA"
+    ],
+    "target_brand": "Moelven, Moelven Industrier ASA",
+    "coverage_notes": "Extracted 3 verbatim EPD record(s) from 3 archived Bronze source(s) (EPD-Norway (EPD Norge))."
+  }
+}

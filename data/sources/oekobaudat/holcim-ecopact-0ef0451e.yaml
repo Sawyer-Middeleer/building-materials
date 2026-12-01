@@ -1,0 +1,11 @@
+id: source.oekobaudat.holcim-ecopact-0ef0451e
+kind: source
+label: ÖKOBAUDAT (BMWSB) EPD — Beton C25/30 XC4 XF1 XA1 F3 16 M EcoPact, Rezept Nummer
+  DA4234-DHFS Version 1, Transportbetonwerk Dortmund-Schüren, Germany (IBU-CEI-HOL-2205120-DE2023000671-1SUG001-DE)
+source:
+  origin: https://oekobaudat.de/OEKOBAU.DAT/resource/processes/0ef0451e-dbd5-4d71-b5c8-12b30d4375ba?format=json&view=extended
+  mediaType: application/json
+  sha256: f79f2cf43f9b3ecf7b2dd7641d508118d0500a82e2fa32ab4ed93985fe9b06a5
+  retrievedAt: 2026-12-01T21:24:08.091739+00:00
+  issuer: German Federal Ministry for Housing, Urban Development and Building (BMWSB)
+revision: '2023'

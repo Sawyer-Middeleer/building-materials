@@ -1,0 +1,139 @@
+{
+  "batch_id": "epd-gypsum-board-siniat",
+  "created_at": "2026-12-01T21:24:28.862312+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.environdec.siniat-plasterboard-a44fde84",
+      "origin": "https://data.environdec.com/resource/processes/a44fde84-adf4-4533-fd2d-08ddb6f55b36?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "97dcf108a7be492f20ab10837bbb11e62970995b428fb7ae516073a25519d76a",
+      "asset_path": ".materials/blobs/97dcf108a7be492f20ab10837bbb11e62970995b428fb7ae516073a25519d76a.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.siniat-plasterboard-eeafafad",
+      "origin": "https://data.environdec.com/resource/processes/eeafafad-21dd-4fe1-fd2b-08ddb6f55b36?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "968680aed931b58b96a2932fa68130db28b716d8f0aa293f905791d1185418e3",
+      "asset_path": ".materials/blobs/968680aed931b58b96a2932fa68130db28b716d8f0aa293f905791d1185418e3.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.siniat-plasterboard-960b0652",
+      "origin": "https://data.environdec.com/resource/processes/960b0652-ad70-477e-90c8-08dda4f831c4?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "204e40c2c2b587a0c9c8bfd938e335c5dcf797f8a058dbc5b2a85db8c0d6ce40",
+      "asset_path": ".materials/blobs/204e40c2c2b587a0c9c8bfd938e335c5dcf797f8a058dbc5b2a85db8c0d6ce40.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.siniat-plasterboard-0d59aaad",
+      "origin": "https://data.environdec.com/resource/processes/0d59aaad-92c5-4704-f690-08ddb6ebd018?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "b49b0f2c928b8ed5d46b8e26b109daa8534e880eca97a9e2c01b2694cc74a342",
+      "asset_path": ".materials/blobs/b49b0f2c928b8ed5d46b8e26b109daa8534e880eca97a9e2c01b2694cc74a342.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.siniat-plasterboard-afddbe93",
+      "origin": "https://data.environdec.com/resource/processes/afddbe93-1a0f-4a09-f694-08ddb6ebd018?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "59a0f9296d5dc40da1f654842bf00969cba58a1f90a5e31072d9ce42e4c17f65",
+      "asset_path": ".materials/blobs/59a0f9296d5dc40da1f654842bf00969cba58a1f90a5e31072d9ce42e4c17f65.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.siniat-plasterboard-c51ec991",
+      "origin": "https://data.environdec.com/resource/processes/c51ec991-a027-4bda-fd2c-08ddb6f55b36?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "e2f933ede0aa031abbbf2d4d8dbeda06a654182f05ccb9c6ec66e9b3d25c8635",
+      "asset_path": ".materials/blobs/e2f933ede0aa031abbbf2d4d8dbeda06a654182f05ccb9c6ec66e9b3d25c8635.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.siniat-plasterboard-29a88381",
+      "origin": "https://data.environdec.com/resource/processes/29a88381-a9a1-4a63-f691-08ddb6ebd018?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "36de849df9b74e4ef20c7814f7d362fbb20490b4397d8c85e12d6f695dcdeef8",
+      "asset_path": ".materials/blobs/36de849df9b74e4ef20c7814f7d362fbb20490b4397d8c85e12d6f695dcdeef8.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.siniat-plasterboard-ef4317f3",
+      "origin": "https://data.environdec.com/resource/processes/ef4317f3-4e62-4acc-fd2e-08ddb6f55b36?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "62ed7db5f7628534179365719f04c1c2f4531eeeb19721ea9932960441142541",
+      "asset_path": ".materials/blobs/62ed7db5f7628534179365719f04c1c2f4531eeeb19721ea9932960441142541.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO2 eq.",
+    "areal_mass": "kg/m^2",
+    "thickness": "m"
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "EPD International (Environdec)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.environdec.siniat-plasterboard-search",
+    "denominator_source_ids": [
+      "source.environdec.siniat-plasterboard-search"
+    ],
+    "target_category": "Gypsum",
+    "registry_total_epds": 21855,
+    "category_total_epds": 134,
+    "total_certified_skus_in_scope": 134,
+    "manufacturers_in_batch": [
+      "PLADUR GYPSUM S.A.U"
+    ],
+    "target_brand": "PLADUR GYPSUM S.A.U",
+    "coverage_notes": "Extracted 8 verbatim EPD record(s) from 8 archived Bronze source(s) (EPD International (Environdec))."
+  }
+}

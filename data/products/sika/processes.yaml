@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.oekobaudat.sika-roofing-b083b849
+      locator: { section: "Technology Description", anchor: "EPD-SIK-20240387-CBA2-EN" }
+
+entities:
+  - id: process.fabrication.sika-fpo-extrusion
+    kind: process
+    label: Sika Sarnafil AT / Sikaplan TM FPO/TPO roofing membrane extrusion and reinforcement
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.sika
+        qualifiers: { role: FPO/TPO single-ply roofing membrane manufacturer }
+      - predicate: uses
+        target: material.tpo-roofing-membrane
+        qualifiers: { role: flexible polyolefin (FPO/TPO) reinforced roofing sheet }
+      - predicate: produces
+        target: product.sika.sarnafil-tpo-roofing
+        qualifiers: { role: finished Sarnafil AT and Sikaplan TM roofing membrane rolls }

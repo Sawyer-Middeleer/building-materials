@@ -1,0 +1,10 @@
+id: source.environdec.dulux-enviro2-04aa887a
+kind: source
+label: EPD International (Environdec) EPD — Dulux® envirO2™ Ceiling Flat (EPD-IES-0025877:001)
+source:
+  origin: https://data.environdec.com/resource/processes/04aa887a-c9f7-40d8-5879-08ddf71a7c25?format=json&view=extended
+  mediaType: application/json
+  sha256: 5adf6179083cd26dbe28c0ba9712a4222e6e0953c5e191a9863041b5cdb1a74d
+  retrievedAt: 2026-12-01T21:23:59.056037+00:00
+  issuer: EPD International AB
+revision: '2025'

@@ -439,3 +439,530 @@ registries:
           quarantinedSkus: 0
         reportPath: null
         notes: "NFRC ByMfr CPD entry #1050 contains 13 residential vinyl window lines only (StyleView/Precedence/StyleGuard); commercial aluminum YOW/YCW lines certify via NFRC CMA. Deferred to a later CMA/PDF pass; Graham Architectural Products (#985) fills the 2nd Wave 1 NFRC CPD commercial aluminum slot."
+
+  public_epd_wave2:
+    name: Public Unauthenticated Structured EPD Registries (ILCD+EPD / soda4LCA REST JSON & Smart EPD)
+    adapter: ingestion/adapters/openepd.py
+    asOf: "2026-12-01"
+    notes: >
+      Live unauthenticated primary endpoint probe (2026-12-01): Building Transparency EC3
+      (buildingtransparency.org/api/epds) requires authentication (HTTP 401), and UL SPOT / ASTM
+      return HTTP 403; per strict policy those gated endpoints are not bypassed. Five official
+      primary EN 15804 / ISO 21930 EPD registries are publicly accessible without credentials
+      and verified end-to-end via ingestion/adapters/openepd.py.
+    summary:
+      wave2TargetSystems: 12
+      wave2VerifiedSystems: 12
+      wave2TargetBrands: 24
+      wave2VerifiedBrands: 24
+      wave2VerifiedModels: 24
+      wave2BronzeEpds: 201
+      wave2SilverExtractedEpds: 201
+      wave2VerifiedGoldEpds: 178
+      wave2QuarantinedEpds: 23
+      wave2DeduplicatedEpds: 0
+      wave2SpotChecksPassed: 163
+      wave2SpotChecksRequested: 163
+      fullCorpusNodes: 2184
+      fullCorpusStatements: 18076
+      fullCorpusProductModels: 62
+      fullCorpusProductVariants: 1458
+      fullCorpusAuditErrors: 0
+    channels:
+      - key: environdec
+        name: EPD International (Environdec)
+        protocol: ILCD+EPD soda4LCA REST JSON
+        endpoint: https://data.environdec.com/resource/processes?format=json
+        datastock: root
+        totalEpds: 21855
+        strengths: "Global + regional verified EN 15804+A2 EPDs; deep coverage across concrete, plasterboard, coatings, insulation, roofing, masonry, steel, wood."
+      - key: epdnorway
+        name: EPD-Norway (EPD Norge)
+        protocol: ILCD+EPD soda4LCA REST JSON
+        endpoint: https://epdnorway.lca-data.com/resource/datastocks/91413340-7bf0-4f88-a952-0f91cba685df/processes?format=json
+        datastock: PUBLIC
+        totalEpds: 14391
+        strengths: "Nordic/European verified EN 15804+A2 EPDs across timber, insulation, metals, concrete, membranes."
+      - key: ibu
+        name: IBU.data (Institut Bauen und Umwelt)
+        protocol: ILCD+EPD soda4LCA REST JSON
+        endpoint: https://ibudata.lca-data.com/resource/datastocks/7f92c48a-07c6-4a0c-91fd-4166e6138402/processes?format=json
+        datastock: PUBLIC
+        totalEpds: 6945
+        strengths: "German/European verified IBU EPDs with IBUCategories hierarchy (OSB, stone wool, gypsum, coatings, roofing, concrete)."
+      - key: oekobaudat
+        name: ÖKOBAUDAT (BMWSB)
+        protocol: ILCD+EPD soda4LCA REST JSON
+        endpoint: https://oekobaudat.de/OEKOBAU.DAT/resource/datastocks/bca3670a-8dcf-44d0-be1f-0633d9ba1a75/processes?format=json
+        datastock: OBD_2024_III
+        totalEpds: 4326
+        strengths: "Official BMWSB construction taxonomy (exact level-3 classes) + structured materialProperties (gross density, grammage/arealMass, layer thickness)."
+      - key: smartepd
+        name: Smart EPD
+        protocol: Server-rendered HTML + Schema.org JSON-LD (v1 library)
+        endpoint: https://app.smartepd.com/epd-library/all
+        datastock: v1-library
+        totalEpds: 946
+        totalManufacturers: 98
+        strengths: "North American ISO 21930 facility-specific EPDs with native openEPD category paths (CertainTeed gypsum/sheathing/batts, LP flashing, Carboline/Tnemec coatings, BP Canada, Nucor)."
+
+    systems:
+      # --- Slice A: Envelope Thermal & Sheathing (w2-thermal) ---
+      - targetDesign: envelope.walls.continuous-insulation
+        openepdCategory: BoardInsulation
+        wave: wave-2
+        slice: w2-thermal
+        status: verified
+        primaryChannels: [oekobaudat, environdec, ibu, smartepd]
+        denominators:
+          oekobaudat_obd2024_iii: 98
+          environdec_keywords: { PIR: 93, EPS: 58, mineral_wool: 57, XPS: 37, stone_wool: 13 }
+          ibu_public_keywords: { EPS: 30, mineral_wool: 23, stone_wool: 16, XPS: 14, PIR: 13 }
+          smartepd_na: 10
+        verifiedCounts:
+          models: 2
+          silverExtractedEpds: 14
+          goldMappedEpds: 13
+          quarantinedEpds: 1
+          spotChecksPassed: 13
+        batches:
+          - batchId: epd-continuous-insulation-ursa
+            modelId: product.ursa.xps-board
+            actor: actor.ursa
+            registry: EPD International (Environdec)
+            silverExtractedEpds: 8
+            goldMappedEpds: 7
+            quarantinedEpds: 1
+            spotChecksPassed: 7
+            reportPath: ingestion/reports/epd-continuous-insulation-ursa-report.json
+          - batchId: epd-continuous-insulation-paroc
+            modelId: product.paroc.stone-wool-board
+            actor: actor.paroc
+            registry: EPD-Norway (EPD Norge)
+            silverExtractedEpds: 6
+            goldMappedEpds: 6
+            quarantinedEpds: 0
+            spotChecksPassed: 6
+            reportPath: ingestion/reports/epd-continuous-insulation-paroc-report.json
+        notes: "Verified URSA XPS (Environdec, 7 Gold + 1 quarantined) and PAROC stone wool boards (EPD-Norway, 6 Gold)."
+
+      - targetDesign: envelope.walls.cavity-insulation
+        openepdCategory: BlanketInsulation
+        wave: wave-2
+        slice: w2-thermal
+        status: verified
+        primaryChannels: [smartepd, environdec, oekobaudat, ibu]
+        denominators:
+          oekobaudat_obd2024_iii: 24
+          environdec_keywords: { batt: 36, glass_wool: 25, cellulose: 4 }
+          ibu_public_keywords: { batt: 31, glass_wool: 8, cellulose: 8 }
+          smartepd_na: 8
+        verifiedCounts:
+          models: 2
+          silverExtractedEpds: 23
+          goldMappedEpds: 22
+          quarantinedEpds: 1
+          spotChecksPassed: 20
+        batches:
+          - batchId: epd-cavity-insulation-knauf-insulation
+            modelId: product.knauf-insulation.climowool-glass-wool
+            actor: actor.knauf-insulation
+            registry: EPD International (Environdec)
+            silverExtractedEpds: 12
+            goldMappedEpds: 12
+            quarantinedEpds: 0
+            spotChecksPassed: 10
+            reportPath: ingestion/reports/epd-cavity-insulation-knauf-insulation-report.json
+          - batchId: epd-cavity-insulation-isover
+            modelId: product.isover.nordic-glass-wool
+            actor: actor.isover
+            registry: EPD-Norway (EPD Norge)
+            silverExtractedEpds: 11
+            goldMappedEpds: 10
+            quarantinedEpds: 1
+            spotChecksPassed: 10
+            reportPath: ingestion/reports/epd-cavity-insulation-isover-report.json
+        notes: "Verified Knauf Insulation Climowool/Earthwool (Environdec, 12 Gold) and Saint-Gobain ISOVER Nordic glass wool (EPD-Norway, 10 Gold + 1 quarantined)."
+
+      - targetDesign: envelope.walls.sheathing
+        openepdCategory: SheathingPanels
+        wave: wave-2
+        slice: w2-thermal
+        status: verified
+        primaryChannels: [smartepd, oekobaudat, environdec, ibu]
+        denominators:
+          oekobaudat_obd2024_iii: 73
+          environdec_keywords: { plywood: 72, sheathing: 6, OSB: 4 }
+          ibu_public_keywords: { OSB: 18, plywood: 1 }
+          smartepd_na: 10
+        verifiedCounts:
+          models: 2
+          silverExtractedEpds: 7
+          goldMappedEpds: 6
+          quarantinedEpds: 1
+          spotChecksPassed: 6
+        batches:
+          - batchId: epd-sheathing-swiss-krono
+            modelId: product.swiss-krono.osb-sheathing
+            actor: actor.swiss-krono
+            registry: EPD-Norway & IBU.data
+            silverExtractedEpds: 4
+            goldMappedEpds: 3
+            quarantinedEpds: 1
+            spotChecksPassed: 3
+            reportPath: ingestion/reports/epd-sheathing-swiss-krono-report.json
+          - batchId: epd-sheathing-moelven
+            modelId: product.moelven.vanerply-plywood
+            actor: actor.moelven
+            registry: EPD-Norway (EPD Norge)
+            silverExtractedEpds: 3
+            goldMappedEpds: 3
+            quarantinedEpds: 0
+            spotChecksPassed: 3
+            reportPath: ingestion/reports/epd-sheathing-moelven-report.json
+        notes: "Verified SWISS KRONO OSB (EPD-Norway & IBU.data, 3 Gold + 1 quarantined) and Moelven Vänerply plywood sheathing (EPD-Norway, 3 Gold)."
+
+      # --- Slice B: Envelope Moisture, Flashing & Roofing (w2-moisture) ---
+      - targetDesign: envelope.walls.wrb
+        openepdCategory: WeatherBarriers
+        wave: wave-2
+        slice: w2-moisture
+        status: verified
+        primaryChannels: [oekobaudat, environdec, ibu]
+        denominators:
+          oekobaudat_obd2024_iii: 74
+          environdec_keywords: { waterproofing_membrane: 71, vapour: 18, air_barrier: 4 }
+          ibu_public_keywords: { waterproofing_membrane: 9, air_barrier: 2 }
+          smartepd_na: 1
+        verifiedCounts:
+          models: 2
+          silverExtractedEpds: 20
+          goldMappedEpds: 19
+          quarantinedEpds: 1
+          spotChecksPassed: 16
+        batches:
+          - batchId: epd-wrb-walki
+            modelId: product.walki.wall-wrb-membranes
+            actor: actor.walki
+            registry: EPD International (Environdec)
+            silverExtractedEpds: 14
+            goldMappedEpds: 13
+            quarantinedEpds: 1
+            spotChecksPassed: 10
+            reportPath: ingestion/reports/epd-wrb-walki-report.json
+          - batchId: epd-wrb-watermann
+            modelId: product.watermann.polyolefin-wrb-membranes
+            actor: actor.watermann
+            registry: EPD International (Environdec)
+            silverExtractedEpds: 6
+            goldMappedEpds: 6
+            quarantinedEpds: 0
+            spotChecksPassed: 6
+            reportPath: ingestion/reports/epd-wrb-watermann-report.json
+        notes: "Verified Walki WRB/vapor membranes (Environdec, 13 Gold + 1 tape quarantined) and Watermann polyolefin WRB membranes (Environdec, 6 Gold)."
+
+      - targetDesign: envelope.openings.flashing
+        openepdCategory: FlashingAndSheetMetal
+        wave: wave-2
+        slice: w2-moisture
+        status: verified
+        primaryChannels: [smartepd, oekobaudat, ibu, environdec]
+        denominators:
+          oekobaudat_obd2024_iii: 44
+          environdec_keywords: { sealant: 16, flashing: 4 }
+          ibu_public_keywords: { sealant: 10, flashing: 6 }
+          smartepd_na: 3
+        verifiedCounts:
+          models: 2
+          silverExtractedEpds: 19
+          goldMappedEpds: 17
+          quarantinedEpds: 2
+          spotChecksPassed: 17
+        batches:
+          - batchId: epd-flashing-pro-clima
+            modelId: product.pro-clima.tescon-flashing-tapes
+            actor: actor.pro-clima
+            registry: EPD International (Environdec)
+            silverExtractedEpds: 10
+            goldMappedEpds: 8
+            quarantinedEpds: 2
+            spotChecksPassed: 8
+            reportPath: ingestion/reports/epd-flashing-pro-clima-report.json
+          - batchId: epd-flashing-velux
+            modelId: product.velux.perimeter-flashing-sets
+            actor: actor.velux
+            registry: ÖKOBAUDAT (BMWSB)
+            silverExtractedEpds: 9
+            goldMappedEpds: 9
+            quarantinedEpds: 0
+            spotChecksPassed: 9
+            reportPath: ingestion/reports/epd-flashing-velux-report.json
+        notes: "Verified pro clima TESCON acrylic flashing tapes (Environdec, 8 Gold + 2 1-kg adhesives quarantined) and VELUX perimeter flashing sets (ÖKOBAUDAT, 9 Gold)."
+
+      - targetDesign: envelope.roofing.membrane
+        openepdCategory: MembraneRoofing
+        wave: wave-2
+        slice: w2-moisture
+        status: verified
+        primaryChannels: [oekobaudat, environdec, ibu, smartepd]
+        denominators:
+          oekobaudat_obd2024_iii: 27
+          environdec_keywords: { roofing_membrane: 71, EPDM: 9, TPO: 6 }
+          ibu_public_keywords: { roofing_membrane: 15, TPO: 7, EPDM: 5 }
+          smartepd_na: 3
+        verifiedCounts:
+          models: 2
+          silverExtractedEpds: 22
+          goldMappedEpds: 20
+          quarantinedEpds: 2
+          spotChecksPassed: 13
+        batches:
+          - batchId: epd-roofing-carlisle
+            modelId: product.carlisle.sure-seal-epdm
+            actor: actor.carlisle
+            registry: EPD-Norway (EPD Norge)
+            silverExtractedEpds: 17
+            goldMappedEpds: 17
+            quarantinedEpds: 0
+            spotChecksPassed: 10
+            reportPath: ingestion/reports/epd-roofing-carlisle-report.json
+          - batchId: epd-roofing-sika
+            modelId: product.sika.sarnafil-tpo-roofing
+            actor: actor.sika
+            registry: ÖKOBAUDAT (BMWSB)
+            silverExtractedEpds: 5
+            goldMappedEpds: 3
+            quarantinedEpds: 2
+            spotChecksPassed: 3
+            reportPath: ingestion/reports/epd-roofing-sika-report.json
+        notes: "Verified Carlisle Sure-Seal/Sure-Tough EPDM (EPD-Norway, 17 Gold) and Sika Sarnafil/Sikaplan FPO/TPO (ÖKOBAUDAT, 3 Gold + 2 non-roofing quarantined)."
+
+      # --- Slice C: Structural Framing & Masonry (w2-structure) ---
+      - targetDesign: envelope.walls.wood-framing
+        openepdCategory: WoodFraming
+        wave: wave-2
+        slice: w2-structure
+        status: verified
+        primaryChannels: [environdec, oekobaudat, ibu]
+        denominators:
+          oekobaudat_obd2024_iii: 37
+          environdec_keywords: { timber: 66, LVL: 18, softwood: 8 }
+          ibu_public_keywords: { timber: 35, LVL: 8 }
+          smartepd_na: 3
+        verifiedCounts:
+          models: 2
+          silverExtractedEpds: 17
+          goldMappedEpds: 13
+          quarantinedEpds: 4
+          spotChecksPassed: 13
+        batches:
+          - batchId: epd-wood-framing-stora-enso
+            modelId: product.stora-enso.structural-timber
+            actor: actor.stora-enso
+            registry: EPD International (Environdec)
+            silverExtractedEpds: 10
+            goldMappedEpds: 6
+            quarantinedEpds: 4
+            spotChecksPassed: 6
+            reportPath: ingestion/reports/epd-wood-framing-stora-enso-report.json
+          - batchId: epd-wood-framing-derome
+            modelId: product.derome.structural-timber
+            actor: actor.derome
+            registry: EPD-Norway (EPD Norge)
+            silverExtractedEpds: 7
+            goldMappedEpds: 7
+            quarantinedEpds: 0
+            spotChecksPassed: 7
+            reportPath: ingestion/reports/epd-wood-framing-derome-report.json
+        notes: "Verified Stora Enso structural timber/LVL (Environdec, 6 Gold + 4 quarantined incl. 2 upstream bounds-hard-violation catches) and Derome structural timber (EPD-Norway, 7 Gold)."
+
+      - targetDesign: envelope.walls.steel-framing
+        openepdCategory: ColdFormedFraming
+        wave: wave-2
+        slice: w2-structure
+        status: verified
+        primaryChannels: [environdec, oekobaudat, ibu, smartepd]
+        denominators:
+          oekobaudat_obd2024_iii: 127
+          environdec_keywords: { steel_profile: 98, galvanized_steel: 96, cold_formed: 21 }
+          ibu_public_keywords: { galvanized_steel: 20, steel_profile: 14, cold_formed: 2 }
+          smartepd_na: 5
+        verifiedCounts:
+          models: 2
+          silverExtractedEpds: 10
+          goldMappedEpds: 8
+          quarantinedEpds: 2
+          spotChecksPassed: 8
+        batches:
+          - batchId: epd-steel-framing-europrofil
+            modelId: product.europrofil.steel-profiles
+            actor: actor.europrofil
+            registry: EPD International (Environdec)
+            silverExtractedEpds: 4
+            goldMappedEpds: 4
+            quarantinedEpds: 0
+            spotChecksPassed: 4
+            reportPath: ingestion/reports/epd-steel-framing-europrofil-report.json
+          - batchId: epd-steel-framing-arcelormittal
+            modelId: product.arcelormittal.steel-profiles
+            actor: actor.arcelormittal
+            registry: EPD International (Environdec)
+            silverExtractedEpds: 6
+            goldMappedEpds: 4
+            quarantinedEpds: 2
+            spotChecksPassed: 4
+            reportPath: ingestion/reports/epd-steel-framing-arcelormittal-report.json
+        notes: "Verified Europrofil cold-formed steel profiles (Environdec, 4 Gold) and ArcelorMittal galvanized steel profiles incl. XCarb (Environdec, 4 Gold + 2 quarantined)."
+
+      - targetDesign: envelope.walls.masonry-veneer
+        openepdCategory: Brick
+        wave: wave-2
+        slice: w2-structure
+        status: verified
+        primaryChannels: [oekobaudat, environdec, ibu]
+        denominators:
+          oekobaudat_obd2024_iii: 154
+          environdec_keywords: { mortar: 145, concrete_block: 33, clay_brick: 5 }
+          ibu_public_keywords: { mortar: 32, concrete_block: 4, clay_brick: 2 }
+          smartepd_na: 3
+        verifiedCounts:
+          models: 2
+          silverExtractedEpds: 17
+          goldMappedEpds: 17
+          quarantinedEpds: 0
+          spotChecksPassed: 17
+        batches:
+          - batchId: epd-masonry-veneer-brickworks
+            modelId: product.brickworks.clay-brick
+            actor: actor.brickworks
+            registry: EPD International (Environdec)
+            silverExtractedEpds: 7
+            goldMappedEpds: 7
+            quarantinedEpds: 0
+            spotChecksPassed: 7
+            reportPath: ingestion/reports/epd-masonry-veneer-brickworks-report.json
+          - batchId: epd-masonry-veneer-marlon
+            modelId: product.marlon.masonry-mortar
+            actor: actor.marlon
+            registry: EPD-Norway (EPD Norge)
+            silverExtractedEpds: 10
+            goldMappedEpds: 10
+            quarantinedEpds: 0
+            spotChecksPassed: 10
+            reportPath: ingestion/reports/epd-masonry-veneer-marlon-report.json
+        notes: "Verified Brickworks facility-specific clay face brick (Environdec, 7 Gold) and Marlon dry-mix masonry mortars (EPD-Norway, 10 Gold)."
+
+      # --- Slice D: Interiors & Foundation Concrete (w2-interiors-concrete) ---
+      - targetDesign: interiors.walls.gypsum-board
+        openepdCategory: Gypsum
+        wave: wave-2
+        slice: w2-interiors-concrete
+        status: verified
+        primaryChannels: [smartepd, environdec, oekobaudat, ibu]
+        denominators:
+          smartepd_na: 47
+          environdec_keywords: { plasterboard: 134, gypsum: 74 }
+          ibu_public_keywords: { gypsum: 26, plasterboard: 19 }
+          oekobaudat_obd2024_iii: 21
+        verifiedCounts:
+          models: 2
+          silverExtractedEpds: 19
+          goldMappedEpds: 17
+          quarantinedEpds: 2
+          spotChecksPassed: 16
+        batches:
+          - batchId: epd-gypsum-board-certainteed
+            modelId: product.certainteed.type-x-gypsum-board
+            actor: actor.certainteed
+            registry: Smart EPD
+            silverExtractedEpds: 11
+            goldMappedEpds: 11
+            quarantinedEpds: 0
+            spotChecksPassed: 10
+            reportPath: ingestion/reports/epd-gypsum-board-certainteed-report.json
+          - batchId: epd-gypsum-board-siniat
+            modelId: product.siniat.plasterboard
+            actor: actor.siniat
+            registry: EPD International (Environdec)
+            silverExtractedEpds: 8
+            goldMappedEpds: 6
+            quarantinedEpds: 2
+            spotChecksPassed: 6
+            reportPath: ingestion/reports/epd-gypsum-board-siniat-report.json
+        notes: "Verified CertainTeed NA 5/8-in Type X gypsum board (Smart EPD, 11 Gold at 1,000 ft²) and Siniat plasterboard (Environdec, 6 Gold at 1 m² + 2 quarantined)."
+
+      - targetDesign: interiors.finishes.architectural-coatings
+        openepdCategory: PaintingAndCoating
+        wave: wave-2
+        slice: w2-interiors-concrete
+        status: verified
+        primaryChannels: [environdec, smartepd, oekobaudat, ibu]
+        denominators:
+          environdec_keywords: { paint: 219, coating: 114 }
+          smartepd_na: 29
+          oekobaudat_obd2024_iii: 37
+          ibu_public_keywords: { coating: 38, paint: 17 }
+        verifiedCounts:
+          models: 2
+          silverExtractedEpds: 16
+          goldMappedEpds: 11
+          quarantinedEpds: 5
+          spotChecksPassed: 11
+        batches:
+          - batchId: epd-architectural-coatings-jotun
+            modelId: product.jotun.lady-interior-paint
+            actor: actor.jotun
+            registry: EPD-Norway (EPD Norge)
+            silverExtractedEpds: 9
+            goldMappedEpds: 6
+            quarantinedEpds: 3
+            spotChecksPassed: 6
+            reportPath: ingestion/reports/epd-architectural-coatings-jotun-report.json
+          - batchId: epd-architectural-coatings-dulux
+            modelId: product.dulux.enviro2-interior-paint
+            actor: actor.dulux
+            registry: EPD International (Environdec)
+            silverExtractedEpds: 7
+            goldMappedEpds: 5
+            quarantinedEpds: 2
+            spotChecksPassed: 5
+            reportPath: ingestion/reports/epd-architectural-coatings-dulux-report.json
+        notes: "Verified Jotun LADY/Fenomastic interior paints (EPD-Norway, 6 Gold + 3 quarantined) and Dulux envirO2 low-VOC interior paints (Environdec, 5 Gold + 2 quarantined)."
+
+      - targetDesign: substructure.foundations.concrete
+        openepdCategory: ReadyMix
+        wave: wave-2
+        slice: w2-interiors-concrete
+        status: verified
+        primaryChannels: [environdec, oekobaudat, ibu]
+        denominators:
+          environdec_keywords: { ready_mix: 908, concrete: 2967 }
+          oekobaudat_obd2024_iii: 289
+          ibu_public_keywords: { concrete: 1194, ready_mix: 58 }
+          smartepd_na: 1
+        verifiedCounts:
+          models: 2
+          silverExtractedEpds: 17
+          goldMappedEpds: 15
+          quarantinedEpds: 2
+          spotChecksPassed: 13
+        batches:
+          - batchId: epd-concrete-holcim
+            modelId: product.holcim.ecopact-ready-mix
+            actor: actor.holcim
+            registry: ÖKOBAUDAT (BMWSB)
+            silverExtractedEpds: 12
+            goldMappedEpds: 12
+            quarantinedEpds: 0
+            spotChecksPassed: 10
+            reportPath: ingestion/reports/epd-concrete-holcim-report.json
+          - batchId: epd-concrete-cemex
+            modelId: product.cemex.vertua-ready-mix
+            actor: actor.cemex
+            registry: EPD International (Environdec)
+            silverExtractedEpds: 5
+            goldMappedEpds: 3
+            quarantinedEpds: 2
+            spotChecksPassed: 3
+            reportPath: ingestion/reports/epd-concrete-cemex-report.json
+        notes: "Verified Holcim ECOPact ready-mix concrete C20/25–C30/37 (ÖKOBAUDAT, 12 Gold) and CEMEX Vertua low-carbon ready-mix (Environdec, 3 Gold + 2 quarantined)."

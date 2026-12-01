@@ -1,0 +1,257 @@
+schemaVersion: 1
+specId: epd-concrete-holcim-v1
+targetDesign: substructure.foundations.concrete
+
+productModel:
+  id: product.holcim.ecopact-ready-mix
+  label: "Holcim ECOPact Structural Ready-Mixed Concrete (C20/25–C30/37)"
+  description: "Holcim (Deutschland) GmbH plant-specific low-carbon ECOPact structural ready-mixed concrete across EN 206 strength classes C20/25, C25/30, and C30/37 from German batching plants, verified in ÖKOBAUDAT OBD_2024_III (IBU EN 15804+A2) per 1 m³."
+  manufacturedBy: actor.holcim
+  masterformat: "03 30 00"
+  uniformat2: A1010
+  variantIdTemplate: "product.holcim.ecopact-ready-mix.{sku_slug}"
+  variantLabelTemplate: "Holcim {product_name} ({epd_id})"
+  csvFile: ecopact-ready-mix-skus.csv
+  identifiers:
+    - namespace: epd
+      value: "{epd_id}"
+  links:
+    - predicate: manufacturedBy
+      target: actor.holcim
+      evidence:
+        - source: source.oekobaudat.holcim-ecopact-search
+          locator: { section: "Search Results", anchor: "ECOPact" }
+    - predicate: realizesDesign
+      target: substructure.foundations.concrete
+    - predicate: compatibleWith
+      target: envelope.walls.wood-framing
+      qualifiers: { interface: framing-bearing, role: cast-in-place-foundation-bearing }
+    - predicate: compatibleWith
+      target: envelope.walls.steel-framing
+      qualifiers: { interface: framing-bearing, role: anchor-bolt-track-bearing }
+  properties:
+    - property: compressiveStrength
+      scope: material
+      state: unknown
+      conditions: "EN 206 compressive strength classes (C20/25, C25/30, C30/37) appear in mix names but are not published as a structured numeric property in ÖKOBAUDAT ILCD+EPD JSON."
+    - property: waterVaporPermeance
+      scope: whole-assembly
+      state: unknown
+      conditions: "Under-slab vapor control is delivered by a paired ASTM E1745 vapor barrier membrane rather than declared in ready-mix concrete EPDs."
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Ready-mix concrete is priced per cubic meter/yard by local batch plant; installed cost is not published in ÖKOBAUDAT EPDs."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life is not declared as a structured field in the archived ÖKOBAUDAT ILCD+EPD JSON records."
+  guide:
+    summary: "Plant-specific Holcim ECOPact low-carbon ready-mixed concrete (12 mixes across C20/25, C25/30, and C30/37; 122.6–267.0 kg CO2e/m³ A1-A3; 2,244–2,376 kg/m³ gross density)."
+    tradeoffs: "High-SCM ECOPact mixes achieve 123–176 kg CO2e/m³ (a >50% reduction vs. pure OPC benchmarks) across German batch plants; aggressive exposure classes (XC4/XD1/XS1/XF1/XA1) require higher binder content (267 kg CO2e/m³)."
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      scope: A1-A3
+      method: "EN 15804+A2 / IBU PCR"
+      evidence:
+        - source: source.oekobaudat.holcim-ecopact-75db1c10
+          locator: { section: "LCIAResults", anchor: "IBU-CEI-HOL-2205120-DE2023000548-1SUG001-DE" }
+    links:
+      - predicate: realizesDesign
+        target: substructure.foundations.concrete
+      - predicate: madeOf
+        target: material.ready-mix-concrete
+        qualifiers: { role: concrete }
+
+derivedColumns:
+  sku_slug:
+    from: epd_id
+    transforms: [strip, slugify]
+  en15804_scope:
+    fromContext: en15804_scope
+  quantity_basis:
+    fromContext: quantity_basis
+  geography_code:
+    fromContext: geography_code
+  pcr_summary:
+    fromContext: pcr_summary
+  valid_until_iso:
+    fromContext: valid_until_iso
+
+sourceRef:
+  sourceIdColumn: source_id
+  locatorTemplate:
+    section: "LCIAResults"
+    anchor: "{epd_id}"
+
+columns:
+  epd_id:
+    disposition: mapped
+    target: identifier
+    namespace: epd
+    csvColumn: epd_id
+    transforms: [strip]
+  source_uuid:
+    disposition: unmapped_residual
+    reason: "ÖKOBAUDAT ILCD process UUID retained in Silver; IBU registration number (epd_id) is the canonical EPD identifier."
+  product_name:
+    disposition: mapped
+    target: label
+    csvColumn: product_name
+    transforms: [strip]
+  manufacturer:
+    disposition: unmapped_residual
+    reason: "Modeled via manufacturedBy link to actor.holcim."
+  plant:
+    disposition: unmapped_residual
+    reason: "German batching plant location is embedded in product_name; retained in Silver."
+  category:
+    disposition: unmapped_residual
+    reason: "ÖKOBAUDAT classification ('Mineralische Baustoffe / Mörtel und Beton / Beton') maps to targetDesign substructure.foundations.concrete."
+  sub_type:
+    disposition: unmapped_residual
+    reason: "Dataset specificity ('specific dataset') retained in Silver."
+  declared_unit:
+    disposition: unmapped_residual
+    reason: "Captured in normalized context quantity_basis ('1.0 m3 (...)') on GWP statements."
+  declared_unit_value:
+    disposition: unmapped_residual
+    reason: "Numeric component of declared_unit; retained in Silver."
+  declared_unit_unit:
+    disposition: unmapped_residual
+    reason: "Unit component of declared_unit; retained in Silver."
+  pcr:
+    disposition: unmapped_residual
+    reason: "Normalized into statement-level pcr via derived context column pcr_summary."
+  compliance_standard:
+    disposition: unmapped_residual
+    reason: "ISO 14025 / EN 15804+A2 compliance captured in statement method and Silver."
+  program_operator:
+    disposition: unmapped_residual
+    reason: "Program operator / registry (ÖKOBAUDAT / IBU) is archived on Bronze source manifests."
+  geography:
+    disposition: unmapped_residual
+    reason: "Mapped via normalized context geography_code ('DE') on EPD statements."
+  reference_year:
+    disposition: unmapped_residual
+    reason: "EPD reference year retained in Silver and Bronze source revision metadata."
+  valid_until:
+    disposition: unmapped_residual
+    reason: "Normalized to ISO YYYY-MM-DD in statement-level validUntil via context valid_until_iso."
+  service_life:
+    disposition: unmapped_residual
+    reason: "Not populated as a structured field in archived ÖKOBAUDAT ILCD JSON records."
+  gwp_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwp
+    csvColumn: gwp_a1_a3
+    unit: "kg CO2e/m³"
+    scope: "{en15804_scope}"
+    basis: manufacturer-declared
+    method: "EN 15804+A2 / IBU PCR"
+    quantityBasis: "{quantity_basis}"
+    geography: "{geography_code}"
+    pcr: "{pcr_summary}"
+    validUntil: "{valid_until_iso}"
+    transforms: [strip, strip_thousands, parse_float]
+  gwp_fossil_a1_a3:
+    disposition: unmapped_residual
+    reason: "gwpFossil is not registered in data/guides/properties/; retained in Silver."
+  gwp_biogenic_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwpBiogenic
+    csvColumn: gwp_biogenic_a1_a3
+    unit: "kg CO2e/m³"
+    scope: "{en15804_scope}"
+    basis: manufacturer-declared
+    method: "EN 15804+A2 / IBU PCR"
+    quantityBasis: "{quantity_basis}"
+    geography: "{geography_code}"
+    pcr: "{pcr_summary}"
+    validUntil: "{valid_until_iso}"
+    transforms: [strip, sentinel_to_unknown, strip_thousands, parse_float]
+  gwp_luluc_a1_a3:
+    disposition: unmapped_residual
+    reason: "gwpLuluc is not registered in data/guides/properties/; retained in Silver."
+  gwp_a4:
+    disposition: unmapped_residual
+    reason: "Transport module A4 GWP retained in Silver."
+  gwp_a5:
+    disposition: unmapped_residual
+    reason: "Installation module A5 GWP retained in Silver."
+  gwp_c1:
+    disposition: unmapped_residual
+    reason: "Deconstruction module C1 GWP retained in Silver."
+  gwp_c2:
+    disposition: unmapped_residual
+    reason: "End-of-life transport module C2 GWP retained in Silver."
+  gwp_c3:
+    disposition: unmapped_residual
+    reason: "Waste processing module C3 GWP retained in Silver."
+  gwp_c4:
+    disposition: unmapped_residual
+    reason: "Disposal module C4 GWP retained in Silver."
+  gwp_d:
+    disposition: unmapped_residual
+    reason: "Beyond-system-boundary module D GWP retained in Silver."
+  gwp_unit:
+    disposition: unmapped_residual
+    reason: "Raw unit label ('kg CO_(2) eqv.') verified via context gwp_si_unit ('kg CO2e/m³')."
+  density:
+    disposition: mapped
+    target: property
+    property: density
+    csvColumn: density
+    unit: "kg/m³"
+    scope: material
+    basis: manufacturer-declared
+    method: "EN 206 / ÖKOBAUDAT materialProperties"
+    transforms: [strip, sentinel_to_unknown, strip_thousands, parse_float]
+  areal_mass:
+    disposition: unmapped_residual
+    reason: "ÖKOBAUDAT grammage assumes a generic 0.2 m reference layer; volumetric density (kg/m³) is the canonical property for ready-mix concrete."
+  thickness:
+    disposition: unmapped_residual
+    reason: "Generic 0.2 m ÖKOBAUDAT reference conversion factor rather than an intrinsic concrete mix thickness; retained in Silver."
+  thermal_conductivity:
+    disposition: unmapped_residual
+    reason: "Not declared in Holcim ÖKOBAUDAT ILCD JSON records."
+  r_value:
+    disposition: unmapped_residual
+    reason: "Not applicable to structural ready-mix concrete."
+  compressive_strength:
+    disposition: unmapped_residual
+    reason: "Not populated as a structured numeric field in ÖKOBAUDAT ILCD JSON."
+  sri:
+    disposition: unmapped_residual
+    reason: "Not declared in Holcim ÖKOBAUDAT ILCD JSON records."
+  voc_content:
+    disposition: unmapped_residual
+    reason: "Not applicable to hydraulic ready-mix concrete."
+  recycled_content:
+    disposition: unmapped_residual
+    reason: "Not populated as a structured numeric field in ÖKOBAUDAT ILCD JSON."
+  mass_per_declared_unit:
+    disposition: unmapped_residual
+    reason: "Captured via mapped gross density (kg/m³) for 1 m³ declared unit; retained in Silver."
+
+quarantineRules:
+  standardPredicates:
+    en15804_scope_not_equals: "A1-A3"
+    declared_unit_norm_not_equals: "1 m³"
+    gwp_si_unit_not_equals: "kg CO2e/m³"
+  requiredMetrics: ["gwp_a1_a3"]
+  sentinelToUnknownColumns: ["gwp_biogenic_a1_a3", "density"]
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD", "ND", "MND", "INA"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  gwp: { hardMin: 50.0, hardMax: 800.0, softMin: 100.0, softMax: 450.0, unit: "kg CO2e/m³" }
+  gwpBiogenic: { hardMin: -50.0, hardMax: 50.0, softMin: -10.0, softMax: 10.0, unit: "kg CO2e/m³" }
+  density: { hardMin: 1800.0, hardMax: 2800.0, softMin: 2100.0, softMax: 2550.0, unit: "kg/m³" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

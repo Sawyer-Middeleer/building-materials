@@ -1,0 +1,11 @@
+id: source.environdec.knauf-insulation-wool-d55211c9
+kind: source
+label: EPD International (Environdec) EPD — FCB 035, TP 120 A, TPM 135, SCS 135, FHP
+  034, EARTHWOOL SLABS UNFACED, Ecobatt 35 (EPD-IES-0010369:005 (S-P-10369))
+source:
+  origin: https://data.environdec.com/resource/processes/d55211c9-33fd-4c73-ce2b-08db9e37021f?format=json&view=extended
+  mediaType: application/json
+  sha256: 19bf351c63fef5b6cd1bb5701b9a6ef24a3c4891191810ac6699af6de31059da
+  retrievedAt: 2026-12-01T21:25:58.366546+00:00
+  issuer: EPD International AB
+revision: '2023'

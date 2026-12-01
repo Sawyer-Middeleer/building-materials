@@ -1,0 +1,115 @@
+{
+  "batch_id": "epd-concrete-cemex",
+  "created_at": "2026-12-01T21:24:28.994170+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.environdec.cemex-vertua-2512d028",
+      "origin": "https://data.environdec.com/resource/processes/2512d028-27a8-4849-d42c-08dec557b7be?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "a58bd6cf46bcb7697a47f7eacdb3ba77aeba632c4431f6615dd8516b9f5cba70",
+      "asset_path": ".materials/blobs/a58bd6cf46bcb7697a47f7eacdb3ba77aeba632c4431f6615dd8516b9f5cba70.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.cemex-vertua-0525c22a",
+      "origin": "https://data.environdec.com/resource/processes/0525c22a-22e6-4c62-7f88-08dec55828be?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "b691fa865aece03179017da97795414128937126befbacf68a91e5b0ec9dc64d",
+      "asset_path": ".materials/blobs/b691fa865aece03179017da97795414128937126befbacf68a91e5b0ec9dc64d.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.cemex-vertua-13a555d2",
+      "origin": "https://data.environdec.com/resource/processes/13a555d2-c940-4a3b-e945-08dec55849d8?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "144bb9bea2150d0bc1c69cfcfa3c36c8abe518ad8b51ae615ac4c3b7e42bc1b4",
+      "asset_path": ".materials/blobs/144bb9bea2150d0bc1c69cfcfa3c36c8abe518ad8b51ae615ac4c3b7e42bc1b4.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.cemex-vertua-4cf6f344",
+      "origin": "https://data.environdec.com/resource/processes/4cf6f344-46cc-4ac6-a8be-08ddad6e7cd9?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "e21f5e5a9592b68e507e5f9989cb9ae7257aaa24f58d094e1ca24e8848b8a8a7",
+      "asset_path": ".materials/blobs/e21f5e5a9592b68e507e5f9989cb9ae7257aaa24f58d094e1ca24e8848b8a8a7.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.cemex-vertua-449f2b46",
+      "origin": "https://data.environdec.com/resource/processes/449f2b46-ee0b-4332-36a6-08ddad6db5bf?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "7f374ac9d9d67cf9e42f4b0e78d523a008e90d2233a3976a9451365a2d6235b8",
+      "asset_path": ".materials/blobs/7f374ac9d9d67cf9e42f4b0e78d523a008e90d2233a3976a9451365a2d6235b8.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO2 eq.",
+    "density": "kg/m^3"
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "EPD International (Environdec)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.environdec.cemex-vertua-search",
+    "denominator_source_ids": [
+      "source.environdec.cemex-vertua-search"
+    ],
+    "target_category": "ReadyMix",
+    "registry_total_epds": 21855,
+    "category_total_epds": 908,
+    "total_certified_skus_in_scope": 908,
+    "manufacturers_in_batch": [
+      "CEMEX Topmix LLC",
+      "Cemex UK Limited"
+    ],
+    "target_brand": "CEMEX Topmix LLC, Cemex UK Limited",
+    "coverage_notes": "Extracted 5 verbatim EPD record(s) from 5 archived Bronze source(s) (EPD International (Environdec))."
+  }
+}

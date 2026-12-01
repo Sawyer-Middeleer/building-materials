@@ -1,0 +1,11 @@
+id: source.epdnorway.carlisle-roofing-700943b7
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Sure-Tough™ 1,8 mm Kleen Reinforced EPDM Membrane
+  (NEPD-11478-11478-2)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/700943b7-359d-499b-8e65-19309c0e2f9a?format=json&view=extended
+  mediaType: application/json
+  sha256: 8a746fec2d7bba3a0cf6174f41c00f68571880be18c531a1f70926c8e90561ce
+  retrievedAt: 2026-12-01T21:30:44.477105+00:00
+  issuer: EPD-Norway
+revision: '2026'

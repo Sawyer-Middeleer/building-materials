@@ -1,0 +1,232 @@
+{
+  "batch_id": "epd-roofing-carlisle",
+  "spec_id": "epd-roofing-carlisle-v1",
+  "target_design": "envelope.roofing.membrane",
+  "generated_at": "2026-12-01T21:42:59.301601+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 17,
+    "silver_rows": 17,
+    "gold_mapped_rows": 17,
+    "quarantined_rows": 0,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 39,
+    "mapped": [
+      "areal_mass",
+      "epd_id",
+      "gwp_a1_a3",
+      "gwp_biogenic_a1_a3",
+      "product_name"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "category",
+      "compliance_standard",
+      "compressive_strength",
+      "declared_unit",
+      "declared_unit_unit",
+      "declared_unit_value",
+      "density",
+      "geography",
+      "gwp_a4",
+      "gwp_a5",
+      "gwp_c1",
+      "gwp_c2",
+      "gwp_c3",
+      "gwp_c4",
+      "gwp_d",
+      "gwp_fossil_a1_a3",
+      "gwp_luluc_a1_a3",
+      "gwp_unit",
+      "manufacturer",
+      "mass_per_declared_unit",
+      "pcr",
+      "plant",
+      "program_operator",
+      "r_value",
+      "recycled_content",
+      "reference_year",
+      "service_life",
+      "source_uuid",
+      "sri",
+      "sub_type",
+      "thermal_conductivity",
+      "thickness",
+      "valid_until",
+      "voc_content"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [
+      {
+        "variant_id": "product.carlisle.sure-seal-epdm.nepd-11473-11473-2",
+        "property": "gwpBiogenic",
+        "scope": "A1-A3",
+        "si_value": -0.561025,
+        "si_unit": "kg CO2e/m²",
+        "median": -0.135044,
+        "modified_z": -3.7128,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      }
+    ],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "arealMass",
+        "scope": "whole-assembly",
+        "count": 21,
+        "median": 1.89,
+        "q1": 1.6,
+        "q3": 2.025,
+        "iqr": 0.425,
+        "mad": 0.135,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "gwp",
+        "scope": "A1-A3",
+        "count": 22,
+        "median": 5.339126,
+        "q1": 4.712427,
+        "q3": 6.302173,
+        "iqr": 1.589746,
+        "mad": 0.734058,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "gwpBiogenic",
+        "scope": "A1-A3",
+        "count": 20,
+        "median": -0.135044,
+        "q1": -0.266574,
+        "q3": -0.077629,
+        "iqr": 0.188945,
+        "mad": 0.077387,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "EPD-Norway (EPD Norge)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.epdnorway.carlisle-roofing-search-p1",
+    "denominator_source_ids": [
+      "source.epdnorway.carlisle-roofing-search-p1"
+    ],
+    "target_category": "MembraneRoofing",
+    "registry_total_epds": 14303,
+    "category_total_epds": 18,
+    "total_certified_skus_in_scope": 18,
+    "manufacturers_in_batch": [
+      "Carlisle Construction Materials GmbH"
+    ],
+    "target_brand": "Carlisle Construction Materials GmbH",
+    "coverage_notes": "Extracted 17 verbatim EPD record(s) from 17 archived Bronze source(s) (EPD-Norway (EPD Norge)).",
+    "scope_filter": "realizesDesign == envelope.roofing.membrane",
+    "silver_extracted_skus": 17,
+    "ingested_skus": 17,
+    "quarantined_skus": 0
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 10,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.carlisle.sure-seal-epdm.nepd-11023-11023-2",
+        "source_id": "source.epdnorway.carlisle-roofing-4374219b",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.carlisle.sure-seal-epdm.nepd-11473-11473-2",
+        "source_id": "source.epdnorway.carlisle-roofing-dce888be",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.carlisle.sure-seal-epdm.nepd-11377-11377-2",
+        "source_id": "source.epdnorway.carlisle-roofing-0f61831e",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.carlisle.sure-seal-epdm.nepd-11761-11761-2",
+        "source_id": "source.epdnorway.carlisle-roofing-d333d0ab",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.carlisle.sure-seal-epdm.nepd-11477-11477-2",
+        "source_id": "source.epdnorway.carlisle-roofing-c23898ba",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.carlisle.sure-seal-epdm.nepd-11025-11025-2",
+        "source_id": "source.epdnorway.carlisle-roofing-cd0bad23",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.carlisle.sure-seal-epdm.nepd-11024-11024-2",
+        "source_id": "source.epdnorway.carlisle-roofing-54026265",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.carlisle.sure-seal-epdm.nepd-11470-11470-2",
+        "source_id": "source.epdnorway.carlisle-roofing-abbee905",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.carlisle.sure-seal-epdm.nepd-11469-11469-2",
+        "source_id": "source.epdnorway.carlisle-roofing-bdb5e166",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.carlisle.sure-seal-epdm.nepd-11475-11475-2",
+        "source_id": "source.epdnorway.carlisle-roofing-bb289340",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

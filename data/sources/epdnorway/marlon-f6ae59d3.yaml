@@ -1,0 +1,11 @@
+id: source.epdnorway.marlon-f6ae59d3
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Elementfugemørtel 45 / Elementfugemørtel 45 vinter
+  (NEPD-6238-5517-SE)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/f6ae59d3-2615-4cba-ba31-28f1339256d8?format=json&view=extended
+  mediaType: application/json
+  sha256: 4e6e3c1451f8ff2bac51c67f245c0f538b7a66e7c78cf046ab963c2f85ab27ae
+  retrievedAt: 2026-12-01T21:27:16.092376+00:00
+  issuer: EPD-Norway
+revision: '2024'

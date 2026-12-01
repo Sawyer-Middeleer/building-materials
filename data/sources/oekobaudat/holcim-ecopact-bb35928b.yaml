@@ -1,0 +1,11 @@
+id: source.oekobaudat.holcim-ecopact-bb35928b
+kind: source
+label: ÖKOBAUDAT (BMWSB) EPD — Beton C30/37 XC4 XF1 XA1 F3 16 M EcoPact, Rezept Nummer
+  DA5234-DNFS Version 1, Transportbetonwerk Heuchelheim, Germany (IBU-CEI-HOL-2205120-DE2023000660-1SUG001-DE)
+source:
+  origin: https://oekobaudat.de/OEKOBAU.DAT/resource/processes/bb35928b-b46f-4d18-a4ac-5a9cbbfc7834?format=json&view=extended
+  mediaType: application/json
+  sha256: ff180d3c20f9007ccd0ee3c6fea1208a12fb7cb486b3393a1b60a62fe0a3b521
+  retrievedAt: 2026-12-01T21:24:10.693910+00:00
+  issuer: German Federal Ministry for Housing, Urban Development and Building (BMWSB)
+revision: '2023'

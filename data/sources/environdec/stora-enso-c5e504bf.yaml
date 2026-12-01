@@ -1,0 +1,11 @@
+id: source.environdec.stora-enso-c5e504bf
+kind: source
+label: EPD International (Environdec) EPD — KVH ® structural timber by Stora Enso
+  (EPD-IES-0026095:002)
+source:
+  origin: https://data.environdec.com/resource/processes/c5e504bf-a07c-4120-8657-08de018f3ce4?format=json&view=extended
+  mediaType: application/json
+  sha256: 1027a304a37451bedb93274e3a88e171490a21f789ab9a560666b8d8896428de
+  retrievedAt: 2026-12-01T21:27:26.381655+00:00
+  issuer: EPD International AB
+revision: '2025'

@@ -1,0 +1,174 @@
+{
+  "batch_id": "epd-cavity-insulation-knauf-insulation",
+  "created_at": "2026-12-01T21:26:35.325776+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.environdec.knauf-insulation-wool-69bf39a4",
+      "origin": "https://data.environdec.com/resource/processes/69bf39a4-566e-4a14-e109-08dde61ddf93?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "423a29762fcbc7d14533f472e36cb563df82c8817cafd6ceefa0b5891483ad40",
+      "asset_path": ".materials/blobs/423a29762fcbc7d14533f472e36cb563df82c8817cafd6ceefa0b5891483ad40.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.knauf-insulation-wool-38196477",
+      "origin": "https://data.environdec.com/resource/processes/38196477-be6e-4355-b72a-08dde620fb88?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "2d08bbfc79b27491c1602b692c743c14e5be1741acc7f3acdef891dfae6de8aa",
+      "asset_path": ".materials/blobs/2d08bbfc79b27491c1602b692c743c14e5be1741acc7f3acdef891dfae6de8aa.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.knauf-insulation-wool-152d78da",
+      "origin": "https://data.environdec.com/resource/processes/152d78da-5103-49a2-ce75-08ddae51845d?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "954e8a5f2427520c12a3dd15d9d843f2f0db3d029b67ff2cae50d70231eb080c",
+      "asset_path": ".materials/blobs/954e8a5f2427520c12a3dd15d9d843f2f0db3d029b67ff2cae50d70231eb080c.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.knauf-insulation-wool-dc315598",
+      "origin": "https://data.environdec.com/resource/processes/dc315598-be8a-4b4a-dc12-08ddae42a492?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "29b18417b28dde7d35b9641c727dc77f111c31701f7037dc51b37e8b7100a630",
+      "asset_path": ".materials/blobs/29b18417b28dde7d35b9641c727dc77f111c31701f7037dc51b37e8b7100a630.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.knauf-insulation-wool-539b780e",
+      "origin": "https://data.environdec.com/resource/processes/539b780e-3588-41d4-5895-08ddae36ef9e?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "de40fda88ef290f091c1484c1e53534281f0c6f05021eaaf58ff1c53d7dd389e",
+      "asset_path": ".materials/blobs/de40fda88ef290f091c1484c1e53534281f0c6f05021eaaf58ff1c53d7dd389e.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.knauf-insulation-wool-deb043df",
+      "origin": "https://data.environdec.com/resource/processes/deb043df-b00c-4a4d-33e3-08ddae708350?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "d1f2d802cfb76de38739a1bfbae1fa02181c8596fe3f5d3a17cb642f0fa71835",
+      "asset_path": ".materials/blobs/d1f2d802cfb76de38739a1bfbae1fa02181c8596fe3f5d3a17cb642f0fa71835.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.knauf-insulation-wool-24634b52",
+      "origin": "https://data.environdec.com/resource/processes/24634b52-ab4c-4c5c-b2bc-08ddacb21dd5?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "3ecb060a53a6f63eaffc19d5812fd347c82f898aeb6e7b09541a77e3702407c0",
+      "asset_path": ".materials/blobs/3ecb060a53a6f63eaffc19d5812fd347c82f898aeb6e7b09541a77e3702407c0.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.knauf-insulation-wool-933089f4",
+      "origin": "https://data.environdec.com/resource/processes/933089f4-3434-47e5-7008-08dde626c094?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "99b4d348438410866d02917b00d6596019771fa7607801c63c96e72cf8681075",
+      "asset_path": ".materials/blobs/99b4d348438410866d02917b00d6596019771fa7607801c63c96e72cf8681075.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.knauf-insulation-wool-c4be8859",
+      "origin": "https://data.environdec.com/resource/processes/c4be8859-bccb-467c-ce74-08ddae51845d?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "12ef5d3e5d19255bb4cf512e2c8509427e0d158604e7220118b64edf3168ef8c",
+      "asset_path": ".materials/blobs/12ef5d3e5d19255bb4cf512e2c8509427e0d158604e7220118b64edf3168ef8c.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.knauf-insulation-wool-12247b75",
+      "origin": "https://data.environdec.com/resource/processes/12247b75-eb4f-4818-7bff-08dd91ede563?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "7a0223a2a4521103e4b41dad385044d8faa89ec2772a4beabb36320a9d10fec1",
+      "asset_path": ".materials/blobs/7a0223a2a4521103e4b41dad385044d8faa89ec2772a4beabb36320a9d10fec1.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.knauf-insulation-wool-d55211c9",
+      "origin": "https://data.environdec.com/resource/processes/d55211c9-33fd-4c73-ce2b-08db9e37021f?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "19bf351c63fef5b6cd1bb5701b9a6ef24a3c4891191810ac6699af6de31059da",
+      "asset_path": ".materials/blobs/19bf351c63fef5b6cd1bb5701b9a6ef24a3c4891191810ac6699af6de31059da.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.knauf-insulation-wool-2a2accbf",
+      "origin": "https://data.environdec.com/resource/processes/2a2accbf-9eba-48b0-c2ff-08dbfcbd856b?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "04b5dacdcfbd0efd00d3dd6823a44fca5552316f80a9aff61a21671ec9a88fa5",
+      "asset_path": ".materials/blobs/04b5dacdcfbd0efd00d3dd6823a44fca5552316f80a9aff61a21671ec9a88fa5.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit",
+    "spec_metres"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO2 eq.",
+    "mass_per_declared_unit": "-",
+    "spec_metres": "m",
+    "density": "kg/m^2",
+    "thickness": "m"
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "EPD International (Environdec)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.environdec.knauf-insulation-wool-search-p1",
+    "denominator_source_ids": [
+      "source.environdec.knauf-insulation-wool-search-p1"
+    ],
+    "target_category": "BlanketInsulation (Knauf Insulation Glass Wool)",
+    "registry_total_epds": 21855,
+    "category_total_epds": 41,
+    "total_certified_skus_in_scope": 41,
+    "manufacturers_in_batch": [
+      "Knauf Insulation"
+    ],
+    "target_brand": "Knauf Insulation",
+    "coverage_notes": "Extracted 12 verbatim EPD record(s) from 12 archived Bronze source(s) (EPD International (Environdec))."
+  }
+}

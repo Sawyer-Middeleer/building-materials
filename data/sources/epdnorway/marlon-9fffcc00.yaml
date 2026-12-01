@@ -1,0 +1,10 @@
+id: source.epdnorway.marlon-9fffcc00
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Funktionsmørtel M5, M5 HM, M5 Farvet (NEPD-6559-5827)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/9fffcc00-659e-4ee8-bb38-917961a6136a?format=json&view=extended
+  mediaType: application/json
+  sha256: b4fb5ff5ff7277329d97ed27e214076e69f074beba3714cb4d0315cd6f84cc6c
+  retrievedAt: 2026-12-01T21:27:20.453510+00:00
+  issuer: EPD-Norway
+revision: '2024'

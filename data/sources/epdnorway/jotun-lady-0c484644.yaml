@@ -1,0 +1,10 @@
+id: source.epdnorway.jotun-lady-0c484644
+kind: source
+label: EPD-Norway (EPD Norge) EPD — LADY New Era m2, Jotun A/S (NEPD-17196-21520)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/0c484644-a78d-432b-803f-ae83d7c5be5f?format=json&view=extended
+  mediaType: application/json
+  sha256: aa3b669d88fe46448298c87f07ac605461950a9ae69eb7239439009c7bb87954
+  retrievedAt: 2026-12-01T21:23:52.237567+00:00
+  issuer: EPD-Norway
+revision: '2026'

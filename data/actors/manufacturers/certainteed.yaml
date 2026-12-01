@@ -1,0 +1,8 @@
+id: actor.certainteed
+kind: actor
+label: CertainTeed Saint-Gobain
+guide:
+  summary: North American building products manufacturer (Saint-Gobain subsidiary) producing facility-specific interior Type X, Type C, acoustic, and moisture-resistant gypsum wallboard across U.S. and Canadian plants.
+  firm:
+    segment: Gypsum wallboard and interior building products
+    website: https://www.certainteed.com/

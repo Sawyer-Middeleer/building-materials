@@ -1,0 +1,147 @@
+{
+  "batch_id": "epd-flashing-velux",
+  "created_at": "2026-12-01T21:30:29.351489+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.oekobaudat.velux-flashing-58c12dc2",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/58c12dc2-55e2-4899-b5f9-7df772964815?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "5b2901df997a7cbe1ef3fd1f4e7bcd9753368813ae01cf45f15918f6a21c584b",
+      "asset_path": ".materials/blobs/5b2901df997a7cbe1ef3fd1f4e7bcd9753368813ae01cf45f15918f6a21c584b.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.velux-flashing-f0072939",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/f0072939-13f9-44c4-9639-5a3f8e740b9d?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "b93a0b6362eeea691f7a08db5b3bb4421cdf69e0291e612c0a365157a2f59da4",
+      "asset_path": ".materials/blobs/b93a0b6362eeea691f7a08db5b3bb4421cdf69e0291e612c0a365157a2f59da4.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.velux-flashing-34bd2b32",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/34bd2b32-f56f-493f-94ee-d23d50ef0463?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "3abb47bf1653aee2332e6044cfcb8babb447679acfc29318378ee713f7d53112",
+      "asset_path": ".materials/blobs/3abb47bf1653aee2332e6044cfcb8babb447679acfc29318378ee713f7d53112.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.velux-flashing-95633a78",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/95633a78-f783-411d-a4bd-d0fb798b0c48?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "2287f9eb5faeff74e47380024fa917da72d52adee2dffd951f6874725b3bd1ef",
+      "asset_path": ".materials/blobs/2287f9eb5faeff74e47380024fa917da72d52adee2dffd951f6874725b3bd1ef.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.velux-flashing-eda6640b",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/eda6640b-aef9-4ccc-aaf4-e29d4370c30f?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "8f607028c198d03d805378fde69a51da546976df57303488092ed7df7720ddb2",
+      "asset_path": ".materials/blobs/8f607028c198d03d805378fde69a51da546976df57303488092ed7df7720ddb2.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.velux-flashing-288e42a1",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/288e42a1-9396-4d99-874e-30a8472ffaf8?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "733c514c78e3d5d4a73f9513d6f5029ccabe64334bed1f50e77685d5c36a01ce",
+      "asset_path": ".materials/blobs/733c514c78e3d5d4a73f9513d6f5029ccabe64334bed1f50e77685d5c36a01ce.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.velux-flashing-a61e5138",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/a61e5138-cec4-4f38-8eca-fb6247873088?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "0686cba8e22a7c9794d308e0107353081aa9c83da9cadd843879633cc55fee59",
+      "asset_path": ".materials/blobs/0686cba8e22a7c9794d308e0107353081aa9c83da9cadd843879633cc55fee59.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.velux-flashing-d6299563",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/d6299563-2b60-48d8-b759-9b5167f9d950?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "1701250c6c9cbeaa66fff747653eebed48cff73522baec0985950a19f577e7ad",
+      "asset_path": ".materials/blobs/1701250c6c9cbeaa66fff747653eebed48cff73522baec0985950a19f577e7ad.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.velux-flashing-b5dd5111",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/b5dd5111-c72a-4895-abea-5ba39c0f746f?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "40fdc064ee77dc3e7a14eafb081911c731a7daba60ca51e3184e9fa187a12eff",
+      "asset_path": ".materials/blobs/40fdc064ee77dc3e7a14eafb081911c731a7daba60ca51e3184e9fa187a12eff.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO_(2) eq",
+    "thickness": "m",
+    "areal_mass": "kg/m^2"
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "ÖKOBAUDAT (BMWSB)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.oekobaudat.velux-flashing-search-p1",
+    "denominator_source_ids": [
+      "source.oekobaudat.velux-flashing-search-p1"
+    ],
+    "target_category": "FlashingAndSheetMetal",
+    "registry_total_epds": 4326,
+    "category_total_epds": 30,
+    "total_certified_skus_in_scope": 30,
+    "manufacturers_in_batch": [
+      "VELUX Group"
+    ],
+    "target_brand": "VELUX Group",
+    "coverage_notes": "Extracted 9 verbatim EPD record(s) from 9 archived Bronze source(s) (ÖKOBAUDAT (BMWSB))."
+  }
+}

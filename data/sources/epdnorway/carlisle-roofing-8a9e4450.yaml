@@ -1,0 +1,10 @@
+id: source.epdnorway.carlisle-roofing-8a9e4450
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Sure-Seal® FleeceBACK® FB-100 EPDM Membrane (NEPD-11474-11474-2)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/8a9e4450-5153-423b-9010-f7f70f14432b?format=json&view=extended
+  mediaType: application/json
+  sha256: b95f65e76b15741ab257fffd79ad2edb6eca4a2c7dc48ea485eee815c59d9862
+  retrievedAt: 2026-12-01T21:30:39.174937+00:00
+  issuer: EPD-Norway
+revision: '2026'

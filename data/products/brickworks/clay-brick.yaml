@@ -1,0 +1,115 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.environdec.brickworks-0bc53ccb
+    locator:
+      section: LCIAResults
+      anchor: EPD-IES-0010932:002 (S-P-10932)
+entities:
+- id: product.brickworks.clay-brick
+  kind: productModel
+  label: Brickworks Fired Clay Face Brick (Facility-Specific EPDs)
+  description: Brickworks Building Products Pty Ltd kiln-fired clay masonry bricks
+    across seven Australian brickworks (Bowral, Golden Grove, Horsley Park, Longford,
+    Punchbowl, Rochedale, Wollert) backed by EPD International EN 15804+A2 EPDs (1
+    metric tonne declared unit).
+  identifiers:
+  - namespace: masterformat
+    value: 04 21 00
+  - namespace: uniformat2
+    value: B2010
+  links:
+  - predicate: manufacturedBy
+    target: actor.brickworks
+    evidence:
+    - source: source.environdec.brickworks-search-p1
+      locator:
+        section: Catalog Search Results
+        anchor: Brickworks Building Products Pty Ltd
+  - predicate: realizesDesign
+    target: envelope.walls.masonry-veneer
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: drained-masonry-cavity
+  - predicate: compatibleWith
+    target: envelope.walls.sheathing
+    qualifiers:
+      interface: cladding-attachment
+      role: masonry-veneer-ties
+  properties:
+  - property: compressiveStrength
+    scope: material
+    state: unknown
+    conditions: Compressive strength is not published as a structured materialProperty
+      in the archived EPD International JSON records.
+  - property: density
+    scope: material
+    state: unknown
+    conditions: Gross brick density is not published as a structured materialProperty
+      in the archived EPD International JSON records.
+  - property: arealMass
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed veneer areal mass depends on brick format and mortar joint
+      width and is not published in these mass-declared (1 t) EPDs.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed masonry veneer cost is not published in EPD International
+      ILCD+EPD declarations.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not declared in the archived Brickworks
+      ILCD+EPD JSON records.
+  guide:
+    summary: Facility-specific Australian kiln-fired clay bricks from Brickworks Building
+      Products spanning 108.9–288.3 kg CO₂e/t A1–A3 across seven regional brickworks
+      (Longford biomass-fired lowest at 108.9 kg CO₂e/t).
+    tradeoffs: Extreme durability and noncombustibility for drained masonry veneer
+      walls; upfront embodied carbon varies by >2.6× across kilns depending on biomass
+      vs. natural gas firing and clay chemistry.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.environdec.brickworks-0bc53ccb
+        locator:
+          section: LCIAResults
+          anchor: EPD-IES-0010932:002 (S-P-10932)
+    links:
+    - predicate: realizesDesign
+      target: envelope.walls.masonry-veneer
+    - predicate: madeOf
+      target: material.fired-clay-brick
+      qualifiers:
+        role: fired clay masonry-unit
+  variantsTable:
+    csv: clay-brick-skus.csv
+    idTemplate: product.brickworks.clay-brick.{sku_slug}
+    labelTemplate: '{product_name} ({epd_id})'
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: measured
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: LCIAResults
+          anchor: '{epd_id}'
+    columns:
+      gwp_a1_a3:
+        property: gwp
+        unit: kg CO2e/t
+        basis: measured
+        scope: '{en15804_scope}'
+        method: EN 15804+A2 (GWP-total)
+        geography: '{geo_code}'
+        pcr: '{pcr_str}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{qty_basis}'
+        conditions: A1-A3 cradle-to-gate GWP-total per 1 metric tonne (1,000 kg) kiln-fired
+          clay brick.

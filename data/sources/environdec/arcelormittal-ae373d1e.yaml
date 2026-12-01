@@ -1,0 +1,11 @@
+id: source.environdec.arcelormittal-ae373d1e
+kind: source
+label: EPD International (Environdec) EPD — Deck profiles made with XCarb® recycled
+  and renewably produced steel (EPD-IES-0010278:002 (S-P-10278))
+source:
+  origin: https://data.environdec.com/resource/processes/ae373d1e-c4bf-48ea-0959-08db94c6c0e3?format=json&view=extended
+  mediaType: application/json
+  sha256: 1d24fd733e08996428528586877ea89515b815a83aa9f285151b99ef274e650e
+  retrievedAt: 2026-12-01T21:26:55.825328+00:00
+  issuer: EPD International AB
+revision: '2025'

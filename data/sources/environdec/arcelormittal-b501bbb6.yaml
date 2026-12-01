@@ -1,0 +1,11 @@
+id: source.environdec.arcelormittal-b501bbb6
+kind: source
+label: EPD International (Environdec) EPD — Wall & Facade profile made of XCarb® recycled
+  and renewably produced steel (EPD-IES-0031707:002)
+source:
+  origin: https://data.environdec.com/resource/processes/b501bbb6-d17b-4e35-33a5-08deaacc9229?format=json&view=extended
+  mediaType: application/json
+  sha256: 3893a7cfbefe86509387fc50b9c31a601e2c686d7ef093b53e135370277c201a
+  retrievedAt: 2026-12-01T21:26:57.203045+00:00
+  issuer: EPD International AB
+revision: '2026'

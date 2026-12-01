@@ -1,0 +1,10 @@
+id: source.oekobaudat.velux-flashing-288e42a1
+kind: source
+label: ÖKOBAUDAT (BMWSB) EPD — Collar BDX (EPD-VEL-20220112-CBB2-EN)
+source:
+  origin: https://oekobaudat.de/OEKOBAU.DAT/resource/processes/288e42a1-9396-4d99-874e-30a8472ffaf8?format=json&view=extended
+  mediaType: application/json
+  sha256: 733c514c78e3d5d4a73f9513d6f5029ccabe64334bed1f50e77685d5c36a01ce
+  retrievedAt: 2026-12-01T21:30:26.213311+00:00
+  issuer: German Federal Ministry for Housing, Urban Development and Building (BMWSB)
+revision: '2022'

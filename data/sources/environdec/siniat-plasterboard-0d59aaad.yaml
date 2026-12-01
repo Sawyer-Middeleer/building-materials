@@ -1,0 +1,11 @@
+id: source.environdec.siniat-plasterboard-0d59aaad
+kind: source
+label: EPD International (Environdec) EPD — SINIAT Heavy Scan / Robust plasterboard
+  (EPD-IES-0024787:005)
+source:
+  origin: https://data.environdec.com/resource/processes/0d59aaad-92c5-4704-f690-08ddb6ebd018?format=json&view=extended
+  mediaType: application/json
+  sha256: b49b0f2c928b8ed5d46b8e26b109daa8534e880eca97a9e2c01b2694cc74a342
+  retrievedAt: 2026-12-01T21:23:45.054538+00:00
+  issuer: EPD International AB
+revision: '2026'

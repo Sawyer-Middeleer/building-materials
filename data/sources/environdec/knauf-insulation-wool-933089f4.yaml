@@ -1,0 +1,10 @@
+id: source.environdec.knauf-insulation-wool-933089f4
+kind: source
+label: EPD International (Environdec) EPD — Climowool KF32 (EPD-IES-0025560:001)
+source:
+  origin: https://data.environdec.com/resource/processes/933089f4-3434-47e5-7008-08dde626c094?format=json&view=extended
+  mediaType: application/json
+  sha256: 99b4d348438410866d02917b00d6596019771fa7607801c63c96e72cf8681075
+  retrievedAt: 2026-12-01T21:25:56.329625+00:00
+  issuer: EPD International AB
+revision: '2025'

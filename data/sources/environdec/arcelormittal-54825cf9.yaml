@@ -1,0 +1,11 @@
+id: source.environdec.arcelormittal-54825cf9
+kind: source
+label: EPD International (Environdec) EPD — Mineral wool sandwich panels made of XCarb®
+  recycled and renewably produced steel (EPD-IES-0017790:003)
+source:
+  origin: https://data.environdec.com/resource/processes/54825cf9-61d6-48f1-84f4-08dd05877437?format=json&view=extended
+  mediaType: application/json
+  sha256: d6ab20ab51e9a8abce8ed86e115dcee96094c167d666b9db6ce934510aefe193
+  retrievedAt: 2026-12-01T21:26:57.931558+00:00
+  issuer: EPD International AB
+revision: '2026'

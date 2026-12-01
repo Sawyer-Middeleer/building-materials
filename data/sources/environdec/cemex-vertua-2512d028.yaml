@@ -1,0 +1,11 @@
+id: source.environdec.cemex-vertua-2512d028
+kind: source
+label: EPD International (Environdec) EPD — Ready mix concrete (Vertua Cement (CEM
+  II/AP) + Fly Ash) (EPD-IES-0032443:001)
+source:
+  origin: https://data.environdec.com/resource/processes/2512d028-27a8-4849-d42c-08dec557b7be?format=json&view=extended
+  mediaType: application/json
+  sha256: a58bd6cf46bcb7697a47f7eacdb3ba77aeba632c4431f6615dd8516b9f5cba70
+  retrievedAt: 2026-12-01T21:24:12.001260+00:00
+  issuer: EPD International AB
+revision: '2026'

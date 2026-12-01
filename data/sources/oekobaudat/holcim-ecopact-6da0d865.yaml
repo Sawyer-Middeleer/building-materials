@@ -1,0 +1,11 @@
+id: source.oekobaudat.holcim-ecopact-6da0d865
+kind: source
+label: ÖKOBAUDAT (BMWSB) EPD — Beton C25/30 XC4 XF1 XA1 F3 16 M ECOPact, Rezept Nummer
+  DA4234-DHFS Version 1, Transportbetonwerk Balve, Germany (IBU-CEI-HOL-2205120-DE2023000547-1SUG001-DE)
+source:
+  origin: https://oekobaudat.de/OEKOBAU.DAT/resource/processes/6da0d865-6db9-40fb-a469-c18a3d08c83a?format=json&view=extended
+  mediaType: application/json
+  sha256: f85961e60918c63a8c39d8e5061ba8379b0ac1fe4035644acd20de5a5f767673
+  retrievedAt: 2026-12-01T21:24:07.443907+00:00
+  issuer: German Federal Ministry for Housing, Urban Development and Building (BMWSB)
+revision: '2023'

@@ -1,0 +1,10 @@
+id: source.environdec.walki-wrb-66f80f39
+kind: source
+label: EPD International (Environdec) EPD — Walki®Wall Reflex Film (EPD-IES-0028077:001)
+source:
+  origin: https://data.environdec.com/resource/processes/66f80f39-4e0b-4825-a52d-08de4f5da45b?format=json&view=extended
+  mediaType: application/json
+  sha256: 24d629a0200a7f0c76fc9ce2aaf9b68a80392748323842b1de974f54aab2ccf5
+  retrievedAt: 2026-12-01T21:30:02.341156+00:00
+  issuer: EPD International AB
+revision: '2026'

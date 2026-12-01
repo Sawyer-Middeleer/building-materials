@@ -1,0 +1,259 @@
+schemaVersion: 1
+specId: epd-flashing-pro-clima-v1
+targetDesign: envelope.openings.flashing
+
+productModel:
+  id: product.pro-clima.tescon-flashing-tapes
+  label: "pro clima TESCON & CONTEGA SOLIDO Acrylic Flashing & Sealing Tapes"
+  description: "pro clima (MOLL bauökologische Produkte GmbH) solid-acrylic self-adhered flashing, corner, and window-connection sealing tapes (TESCON VANA, INVIS, EXTORA, PROFECT, PROFIL; CONTEGA SOLIDO EXO-D, IQ-D, SL-D) verified under EN 15804+A2 on EPD International (Environdec). Liquid paste adhesives (CONTEGA HF, 1 kg declared unit) are quarantined."
+  manufacturedBy: actor.pro-clima
+  masterformat: "07 65 00"
+  uniformat2: B2020
+  variantIdTemplate: "product.pro-clima.tescon-flashing-tapes.{sku_slug}"
+  variantLabelTemplate: "{product_name} ({epd_id})"
+  csvFile: tescon-flashing-tapes-skus.csv
+  identifiers:
+    - namespace: epd
+      value: "{epd_id}"
+  links:
+    - predicate: manufacturedBy
+      target: actor.pro-clima
+      evidence:
+        - source: source.environdec.pro-clima-flashing-search-p1
+          locator: { section: "Catalog Search Results", anchor: "pro clima - MOLL bauökologische Produkte GmbH" }
+    - predicate: realizesDesign
+      target: envelope.openings.flashing
+    - predicate: compatibleWith
+      target: envelope.openings.window
+      qualifiers: { interface: rough-opening, role: perimeter-water-seal }
+    - predicate: compatibleWith
+      target: envelope.walls.wrb
+      qualifiers: { interface: drainage-plane, role: shingling-water-shed }
+  properties:
+    - property: performanceClass
+      scope: whole-assembly
+      state: unknown
+      conditions: "AAMA 711 / DIN 4108-11 flashing performance class not populated in structured Environdec ILCD+EPD dataset."
+    - property: airInfiltration
+      scope: whole-assembly
+      state: unknown
+      conditions: "Air leakage rate not declared in Environdec ILCD+EPD dataset."
+    - property: waterVaporPermeance
+      scope: material
+      state: unknown
+      conditions: "ASTM E96 vapor permeance / sd-value not populated in structured ILCD+EPD dataset."
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Installed pricing not published in EPD International registry."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life not populated in structured ILCD+EPD dataset fields."
+  guide:
+    summary: "Self-adhered solid-acrylic air-sealing and window-perimeter flashing tapes from pro clima (8 verified EN 15804+A2 EPDs, A1–A3 GWP 1.07–1.56 kg CO₂e/m²); 2 liquid CONTEGA HF cartridge/tube joint adhesives (1 kg declared unit) quarantined."
+    tradeoffs: "Solvent-free waterproof solid acrylic adhesive bonds across wood, WRB, masonry, and window frames with low cradle-to-gate carbon (1.07–1.56 kg CO₂e/m²); peel adhesion and vapor-permeance curves require manufacturer technical datasheets."
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.environdec.pro-clima-flashing-cea027e1
+          locator: { section: "ILCD+EPD Process Summary", anchor: "EPD-IES-0017291:001" }
+    links:
+      - predicate: realizesDesign
+        target: envelope.openings.flashing
+      - predicate: madeOf
+        target: material.acrylic-flashing-tape
+        qualifiers: { role: self-adhered acrylic flashing and sealing tape }
+
+derivedColumns:
+  sku_slug:
+    fromContext: epd_id_slug
+  en15804_scope:
+    fromContext: en15804_scope
+  geography_code:
+    fromContext: geography_code
+  pcr_summary:
+    fromContext: pcr_summary
+  valid_until_iso:
+    fromContext: valid_until_iso
+  quantity_basis:
+    fromContext: quantity_basis
+
+sourceRef:
+  sourceIdColumn: source_id
+  locatorTemplate:
+    section: "ILCD+EPD LCIAResults"
+    anchor: "{epd_id}"
+
+columns:
+  epd_id:
+    disposition: mapped
+    target: identifier
+    namespace: epd
+    csvColumn: epd_id
+    transforms: [strip]
+  source_uuid:
+    disposition: unmapped_residual
+    reason: "Registry internal ILCD dataset UUID; canonical EPD registration number is mapped as epd identifier."
+  product_name:
+    disposition: mapped
+    target: label
+    csvColumn: product_name
+    transforms: [strip]
+  manufacturer:
+    disposition: unmapped_residual
+    reason: "Modeled at productModel level via manufacturedBy link to actor.pro-clima."
+  plant:
+    disposition: unmapped_residual
+    reason: "Manufacturing plant string not separately populated in these Environdec ILCD datasets."
+  category:
+    disposition: unmapped_residual
+    reason: "Registry classification string; mapped to envelope.openings.flashing referenceDesign."
+  sub_type:
+    disposition: unmapped_residual
+    reason: "ILCD dataset representativeness subtype retained in Silver."
+  declared_unit:
+    disposition: unmapped_residual
+    reason: "Normalized declared unit basis emitted on GWP quantity.basis via context.quantity_basis."
+  declared_unit_value:
+    disposition: unmapped_residual
+    reason: "Normalized declared unit quantity validated via context.declared_unit_norm."
+  declared_unit_unit:
+    disposition: unmapped_residual
+    reason: "Normalized declared unit symbol validated via context.declared_unit_norm."
+  pcr:
+    disposition: unmapped_residual
+    reason: "Normalized PCR summary emitted on EPD statements via context.pcr_summary."
+  compliance_standard:
+    disposition: unmapped_residual
+    reason: "EN 15804+A2 compliance standard encoded in statement method."
+  program_operator:
+    disposition: unmapped_residual
+    reason: "Program operator provenance captured on archived source issuer metadata."
+  geography:
+    disposition: unmapped_residual
+    reason: "Normalized geography code emitted on EPD statements via context.geography_code."
+  reference_year:
+    disposition: unmapped_residual
+    reason: "Reference year captured on archived source revision metadata."
+  valid_until:
+    disposition: unmapped_residual
+    reason: "Normalized ISO date emitted on EPD statements via context.valid_until_iso."
+  service_life:
+    disposition: unmapped_residual
+    reason: "Not populated in structured ILCD fields; declared state: unknown on productModel."
+  gwp_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwp
+    csvColumn: gwp_a1_a3
+    unit: "kg CO2e/m²"
+    scope: "{en15804_scope}"
+    basis: manufacturer-declared
+    method: "EN 15804+A2"
+    geography: "{geography_code}"
+    pcr: "{pcr_summary}"
+    validUntil: "{valid_until_iso}"
+    quantityBasis: "{quantity_basis}"
+    transforms: [strip, parse_float]
+  gwp_fossil_a1_a3:
+    disposition: unmapped_residual
+    reason: "GWP-fossil sub-indicator not registered in data/guides/properties/; retained verbatim in Silver."
+  gwp_biogenic_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwpBiogenic
+    csvColumn: gwp_biogenic_a1_a3
+    unit: "kg CO2e/m²"
+    scope: "{en15804_scope}"
+    basis: manufacturer-declared
+    method: "EN 15804+A2"
+    geography: "{geography_code}"
+    pcr: "{pcr_summary}"
+    validUntil: "{valid_until_iso}"
+    quantityBasis: "{quantity_basis}"
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  gwp_luluc_a1_a3:
+    disposition: unmapped_residual
+    reason: "GWP-luluc sub-indicator not registered in data/guides/properties/; retained verbatim in Silver."
+  gwp_a4:
+    disposition: unmapped_residual
+    reason: "Transport module A4 retained in Silver."
+  gwp_a5:
+    disposition: unmapped_residual
+    reason: "Installation module A5 retained in Silver."
+  gwp_c1:
+    disposition: unmapped_residual
+    reason: "End-of-life module C1 retained in Silver."
+  gwp_c2:
+    disposition: unmapped_residual
+    reason: "End-of-life module C2 retained in Silver."
+  gwp_c3:
+    disposition: unmapped_residual
+    reason: "End-of-life module C3 retained in Silver."
+  gwp_c4:
+    disposition: unmapped_residual
+    reason: "End-of-life module C4 retained in Silver."
+  gwp_d:
+    disposition: unmapped_residual
+    reason: "Beyond-system-boundary module D retained in Silver."
+  gwp_unit:
+    disposition: unmapped_residual
+    reason: "Verified kg CO2e unit mapped via context.gwp_si_unit."
+  density:
+    disposition: unmapped_residual
+    reason: "Not declared on flashing tape EPDs."
+  areal_mass:
+    disposition: mapped
+    target: property
+    property: arealMass
+    csvColumn: areal_mass
+    unit: "kg/m²"
+    scope: material
+    basis: manufacturer-declared
+    method: "EN 15804+A2"
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  thickness:
+    disposition: unmapped_residual
+    reason: "thickness is a registered productModel parameter, not a variant propertyGuide; retained verbatim in Silver."
+  thermal_conductivity:
+    disposition: unmapped_residual
+    reason: "Not applicable to flashing tapes."
+  r_value:
+    disposition: unmapped_residual
+    reason: "Not applicable to flashing tapes."
+  compressive_strength:
+    disposition: unmapped_residual
+    reason: "Not applicable to flashing tapes."
+  sri:
+    disposition: unmapped_residual
+    reason: "Not declared in Environdec tape EPDs."
+  voc_content:
+    disposition: unmapped_residual
+    reason: "Not declared in structured ILCD material properties."
+  recycled_content:
+    disposition: unmapped_residual
+    reason: "Not declared in structured ILCD material properties."
+  mass_per_declared_unit:
+    disposition: unmapped_residual
+    reason: "Redundant with areal_mass for 1 m² declared unit; retained verbatim in Silver."
+
+quarantineRules:
+  contextPredicates:
+    declared_unit_norm_not_in: ["1 m²"]
+  standardPredicates:
+    en15804_scope_not_in: ["A1-A3"]
+    gwp_si_unit_not_in: ["kg CO2e/m²"]
+  requiredMetrics: ["gwp_a1_a3"]
+  sentinelToUnknownColumns: ["gwp_biogenic_a1_a3", "areal_mass"]
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD", "ND", "MND", "INA"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  gwp: { hardMin: -5.0, hardMax: 50.0, softMin: 0.1, softMax: 15.0, unit: "kg CO2e/m²" }
+  gwpBiogenic: { hardMin: -10.0, hardMax: 10.0, softMin: -2.0, softMax: 2.0, unit: "kg CO2e/m²" }
+  arealMass: { hardMin: 0.01, hardMax: 10.0, softMin: 0.05, softMax: 3.0, unit: "kg/m²" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

@@ -1,0 +1,10 @@
+id: source.smartepd.certainteed-gypsum-861726ea
+kind: source
+label: Smart EPD — Type X 5/8” Gypsum Board - Montreal (SmartEPD-2025-071-0507-02)
+source:
+  origin: https://app.smartepd.com/epd-library/68f8c86d706e2b9d861726ea
+  mediaType: text/html
+  sha256: f00b7e997753b0e61a11e29296afc5823804b40b59dc2b75432ef5b076815975
+  retrievedAt: 2026-12-01T21:23:36.024462+00:00
+  issuer: Smart EPD
+revision: '2025'

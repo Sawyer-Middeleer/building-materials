@@ -1,0 +1,10 @@
+id: source.epdnorway.jotun-lady-search
+kind: source
+label: EPD-Norway (EPD Norge) Catalog Search (LADY) Page 1
+source:
+  origin: https://epdnorway.lca-data.com/resource/datastocks/91413340-7bf0-4f88-a952-0f91cba685df/processes?format=json&pageSize=200&search=true&name=LADY&startIndex=0
+  mediaType: application/json
+  sha256: 69068f54c43b37e998ccba0001871d94d3a7d194f306ce9ffd3f2c44096bb55c
+  retrievedAt: 2026-12-01T21:23:57.719181+00:00
+  issuer: EPD-Norway
+revision: 2026-12-01

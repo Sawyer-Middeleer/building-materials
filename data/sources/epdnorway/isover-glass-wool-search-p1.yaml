@@ -1,0 +1,10 @@
+id: source.epdnorway.isover-glass-wool-search-p1
+kind: source
+label: EPD-Norway Catalog Search — ISOVER (Page 1)
+source:
+  origin: https://epdnorway.lca-data.com/resource/datastocks/91413340-7bf0-4f88-a952-0f91cba685df/processes?format=json&pageSize=200&search=true&name=ISOVER&startIndex=0
+  mediaType: application/json
+  sha256: 113be953367c6a914bd124096249e8547c1e7f31cd27c760eb07d38c0c6833ca
+  retrievedAt: 2026-12-01T21:25:39.401980+00:00
+  issuer: EPD-Norway
+revision: 2026-12-01

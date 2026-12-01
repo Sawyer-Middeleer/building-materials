@@ -1,0 +1,10 @@
+id: source.environdec.walki-wrb-8af249ad
+kind: source
+label: EPD International (Environdec) EPD — Walki®Wall Reflex AL (EPD-IES-0028076:001)
+source:
+  origin: https://data.environdec.com/resource/processes/8af249ad-0216-4d0f-a52c-08de4f5da45b?format=json&view=extended
+  mediaType: application/json
+  sha256: 320055b6da9043d484560076aef85967fac070195f514d61d7b80d3068e88def
+  retrievedAt: 2026-12-01T21:30:01.559311+00:00
+  issuer: EPD International AB
+revision: '2026'

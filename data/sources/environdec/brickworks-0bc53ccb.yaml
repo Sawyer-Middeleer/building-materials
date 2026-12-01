@@ -1,0 +1,11 @@
+id: source.environdec.brickworks-0bc53ccb
+kind: source
+label: EPD International (Environdec) EPD — Horsley Park Bricks (EPD-IES-0010932:002
+  (S-P-10932))
+source:
+  origin: https://data.environdec.com/resource/processes/0bc53ccb-c555-449a-a295-08dbc3ea2324?format=json&view=extended
+  mediaType: application/json
+  sha256: c27981ef8df27b8663f56676f8748651b612ba370771a0b9624145eaf857554d
+  retrievedAt: 2026-12-01T21:27:00.812421+00:00
+  issuer: EPD International AB
+revision: '2025'

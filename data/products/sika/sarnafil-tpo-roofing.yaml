@@ -1,0 +1,130 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+  - source: source.oekobaudat.sika-roofing-b083b849
+    locator:
+      section: ILCD+EPD Process Summary
+      anchor: EPD-SIK-20240387-CBA2-EN
+entities:
+- id: product.sika.sarnafil-tpo-roofing
+  kind: productModel
+  label: Sika Sarnafil AT & Sikaplan TM FPO/TPO Single-Ply Roofing Membranes
+  description: Sika AG reinforced flexible polyolefin (FPO/TPO) single-ply commercial
+    roofing membranes (Sarnafil AT E, Sarnafil AT / SikaRoof AT, Sikaplan TM; 1.5–1.8
+    mm) verified under EN 15804+A2 in ÖKOBAUDAT (OBD_2024_III). Non-roofing Sika products
+    in the catalog capture (concrete admixture SikaRapid-500 HX and under-tile wet-room
+    membrane Schönox WSF/SikaCeram W) are quarantined.
+  identifiers:
+  - namespace: masterformat
+    value: 07 54 23
+  - namespace: uniformat2
+    value: B3010
+  parameters:
+    thickness:
+      values:
+      - 1.5
+      - 1.8
+      unit: mm
+      evidence:
+      - source: source.oekobaudat.sika-roofing-f6e69768
+        locator:
+          section: ILCD+EPD Material Properties
+          anchor: EPD-SIK-20240386-CBA2-EN
+      - source: source.oekobaudat.sika-roofing-b083b849
+        locator:
+          section: ILCD+EPD Material Properties
+          anchor: EPD-SIK-20240387-CBA2-EN
+  links:
+  - predicate: manufacturedBy
+    target: actor.sika
+    evidence:
+    - source: source.oekobaudat.sika-roofing-search-p1
+      locator:
+        section: Catalog Search Results
+        anchor: Sika Services AG
+  - predicate: realizesDesign
+    target: envelope.roofing.membrane
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: parapet-roof-to-wall-waterproofing
+  - predicate: compatibleWith
+    target: envelope.walls.continuous-insulation
+    qualifiers:
+      interface: thermal-envelope-continuity
+      role: low-slope-roof-insulation-substrate
+  properties:
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed commercial roofing pricing not published in ÖKOBAUDAT registry.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life not populated in structured ILCD+EPD dataset
+      fields.
+  guide:
+    summary: Heat-weldable flexible polyolefin (FPO/TPO) single-ply roofing membranes
+      from Sika AG (Sarnafil AT E, Sarnafil AT, Sikaplan TM; 3 verified EN 15804+A2
+      EPDs in ÖKOBAUDAT, A1–A3 GWP 3.09–5.68 kg CO₂e/m², areal mass 1.60–2.36 kg/m²);
+      2 non-roofing Sika products quarantined.
+    tradeoffs: Plasticizer-free FPO/TPO formulation with hot-air welded seams and
+      lower A1–A3 GWP (3.09–5.68 kg CO₂e/m²) than thicker EPDM sheets; requires specialized
+      hot-air welding equipment at seams and terminations.
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+      - source: source.oekobaudat.sika-roofing-b083b849
+        locator:
+          section: ILCD+EPD Process Summary
+          anchor: EPD-SIK-20240387-CBA2-EN
+    links:
+    - predicate: realizesDesign
+      target: envelope.roofing.membrane
+    - predicate: madeOf
+      target: material.tpo-roofing-membrane
+      qualifiers:
+        role: flexible polyolefin TPO single-ply roofing membrane
+  variantsTable:
+    csv: sarnafil-tpo-roofing-skus.csv
+    idTemplate: product.sika.sarnafil-tpo-roofing.{sku_slug}
+    labelTemplate: '{product_name} ({epd_id})'
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: ILCD+EPD LCIAResults
+          anchor: '{epd_id}'
+    columns:
+      gwp_a1_a3:
+        property: gwp
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geography_code}'
+        pcr: '{pcr_summary}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      gwp_biogenic_a1_a3:
+        property: gwpBiogenic
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geography_code}'
+        pcr: '{pcr_summary}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      areal_mass:
+        property: arealMass
+        unit: kg/m²
+        basis: manufacturer-declared
+        scope: whole-assembly
+        method: EN 15804+A2

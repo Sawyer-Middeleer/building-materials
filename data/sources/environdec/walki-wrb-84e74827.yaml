@@ -1,0 +1,10 @@
+id: source.environdec.walki-wrb-84e74827
+kind: source
+label: EPD International (Environdec) EPD — Walki®Wall Film (EPD-IES-0028080:001)
+source:
+  origin: https://data.environdec.com/resource/processes/84e74827-3a59-466f-a530-08de4f5da45b?format=json&view=extended
+  mediaType: application/json
+  sha256: be1356f2ad3428a9b457265912c1a9a08ed2dfd7595957c3853b1015530620a3
+  retrievedAt: 2026-12-01T21:30:00.798664+00:00
+  issuer: EPD International AB
+revision: '2026'

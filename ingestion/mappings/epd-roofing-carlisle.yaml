@@ -1,0 +1,256 @@
+schemaVersion: 1
+specId: epd-roofing-carlisle-v1
+targetDesign: envelope.roofing.membrane
+
+productModel:
+  id: product.carlisle.sure-seal-epdm
+  label: "Carlisle Sure-Seal / Sure-Tough EPDM Single-Ply Roofing Membranes"
+  description: "Carlisle Construction Materials US-manufactured vulcanized EPDM single-ply roofing membranes (Sure-Seal non-reinforced, Sure-Tough reinforced, Sure-White, FleeceBACK AFX-90/FB-100/FB-115, and EU NR grades; 1.2–2.92 mm) with EN 15804+A2 EPDs published on EPD-Norway."
+  manufacturedBy: actor.carlisle
+  masterformat: "07 53 23"
+  uniformat2: B3010
+  variantIdTemplate: "product.carlisle.sure-seal-epdm.{sku_slug}"
+  variantLabelTemplate: "{product_name} ({epd_id})"
+  csvFile: sure-seal-epdm-skus.csv
+  identifiers:
+    - namespace: epd
+      value: "{epd_id}"
+  parameters:
+    thickness:
+      values: [1.2, 1.5, 1.8, 2.29, 2.54, 2.92]
+      unit: mm
+      evidence:
+        - source: source.epdnorway.carlisle-roofing-bdb5e166
+          locator: { section: "ILCD+EPD Material Properties", anchor: "NEPD-11469-11469-2" }
+        - source: source.epdnorway.carlisle-roofing-dce888be
+          locator: { section: "ILCD+EPD Material Properties", anchor: "NEPD-11473-11473-2" }
+  links:
+    - predicate: manufacturedBy
+      target: actor.carlisle
+      evidence:
+        - source: source.epdnorway.carlisle-roofing-search-p1
+          locator: { section: "Catalog Search Results", anchor: "Carlisle Construction Materials GmbH" }
+    - predicate: realizesDesign
+      target: envelope.roofing.membrane
+    - predicate: compatibleWith
+      target: envelope.walls.wrb
+      qualifiers: { interface: drainage-plane, role: parapet-roof-to-wall-waterproofing }
+    - predicate: compatibleWith
+      target: envelope.walls.continuous-insulation
+      qualifiers: { interface: thermal-envelope-continuity, role: low-slope-roof-insulation-substrate }
+  properties:
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Installed commercial roofing pricing not published in EPD-Norway registry."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life not populated in structured ILCD+EPD dataset fields."
+  guide:
+    summary: "US-manufactured vulcanized EPDM single-ply low-slope roofing membranes from Carlisle Construction Materials across 1.2–2.92 mm gauges (17 verified EN 15804+A2 EPDs on EPD-Norway, A1–A3 GWP 4.10–7.33 kg CO₂e/m², areal mass 1.48–2.52 kg/m²)."
+    tradeoffs: "Proven cold-climate flexibility and hail/puncture durability across non-reinforced, reinforced, and FleeceBACK membranes; higher A1–A3 GWP (4.10–7.33 kg CO₂e/m²) than comparable FPO/TPO membranes."
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.epdnorway.carlisle-roofing-bdb5e166
+          locator: { section: "ILCD+EPD Process Summary", anchor: "NEPD-11469-11469-2" }
+    links:
+      - predicate: realizesDesign
+        target: envelope.roofing.membrane
+      - predicate: madeOf
+        target: material.epdm-roofing-membrane
+        qualifiers: { role: vulcanized EPDM single-ply roofing membrane }
+
+derivedColumns:
+  sku_slug:
+    fromContext: epd_id_slug
+  en15804_scope:
+    fromContext: en15804_scope
+  geography_code:
+    fromContext: geography_code
+  pcr_summary:
+    fromContext: pcr_summary
+  valid_until_iso:
+    fromContext: valid_until_iso
+  quantity_basis:
+    fromContext: quantity_basis
+
+sourceRef:
+  sourceIdColumn: source_id
+  locatorTemplate:
+    section: "ILCD+EPD LCIAResults"
+    anchor: "{epd_id}"
+
+columns:
+  epd_id:
+    disposition: mapped
+    target: identifier
+    namespace: epd
+    csvColumn: epd_id
+    transforms: [strip]
+  source_uuid:
+    disposition: unmapped_residual
+    reason: "Registry internal ILCD dataset UUID; canonical NEPD registration number is mapped as epd identifier."
+  product_name:
+    disposition: mapped
+    target: label
+    csvColumn: product_name
+    transforms: [strip]
+  manufacturer:
+    disposition: unmapped_residual
+    reason: "Modeled at productModel level via manufacturedBy link to actor.carlisle."
+  plant:
+    disposition: unmapped_residual
+    reason: "Manufacturing plant string not separately populated in these EPD-Norway ILCD datasets."
+  category:
+    disposition: unmapped_residual
+    reason: "Registry classification string; mapped to envelope.roofing.membrane referenceDesign."
+  sub_type:
+    disposition: unmapped_residual
+    reason: "ILCD dataset representativeness subtype retained in Silver."
+  declared_unit:
+    disposition: unmapped_residual
+    reason: "Normalized declared unit basis emitted on GWP quantity.basis via context.quantity_basis."
+  declared_unit_value:
+    disposition: unmapped_residual
+    reason: "Normalized declared unit quantity validated via context.declared_unit_norm."
+  declared_unit_unit:
+    disposition: unmapped_residual
+    reason: "Normalized declared unit symbol validated via context.declared_unit_norm."
+  pcr:
+    disposition: unmapped_residual
+    reason: "Normalized PCR summary emitted on EPD statements via context.pcr_summary."
+  compliance_standard:
+    disposition: unmapped_residual
+    reason: "EN 15804+A2 compliance standard encoded in statement method."
+  program_operator:
+    disposition: unmapped_residual
+    reason: "Program operator provenance captured on archived source issuer metadata."
+  geography:
+    disposition: unmapped_residual
+    reason: "Normalized geography code emitted on EPD statements via context.geography_code."
+  reference_year:
+    disposition: unmapped_residual
+    reason: "Reference year captured on archived source revision metadata."
+  valid_until:
+    disposition: unmapped_residual
+    reason: "Normalized ISO date emitted on EPD statements via context.valid_until_iso."
+  service_life:
+    disposition: unmapped_residual
+    reason: "Not populated in structured ILCD fields; declared state: unknown on productModel."
+  gwp_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwp
+    csvColumn: gwp_a1_a3
+    unit: "kg CO2e/m²"
+    scope: "{en15804_scope}"
+    basis: manufacturer-declared
+    method: "EN 15804+A2"
+    geography: "{geography_code}"
+    pcr: "{pcr_summary}"
+    validUntil: "{valid_until_iso}"
+    quantityBasis: "{quantity_basis}"
+    transforms: [strip, parse_float]
+  gwp_fossil_a1_a3:
+    disposition: unmapped_residual
+    reason: "GWP-fossil sub-indicator not registered in data/guides/properties/; retained verbatim in Silver."
+  gwp_biogenic_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwpBiogenic
+    csvColumn: gwp_biogenic_a1_a3
+    unit: "kg CO2e/m²"
+    scope: "{en15804_scope}"
+    basis: manufacturer-declared
+    method: "EN 15804+A2"
+    geography: "{geography_code}"
+    pcr: "{pcr_summary}"
+    validUntil: "{valid_until_iso}"
+    quantityBasis: "{quantity_basis}"
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  gwp_luluc_a1_a3:
+    disposition: unmapped_residual
+    reason: "GWP-luluc sub-indicator not registered in data/guides/properties/; retained verbatim in Silver."
+  gwp_a4:
+    disposition: unmapped_residual
+    reason: "Transport module A4 retained in Silver."
+  gwp_a5:
+    disposition: unmapped_residual
+    reason: "Installation module A5 retained in Silver."
+  gwp_c1:
+    disposition: unmapped_residual
+    reason: "End-of-life module C1 retained in Silver."
+  gwp_c2:
+    disposition: unmapped_residual
+    reason: "End-of-life module C2 retained in Silver."
+  gwp_c3:
+    disposition: unmapped_residual
+    reason: "End-of-life module C3 retained in Silver."
+  gwp_c4:
+    disposition: unmapped_residual
+    reason: "End-of-life module C4 retained in Silver."
+  gwp_d:
+    disposition: unmapped_residual
+    reason: "Beyond-system-boundary module D retained in Silver."
+  gwp_unit:
+    disposition: unmapped_residual
+    reason: "Verified kg CO2e unit mapped via context.gwp_si_unit."
+  density:
+    disposition: unmapped_residual
+    reason: "Not declared separately in EPD-Norway EPDM datasets; areal mass mapped instead."
+  areal_mass:
+    disposition: mapped
+    target: property
+    property: arealMass
+    csvColumn: areal_mass
+    unit: "kg/m²"
+    scope: whole-assembly
+    basis: manufacturer-declared
+    method: "EN 15804+A2"
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  thickness:
+    disposition: unmapped_residual
+    reason: "Modeled as productModel.parameters.thickness (1.2–2.92 mm); per-variant raw thickness retained verbatim in Silver."
+  thermal_conductivity:
+    disposition: unmapped_residual
+    reason: "Not applicable to single-ply roofing membranes."
+  r_value:
+    disposition: unmapped_residual
+    reason: "Not applicable to single-ply roofing membranes."
+  compressive_strength:
+    disposition: unmapped_residual
+    reason: "Not applicable to single-ply roofing membranes."
+  sri:
+    disposition: unmapped_residual
+    reason: "Solar Reflectance Index not populated in structured ILCD material properties."
+  voc_content:
+    disposition: unmapped_residual
+    reason: "Not declared in EPD-Norway EPDM datasets."
+  recycled_content:
+    disposition: unmapped_residual
+    reason: "Not declared in structured ILCD material properties."
+  mass_per_declared_unit:
+    disposition: unmapped_residual
+    reason: "Redundant with areal_mass for 1 m² declared unit; retained verbatim in Silver."
+
+quarantineRules:
+  contextPredicates:
+    declared_unit_norm_not_in: ["1 m²"]
+  standardPredicates:
+    en15804_scope_not_in: ["A1-A3"]
+    gwp_si_unit_not_in: ["kg CO2e/m²"]
+  requiredMetrics: ["gwp_a1_a3"]
+  sentinelToUnknownColumns: ["gwp_biogenic_a1_a3", "areal_mass"]
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD", "ND", "MND", "INA"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  gwp: { hardMin: 0.01, hardMax: 50.0, softMin: 1.5, softMax: 15.0, unit: "kg CO2e/m²" }
+  gwpBiogenic: { hardMin: -10.0, hardMax: 10.0, softMin: -2.0, softMax: 2.0, unit: "kg CO2e/m²" }
+  arealMass: { hardMin: 0.2, hardMax: 15.0, softMin: 0.8, softMax: 5.0, unit: "kg/m²" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

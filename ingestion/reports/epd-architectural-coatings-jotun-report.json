@@ -1,0 +1,165 @@
+{
+  "batch_id": "epd-architectural-coatings-jotun",
+  "spec_id": "epd-architectural-coatings-jotun-v1",
+  "target_design": "interiors.finishes.architectural-coatings",
+  "generated_at": "2026-12-01T21:44:16.663113+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 9,
+    "silver_rows": 9,
+    "gold_mapped_rows": 6,
+    "quarantined_rows": 3,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 39,
+    "mapped": [
+      "epd_id",
+      "gwp_a1_a3",
+      "product_name"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "areal_mass",
+      "category",
+      "compliance_standard",
+      "compressive_strength",
+      "declared_unit",
+      "declared_unit_unit",
+      "declared_unit_value",
+      "density",
+      "geography",
+      "gwp_a4",
+      "gwp_a5",
+      "gwp_biogenic_a1_a3",
+      "gwp_c1",
+      "gwp_c2",
+      "gwp_c3",
+      "gwp_c4",
+      "gwp_d",
+      "gwp_fossil_a1_a3",
+      "gwp_luluc_a1_a3",
+      "gwp_unit",
+      "manufacturer",
+      "mass_per_declared_unit",
+      "pcr",
+      "plant",
+      "program_operator",
+      "r_value",
+      "recycled_content",
+      "reference_year",
+      "service_life",
+      "source_uuid",
+      "sri",
+      "sub_type",
+      "thermal_conductivity",
+      "thickness",
+      "valid_until",
+      "voc_content"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "gwp",
+        "scope": "A1-A3",
+        "count": 12,
+        "median": 1.462152,
+        "q1": 0.34325,
+        "q3": 2.922673,
+        "iqr": 2.579423,
+        "mad": 1.217782,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "EPD-Norway (EPD Norge)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.epdnorway.jotun-lady-search",
+    "denominator_source_ids": [
+      "source.epdnorway.jotun-lady-search"
+    ],
+    "target_category": "PaintingAndCoating",
+    "registry_total_epds": 14303,
+    "category_total_epds": 23,
+    "total_certified_skus_in_scope": 23,
+    "manufacturers_in_batch": [
+      "Jotun A/S"
+    ],
+    "target_brand": "Jotun A/S",
+    "coverage_notes": "Extracted 9 verbatim EPD record(s) from 9 archived Bronze source(s) (EPD-Norway (EPD Norge)).",
+    "scope_filter": "realizesDesign == interiors.finishes.architectural-coatings",
+    "silver_extracted_skus": 9,
+    "ingested_skus": 6,
+    "quarantined_skus": 3
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 6,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.jotun.lady-interior-paint.nepd-3390-2010-no",
+        "source_id": "source.epdnorway.jotun-lady-9db152e0",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.jotun.lady-interior-paint.nepd-3434-2047-no",
+        "source_id": "source.epdnorway.jotun-lady-bb2c746c",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.jotun.lady-interior-paint.nepd-3269-1910-no",
+        "source_id": "source.epdnorway.jotun-lady-7d200f4b",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.jotun.lady-interior-paint.nepd-3543-2138-no",
+        "source_id": "source.epdnorway.jotun-lady-c2054e2e",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.jotun.lady-interior-paint.nepd-3306-1944-no",
+        "source_id": "source.epdnorway.jotun-lady-338e26d9",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.jotun.lady-interior-paint.nepd-3524-2121-en",
+        "source_id": "source.epdnorway.jotun-lady-388ade42",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

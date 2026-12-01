@@ -1,0 +1,10 @@
+id: source.epdnorway.swiss-krono-osb-ee6c2f49
+kind: source
+label: EPD-Norway (EPD Norge) EPD — SWISS KRONO OSB3 (NEPD-30438-30438-2)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/ee6c2f49-db48-4058-8d43-ffa9437d56d0?format=json&view=extended
+  mediaType: application/json
+  sha256: e5b5a1f5a208eda04bf8cbff4e68326429032c32cc421c272a0aa7cfef4c61ad
+  retrievedAt: 2026-12-01T21:26:08.112624+00:00
+  issuer: EPD-Norway
+revision: '2026'

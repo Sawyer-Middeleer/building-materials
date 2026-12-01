@@ -1,0 +1,269 @@
+schemaVersion: 1
+specId: epd-gypsum-board-certainteed-v1
+targetDesign: interiors.walls.gypsum-board
+
+productModel:
+  id: product.certainteed.type-x-gypsum-board
+  label: "CertainTeed 5/8-in Type X Interior Gypsum Wallboard"
+  description: "CertainTeed Saint-Gobain facility-specific 5/8-in (15.9 mm) ASTM C1396 Type X fire-resistant interior gypsum wallboard across 11 North American manufacturing plants (Smart EPD ISO 21930 / EN 15804+A2 declarations per 1,000 ft²)."
+  manufacturedBy: actor.certainteed
+  masterformat: "09 29 00"
+  uniformat2: C1010
+  variantIdTemplate: "product.certainteed.type-x-gypsum-board.{sku_slug}"
+  variantLabelTemplate: "CertainTeed {product_name} ({epd_id})"
+  csvFile: type-x-gypsum-board-skus.csv
+  identifiers:
+    - namespace: epd
+      value: "{epd_id}"
+  parameters:
+    thickness:
+      values: [0.625]
+      unit: in
+      evidence:
+        - source: source.smartepd.certainteed-gypsum-f2648eeb
+          locator: { section: "Product Description", anchor: "SmartEPD-2025-071-0509-02" }
+  links:
+    - predicate: manufacturedBy
+      target: actor.certainteed
+      evidence:
+        - source: source.smartepd.certainteed-library-index
+          locator: { section: "CertainTeed Saint-Gobain", anchor: "certainteed" }
+    - predicate: realizesDesign
+      target: interiors.walls.gypsum-board
+    - predicate: compatibleWith
+      target: envelope.walls.wood-framing
+      qualifiers: { interface: framing-bearing, role: interior-type-x-gypsum-lining }
+    - predicate: compatibleWith
+      target: envelope.walls.steel-framing
+      qualifiers: { interface: framing-bearing, role: commercial-fire-rated-lining }
+    - predicate: compatibleWith
+      target: envelope.openings.window
+      qualifiers: { interface: interior-finish-return, role: drywall-jamb-return }
+  properties:
+    - property: flameSpreadIndex
+      scope: surface
+      state: unknown
+      conditions: "ASTM E84 flame spread index is not published in the archived Smart EPD HTML records; requires product technical datasheet."
+    - property: smokeDevelopedIndex
+      scope: surface
+      state: unknown
+      conditions: "ASTM E84 smoke developed index is not published in the archived Smart EPD HTML records; requires product technical datasheet."
+    - property: recycledContent
+      scope: material
+      state: unknown
+      conditions: "Pre-/post-consumer recycled mass fraction is not reported as a structured field in the archived Smart EPD HTML records."
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Installed pricing is not published in primary Smart EPD declarations."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life is not declared in the archived cradle-to-gate/grave Smart EPD HTML records."
+  guide:
+    summary: "Facility-specific North American 5/8-in Type X interior gypsum wallboard from CertainTeed Saint-Gobain across 11 U.S. and Canadian plants, spanning 86.7–217 kg CO2e per 1,000 ft² (A1-A3)."
+    tradeoffs: "Plant-specific EPDs reveal a 2.5x regional A1-A3 carbon spread (86.7 kg CO2e/MSF in Nashville vs. 217 kg CO2e/MSF in Montreal) driven by kiln fuel mix and gypsum feedstock; ASTM E84 and recycled content require pairing with product submittals."
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      scope: A1-A3
+      method: "ISO 21930 / EN 15804+A2"
+      evidence:
+        - source: source.smartepd.certainteed-gypsum-f2648eeb
+          locator: { section: "LCA Results", anchor: "SmartEPD-2025-071-0509-02" }
+    links:
+      - predicate: realizesDesign
+        target: interiors.walls.gypsum-board
+      - predicate: madeOf
+        target: material.interior-gypsum-board
+        qualifiers: { role: board }
+
+derivedColumns:
+  sku_slug:
+    from: epd_id
+    transforms: [strip, slugify]
+  en15804_scope:
+    fromContext: en15804_scope
+  quantity_basis:
+    fromContext: quantity_basis
+  geography_code:
+    fromContext: geography_code
+  pcr_summary:
+    fromContext: pcr_summary
+  valid_until_iso:
+    fromContext: valid_until_iso
+
+sourceRef:
+  sourceIdColumn: source_id
+  locatorTemplate:
+    section: "LCA Results"
+    anchor: "{epd_id}"
+
+columns:
+  epd_id:
+    disposition: mapped
+    target: identifier
+    namespace: epd
+    csvColumn: epd_id
+    transforms: [strip]
+  source_uuid:
+    disposition: unmapped_residual
+    reason: "Smart EPD 24-hex internal registry identifier; official declaration number (epd_id) is the canonical unique EPD identifier."
+  product_name:
+    disposition: mapped
+    target: label
+    csvColumn: product_name
+    transforms: [strip]
+  manufacturer:
+    disposition: unmapped_residual
+    reason: "Modeled via manufacturedBy link to actor.certainteed."
+  plant:
+    disposition: unmapped_residual
+    reason: "Manufacturing facility address string retained in Silver; plant identity is reflected in product_name and geography_code."
+  category:
+    disposition: unmapped_residual
+    reason: "Smart EPD category breadcrumb ('Finishes > Gypsum') maps to targetDesign interiors.walls.gypsum-board."
+  sub_type:
+    disposition: unmapped_residual
+    reason: "Dataset specificity ('specific dataset') retained in Silver metadata."
+  declared_unit:
+    disposition: unmapped_residual
+    reason: "Captured in normalized context quantity_basis ('1,000 ft2 of product (...)') on GWP statements."
+  declared_unit_value:
+    disposition: unmapped_residual
+    reason: "Numeric component of declared_unit; retained in Silver."
+  declared_unit_unit:
+    disposition: unmapped_residual
+    reason: "Unit component of declared_unit; retained in Silver."
+  pcr:
+    disposition: unmapped_residual
+    reason: "Normalized into statement-level pcr field via derived context column pcr_summary."
+  compliance_standard:
+    disposition: unmapped_residual
+    reason: "ISO 14025 / ISO 21930 compliance metadata captured in statement method and Silver."
+  program_operator:
+    disposition: unmapped_residual
+    reason: "Program operator (Smart EPD) is captured on each archived Bronze source manifest."
+  geography:
+    disposition: unmapped_residual
+    reason: "Verbatim raw geography retained in Silver; ISO country code mapped via context geography_code."
+  reference_year:
+    disposition: unmapped_residual
+    reason: "EPD issue/reference year retained in Silver and Bronze source revision metadata."
+  valid_until:
+    disposition: unmapped_residual
+    reason: "Normalized to ISO YYYY-MM-DD in statement-level validUntil via context valid_until_iso."
+  service_life:
+    disposition: unmapped_residual
+    reason: "Not reported in archived Smart EPD HTML records; serviceLife recorded as state: unknown on model."
+  gwp_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwp
+    csvColumn: gwp_a1_a3
+    unit: "kg CO2e"
+    scope: "{en15804_scope}"
+    basis: manufacturer-declared
+    method: "ISO 21930 / EN 15804+A2"
+    quantityBasis: "{quantity_basis}"
+    geography: "{geography_code}"
+    pcr: "{pcr_summary}"
+    validUntil: "{valid_until_iso}"
+    transforms: [strip, strip_thousands, parse_float]
+  gwp_fossil_a1_a3:
+    disposition: unmapped_residual
+    reason: "gwpFossil is not registered in data/guides/properties/; verbatim TRACI/EN fossil GWP retained in Silver."
+  gwp_biogenic_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwpBiogenic
+    csvColumn: gwp_biogenic_a1_a3
+    unit: "kg CO2e"
+    scope: "{en15804_scope}"
+    basis: manufacturer-declared
+    method: "ISO 21930 / EN 15804+A2"
+    quantityBasis: "{quantity_basis}"
+    geography: "{geography_code}"
+    pcr: "{pcr_summary}"
+    validUntil: "{valid_until_iso}"
+    transforms: [strip, sentinel_to_unknown, strip_thousands, parse_float]
+  gwp_luluc_a1_a3:
+    disposition: unmapped_residual
+    reason: "gwpLuluc is not registered in data/guides/properties/; verbatim LULUC GWP retained in Silver."
+  gwp_a4:
+    disposition: unmapped_residual
+    reason: "Transport module A4 GWP retained in Silver for future lifecycle-module expansion."
+  gwp_a5:
+    disposition: unmapped_residual
+    reason: "Installation module A5 GWP retained in Silver."
+  gwp_c1:
+    disposition: unmapped_residual
+    reason: "Deconstruction module C1 GWP retained in Silver."
+  gwp_c2:
+    disposition: unmapped_residual
+    reason: "End-of-life transport module C2 GWP retained in Silver."
+  gwp_c3:
+    disposition: unmapped_residual
+    reason: "Waste processing module C3 GWP retained in Silver."
+  gwp_c4:
+    disposition: unmapped_residual
+    reason: "Disposal module C4 GWP retained in Silver."
+  gwp_d:
+    disposition: unmapped_residual
+    reason: "Beyond-system-boundary module D GWP retained in Silver."
+  gwp_unit:
+    disposition: unmapped_residual
+    reason: "Raw unit label ('kg CO2 eq') verified via context gwp_si_unit ('kg CO2e') and mapped explicitly."
+  density:
+    disposition: unmapped_residual
+    reason: "Not populated in Smart EPD HTML summary records."
+  areal_mass:
+    disposition: unmapped_residual
+    reason: "Not populated in Smart EPD HTML summary records."
+  thickness:
+    disposition: unmapped_residual
+    reason: "Nominal 5/8-in thickness modeled as productModel parameter thickness."
+  thermal_conductivity:
+    disposition: unmapped_residual
+    reason: "Not applicable / not declared in gypsum wallboard Smart EPD HTML records."
+  r_value:
+    disposition: unmapped_residual
+    reason: "Not applicable / not declared in gypsum wallboard Smart EPD HTML records."
+  compressive_strength:
+    disposition: unmapped_residual
+    reason: "Not applicable / not declared in gypsum wallboard Smart EPD HTML records."
+  sri:
+    disposition: unmapped_residual
+    reason: "Not applicable to interior gypsum wallboard."
+  voc_content:
+    disposition: unmapped_residual
+    reason: "Not applicable / not declared in gypsum wallboard Smart EPD HTML records."
+  recycled_content:
+    disposition: unmapped_residual
+    reason: "Not populated as a structured field in Smart EPD HTML records."
+  mass_per_declared_unit:
+    disposition: unmapped_residual
+    reason: "Not populated as a structured field in Smart EPD HTML records."
+  product_sku:
+    disposition: unmapped_residual
+    reason: "Vendor internal product SKU descriptor retained in Silver."
+  system_boundary:
+    disposition: unmapped_residual
+    reason: "Smart EPD system boundary descriptor ('Cradle-to-Grave') retained in Silver; mapped GWP scope is A1-A3."
+
+quarantineRules:
+  standardPredicates:
+    en15804_scope_not_equals: "A1-A3"
+    declared_unit_norm_not_equals: "1,000 ft²"
+    gwp_si_unit_not_equals: "kg CO2e"
+  requiredMetrics: ["gwp_a1_a3"]
+  sentinelToUnknownColumns: ["gwp_biogenic_a1_a3"]
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD", "ND", "MND", "INA"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  gwp: { hardMin: -500.0, hardMax: 2000.0, softMin: 50.0, softMax: 500.0, unit: "kg CO2e" }
+  gwpBiogenic: { hardMin: -500.0, hardMax: 500.0, softMin: -100.0, softMax: 100.0, unit: "kg CO2e" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

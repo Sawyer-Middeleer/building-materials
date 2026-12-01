@@ -1,0 +1,10 @@
+id: source.environdec.walki-wrb-000a2ff1
+kind: source
+label: EPD International (Environdec) EPD — Walki®Roof Mono, low weight (EPD-IES-0028078:001)
+source:
+  origin: https://data.environdec.com/resource/processes/000a2ff1-8ed3-49a1-a52e-08de4f5da45b?format=json&view=extended
+  mediaType: application/json
+  sha256: 8000615ec1e34266237f359f3f1da6bd84fa264fdeebc5f746dbfbebf0d49cb4
+  retrievedAt: 2026-12-01T21:29:56.917768+00:00
+  issuer: EPD International AB
+revision: '2026'

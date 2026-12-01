@@ -1,0 +1,11 @@
+id: source.environdec.arcelormittal-fe5e2a18
+kind: source
+label: EPD International (Environdec) EPD — Composite floor profile made of XCarb®
+  recycled and renewably produced steel (EPD-IES-0025705:003)
+source:
+  origin: https://data.environdec.com/resource/processes/fe5e2a18-47cb-4510-27f0-08ddeec97afc?format=json&view=extended
+  mediaType: application/json
+  sha256: 114b936332d743c651856f8f92e2a1880f17a8cbc78ab558ac1ef8bea7ab6a6a
+  retrievedAt: 2026-12-01T21:26:55.096962+00:00
+  issuer: EPD International AB
+revision: '2026'

@@ -1,0 +1,10 @@
+id: source.environdec.knauf-insulation-wool-deb043df
+kind: source
+label: EPD International (Environdec) EPD — Climowool KF2, WKR2 (EPD-IES-0024604:001)
+source:
+  origin: https://data.environdec.com/resource/processes/deb043df-b00c-4a4d-33e3-08ddae708350?format=json&view=extended
+  mediaType: application/json
+  sha256: d1f2d802cfb76de38739a1bfbae1fa02181c8596fe3f5d3a17cb642f0fa71835
+  retrievedAt: 2026-12-01T21:25:54.929460+00:00
+  issuer: EPD International AB
+revision: '2025'

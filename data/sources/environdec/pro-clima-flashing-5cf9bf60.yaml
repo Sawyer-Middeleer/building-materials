@@ -1,0 +1,11 @@
+id: source.environdec.pro-clima-flashing-5cf9bf60
+kind: source
+label: EPD International (Environdec) EPD — TESCON PROFIL, corner adhesive tape with
+  separate removable release strips, for interior and exterior use (EPD-IES-0017295:001)
+source:
+  origin: https://data.environdec.com/resource/processes/5cf9bf60-aa1e-4690-c687-08dcf28c667a?format=json&view=extended
+  mediaType: application/json
+  sha256: 94f9ec67b826413bcc248f008edf9ee2e359574da1f5de759ce24b6bdacdfb9f
+  retrievedAt: 2026-12-01T21:30:14.413228+00:00
+  issuer: EPD International AB
+revision: '2024'

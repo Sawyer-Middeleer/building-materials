@@ -1,0 +1,10 @@
+id: source.epdnorway.jotun-lady-bb2c746c
+kind: source
+label: EPD-Norway (EPD Norge) EPD — LADY Supreme Finish Superblank, Jotun A/S (NEPD-3434-2047-NO)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/bb2c746c-9c1f-40ec-ad6a-0f3d069c34ad?format=json&view=extended
+  mediaType: application/json
+  sha256: 66f233a706065448b2c05fda73cc2c1478a8d2b68c6a0d94e6f740da97d45308
+  retrievedAt: 2026-12-01T21:23:56.339412+00:00
+  issuer: EPD-Norway
+revision: '2022'

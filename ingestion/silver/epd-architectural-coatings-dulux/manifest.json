@@ -1,0 +1,131 @@
+{
+  "batch_id": "epd-architectural-coatings-dulux",
+  "created_at": "2026-12-01T21:24:28.926324+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.environdec.dulux-enviro2-0414bd3d",
+      "origin": "https://data.environdec.com/resource/processes/0414bd3d-5bed-4664-5876-08ddf71a7c25?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "d2dc3a9f16d6510dace0c97d9cfa0221893ea07195ad1587965aec03ebaf8eb3",
+      "asset_path": ".materials/blobs/d2dc3a9f16d6510dace0c97d9cfa0221893ea07195ad1587965aec03ebaf8eb3.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.dulux-enviro2-04aa887a",
+      "origin": "https://data.environdec.com/resource/processes/04aa887a-c9f7-40d8-5879-08ddf71a7c25?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "5adf6179083cd26dbe28c0ba9712a4222e6e0953c5e191a9863041b5cdb1a74d",
+      "asset_path": ".materials/blobs/5adf6179083cd26dbe28c0ba9712a4222e6e0953c5e191a9863041b5cdb1a74d.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.dulux-enviro2-42ec8f93",
+      "origin": "https://data.environdec.com/resource/processes/42ec8f93-62f3-4ea1-5877-08ddf71a7c25?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "6861a44ca6ee19d0976ff99e56f8b9efabb1f81e09ab7fd4f5d20128f905c57e",
+      "asset_path": ".materials/blobs/6861a44ca6ee19d0976ff99e56f8b9efabb1f81e09ab7fd4f5d20128f905c57e.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.dulux-enviro2-5d0466cc",
+      "origin": "https://data.environdec.com/resource/processes/5d0466cc-349e-490f-5878-08ddf71a7c25?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "5dff175ab9f1526e546549cb289f562577fc092540f9b7807e0a8e0015a36342",
+      "asset_path": ".materials/blobs/5dff175ab9f1526e546549cb289f562577fc092540f9b7807e0a8e0015a36342.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.dulux-enviro2-41ddabd4",
+      "origin": "https://data.environdec.com/resource/processes/41ddabd4-eb3f-4f2d-587a-08ddf71a7c25?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "c621c9d0de37add36583fb00d473f845e7632bbc3fa0fc183323b2995cbff0bd",
+      "asset_path": ".materials/blobs/c621c9d0de37add36583fb00d473f845e7632bbc3fa0fc183323b2995cbff0bd.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.dulux-enviro2-10848b9f",
+      "origin": "https://data.environdec.com/resource/processes/10848b9f-b79f-485d-c241-08dd1ae85747?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "35516cd091df5b9e5561a48753762cc16896ef13fd081448966691b3c5a1094d",
+      "asset_path": ".materials/blobs/35516cd091df5b9e5561a48753762cc16896ef13fd081448966691b3c5a1094d.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.dulux-enviro2-a10972eb",
+      "origin": "https://data.environdec.com/resource/processes/a10972eb-8427-43d1-c24e-08dd1ae85747?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "c4a2dc173c6f572aeb1fbfc32c47f1a5d53d7516a092c712c8a23a5d92b55de4",
+      "asset_path": ".materials/blobs/c4a2dc173c6f572aeb1fbfc32c47f1a5d53d7516a092c712c8a23a5d92b55de4.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO2 eq.",
+    "areal_mass": "kg/m^2",
+    "thickness": "m"
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "EPD International (Environdec)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.environdec.dulux-enviro2-search",
+    "denominator_source_ids": [
+      "source.environdec.dulux-enviro2-search"
+    ],
+    "target_category": "PaintingAndCoating",
+    "registry_total_epds": 21855,
+    "category_total_epds": 219,
+    "total_certified_skus_in_scope": 219,
+    "manufacturers_in_batch": [
+      "Dulux Australia"
+    ],
+    "target_brand": "Dulux Australia",
+    "coverage_notes": "Extracted 7 verbatim EPD record(s) from 7 archived Bronze source(s) (EPD International (Environdec))."
+  }
+}

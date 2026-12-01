@@ -1,0 +1,118 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+  - source: source.environdec.dulux-enviro2-0414bd3d
+    locator:
+      section: LCIAResults
+      anchor: EPD-IES-0025874:001
+entities:
+- id: product.dulux.enviro2-interior-paint
+  kind: productModel
+  label: Dulux envirO2 Low-VOC Interior Waterborne Paint System
+  description: Dulux Australia envirO2 waterborne interior architectural coatings
+    (Acrylic Sealer Undercoat, Ceiling Flat, Interior Matt, Interior Low Sheen, and
+    Water Based Enamel Semi Gloss) verified under EPD International EN 15804+A2 per
+    1 m² covered substrate.
+  identifiers:
+  - namespace: masterformat
+    value: 09 91 23
+  - namespace: uniformat2
+    value: C3010
+  links:
+  - predicate: manufacturedBy
+    target: actor.dulux
+    evidence:
+    - source: source.environdec.dulux-enviro2-search
+      locator:
+        section: Search Results
+        anchor: envirO2
+  - predicate: realizesDesign
+    target: interiors.finishes.architectural-coatings
+  - predicate: compatibleWith
+    target: interiors.walls.gypsum-board
+    qualifiers:
+      interface: interior-finish-return
+      role: interior-paint-system
+  properties:
+  - property: vocContent
+    scope: material
+    state: unknown
+    conditions: EPA Method 24 / APAS VOC content (g/L) is not published as a structured
+      field in the archived Environdec ILCD+EPD JSON records; requires Dulux envirO2
+      technical datasheet.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed pricing is not published in EPD International declarations.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not populated as a structured field in the
+      archived Environdec ILCD+EPD JSON records.
+  guide:
+    summary: Area-declared (1 m²) waterborne interior architectural coating system
+      spanning sealer undercoat, ceiling flat, wall matt/low-sheen, and semi-gloss
+      enamel (0.133–0.427 kg CO2e/m² A1-A3; 0.107–0.176 kg/m² areal mass).
+    tradeoffs: Area-based 1 m² declarations enable direct per-m² wall-assembly carbon
+      accounting; higher-sheen enamels require higher resin loading and carry higher
+      A1-A3 GWP than flat ceiling coats.
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      scope: A1-A3
+      method: EN 15804+A2 (EF 3.1)
+      evidence:
+      - source: source.environdec.dulux-enviro2-0414bd3d
+        locator:
+          section: LCIAResults
+          anchor: EPD-IES-0025874:001
+    links:
+    - predicate: realizesDesign
+      target: interiors.finishes.architectural-coatings
+    - predicate: madeOf
+      target: material.acrylic-latex-paint
+      qualifiers:
+        role: coating
+  variantsTable:
+    csv: enviro2-interior-paint-skus.csv
+    idTemplate: product.dulux.enviro2-interior-paint.{sku_slug}
+    labelTemplate: '{product_name} ({epd_id})'
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: manufacturer-declared
+      scope: A1-A3
+      method: EN 15804+A2 (EF 3.1)
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: LCIAResults
+          anchor: '{epd_id}'
+    columns:
+      gwp_a1_a3:
+        property: gwp
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2 (EF 3.1)
+        geography: '{geography_code}'
+        pcr: '{pcr_summary}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      gwp_biogenic_a1_a3:
+        property: gwpBiogenic
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2 (EF 3.1)
+        geography: '{geography_code}'
+        pcr: '{pcr_summary}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      areal_mass:
+        property: arealMass
+        unit: kg/m²
+        basis: manufacturer-declared
+        scope: material
+        method: EN 15804+A2 / ILCD+EPD materialProperties

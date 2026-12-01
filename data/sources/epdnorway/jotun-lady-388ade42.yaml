@@ -1,0 +1,11 @@
+id: source.epdnorway.jotun-lady-388ade42
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Fenomastic Wonderwall, Jotun Paints Co. L.L.C.
+  (Oman) (NEPD-3524-2121-EN)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/388ade42-860f-4f61-baa7-757538231c37?format=json&view=extended
+  mediaType: application/json
+  sha256: 3209b2668c64a26a1eef09b0b54790ccf9606b31e60fd2155123d1ab7457612b
+  retrievedAt: 2026-12-01T21:25:44.904395+00:00
+  issuer: EPD-Norway
+revision: '2022'

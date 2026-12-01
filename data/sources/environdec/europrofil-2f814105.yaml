@@ -1,0 +1,10 @@
+id: source.environdec.europrofil-2f814105
+kind: source
+label: EPD International (Environdec) EPD — Steel Profiles (EPD-IES-0024831:004)
+source:
+  origin: https://data.environdec.com/resource/processes/2f814105-7ff1-4511-1ab9-08ddb95df25d?format=json&view=extended
+  mediaType: application/json
+  sha256: 1d903c405e001e457bfa2f67f63438150122b582751285b19844bbf673fd6bb0
+  retrievedAt: 2026-12-01T21:27:11.694385+00:00
+  issuer: EPD International AB
+revision: '2026'

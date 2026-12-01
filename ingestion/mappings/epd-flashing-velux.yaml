@@ -1,0 +1,262 @@
+schemaVersion: 1
+specId: epd-flashing-velux-v1
+targetDesign: envelope.openings.flashing
+
+productModel:
+  id: product.velux.perimeter-flashing-sets
+  label: "VELUX Roof-Window Perimeter Flashing Sets & Underfelt Collars"
+  description: "VELUX Group engineered metal perimeter flashing sets (EDN, EDW, Pro, Pro+ for flat and profiled roofing) and perimeter sealing/underfelt/insulation collars (BFX, BDX, BBX) with third-party verified EN 15804+A2 EPDs published in ÖKOBAUDAT (OBD_2024_III)."
+  manufacturedBy: actor.velux
+  masterformat: "07 65 00"
+  uniformat2: B2020
+  variantIdTemplate: "product.velux.perimeter-flashing-sets.{sku_slug}"
+  variantLabelTemplate: "{product_name} ({epd_id})"
+  csvFile: perimeter-flashing-sets-skus.csv
+  identifiers:
+    - namespace: epd
+      value: "{epd_id}"
+  links:
+    - predicate: manufacturedBy
+      target: actor.velux
+      evidence:
+        - source: source.oekobaudat.velux-flashing-search-p1
+          locator: { section: "Catalog Search Results", anchor: "VELUX Group" }
+    - predicate: realizesDesign
+      target: envelope.openings.flashing
+    - predicate: compatibleWith
+      target: envelope.openings.window
+      qualifiers: { interface: rough-opening, role: perimeter-water-seal }
+    - predicate: compatibleWith
+      target: envelope.walls.wrb
+      qualifiers: { interface: drainage-plane, role: shingling-water-shed }
+  properties:
+    - property: performanceClass
+      scope: whole-assembly
+      state: unknown
+      conditions: "AAMA 711 / EN flashing performance class not populated in ÖKOBAUDAT ILCD+EPD dataset."
+    - property: airInfiltration
+      scope: whole-assembly
+      state: unknown
+      conditions: "Air leakage rate not declared in ÖKOBAUDAT ILCD+EPD dataset."
+    - property: waterVaporPermeance
+      scope: material
+      state: unknown
+      conditions: "ASTM E96 water vapor permeance not populated in structured ILCD+EPD dataset."
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Installed pricing not published in ÖKOBAUDAT registry."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life not populated in structured ILCD+EPD dataset fields."
+  guide:
+    summary: "Engineered roof-window perimeter flashing sets (EDW, EDN, Pro, Pro+) and sealing collars (BFX, BDX, BBX) from VELUX Group (9 verified EN 15804+A2 EPDs in ÖKOBAUDAT, A1–A3 GWP 4.39–54.05 kg CO₂e/m², areal mass 0.89–11.24 kg/m²)."
+    tradeoffs: "Prefabricated aluminum aprons and integrated underfelt/insulation collars deliver repeatable water-shedding geometry around roof openings, with substantially higher per-m² metal embodied carbon (23–54 kg CO₂e/m² for full Pro/Pro+ kits) than polymer collar sheets alone (4.4–6.7 kg CO₂e/m²)."
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.oekobaudat.velux-flashing-58c12dc2
+          locator: { section: "ILCD+EPD Process Summary", anchor: "EPD-VEL-20250108-CBI2-EN" }
+    links:
+      - predicate: realizesDesign
+        target: envelope.openings.flashing
+      - predicate: madeOf
+        target: material.aluminum-6063-t6
+        qualifiers: { role: formed metal perimeter flashing apron }
+      - predicate: madeOf
+        target: material.spunbonded-hdpe-wrb
+        qualifiers: { role: breathable polyolefin underfelt collar membrane }
+
+derivedColumns:
+  sku_slug:
+    fromContext: epd_id_slug
+  en15804_scope:
+    fromContext: en15804_scope
+  geography_code:
+    fromContext: geography_code
+  pcr_summary:
+    fromContext: pcr_summary
+  valid_until_iso:
+    fromContext: valid_until_iso
+  quantity_basis:
+    fromContext: quantity_basis
+
+sourceRef:
+  sourceIdColumn: source_id
+  locatorTemplate:
+    section: "ILCD+EPD LCIAResults"
+    anchor: "{epd_id}"
+
+columns:
+  epd_id:
+    disposition: mapped
+    target: identifier
+    namespace: epd
+    csvColumn: epd_id
+    transforms: [strip]
+  source_uuid:
+    disposition: unmapped_residual
+    reason: "Registry internal ILCD dataset UUID; canonical EPD registration number is mapped as epd identifier."
+  product_name:
+    disposition: mapped
+    target: label
+    csvColumn: product_name
+    transforms: [strip]
+  manufacturer:
+    disposition: unmapped_residual
+    reason: "Modeled at productModel level via manufacturedBy link to actor.velux."
+  plant:
+    disposition: unmapped_residual
+    reason: "Manufacturing plant string not separately populated in these ÖKOBAUDAT ILCD datasets."
+  category:
+    disposition: unmapped_residual
+    reason: "ÖKOBAUDAT classification string; mapped to envelope.openings.flashing referenceDesign."
+  sub_type:
+    disposition: unmapped_residual
+    reason: "ILCD dataset representativeness subtype retained in Silver."
+  declared_unit:
+    disposition: unmapped_residual
+    reason: "Normalized declared unit basis emitted on GWP quantity.basis via context.quantity_basis."
+  declared_unit_value:
+    disposition: unmapped_residual
+    reason: "Normalized declared unit quantity validated via context.declared_unit_norm."
+  declared_unit_unit:
+    disposition: unmapped_residual
+    reason: "Normalized declared unit symbol validated via context.declared_unit_norm."
+  pcr:
+    disposition: unmapped_residual
+    reason: "Normalized PCR summary emitted on EPD statements via context.pcr_summary."
+  compliance_standard:
+    disposition: unmapped_residual
+    reason: "EN 15804+A2 compliance standard encoded in statement method."
+  program_operator:
+    disposition: unmapped_residual
+    reason: "Program operator provenance captured on archived source issuer metadata."
+  geography:
+    disposition: unmapped_residual
+    reason: "Normalized geography code emitted on EPD statements via context.geography_code."
+  reference_year:
+    disposition: unmapped_residual
+    reason: "Reference year captured on archived source revision metadata."
+  valid_until:
+    disposition: unmapped_residual
+    reason: "Normalized ISO date emitted on EPD statements via context.valid_until_iso."
+  service_life:
+    disposition: unmapped_residual
+    reason: "Not populated in structured ILCD fields; declared state: unknown on productModel."
+  gwp_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwp
+    csvColumn: gwp_a1_a3
+    unit: "kg CO2e/m²"
+    scope: "{en15804_scope}"
+    basis: manufacturer-declared
+    method: "EN 15804+A2"
+    geography: "{geography_code}"
+    pcr: "{pcr_summary}"
+    validUntil: "{valid_until_iso}"
+    quantityBasis: "{quantity_basis}"
+    transforms: [strip, parse_float]
+  gwp_fossil_a1_a3:
+    disposition: unmapped_residual
+    reason: "GWP-fossil sub-indicator not registered in data/guides/properties/; retained verbatim in Silver."
+  gwp_biogenic_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwpBiogenic
+    csvColumn: gwp_biogenic_a1_a3
+    unit: "kg CO2e/m²"
+    scope: "{en15804_scope}"
+    basis: manufacturer-declared
+    method: "EN 15804+A2"
+    geography: "{geography_code}"
+    pcr: "{pcr_summary}"
+    validUntil: "{valid_until_iso}"
+    quantityBasis: "{quantity_basis}"
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  gwp_luluc_a1_a3:
+    disposition: unmapped_residual
+    reason: "GWP-luluc sub-indicator not registered in data/guides/properties/; retained verbatim in Silver."
+  gwp_a4:
+    disposition: unmapped_residual
+    reason: "Transport module A4 retained in Silver."
+  gwp_a5:
+    disposition: unmapped_residual
+    reason: "Installation module A5 retained in Silver."
+  gwp_c1:
+    disposition: unmapped_residual
+    reason: "End-of-life module C1 retained in Silver."
+  gwp_c2:
+    disposition: unmapped_residual
+    reason: "End-of-life module C2 retained in Silver."
+  gwp_c3:
+    disposition: unmapped_residual
+    reason: "End-of-life module C3 retained in Silver."
+  gwp_c4:
+    disposition: unmapped_residual
+    reason: "End-of-life module C4 retained in Silver."
+  gwp_d:
+    disposition: unmapped_residual
+    reason: "Beyond-system-boundary module D retained in Silver."
+  gwp_unit:
+    disposition: unmapped_residual
+    reason: "Verified kg CO2e unit mapped via context.gwp_si_unit."
+  density:
+    disposition: unmapped_residual
+    reason: "Not declared on multi-component flashing kit EPDs."
+  areal_mass:
+    disposition: mapped
+    target: property
+    property: arealMass
+    csvColumn: areal_mass
+    unit: "kg/m²"
+    scope: whole-assembly
+    basis: manufacturer-declared
+    method: "EN 15804+A2"
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  thickness:
+    disposition: unmapped_residual
+    reason: "thickness is a registered productModel parameter, not a variant propertyGuide; retained verbatim in Silver."
+  thermal_conductivity:
+    disposition: unmapped_residual
+    reason: "Not declared in structured ILCD material properties."
+  r_value:
+    disposition: unmapped_residual
+    reason: "Not declared in structured ILCD material properties."
+  compressive_strength:
+    disposition: unmapped_residual
+    reason: "Not applicable to perimeter flashing kits."
+  sri:
+    disposition: unmapped_residual
+    reason: "Not declared in ÖKOBAUDAT flashing EPDs."
+  voc_content:
+    disposition: unmapped_residual
+    reason: "Not declared in ÖKOBAUDAT flashing EPDs."
+  recycled_content:
+    disposition: unmapped_residual
+    reason: "Not declared in structured ILCD material properties."
+  mass_per_declared_unit:
+    disposition: unmapped_residual
+    reason: "Redundant with areal_mass for 1 m² declared unit; retained verbatim in Silver."
+
+quarantineRules:
+  contextPredicates:
+    declared_unit_norm_not_in: ["1 m²"]
+  standardPredicates:
+    en15804_scope_not_in: ["A1-A3"]
+    gwp_si_unit_not_in: ["kg CO2e/m²"]
+  requiredMetrics: ["gwp_a1_a3"]
+  sentinelToUnknownColumns: ["gwp_biogenic_a1_a3", "areal_mass"]
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD", "ND", "MND", "INA"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  gwp: { hardMin: -5.0, hardMax: 250.0, softMin: 1.0, softMax: 100.0, unit: "kg CO2e/m²" }
+  gwpBiogenic: { hardMin: -20.0, hardMax: 20.0, softMin: -5.0, softMax: 5.0, unit: "kg CO2e/m²" }
+  arealMass: { hardMin: 0.05, hardMax: 50.0, softMin: 0.2, softMax: 20.0, unit: "kg/m²" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

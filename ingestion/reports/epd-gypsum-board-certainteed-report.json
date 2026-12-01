@@ -1,0 +1,207 @@
+{
+  "batch_id": "epd-gypsum-board-certainteed",
+  "spec_id": "epd-gypsum-board-certainteed-v1",
+  "target_design": "interiors.walls.gypsum-board",
+  "generated_at": "2026-12-01T21:44:01.267002+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 11,
+    "silver_rows": 11,
+    "gold_mapped_rows": 11,
+    "quarantined_rows": 0,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 41,
+    "mapped": [
+      "epd_id",
+      "gwp_a1_a3",
+      "gwp_biogenic_a1_a3",
+      "product_name"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "areal_mass",
+      "category",
+      "compliance_standard",
+      "compressive_strength",
+      "declared_unit",
+      "declared_unit_unit",
+      "declared_unit_value",
+      "density",
+      "geography",
+      "gwp_a4",
+      "gwp_a5",
+      "gwp_c1",
+      "gwp_c2",
+      "gwp_c3",
+      "gwp_c4",
+      "gwp_d",
+      "gwp_fossil_a1_a3",
+      "gwp_luluc_a1_a3",
+      "gwp_unit",
+      "manufacturer",
+      "mass_per_declared_unit",
+      "pcr",
+      "plant",
+      "product_sku",
+      "program_operator",
+      "r_value",
+      "recycled_content",
+      "reference_year",
+      "service_life",
+      "source_uuid",
+      "sri",
+      "sub_type",
+      "system_boundary",
+      "thermal_conductivity",
+      "thickness",
+      "valid_until",
+      "voc_content"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "gwp",
+        "scope": "A1-A3",
+        "count": 18,
+        "median": 120.5,
+        "q1": -0.805168,
+        "q3": 153.5,
+        "iqr": 154.305168,
+        "mad": 46.0,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "gwpBiogenic",
+        "scope": "A1-A3",
+        "count": 17,
+        "median": 0.178,
+        "q1": -1.785459,
+        "q3": 0.266,
+        "iqr": 2.051459,
+        "mad": 0.11,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "Smart EPD",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.smartepd.certainteed-library-index",
+    "denominator_source_ids": [
+      "source.smartepd.certainteed-library-index"
+    ],
+    "target_category": "Gypsum",
+    "registry_total_epds": 946,
+    "category_total_epds": 47,
+    "total_certified_skus_in_scope": 47,
+    "manufacturers_in_batch": [
+      "CertainTeed Saint-Gobain"
+    ],
+    "target_brand": "CertainTeed Saint-Gobain",
+    "coverage_notes": "Extracted 11 verbatim EPD record(s) from 11 archived Bronze source(s) (Smart EPD).",
+    "scope_filter": "realizesDesign == interiors.walls.gypsum-board",
+    "silver_extracted_skus": 11,
+    "ingested_skus": 11,
+    "quarantined_skus": 0
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 10,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.certainteed.type-x-gypsum-board.smartepd-2025-071-0533-02",
+        "source_id": "source.smartepd.certainteed-gypsum-f262a3bf",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.certainteed.type-x-gypsum-board.smartepd-2025-071-0507-02",
+        "source_id": "source.smartepd.certainteed-gypsum-861726ea",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.certainteed.type-x-gypsum-board.smartepd-2025-071-0516-02",
+        "source_id": "source.smartepd.certainteed-gypsum-f263cd67",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.certainteed.type-x-gypsum-board.smartepd-2025-071-0500-02",
+        "source_id": "source.smartepd.certainteed-gypsum-f2649cc2",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.certainteed.type-x-gypsum-board.smartepd-2025-071-0523-02",
+        "source_id": "source.smartepd.certainteed-gypsum-f2632146",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.certainteed.type-x-gypsum-board.smartepd-2025-071-0501-02",
+        "source_id": "source.smartepd.certainteed-gypsum-f264bbd3",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.certainteed.type-x-gypsum-board.smartepd-2025-071-0527-02",
+        "source_id": "source.smartepd.certainteed-gypsum-f262d5de",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.certainteed.type-x-gypsum-board.smartepd-2025-071-0509-02",
+        "source_id": "source.smartepd.certainteed-gypsum-f2648eeb",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.certainteed.type-x-gypsum-board.smartepd-2025-071-0520-02",
+        "source_id": "source.smartepd.certainteed-gypsum-f2639d11",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.certainteed.type-x-gypsum-board.smartepd-2025-071-0512-02",
+        "source_id": "source.smartepd.certainteed-gypsum-f2641e78",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+id: source.environdec.watermann-wrb-c36be566
+kind: source
+label: EPD International (Environdec) EPD — PE Waterproofing membrane LPM5 of 200
+  μm (EPD-IES-0009963:001 (S-P-09963))
+source:
+  origin: https://data.environdec.com/resource/processes/c36be566-474c-4a18-af61-08db7e36184f?format=json&view=extended
+  mediaType: application/json
+  sha256: 85cb9ceaabf20aac700960e89473e8afe95a013a5608827d2c4d6d2180f77805
+  retrievedAt: 2026-12-01T21:30:08.904719+00:00
+  issuer: EPD International AB
+revision: '2023'

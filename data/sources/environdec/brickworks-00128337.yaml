@@ -1,0 +1,11 @@
+id: source.environdec.brickworks-00128337
+kind: source
+label: EPD International (Environdec) EPD — Rochedale Bricks Pavers (EPD-IES-0010935:002
+  (S-P-10935))
+source:
+  origin: https://data.environdec.com/resource/processes/00128337-70ba-4356-a298-08dbc3ea2324?format=json&view=extended
+  mediaType: application/json
+  sha256: f9960efadaabb5d90534cf4e71d6865ce0d9f8561aed23d955a718d02a447c8b
+  retrievedAt: 2026-12-01T21:27:02.964335+00:00
+  issuer: EPD International AB
+revision: '2025'

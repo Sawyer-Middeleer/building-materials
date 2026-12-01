@@ -1,0 +1,198 @@
+{
+  "batch_id": "epd-flashing-pro-clima",
+  "spec_id": "epd-flashing-pro-clima-v1",
+  "target_design": "envelope.openings.flashing",
+  "generated_at": "2026-12-01T21:42:43.704810+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 10,
+    "silver_rows": 10,
+    "gold_mapped_rows": 8,
+    "quarantined_rows": 2,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 39,
+    "mapped": [
+      "areal_mass",
+      "epd_id",
+      "gwp_a1_a3",
+      "gwp_biogenic_a1_a3",
+      "product_name"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "category",
+      "compliance_standard",
+      "compressive_strength",
+      "declared_unit",
+      "declared_unit_unit",
+      "declared_unit_value",
+      "density",
+      "geography",
+      "gwp_a4",
+      "gwp_a5",
+      "gwp_c1",
+      "gwp_c2",
+      "gwp_c3",
+      "gwp_c4",
+      "gwp_d",
+      "gwp_fossil_a1_a3",
+      "gwp_luluc_a1_a3",
+      "gwp_unit",
+      "manufacturer",
+      "mass_per_declared_unit",
+      "pcr",
+      "plant",
+      "program_operator",
+      "r_value",
+      "recycled_content",
+      "reference_year",
+      "service_life",
+      "source_uuid",
+      "sri",
+      "sub_type",
+      "thermal_conductivity",
+      "thickness",
+      "valid_until",
+      "voc_content"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [],
+    "skipped_small_peer_groups": [
+      {
+        "property": "arealMass",
+        "scope": "material",
+        "count": 3,
+        "reason": "skipped_small_peer_group"
+      }
+    ],
+    "peer_group_stats": [
+      {
+        "property": "gwp",
+        "scope": "A1-A3",
+        "count": 18,
+        "median": 3.531591,
+        "q1": 1.235716,
+        "q3": 27.32468,
+        "iqr": 26.088964,
+        "mad": 2.461591,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "gwpBiogenic",
+        "scope": "A1-A3",
+        "count": 17,
+        "median": 0.00154,
+        "q1": -0.405764,
+        "q3": 0.002044,
+        "iqr": 0.407808,
+        "mad": 0.001281,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "EPD International (Environdec)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.environdec.pro-clima-flashing-search-p1",
+    "denominator_source_ids": [
+      "source.environdec.pro-clima-flashing-search-p1"
+    ],
+    "target_category": "FlashingAndSheetMetal",
+    "registry_total_epds": 21855,
+    "category_total_epds": 10,
+    "total_certified_skus_in_scope": 10,
+    "manufacturers_in_batch": [
+      "pro clima - MOLL bauökologische Produkte GmbH"
+    ],
+    "target_brand": "pro clima - MOLL bauökologische Produkte GmbH",
+    "coverage_notes": "Extracted 10 verbatim EPD record(s) from 10 archived Bronze source(s) (EPD International (Environdec)).",
+    "scope_filter": "realizesDesign == envelope.openings.flashing",
+    "silver_extracted_skus": 10,
+    "ingested_skus": 8,
+    "quarantined_skus": 2
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 8,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.pro-clima.tescon-flashing-tapes.epd-ies-0017291-001",
+        "source_id": "source.environdec.pro-clima-flashing-cea027e1",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.pro-clima.tescon-flashing-tapes.epd-ies-0033610-002",
+        "source_id": "source.environdec.pro-clima-flashing-3c5525d4",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.pro-clima.tescon-flashing-tapes.epd-ies-0017295-001",
+        "source_id": "source.environdec.pro-clima-flashing-5cf9bf60",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.pro-clima.tescon-flashing-tapes.epd-ies-0017292-001",
+        "source_id": "source.environdec.pro-clima-flashing-ce257b38",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.pro-clima.tescon-flashing-tapes.epd-ies-0032699-001",
+        "source_id": "source.environdec.pro-clima-flashing-4463d803",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.pro-clima.tescon-flashing-tapes.epd-ies-0017294-001",
+        "source_id": "source.environdec.pro-clima-flashing-fba926f0",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.pro-clima.tescon-flashing-tapes.epd-ies-0017293-001",
+        "source_id": "source.environdec.pro-clima-flashing-04f918a2",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.pro-clima.tescon-flashing-tapes.epd-ies-0023940-002",
+        "source_id": "source.environdec.pro-clima-flashing-f7238952",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

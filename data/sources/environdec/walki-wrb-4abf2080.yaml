@@ -1,0 +1,10 @@
+id: source.environdec.walki-wrb-4abf2080
+kind: source
+label: EPD International (Environdec) EPD — Walki®Wall Sd (EPD-IES-0028073:001)
+source:
+  origin: https://data.environdec.com/resource/processes/4abf2080-e9f6-4cc5-a529-08de4f5da45b?format=json&view=extended
+  mediaType: application/json
+  sha256: 53b2f920ee349dad883bde5fa8bb83e409c17bbc6a3c0228fd0a9d337fba233b
+  retrievedAt: 2026-12-01T21:30:03.078113+00:00
+  issuer: EPD International AB
+revision: '2026'

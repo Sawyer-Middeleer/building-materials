@@ -1,0 +1,9 @@
+{
+  "batch_id": "epd-architectural-coatings-jotun",
+  "quarantined_count": 3,
+  "by_reason": {
+    "standard-or-scope-conflict": 2,
+    "design-scope-mismatch": 1
+  },
+  "deduplicated_count": 0
+}

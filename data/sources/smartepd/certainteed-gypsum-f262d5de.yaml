@@ -1,0 +1,10 @@
+id: source.smartepd.certainteed-gypsum-f262d5de
+kind: source
+label: Smart EPD — Type X 5/8” Gypsum Board - Seattle (SmartEPD-2025-071-0527-02)
+source:
+  origin: https://app.smartepd.com/epd-library/692e3701d1c3f6c4f262d5de
+  mediaType: text/html
+  sha256: f17a112a6a6fb4130a656993e76abb467becaffcab97020bffe2651d5f509946
+  retrievedAt: 2026-12-01T21:23:38.957427+00:00
+  issuer: Smart EPD
+revision: '2025'

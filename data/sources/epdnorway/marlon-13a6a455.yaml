@@ -1,0 +1,10 @@
+id: source.epdnorway.marlon-13a6a455
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Flydemørtel EKF 602LM / 604LM (NEPD-6244-5507)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/13a6a455-73fc-4bfc-bcd7-3fdf3d32e7cd?format=json&view=extended
+  mediaType: application/json
+  sha256: db54c6bcf7ef3a3e4269ebfe6e860f735b22a88e6e57f2f614c810bc770efec5
+  retrievedAt: 2026-12-01T21:27:17.512389+00:00
+  issuer: EPD-Norway
+revision: '2024'

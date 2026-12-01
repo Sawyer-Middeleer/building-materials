@@ -1,0 +1,268 @@
+{
+  "batch_id": "epd-gypsum-board-siniat",
+  "spec_id": "epd-gypsum-board-siniat-v1",
+  "target_design": "interiors.walls.gypsum-board",
+  "generated_at": "2026-12-01T21:44:08.947091+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 8,
+    "silver_rows": 8,
+    "gold_mapped_rows": 6,
+    "quarantined_rows": 2,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 39,
+    "mapped": [
+      "areal_mass",
+      "epd_id",
+      "gwp_a1_a3",
+      "gwp_biogenic_a1_a3",
+      "product_name"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "category",
+      "compliance_standard",
+      "compressive_strength",
+      "declared_unit",
+      "declared_unit_unit",
+      "declared_unit_value",
+      "density",
+      "geography",
+      "gwp_a4",
+      "gwp_a5",
+      "gwp_c1",
+      "gwp_c2",
+      "gwp_c3",
+      "gwp_c4",
+      "gwp_d",
+      "gwp_fossil_a1_a3",
+      "gwp_luluc_a1_a3",
+      "gwp_unit",
+      "manufacturer",
+      "mass_per_declared_unit",
+      "pcr",
+      "plant",
+      "program_operator",
+      "r_value",
+      "recycled_content",
+      "reference_year",
+      "service_life",
+      "source_uuid",
+      "sri",
+      "sub_type",
+      "thermal_conductivity",
+      "thickness",
+      "valid_until",
+      "voc_content"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [
+      {
+        "variant_id": "product.siniat.plasterboard.epd-ies-0024080-005",
+        "property": "gwpBiogenic",
+        "scope": "A1-A3",
+        "si_value": -2.316734,
+        "si_unit": "kg CO2e/m²",
+        "median": 0.178,
+        "modified_z": -15.2973,
+        "detectors": [
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.siniat.plasterboard.epd-ies-0024787-005",
+        "property": "gwpBiogenic",
+        "scope": "A1-A3",
+        "si_value": -1.785459,
+        "si_unit": "kg CO2e/m²",
+        "median": 0.178,
+        "modified_z": -12.0396,
+        "detectors": [
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.siniat.plasterboard.epd-ies-0024789-005",
+        "property": "gwpBiogenic",
+        "scope": "A1-A3",
+        "si_value": -1.898161,
+        "si_unit": "kg CO2e/m²",
+        "median": 0.178,
+        "modified_z": -12.7306,
+        "detectors": [
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.siniat.plasterboard.epd-ies-0024790-005",
+        "property": "gwpBiogenic",
+        "scope": "A1-A3",
+        "si_value": -2.092879,
+        "si_unit": "kg CO2e/m²",
+        "median": 0.178,
+        "modified_z": -13.9246,
+        "detectors": [
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.siniat.plasterboard.epd-ies-0024791-005",
+        "property": "gwpBiogenic",
+        "scope": "A1-A3",
+        "si_value": -1.88151,
+        "si_unit": "kg CO2e/m²",
+        "median": 0.178,
+        "modified_z": -12.6285,
+        "detectors": [
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.siniat.plasterboard.epd-ies-0024793-007",
+        "property": "gwpBiogenic",
+        "scope": "A1-A3",
+        "si_value": -1.663837,
+        "si_unit": "kg CO2e/m²",
+        "median": 0.178,
+        "modified_z": -11.2938,
+        "detectors": [
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      }
+    ],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "arealMass",
+        "scope": "material",
+        "count": 6,
+        "median": 9.8,
+        "q1": 6.9,
+        "q3": 11.2,
+        "iqr": 4.3,
+        "mad": 2.4,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "gwp",
+        "scope": "A1-A3",
+        "count": 18,
+        "median": 120.5,
+        "q1": -0.805168,
+        "q3": 153.5,
+        "iqr": 154.305168,
+        "mad": 46.0,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "gwpBiogenic",
+        "scope": "A1-A3",
+        "count": 17,
+        "median": 0.178,
+        "q1": -1.785459,
+        "q3": 0.266,
+        "iqr": 2.051459,
+        "mad": 0.11,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "EPD International (Environdec)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.environdec.siniat-plasterboard-search",
+    "denominator_source_ids": [
+      "source.environdec.siniat-plasterboard-search"
+    ],
+    "target_category": "Gypsum",
+    "registry_total_epds": 21855,
+    "category_total_epds": 134,
+    "total_certified_skus_in_scope": 134,
+    "manufacturers_in_batch": [
+      "PLADUR GYPSUM S.A.U"
+    ],
+    "target_brand": "PLADUR GYPSUM S.A.U",
+    "coverage_notes": "Extracted 8 verbatim EPD record(s) from 8 archived Bronze source(s) (EPD International (Environdec)).",
+    "scope_filter": "realizesDesign == interiors.walls.gypsum-board",
+    "silver_extracted_skus": 8,
+    "ingested_skus": 6,
+    "quarantined_skus": 2
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 6,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.siniat.plasterboard.epd-ies-0024790-005",
+        "source_id": "source.environdec.siniat-plasterboard-c51ec991",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.siniat.plasterboard.epd-ies-0024787-005",
+        "source_id": "source.environdec.siniat-plasterboard-0d59aaad",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.siniat.plasterboard.epd-ies-0024080-005",
+        "source_id": "source.environdec.siniat-plasterboard-960b0652",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.siniat.plasterboard.epd-ies-0024793-007",
+        "source_id": "source.environdec.siniat-plasterboard-a44fde84",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.siniat.plasterboard.epd-ies-0024789-005",
+        "source_id": "source.environdec.siniat-plasterboard-eeafafad",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.siniat.plasterboard.epd-ies-0024791-005",
+        "source_id": "source.environdec.siniat-plasterboard-29a88381",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

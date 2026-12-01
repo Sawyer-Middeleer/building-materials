@@ -1,0 +1,10 @@
+id: source.epdnorway.derome-search-p1
+kind: source
+label: EPD-Norway (EPD Norge) Catalog Search (timber) Page 1
+source:
+  origin: https://epdnorway.lca-data.com/resource/datastocks/91413340-7bf0-4f88-a952-0f91cba685df/processes?format=json&pageSize=200&search=true&name=timber&startIndex=0
+  mediaType: application/json
+  sha256: 9f02dbe1b780e9d69d061d4a7506245d88cc998dcb3fa16ad83cdd4bde482d9f
+  retrievedAt: 2026-12-01T21:27:04.418466+00:00
+  issuer: EPD-Norway
+revision: 2026-12-01

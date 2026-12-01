@@ -1,0 +1,123 @@
+{
+  "batch_id": "epd-steel-framing-arcelormittal",
+  "created_at": "2026-12-01T21:28:12.315533+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.environdec.arcelormittal-57304ea8",
+      "origin": "https://data.environdec.com/resource/processes/57304ea8-4e02-401c-cc14-08debd574979?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "0633afeded82565baf2544c9d7338200b6a3df439b87c26f86577825c29f6e08",
+      "asset_path": ".materials/blobs/0633afeded82565baf2544c9d7338200b6a3df439b87c26f86577825c29f6e08.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.arcelormittal-fe5e2a18",
+      "origin": "https://data.environdec.com/resource/processes/fe5e2a18-47cb-4510-27f0-08ddeec97afc?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "114b936332d743c651856f8f92e2a1880f17a8cbc78ab558ac1ef8bea7ab6a6a",
+      "asset_path": ".materials/blobs/114b936332d743c651856f8f92e2a1880f17a8cbc78ab558ac1ef8bea7ab6a6a.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.arcelormittal-ae373d1e",
+      "origin": "https://data.environdec.com/resource/processes/ae373d1e-c4bf-48ea-0959-08db94c6c0e3?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "1d24fd733e08996428528586877ea89515b815a83aa9f285151b99ef274e650e",
+      "asset_path": ".materials/blobs/1d24fd733e08996428528586877ea89515b815a83aa9f285151b99ef274e650e.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.arcelormittal-a4de0816",
+      "origin": "https://data.environdec.com/resource/processes/a4de0816-ccbc-4ab9-b776-08debd555690?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "1e67702e41ed257fd656160b4c5cd07cb5421e77a221e61a4f1b431631477cd3",
+      "asset_path": ".materials/blobs/1e67702e41ed257fd656160b4c5cd07cb5421e77a221e61a4f1b431631477cd3.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.arcelormittal-b501bbb6",
+      "origin": "https://data.environdec.com/resource/processes/b501bbb6-d17b-4e35-33a5-08deaacc9229?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "3893a7cfbefe86509387fc50b9c31a601e2c686d7ef093b53e135370277c201a",
+      "asset_path": ".materials/blobs/3893a7cfbefe86509387fc50b9c31a601e2c686d7ef093b53e135370277c201a.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.arcelormittal-54825cf9",
+      "origin": "https://data.environdec.com/resource/processes/54825cf9-61d6-48f1-84f4-08dd05877437?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "d6ab20ab51e9a8abce8ed86e115dcee96094c167d666b9db6ce934510aefe193",
+      "asset_path": ".materials/blobs/d6ab20ab51e9a8abce8ed86e115dcee96094c167d666b9db6ce934510aefe193.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO2 eq.",
+    "thickness": "m",
+    "areal_mass": "kg/m^2"
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "EPD International (Environdec)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.environdec.arcelormittal-search-p1",
+    "denominator_source_ids": [
+      "source.environdec.arcelormittal-search-p1"
+    ],
+    "target_category": "ColdFormedFraming",
+    "registry_total_epds": 21855,
+    "category_total_epds": 6,
+    "total_certified_skus_in_scope": 6,
+    "manufacturers_in_batch": [
+      "ArcelorMittal Building Solutions"
+    ],
+    "target_brand": "ArcelorMittal Building Solutions",
+    "coverage_notes": "Extracted 6 verbatim EPD record(s) from 6 archived Bronze source(s) (EPD International (Environdec))."
+  }
+}

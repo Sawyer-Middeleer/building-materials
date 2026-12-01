@@ -1,0 +1,10 @@
+id: source.epdnorway.marlon-5fb4e121
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Elementfugemørtel 90 (NEPD-9350-8936)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/5fb4e121-4809-44e4-8889-c0dd6d360ab6?format=json&view=extended
+  mediaType: application/json
+  sha256: e0c708bd3811eed5947604c0e2cdf4e6a355698b1c4f1fe70d7a1781e3295815
+  retrievedAt: 2026-12-01T21:27:16.812619+00:00
+  issuer: EPD-Norway
+revision: '2025'

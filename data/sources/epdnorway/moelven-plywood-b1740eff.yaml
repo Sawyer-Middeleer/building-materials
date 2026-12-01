@@ -1,0 +1,10 @@
+id: source.epdnorway.moelven-plywood-b1740eff
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Vänerply Plywood (NEPD-14455-14908)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/b1740eff-1610-4ee2-b827-bb2dde42537a?format=json&view=extended
+  mediaType: application/json
+  sha256: 1ab44e887c1cadebae3472f1e8ce9a5bd070fffb68953dc1aedf07b51421c25c
+  retrievedAt: 2026-12-01T21:26:11.012507+00:00
+  issuer: EPD-Norway
+revision: '2026'

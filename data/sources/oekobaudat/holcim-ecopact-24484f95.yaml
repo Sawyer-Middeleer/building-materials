@@ -1,0 +1,11 @@
+id: source.oekobaudat.holcim-ecopact-24484f95
+kind: source
+label: ÖKOBAUDAT (BMWSB) EPD — Beton C25/30 XC4 XF1 XA1 F3 16 L ECOPact R, Rezept
+  Nummer DA4234R-DNZK Version 1, Transportbetonwerk Kerpen, Germany (IBU-CEI-HOL-2205120-DE2023000553-1SUG001-DE)
+source:
+  origin: https://oekobaudat.de/OEKOBAU.DAT/resource/processes/24484f95-db48-4d40-9b06-c08ab7b4cd51?format=json&view=extended
+  mediaType: application/json
+  sha256: d7b21323203ed23a69078203580d0454219d1c0f8939199a314d1271150d30aa
+  retrievedAt: 2026-12-01T21:24:06.099411+00:00
+  issuer: German Federal Ministry for Housing, Urban Development and Building (BMWSB)
+revision: '2023'

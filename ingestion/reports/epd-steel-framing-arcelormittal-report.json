@@ -1,0 +1,173 @@
+{
+  "batch_id": "epd-steel-framing-arcelormittal",
+  "spec_id": "epd-steel-framing-arcelormittal-v1",
+  "target_design": "envelope.walls.steel-framing",
+  "generated_at": "2026-12-01T21:43:37.902720+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 6,
+    "silver_rows": 6,
+    "gold_mapped_rows": 4,
+    "quarantined_rows": 2,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 39,
+    "mapped": [
+      "areal_mass",
+      "epd_id",
+      "gwp_a1_a3",
+      "product_name"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "category",
+      "compliance_standard",
+      "compressive_strength",
+      "declared_unit",
+      "declared_unit_unit",
+      "declared_unit_value",
+      "density",
+      "geography",
+      "gwp_a4",
+      "gwp_a5",
+      "gwp_biogenic_a1_a3",
+      "gwp_c1",
+      "gwp_c2",
+      "gwp_c3",
+      "gwp_c4",
+      "gwp_d",
+      "gwp_fossil_a1_a3",
+      "gwp_luluc_a1_a3",
+      "gwp_unit",
+      "manufacturer",
+      "mass_per_declared_unit",
+      "pcr",
+      "plant",
+      "program_operator",
+      "r_value",
+      "recycled_content",
+      "reference_year",
+      "service_life",
+      "source_uuid",
+      "sri",
+      "sub_type",
+      "thermal_conductivity",
+      "thickness",
+      "valid_until",
+      "voc_content"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [
+      {
+        "variant_id": "product.arcelormittal.steel-profiles.epd-ies-0022426-001",
+        "property": "gwp",
+        "scope": "A1-A3",
+        "si_value": 23.0,
+        "si_unit": "kg CO2e/m²",
+        "median": 5.57,
+        "modified_z": 3.66,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      }
+    ],
+    "skipped_small_peer_groups": [
+      {
+        "property": "arealMass",
+        "scope": "whole-assembly",
+        "count": 4,
+        "reason": "skipped_small_peer_group"
+      }
+    ],
+    "peer_group_stats": [
+      {
+        "property": "gwp",
+        "scope": "A1-A3",
+        "count": 9,
+        "median": 5.57,
+        "q1": 2.357792,
+        "q3": 8.47,
+        "iqr": 6.112208,
+        "mad": 3.212208,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "EPD International (Environdec)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.environdec.arcelormittal-search-p1",
+    "denominator_source_ids": [
+      "source.environdec.arcelormittal-search-p1"
+    ],
+    "target_category": "ColdFormedFraming",
+    "registry_total_epds": 21855,
+    "category_total_epds": 6,
+    "total_certified_skus_in_scope": 6,
+    "manufacturers_in_batch": [
+      "ArcelorMittal Building Solutions"
+    ],
+    "target_brand": "ArcelorMittal Building Solutions",
+    "coverage_notes": "Extracted 6 verbatim EPD record(s) from 6 archived Bronze source(s) (EPD International (Environdec)).",
+    "scope_filter": "realizesDesign == envelope.walls.steel-framing",
+    "silver_extracted_skus": 6,
+    "ingested_skus": 4,
+    "quarantined_skus": 2
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 4,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.arcelormittal.steel-profiles.epd-ies-0031707-002",
+        "source_id": "source.environdec.arcelormittal-b501bbb6",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.arcelormittal.steel-profiles.epd-ies-0022426-001",
+        "source_id": "source.environdec.arcelormittal-57304ea8",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.arcelormittal.steel-profiles.epd-ies-0010278-002-s-p-10278",
+        "source_id": "source.environdec.arcelormittal-ae373d1e",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.arcelormittal.steel-profiles.epd-ies-0025705-003",
+        "source_id": "source.environdec.arcelormittal-fe5e2a18",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

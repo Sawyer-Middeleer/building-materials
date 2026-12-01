@@ -1,0 +1,10 @@
+id: source.epdnorway.marlon-be748e70
+kind: source
+label: EPD-Norway (EPD Norge) EPD — NHL Hæftemørtel Hvid (NEPD-9214-8807)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/be748e70-5a66-4a9f-b009-88fec2f96391?format=json&view=extended
+  mediaType: application/json
+  sha256: 1ef2b99bd73a0bed5663952ba2fc061ddc17459dc5eb8ed81d60ec7bbe47a3fe
+  retrievedAt: 2026-12-01T21:27:21.201838+00:00
+  issuer: EPD-Norway
+revision: '2025'

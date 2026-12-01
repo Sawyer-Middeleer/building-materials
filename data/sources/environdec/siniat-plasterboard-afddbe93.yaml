@@ -1,0 +1,10 @@
+id: source.environdec.siniat-plasterboard-afddbe93
+kind: source
+label: EPD International (Environdec) EPD — SINIAT Plank plasterboard (EPD-IES-0024795:005)
+source:
+  origin: https://data.environdec.com/resource/processes/afddbe93-1a0f-4a09-f694-08ddb6ebd018?format=json&view=extended
+  mediaType: application/json
+  sha256: 59a0f9296d5dc40da1f654842bf00969cba58a1f90a5e31072d9ce42e4c17f65
+  retrievedAt: 2026-12-01T21:23:45.813108+00:00
+  issuer: EPD International AB
+revision: '2026'

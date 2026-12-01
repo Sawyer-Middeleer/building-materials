@@ -1,0 +1,11 @@
+id: source.epdnorway.jotun-lady-280dc665
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Majestic Sense, Jotun Paints (Malaysia) Sdn. Bhd.
+  (NEPD-3848-2803-EN)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/280dc665-1906-4d39-b5c3-1ca68ae5e48e?format=json&view=extended
+  mediaType: application/json
+  sha256: bcf05d3d99743f0e06c4da9b0d719fbb5e3393853c1c84dd9adb426f4cdc6d33
+  retrievedAt: 2026-12-01T21:25:45.573771+00:00
+  issuer: EPD-Norway
+revision: '2022'

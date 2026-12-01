@@ -1,0 +1,10 @@
+id: source.environdec.dulux-enviro2-5d0466cc
+kind: source
+label: EPD International (Environdec) EPD — Dulux® envirO2™ Interior Matt (EPD-IES-0025876:001)
+source:
+  origin: https://data.environdec.com/resource/processes/5d0466cc-349e-490f-5878-08ddf71a7c25?format=json&view=extended
+  mediaType: application/json
+  sha256: 5dff175ab9f1526e546549cb289f562577fc092540f9b7807e0a8e0015a36342
+  retrievedAt: 2026-12-01T21:24:00.349687+00:00
+  issuer: EPD International AB
+revision: '2025'

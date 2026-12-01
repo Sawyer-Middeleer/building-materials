@@ -1,0 +1,206 @@
+{
+  "batch_id": "epd-cavity-insulation-knauf-insulation",
+  "spec_id": "epd-cavity-insulation-knauf-insulation-v1",
+  "target_design": "envelope.walls.cavity-insulation",
+  "generated_at": "2026-12-01T21:41:56.922993+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 12,
+    "silver_rows": 12,
+    "gold_mapped_rows": 12,
+    "quarantined_rows": 0,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 40,
+    "mapped": [
+      "epd_id",
+      "gwp_a1_a3",
+      "gwp_biogenic_a1_a3"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "areal_mass",
+      "category",
+      "compliance_standard",
+      "compressive_strength",
+      "declared_unit",
+      "declared_unit_unit",
+      "declared_unit_value",
+      "density",
+      "geography",
+      "gwp_a4",
+      "gwp_a5",
+      "gwp_c1",
+      "gwp_c2",
+      "gwp_c3",
+      "gwp_c4",
+      "gwp_d",
+      "gwp_fossil_a1_a3",
+      "gwp_luluc_a1_a3",
+      "gwp_unit",
+      "manufacturer",
+      "mass_per_declared_unit",
+      "pcr",
+      "plant",
+      "product_name",
+      "program_operator",
+      "r_value",
+      "recycled_content",
+      "reference_year",
+      "service_life",
+      "source_uuid",
+      "spec_metres",
+      "sri",
+      "sub_type",
+      "thermal_conductivity",
+      "thickness",
+      "valid_until",
+      "voc_content"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "gwp",
+        "scope": "A1-A3",
+        "count": 24,
+        "median": 0.998,
+        "q1": 0.4935,
+        "q3": 1.61,
+        "iqr": 1.1165,
+        "mad": 0.5585,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "gwpBiogenic",
+        "scope": "A1-A3",
+        "count": 22,
+        "median": -0.196,
+        "q1": -0.42925,
+        "q3": -0.0697,
+        "iqr": 0.35955,
+        "mad": 0.1491,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "EPD International (Environdec)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.environdec.knauf-insulation-wool-search-p1",
+    "denominator_source_ids": [
+      "source.environdec.knauf-insulation-wool-search-p1"
+    ],
+    "target_category": "BlanketInsulation (Knauf Insulation Glass Wool)",
+    "registry_total_epds": 21855,
+    "category_total_epds": 41,
+    "total_certified_skus_in_scope": 41,
+    "manufacturers_in_batch": [
+      "Knauf Insulation"
+    ],
+    "target_brand": "Knauf Insulation",
+    "coverage_notes": "Extracted 12 verbatim EPD record(s) from 12 archived Bronze source(s) (EPD International (Environdec)).",
+    "scope_filter": "realizesDesign == envelope.walls.cavity-insulation",
+    "silver_extracted_skus": 12,
+    "ingested_skus": 12,
+    "quarantined_skus": 0
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 10,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.knauf-insulation.climowool-glass-wool.epd-ies-0024592-001",
+        "source_id": "source.environdec.knauf-insulation-wool-c4be8859",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.knauf-insulation.climowool-glass-wool.epd-ies-0024573-001",
+        "source_id": "source.environdec.knauf-insulation-wool-539b780e",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.knauf-insulation.climowool-glass-wool.epd-ies-0010369-005-s-p-10369",
+        "source_id": "source.environdec.knauf-insulation-wool-d55211c9",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.knauf-insulation.climowool-glass-wool.epd-ies-0025560-001",
+        "source_id": "source.environdec.knauf-insulation-wool-933089f4",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.knauf-insulation.climowool-glass-wool.epd-ies-0018814-001",
+        "source_id": "source.environdec.knauf-insulation-wool-12247b75",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.knauf-insulation.climowool-glass-wool.epd-ies-0011908-002-s-p-11908",
+        "source_id": "source.environdec.knauf-insulation-wool-2a2accbf",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.knauf-insulation.climowool-glass-wool.epd-ies-0024481-001",
+        "source_id": "source.environdec.knauf-insulation-wool-dc315598",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.knauf-insulation.climowool-glass-wool.epd-ies-0022246-001",
+        "source_id": "source.environdec.knauf-insulation-wool-69bf39a4",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.knauf-insulation.climowool-glass-wool.epd-ies-0024604-001",
+        "source_id": "source.environdec.knauf-insulation-wool-deb043df",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.knauf-insulation.climowool-glass-wool.epd-ies-0024597-002",
+        "source_id": "source.environdec.knauf-insulation-wool-152d78da",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

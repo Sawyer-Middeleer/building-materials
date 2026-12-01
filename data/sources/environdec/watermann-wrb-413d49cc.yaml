@@ -1,0 +1,11 @@
+id: source.environdec.watermann-wrb-413d49cc
+kind: source
+label: EPD International (Environdec) EPD — PE Waterproofing membrane LPM2 of 100
+  μm (EPD-IES-0010795:001 (S-P-10795))
+source:
+  origin: https://data.environdec.com/resource/processes/413d49cc-ee6a-437a-748e-08dbb6589a9d?format=json&view=extended
+  mediaType: application/json
+  sha256: f51b995235d24bfc16863d280ead68d3f6e7425434991f89da6facdf4e858659
+  retrievedAt: 2026-12-01T21:30:07.335651+00:00
+  issuer: EPD International AB
+revision: '2023'

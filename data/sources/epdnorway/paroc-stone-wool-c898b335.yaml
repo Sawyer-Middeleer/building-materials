@@ -1,0 +1,11 @@
+id: source.epdnorway.paroc-stone-wool-c898b335
+kind: source
+label: EPD-Norway (EPD Norge) EPD — PAROC LT Produced Stone Wool Thermal Insulation
+  (NEPD-4339-3565-EN)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/c898b335-b39b-4d55-bd38-ac5bf864ebf2?format=json&view=extended
+  mediaType: application/json
+  sha256: 8bcdc1182c52d60c78edfaaa914cde3bb4423d1c4d5be0553c6281e7e57960cd
+  retrievedAt: 2026-12-01T21:25:48.028147+00:00
+  issuer: EPD-Norway
+revision: '2023'

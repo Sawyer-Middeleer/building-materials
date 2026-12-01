@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.epdnorway.swiss-krono-osb-48a44b21
+      locator: { section: "processInformation / technology", anchor: "NEPD-30106-30106-2" }
+
+entities:
+  - id: process.fabrication.swiss-krono-osb-pressing
+    kind: process
+    label: SWISS KRONO oriented strand board stranding, blending, and hot-pressing
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.swiss-krono
+        qualifiers: { role: engineered wood panel manufacturer }
+      - predicate: uses
+        target: material.osb-sheathing
+        qualifiers: { role: oriented strand board structural wood core }
+      - predicate: produces
+        target: product.swiss-krono.osb-sheathing
+        qualifiers: { role: structural OSB wall sheathing panel line }

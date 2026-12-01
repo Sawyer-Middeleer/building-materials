@@ -1,0 +1,10 @@
+id: source.epdnorway.jotun-lady-c2054e2e
+kind: source
+label: EPD-Norway (EPD Norge) EPD — LADY Supreme Finish Pure Matt, Jotun A/S (NEPD-3543-2138-NO)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/c2054e2e-ad50-4fbe-a305-fa3df7d78e07?format=json&view=extended
+  mediaType: application/json
+  sha256: 690b54f28249e0fe8262f08b3cedd4b5de10e147a9a0fc3e23865bc751160ba1
+  retrievedAt: 2026-12-01T21:23:54.927567+00:00
+  issuer: EPD-Norway
+revision: '2022'

@@ -1,0 +1,11 @@
+id: source.environdec.siniat-plasterboard-eeafafad
+kind: source
+label: EPD International (Environdec) EPD — SINIAT GKBI Scan / Vådrum plasterboard
+  (EPD-IES-0024789:005)
+source:
+  origin: https://data.environdec.com/resource/processes/eeafafad-21dd-4fe1-fd2b-08ddb6f55b36?format=json&view=extended
+  mediaType: application/json
+  sha256: 968680aed931b58b96a2932fa68130db28b716d8f0aa293f905791d1185418e3
+  retrievedAt: 2026-12-01T21:23:43.483068+00:00
+  issuer: EPD International AB
+revision: '2026'

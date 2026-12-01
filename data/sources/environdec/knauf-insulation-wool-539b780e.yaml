@@ -1,0 +1,10 @@
+id: source.environdec.knauf-insulation-wool-539b780e
+kind: source
+label: EPD International (Environdec) EPD — Climowool KD3/V (EPD-IES-0024573:001)
+source:
+  origin: https://data.environdec.com/resource/processes/539b780e-3588-41d4-5895-08ddae36ef9e?format=json&view=extended
+  mediaType: application/json
+  sha256: de40fda88ef290f091c1484c1e53534281f0c6f05021eaaf58ff1c53d7dd389e
+  retrievedAt: 2026-12-01T21:25:54.266843+00:00
+  issuer: EPD International AB
+revision: '2025'

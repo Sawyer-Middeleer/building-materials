@@ -1,0 +1,11 @@
+id: source.environdec.dulux-enviro2-10848b9f
+kind: source
+label: EPD International (Environdec) EPD — Dulux® Duralloy® powder coat range - Australia
+  (EPD-IES-0005638:002)
+source:
+  origin: https://data.environdec.com/resource/processes/10848b9f-b79f-485d-c241-08dd1ae85747?format=json&view=extended
+  mediaType: application/json
+  sha256: 35516cd091df5b9e5561a48753762cc16896ef13fd081448966691b3c5a1094d
+  retrievedAt: 2026-12-01T21:24:01.599412+00:00
+  issuer: EPD International AB
+revision: '2025'

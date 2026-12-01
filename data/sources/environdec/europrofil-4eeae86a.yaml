@@ -1,0 +1,11 @@
+id: source.environdec.europrofil-4eeae86a
+kind: source
+label: EPD International (Environdec) EPD — Steel Profiles with Dry Joint Sealant
+  (EPD-IES-0024833:004)
+source:
+  origin: https://data.environdec.com/resource/processes/4eeae86a-4931-4ec6-de22-08ddb93b79ba?format=json&view=extended
+  mediaType: application/json
+  sha256: c2b38f650e26f09949c66235855596b091fc9b3ccf2da26eb7951a003bbc78e1
+  retrievedAt: 2026-12-01T21:27:12.435676+00:00
+  issuer: EPD International AB
+revision: '2026'

@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.epdnorway.carlisle-roofing-bdb5e166
+      locator: { section: "Technology Description", anchor: "NEPD-11469-11469-2" }
+
+entities:
+  - id: process.fabrication.carlisle-epdm-calendering
+    kind: process
+    label: Carlisle Sure-Seal / Sure-Tough EPDM rubber calendering and vulcanization
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.carlisle
+        qualifiers: { role: EPDM single-ply roofing membrane manufacturer }
+      - predicate: uses
+        target: material.epdm-roofing-membrane
+        qualifiers: { role: vulcanized EPDM synthetic rubber roofing sheet }
+      - predicate: produces
+        target: product.carlisle.sure-seal-epdm
+        qualifiers: { role: finished EPDM single-ply roofing membrane rolls }

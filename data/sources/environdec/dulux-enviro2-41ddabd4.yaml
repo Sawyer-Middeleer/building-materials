@@ -1,0 +1,11 @@
+id: source.environdec.dulux-enviro2-41ddabd4
+kind: source
+label: EPD International (Environdec) EPD — Dulux® envirO2™ Water Based Enamel Semi
+  Gloss (EPD-IES-0025878:001)
+source:
+  origin: https://data.environdec.com/resource/processes/41ddabd4-eb3f-4f2d-587a-08ddf71a7c25?format=json&view=extended
+  mediaType: application/json
+  sha256: c621c9d0de37add36583fb00d473f845e7632bbc3fa0fc183323b2995cbff0bd
+  retrievedAt: 2026-12-01T21:24:00.981592+00:00
+  issuer: EPD International AB
+revision: '2025'

@@ -1,0 +1,12 @@
+id: source.environdec.ursa-xps-69dbca4c
+kind: source
+label: EPD International (Environdec) EPD — URSA XPS N-III I / URSA XPS N-III L /
+  URSA XPS N-III PR L / URSA XPS N-RG I / URSA XPS SATE PLUS /XPSN / XPSNPR / XPSNRG
+  (EPD-IES-0008389:002 (S-P-08389))
+source:
+  origin: https://data.environdec.com/resource/processes/69dbca4c-1b73-48f1-870d-08db12ef4389?format=json&view=extended
+  mediaType: application/json
+  sha256: 1cd8461202c0868b73694913b3e47844b174b0f11572944226cb54cec767e5fe
+  retrievedAt: 2026-12-01T21:25:43.775129+00:00
+  issuer: EPD International AB
+revision: '2024'

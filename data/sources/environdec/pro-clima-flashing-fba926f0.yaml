@@ -1,0 +1,11 @@
+id: source.environdec.pro-clima-flashing-fba926f0
+kind: source
+label: EPD International (Environdec) EPD — TESCON PROFECT, pre-folded corner adhesive
+  tape for interior and exterior use (EPD-IES-0017294:001)
+source:
+  origin: https://data.environdec.com/resource/processes/fba926f0-68a4-4260-08ea-08dcf28c8c93?format=json&view=extended
+  mediaType: application/json
+  sha256: 64bc85387606cca7c1bdcd5df25cae0224bb6737d385605815494934f60bb952
+  retrievedAt: 2026-12-01T21:30:13.655440+00:00
+  issuer: EPD International AB
+revision: '2024'

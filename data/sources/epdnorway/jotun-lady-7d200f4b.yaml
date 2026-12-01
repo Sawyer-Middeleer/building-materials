@@ -1,0 +1,10 @@
+id: source.epdnorway.jotun-lady-7d200f4b
+kind: source
+label: EPD-Norway (EPD Norge) EPD — LADY Supreme Finish halvblank, Jotun A/S (NEPD-3269-1910-NO)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/7d200f4b-5198-4313-970a-73191bcd54b6?format=json&view=extended
+  mediaType: application/json
+  sha256: efce2f2793fc17613d9c4ce6fa4e2c03932410eda09b6ebb048584bcca5b9b59
+  retrievedAt: 2026-12-01T21:25:44.226475+00:00
+  issuer: EPD-Norway
+revision: '2021'

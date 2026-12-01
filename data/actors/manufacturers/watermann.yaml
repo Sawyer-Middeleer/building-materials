@@ -1,0 +1,8 @@
+id: actor.watermann
+kind: actor
+label: Watermann Polyworks GmbH
+guide:
+  summary: German polymer extrusion manufacturer producing extruded polyethylene and polypropylene waterproofing and weather-resistive building membranes.
+  firm:
+    segment: Polymeric waterproofing and WRB membranes
+    website: https://www.watermann-polyworks.com/

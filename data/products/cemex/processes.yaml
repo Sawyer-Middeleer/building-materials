@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.environdec.cemex-vertua-2512d028
+      locator: { section: "Process Information", anchor: "EPD-IES-0032443:001" }
+
+entities:
+  - id: process.fabrication.cemex-vertua-batching
+    kind: process
+    label: CEMEX Vertua blended-SCM ready-mixed concrete proportioning & mixing
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.cemex
+        qualifiers: { role: ready-mixed concrete producer }
+      - predicate: uses
+        target: material.ready-mix-concrete
+        qualifiers: { role: "CEM II/A-P cement with fly ash, GGBS, micro silica, and aggregates" }
+      - predicate: produces
+        target: product.cemex.vertua-ready-mix
+        qualifiers: { role: CEMEX Vertua low-carbon structural ready-mixed concrete }

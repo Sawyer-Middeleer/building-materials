@@ -1,0 +1,10 @@
+id: source.environdec.pro-clima-flashing-f7238952
+kind: source
+label: EPD International (Environdec) EPD — CONTEGA SOLIDO IQ -D (EPD-IES-0023940:002)
+source:
+  origin: https://data.environdec.com/resource/processes/f7238952-2295-4a90-d4d4-08deec8b2adf?format=json&view=extended
+  mediaType: application/json
+  sha256: 771063454ffb0a3db3f62cc6df8ee746a059afaaaef1bff9e86633821b84d7bc
+  retrievedAt: 2026-12-01T21:30:16.722915+00:00
+  issuer: EPD International AB
+revision: '2026'

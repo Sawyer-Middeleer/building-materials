@@ -1,0 +1,10 @@
+id: source.environdec.europrofil-13708e33
+kind: source
+label: EPD International (Environdec) EPD — Steel Profiles with PE-Cloth Sealant (EPD-IES-0024832:004)
+source:
+  origin: https://data.environdec.com/resource/processes/13708e33-38ec-44d7-d2b9-08ddb9408e53?format=json&view=extended
+  mediaType: application/json
+  sha256: ffb91dcb4909cfb3ca21de14d54d0d676b2906ab97162daeeeae2f7f3b29dbfc
+  retrievedAt: 2026-12-01T21:27:13.195005+00:00
+  issuer: EPD International AB
+revision: '2026'

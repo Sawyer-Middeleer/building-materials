@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.epdnorway.isover-glass-wool-de006a2a
+      locator: { section: "processInformation / technology", anchor: "NEPD-11420-11365" }
+
+entities:
+  - id: process.fabrication.isover-glass-wool
+    kind: process
+    label: Saint-Gobain ISOVER recycled-cullet glass mineral wool batt and loose-fill manufacturing
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.isover
+        qualifiers: { role: glass mineral wool manufacturer }
+      - predicate: uses
+        target: material.fiberglass-batt
+        qualifiers: { role: glass mineral wool cavity insulation }
+      - predicate: produces
+        target: product.isover.nordic-glass-wool
+        qualifiers: { role: Nordic glass mineral wool cavity insulation line }

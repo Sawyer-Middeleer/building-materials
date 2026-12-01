@@ -1,0 +1,10 @@
+id: source.environdec.stora-enso-c9afbe7b
+kind: source
+label: EPD International (Environdec) EPD — Classic Planed by Stora Enso (EPD-IES-0024512:001)
+source:
+  origin: https://data.environdec.com/resource/processes/c9afbe7b-1e24-47f0-a8c1-08ddad6e7cd9?format=json&view=extended
+  mediaType: application/json
+  sha256: ae7131efe1e367e559d36eaf2894e3c2caab73f2911858cb27eea46ec257a7a2
+  retrievedAt: 2026-12-01T21:27:22.657150+00:00
+  issuer: EPD International AB
+revision: '2025'

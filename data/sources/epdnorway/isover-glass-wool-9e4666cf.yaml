@@ -1,0 +1,10 @@
+id: source.epdnorway.isover-glass-wool-9e4666cf
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Isover Murfilt 30 (NEPD-11426-11366)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/9e4666cf-3dd3-4d87-bf86-9b727faf72d0?format=json&view=extended
+  mediaType: application/json
+  sha256: 59a9ffc3db783a651f84dcdc4203b04df428a1ea810df998e7cef88c734fc98f
+  retrievedAt: 2026-12-01T21:26:02.504094+00:00
+  issuer: EPD-Norway
+revision: '2026'

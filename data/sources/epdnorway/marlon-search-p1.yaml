@@ -1,0 +1,10 @@
+id: source.epdnorway.marlon-search-p1
+kind: source
+label: EPD-Norway (EPD Norge) Catalog Search (mørtel) Page 1
+source:
+  origin: https://epdnorway.lca-data.com/resource/datastocks/91413340-7bf0-4f88-a952-0f91cba685df/processes?format=json&pageSize=200&search=true&name=m%C3%B8rtel&startIndex=0
+  mediaType: application/json
+  sha256: 976019c0e38f18f173ca44a230a31471f7c654727d67b18faca757bb6fb74d93
+  retrievedAt: 2026-12-01T21:27:13.945894+00:00
+  issuer: EPD-Norway
+revision: 2026-12-01

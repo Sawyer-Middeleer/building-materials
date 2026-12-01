@@ -1,0 +1,10 @@
+id: source.smartepd.certainteed-gypsum-f264abb5
+kind: source
+label: Smart EPD — Type X 5/8” Gypsum Board - Toronto (SmartEPD-2025-071-0502-02)
+source:
+  origin: https://app.smartepd.com/epd-library/6930531ad1c3f6c4f264abb5
+  mediaType: text/html
+  sha256: 8320427c178fa59566cff3e0b0491fc4440df614f818a0a245918b2fe3b4a333
+  retrievedAt: 2026-12-01T21:23:39.668603+00:00
+  issuer: Smart EPD
+revision: '2025'

@@ -1,0 +1,109 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+  - source: source.epdnorway.isover-glass-wool-de006a2a
+    locator:
+      section: processInformation
+      anchor: NEPD-11420-11365
+entities:
+- id: product.isover.nordic-glass-wool
+  kind: productModel
+  label: Saint-Gobain ISOVER Nordic Glass Mineral Wool Cavity Insulation
+  description: Saint-Gobain Denmark ISOVER glass mineral wool cavity batts, rolls,
+    and blown loose-fill insulation (Formstykke 30/32/34/37, Murfilt 30/32, Duo 34,
+    CSE 35, InsulSafe) verified via 10 EN 15804+A2 EPDs on EPD-Norway at 1 m² declared
+    unit (1 HVAC duct wrap EPD quarantined).
+  identifiers:
+  - namespace: masterformat
+    value: 07 21 16
+  - namespace: uniformat2
+    value: B2010
+  links:
+  - predicate: manufacturedBy
+    target: actor.isover
+    evidence:
+    - source: source.epdnorway.isover-glass-wool-search-p1
+      locator:
+        section: Catalog Search Results
+        anchor: ISOVER
+  - predicate: realizesDesign
+    target: envelope.walls.cavity-insulation
+  - predicate: compatibleWith
+    target: envelope.walls.wood-framing
+    qualifiers:
+      interface: thermal-envelope-continuity
+      role: stud-cavity-fill
+  properties:
+  - property: recycledContent
+    scope: material
+    state: unknown
+    conditions: Recycled cullet fraction not published as a structured numeric field
+      in archived ILCD+EPD JSONs.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed pricing not published in EPD registries.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life not populated in structured ILCD technology
+      metadata for this batch.
+  guide:
+    summary: Low-carbon Nordic recycled-glass mineral wool wall cavity batts, rolls,
+      and loose-fill insulation from Saint-Gobain ISOVER spanning 10 verified EN 15804+A2
+      EPDs (0.247–1.07 kg CO₂e/m² A1–A3 across lambda 0.030–0.037 grades).
+    tradeoffs: Exceptionally low cradle-to-gate embodied carbon (0.25–1.07 kg CO₂e/m²)
+      from electric melting and high recycled glass cullet content; noncombustible
+      and vapor-open.
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      method: EN 15804+A2
+      evidence:
+      - source: source.epdnorway.isover-glass-wool-de006a2a
+        locator:
+          section: processInformation
+          anchor: NEPD-11420-11365
+    links:
+    - predicate: realizesDesign
+      target: envelope.walls.cavity-insulation
+    - predicate: madeOf
+      target: material.fiberglass-batt
+      qualifiers:
+        role: insulation
+  variantsTable:
+    csv: nordic-glass-wool-skus.csv
+    idTemplate: product.isover.nordic-glass-wool.{sku_slug}
+    labelTemplate: '{variant_name} ({epd_id})'
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: manufacturer-declared
+      method: EN 15804+A2
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: LCIAResults (EN 15804 A1-A3)
+          anchor: '{epd_id}'
+    columns:
+      gwp_a1_a3:
+        property: gwp
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geo_code}'
+        pcr: '{pcr_val}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      gwp_biogenic_a1_a3:
+        property: gwpBiogenic
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geo_code}'
+        pcr: '{pcr_val}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'

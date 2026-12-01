@@ -1,0 +1,10 @@
+id: source.epdnorway.jotun-lady-338e26d9
+kind: source
+label: EPD-Norway (EPD Norge) EPD — LADY Interior Finish silkematt, Jotun A/S (NEPD-3306-1944-NO)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/338e26d9-f93e-4bca-a1ce-e2117a127b5c?format=json&view=extended
+  mediaType: application/json
+  sha256: b96a90117bc232b6ebbb6349d714b2a8a08153404a22afda883771259eb24160
+  retrievedAt: 2026-12-01T21:25:43.545627+00:00
+  issuer: EPD-Norway
+revision: '2021'

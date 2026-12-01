@@ -1,0 +1,108 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.environdec.europrofil-2f814105
+    locator:
+      section: LCIAResults
+      anchor: EPD-IES-0024831:004
+entities:
+- id: product.europrofil.steel-profiles
+  kind: productModel
+  label: Europrofil Galvanized Cold-Formed Steel Framing Profiles
+  description: Europrofil AB roll-formed galvanized light-gauge steel wall framing
+    profiles (standard steel profiles, PE-cloth and dry-joint acoustic sealant profiles,
+    and low-carbon Evolution recycled-steel profiles) backed by EPD International
+    EN 15804+A2 EPDs (1 kg declared unit).
+  identifiers:
+  - namespace: masterformat
+    value: 05 40 00
+  - namespace: uniformat2
+    value: B1010
+  links:
+  - predicate: manufacturedBy
+    target: actor.europrofil
+    evidence:
+    - source: source.environdec.europrofil-search-p1
+      locator:
+        section: Catalog Search Results
+        anchor: Europrofil AB
+  - predicate: realizesDesign
+    target: envelope.walls.steel-framing
+  - predicate: compatibleWith
+    target: envelope.walls.sheathing
+    qualifiers:
+      interface: framing-bearing
+      role: structural-steel-stud-framing
+  properties:
+  - property: tensileStrength
+    scope: material
+    state: unknown
+    conditions: Yield and tensile strength grades are not published as structured
+      materialProperties in the archived EPD International JSON records.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed framing cost is not published in EPD International ILCD+EPD
+      declarations.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not declared in the archived Europrofil
+      ILCD+EPD JSON records.
+  guide:
+    summary: Swedish roll-formed galvanized cold-formed steel wall framing studs and
+      tracks from Europrofil AB spanning conventional hot-dip galvanized steel (2.33–2.40
+      kg CO₂e/kg A1–A3) down to low-carbon Evolution recycled steel (0.922 kg CO₂e/kg
+      A1–A3).
+    tradeoffs: Noncombustible and dimensionally exact for commercial partitions and
+      exterior backup walls; Evolution EAF recycled-steel profiles cut A1–A3 embodied
+      carbon by ~60% relative to conventional BOF steel profiles.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.environdec.europrofil-2f814105
+        locator:
+          section: LCIAResults
+          anchor: EPD-IES-0024831:004
+    links:
+    - predicate: realizesDesign
+      target: envelope.walls.steel-framing
+    - predicate: madeOf
+      target: material.galvanized-cfs
+      qualifiers:
+        role: galvanized cold-formed steel stud and framing profile
+  variantsTable:
+    csv: steel-profiles-skus.csv
+    idTemplate: product.europrofil.steel-profiles.{sku_slug}
+    labelTemplate: '{product_name} ({epd_id})'
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: measured
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: LCIAResults
+          anchor: '{epd_id}'
+    columns:
+      gwp_a1_a3:
+        property: gwp
+        unit: kg CO2e/kg
+        basis: measured
+        scope: '{en15804_scope}'
+        method: EN 15804+A2 (GWP-total)
+        geography: '{geo_code}'
+        pcr: '{pcr_str}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{qty_basis}'
+        conditions: A1-A3 cradle-to-gate GWP-total per 1 kg galvanized cold-formed
+          steel profile.
+      density:
+        property: density
+        unit: kg/m³
+        basis: manufacturer-declared
+        scope: material
+        conditions: Product density reported verbatim in ILCD+EPD materialProperties
+          where declared.

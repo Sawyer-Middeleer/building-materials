@@ -1,0 +1,10 @@
+id: source.environdec.dulux-enviro2-a10972eb
+kind: source
+label: EPD International (Environdec) EPD — Dulux® Fluoroset® powder coat range (EPD-IES-0005752:002)
+source:
+  origin: https://data.environdec.com/resource/processes/a10972eb-8427-43d1-c24e-08dd1ae85747?format=json&view=extended
+  mediaType: application/json
+  sha256: c4a2dc173c6f572aeb1fbfc32c47f1a5d53d7516a092c712c8a23a5d92b55de4
+  retrievedAt: 2026-12-01T21:24:02.248166+00:00
+  issuer: EPD International AB
+revision: '2025'

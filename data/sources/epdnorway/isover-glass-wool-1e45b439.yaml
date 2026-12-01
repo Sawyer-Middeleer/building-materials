@@ -1,0 +1,10 @@
+id: source.epdnorway.isover-glass-wool-1e45b439
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Isover CLIMCOVER CR Alu2 (NEPD-11624-11575)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/1e45b439-981e-456e-a89c-f28442fc9f4a?format=json&view=extended
+  mediaType: application/json
+  sha256: 494f96ebadf7a07849c72131fdef965b70d6990c0d0bed4b3d77e0bebdad28a7
+  retrievedAt: 2026-12-01T21:26:06.730845+00:00
+  issuer: EPD-Norway
+revision: '2025'

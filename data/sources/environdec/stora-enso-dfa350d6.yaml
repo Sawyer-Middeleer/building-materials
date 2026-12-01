@@ -1,0 +1,11 @@
+id: source.environdec.stora-enso-dfa350d6
+kind: source
+label: EPD International (Environdec) EPD — Sylva (TM) CLT Rib by Stora Enso (EPD-IES-0009950:003
+  (S-P-09950))
+source:
+  origin: https://data.environdec.com/resource/processes/dfa350d6-3d05-4561-af50-08db7e36184f?format=json&view=extended
+  mediaType: application/json
+  sha256: 7f7dfafa92c900e162c924605099eba53ae3d8e49847cc6a5289aa99827171a5
+  retrievedAt: 2026-12-01T21:27:27.801978+00:00
+  issuer: EPD International AB
+revision: '2024'

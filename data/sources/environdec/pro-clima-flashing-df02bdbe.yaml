@@ -1,0 +1,11 @@
+id: source.environdec.pro-clima-flashing-df02bdbe
+kind: source
+label: EPD International (Environdec) EPD — CONTEGA HF cartridge, all-round joint
+  adhesive (EPD-IES-0016036:001)
+source:
+  origin: https://data.environdec.com/resource/processes/df02bdbe-ce48-477e-3c94-08dcb7908591?format=json&view=extended
+  mediaType: application/json
+  sha256: adf34cdae4093cd80a8311db02da24418f96f844044393b33a0b5f0309028aed
+  retrievedAt: 2026-12-01T21:30:18.200184+00:00
+  issuer: EPD International AB
+revision: '2024'

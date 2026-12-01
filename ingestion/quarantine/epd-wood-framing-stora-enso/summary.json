@@ -1,0 +1,9 @@
+{
+  "batch_id": "epd-wood-framing-stora-enso",
+  "quarantined_count": 4,
+  "by_reason": {
+    "bounds-hard-violation": 2,
+    "design-scope-mismatch": 2
+  },
+  "deduplicated_count": 0
+}

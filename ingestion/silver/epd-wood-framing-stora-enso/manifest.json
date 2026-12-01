@@ -1,0 +1,154 @@
+{
+  "batch_id": "epd-wood-framing-stora-enso",
+  "created_at": "2026-12-01T21:28:11.195917+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.environdec.stora-enso-c9afbe7b",
+      "origin": "https://data.environdec.com/resource/processes/c9afbe7b-1e24-47f0-a8c1-08ddad6e7cd9?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "ae7131efe1e367e559d36eaf2894e3c2caab73f2911858cb27eea46ec257a7a2",
+      "asset_path": ".materials/blobs/ae7131efe1e367e559d36eaf2894e3c2caab73f2911858cb27eea46ec257a7a2.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.stora-enso-24bb4a5c",
+      "origin": "https://data.environdec.com/resource/processes/24bb4a5c-4e44-4c8f-715a-08ddad6bc956?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "6414de91973a920cb935dde3fdffff5bbcf449f0092c2027f527f2c81057454e",
+      "asset_path": ".materials/blobs/6414de91973a920cb935dde3fdffff5bbcf449f0092c2027f527f2c81057454e.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.stora-enso-914bfac2",
+      "origin": "https://data.environdec.com/resource/processes/914bfac2-b5a5-4d12-af4f-08db7e36184f?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "8dca6ef1624ecde67551ddaffdcb845226e68afa721af329967ec1958fae8579",
+      "asset_path": ".materials/blobs/8dca6ef1624ecde67551ddaffdcb845226e68afa721af329967ec1958fae8579.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.stora-enso-3c128d8c",
+      "origin": "https://data.environdec.com/resource/processes/3c128d8c-f51d-42b6-1eae-08dcec4fe60b?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "f6a706d64e01ed0da926b7fa754e27a2a9eaff7538798f794bd7dee89d2b180d",
+      "asset_path": ".materials/blobs/f6a706d64e01ed0da926b7fa754e27a2a9eaff7538798f794bd7dee89d2b180d.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.stora-enso-d4299707",
+      "origin": "https://data.environdec.com/resource/processes/d4299707-2484-47dd-a096-08de5d945e1c?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "6dfdb66da6d594936c368eec1025e576bfba5cc41cb5482088b427a8e0c672d4",
+      "asset_path": ".materials/blobs/6dfdb66da6d594936c368eec1025e576bfba5cc41cb5482088b427a8e0c672d4.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.stora-enso-c5e504bf",
+      "origin": "https://data.environdec.com/resource/processes/c5e504bf-a07c-4120-8657-08de018f3ce4?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "1027a304a37451bedb93274e3a88e171490a21f789ab9a560666b8d8896428de",
+      "asset_path": ".materials/blobs/1027a304a37451bedb93274e3a88e171490a21f789ab9a560666b8d8896428de.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.stora-enso-fc03f77d",
+      "origin": "https://data.environdec.com/resource/processes/fc03f77d-0d59-4bee-af45-08db7e36184f?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "af3fe3082cdfa0c1582bda17f5d5ae5a4e26f9d9517b70697cf903212c78a62c",
+      "asset_path": ".materials/blobs/af3fe3082cdfa0c1582bda17f5d5ae5a4e26f9d9517b70697cf903212c78a62c.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.stora-enso-dfa350d6",
+      "origin": "https://data.environdec.com/resource/processes/dfa350d6-3d05-4561-af50-08db7e36184f?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "7f7dfafa92c900e162c924605099eba53ae3d8e49847cc6a5289aa99827171a5",
+      "asset_path": ".materials/blobs/7f7dfafa92c900e162c924605099eba53ae3d8e49847cc6a5289aa99827171a5.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.stora-enso-99ce7ec1",
+      "origin": "https://data.environdec.com/resource/processes/99ce7ec1-33f7-4555-7256-08da598ce856?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "8d8123cf9ce6c615ad932d8ddb6fe8a78ad11c60276e51ac8da58e993c9d0d3d",
+      "asset_path": ".materials/blobs/8d8123cf9ce6c615ad932d8ddb6fe8a78ad11c60276e51ac8da58e993c9d0d3d.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.stora-enso-6be408aa",
+      "origin": "https://data.environdec.com/resource/processes/6be408aa-9976-4bfe-1fd3-08de624216f9?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "1acf46149072f7a9e8e3216694409d45ac1702865fadea9287b17be68f77a246",
+      "asset_path": ".materials/blobs/1acf46149072f7a9e8e3216694409d45ac1702865fadea9287b17be68f77a246.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO2 eq.",
+    "density": "kg/m^3"
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "EPD International (Environdec)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.environdec.stora-enso-search-p1",
+    "denominator_source_ids": [
+      "source.environdec.stora-enso-search-p1"
+    ],
+    "target_category": "WoodFraming",
+    "registry_total_epds": 21855,
+    "category_total_epds": 10,
+    "total_certified_skus_in_scope": 10,
+    "manufacturers_in_batch": [
+      "Stora Enso Oyj"
+    ],
+    "target_brand": "Stora Enso Oyj",
+    "coverage_notes": "Extracted 10 verbatim EPD record(s) from 10 archived Bronze source(s) (EPD International (Environdec))."
+  }
+}

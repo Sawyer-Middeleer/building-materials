@@ -1,0 +1,10 @@
+id: source.epdnorway.derome-f46e294a
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Sawn timber made of spruce, u 16% (NEPD-6370-5630)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/f46e294a-b5d0-4cd7-a40c-c7891bb84a3d?format=json&view=extended
+  mediaType: application/json
+  sha256: a787126f2780d9cdae0e6544ddda1beb813d3afc9a4d8fc86fb022e016486307
+  retrievedAt: 2026-12-01T21:27:07.296524+00:00
+  issuer: EPD-Norway
+revision: '2024'

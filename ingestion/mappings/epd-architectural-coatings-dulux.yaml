@@ -1,0 +1,256 @@
+schemaVersion: 1
+specId: epd-architectural-coatings-dulux-v1
+targetDesign: interiors.finishes.architectural-coatings
+
+productModel:
+  id: product.dulux.enviro2-interior-paint
+  label: "Dulux envirO2 Low-VOC Interior Waterborne Paint System"
+  description: "Dulux Australia envirO2 waterborne interior architectural coatings (Acrylic Sealer Undercoat, Ceiling Flat, Interior Matt, Interior Low Sheen, and Water Based Enamel Semi Gloss) verified under EPD International EN 15804+A2 per 1 m² covered substrate."
+  manufacturedBy: actor.dulux
+  masterformat: "09 91 23"
+  uniformat2: C3010
+  variantIdTemplate: "product.dulux.enviro2-interior-paint.{sku_slug}"
+  variantLabelTemplate: "{product_name} ({epd_id})"
+  csvFile: enviro2-interior-paint-skus.csv
+  identifiers:
+    - namespace: epd
+      value: "{epd_id}"
+  links:
+    - predicate: manufacturedBy
+      target: actor.dulux
+      evidence:
+        - source: source.environdec.dulux-enviro2-search
+          locator: { section: "Search Results", anchor: "envirO2" }
+    - predicate: realizesDesign
+      target: interiors.finishes.architectural-coatings
+    - predicate: compatibleWith
+      target: interiors.walls.gypsum-board
+      qualifiers: { interface: interior-finish-return, role: interior-paint-system }
+  properties:
+    - property: vocContent
+      scope: material
+      state: unknown
+      conditions: "EPA Method 24 / APAS VOC content (g/L) is not published as a structured field in the archived Environdec ILCD+EPD JSON records; requires Dulux envirO2 technical datasheet."
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Installed pricing is not published in EPD International declarations."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life is not populated as a structured field in the archived Environdec ILCD+EPD JSON records."
+  guide:
+    summary: "Area-declared (1 m²) waterborne interior architectural coating system spanning sealer undercoat, ceiling flat, wall matt/low-sheen, and semi-gloss enamel (0.133–0.427 kg CO2e/m² A1-A3; 0.107–0.176 kg/m² areal mass)."
+    tradeoffs: "Area-based 1 m² declarations enable direct per-m² wall-assembly carbon accounting; higher-sheen enamels require higher resin loading and carry higher A1-A3 GWP than flat ceiling coats."
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      scope: A1-A3
+      method: "EN 15804+A2 (EF 3.1)"
+      evidence:
+        - source: source.environdec.dulux-enviro2-0414bd3d
+          locator: { section: "LCIAResults", anchor: "EPD-IES-0025874:001" }
+    links:
+      - predicate: realizesDesign
+        target: interiors.finishes.architectural-coatings
+      - predicate: madeOf
+        target: material.acrylic-latex-paint
+        qualifiers: { role: coating }
+
+derivedColumns:
+  sku_slug:
+    from: epd_id
+    transforms: [strip, slugify]
+  en15804_scope:
+    fromContext: en15804_scope
+  quantity_basis:
+    fromContext: quantity_basis
+  geography_code:
+    fromContext: geography_code
+  pcr_summary:
+    fromContext: pcr_summary
+  valid_until_iso:
+    fromContext: valid_until_iso
+
+sourceRef:
+  sourceIdColumn: source_id
+  locatorTemplate:
+    section: "LCIAResults"
+    anchor: "{epd_id}"
+
+columns:
+  epd_id:
+    disposition: mapped
+    target: identifier
+    namespace: epd
+    csvColumn: epd_id
+    transforms: [strip]
+  source_uuid:
+    disposition: unmapped_residual
+    reason: "Environdec ILCD process UUID retained in Silver; registration number (epd_id) is the canonical EPD identifier."
+  product_name:
+    disposition: mapped
+    target: label
+    csvColumn: product_name
+    transforms: [strip]
+  manufacturer:
+    disposition: unmapped_residual
+    reason: "Modeled via manufacturedBy link to actor.dulux."
+  plant:
+    disposition: unmapped_residual
+    reason: "Not populated separately in Environdec ILCD JSON."
+  category:
+    disposition: unmapped_residual
+    reason: "High-level Environdec category retained in Silver; architectural metal powder coats are quarantined via rawPredicates."
+  sub_type:
+    disposition: unmapped_residual
+    reason: "Dataset specificity ('specific dataset') retained in Silver."
+  declared_unit:
+    disposition: unmapped_residual
+    reason: "Captured in normalized context quantity_basis ('1.0 m2 (...)') on GWP statements."
+  declared_unit_value:
+    disposition: unmapped_residual
+    reason: "Numeric component of declared_unit; retained in Silver."
+  declared_unit_unit:
+    disposition: unmapped_residual
+    reason: "Unit component of declared_unit; retained in Silver."
+  pcr:
+    disposition: unmapped_residual
+    reason: "Normalized into statement-level pcr via derived context column pcr_summary."
+  compliance_standard:
+    disposition: unmapped_residual
+    reason: "EN 15804+A2 (EF 3.1) compliance captured in statement method and Silver."
+  program_operator:
+    disposition: unmapped_residual
+    reason: "Program operator (EPD International AB) is archived on Bronze source manifests."
+  geography:
+    disposition: unmapped_residual
+    reason: "Mapped via normalized context geography_code on EPD statements."
+  reference_year:
+    disposition: unmapped_residual
+    reason: "EPD reference year retained in Silver and Bronze source revision metadata."
+  valid_until:
+    disposition: unmapped_residual
+    reason: "Normalized to ISO YYYY-MM-DD in statement-level validUntil via context valid_until_iso."
+  service_life:
+    disposition: unmapped_residual
+    reason: "Not populated as a structured field in archived Environdec ILCD JSON records."
+  gwp_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwp
+    csvColumn: gwp_a1_a3
+    unit: "kg CO2e/m²"
+    scope: "{en15804_scope}"
+    basis: manufacturer-declared
+    method: "EN 15804+A2 (EF 3.1)"
+    quantityBasis: "{quantity_basis}"
+    geography: "{geography_code}"
+    pcr: "{pcr_summary}"
+    validUntil: "{valid_until_iso}"
+    transforms: [strip, strip_thousands, parse_float]
+  gwp_fossil_a1_a3:
+    disposition: unmapped_residual
+    reason: "gwpFossil is not registered in data/guides/properties/; retained in Silver."
+  gwp_biogenic_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwpBiogenic
+    csvColumn: gwp_biogenic_a1_a3
+    unit: "kg CO2e/m²"
+    scope: "{en15804_scope}"
+    basis: manufacturer-declared
+    method: "EN 15804+A2 (EF 3.1)"
+    quantityBasis: "{quantity_basis}"
+    geography: "{geography_code}"
+    pcr: "{pcr_summary}"
+    validUntil: "{valid_until_iso}"
+    transforms: [strip, sentinel_to_unknown, strip_thousands, parse_float]
+  gwp_luluc_a1_a3:
+    disposition: unmapped_residual
+    reason: "gwpLuluc is not registered in data/guides/properties/; retained in Silver."
+  gwp_a4:
+    disposition: unmapped_residual
+    reason: "Transport module A4 GWP retained in Silver."
+  gwp_a5:
+    disposition: unmapped_residual
+    reason: "Installation module A5 GWP retained in Silver."
+  gwp_c1:
+    disposition: unmapped_residual
+    reason: "Deconstruction module C1 GWP retained in Silver."
+  gwp_c2:
+    disposition: unmapped_residual
+    reason: "End-of-life transport module C2 GWP retained in Silver."
+  gwp_c3:
+    disposition: unmapped_residual
+    reason: "Waste processing module C3 GWP retained in Silver."
+  gwp_c4:
+    disposition: unmapped_residual
+    reason: "Disposal module C4 GWP retained in Silver."
+  gwp_d:
+    disposition: unmapped_residual
+    reason: "Beyond-system-boundary module D GWP retained in Silver."
+  gwp_unit:
+    disposition: unmapped_residual
+    reason: "Raw unit label ('kg CO2 eq.') verified via context gwp_si_unit ('kg CO2e/m²')."
+  density:
+    disposition: unmapped_residual
+    reason: "Not populated separately in Environdec ILCD JSON (areal_mass per 1 m² is provided)."
+  areal_mass:
+    disposition: mapped
+    target: property
+    property: arealMass
+    csvColumn: areal_mass
+    unit: "kg/m²"
+    scope: material
+    basis: manufacturer-declared
+    method: "EN 15804+A2 / ILCD+EPD materialProperties"
+    transforms: [strip, sentinel_to_unknown, strip_thousands, parse_float]
+  thickness:
+    disposition: unmapped_residual
+    reason: "Dry-film thickness (30–130 µm) is a coating application parameter rather than a propertyGuide term; retained verbatim in Silver."
+  thermal_conductivity:
+    disposition: unmapped_residual
+    reason: "Not applicable to interior architectural paints."
+  r_value:
+    disposition: unmapped_residual
+    reason: "Not applicable to interior architectural paints."
+  compressive_strength:
+    disposition: unmapped_residual
+    reason: "Not applicable to interior architectural paints."
+  sri:
+    disposition: unmapped_residual
+    reason: "Not applicable to interior architectural paints."
+  voc_content:
+    disposition: unmapped_residual
+    reason: "Not populated as a structured field in archived Environdec ILCD JSON records."
+  recycled_content:
+    disposition: unmapped_residual
+    reason: "Not populated as a structured field in archived Environdec ILCD JSON records."
+  mass_per_declared_unit:
+    disposition: unmapped_residual
+    reason: "Captured via mapped areal_mass (kg/m²) for 1 m² declared unit; retained in Silver."
+
+quarantineRules:
+  rawPredicates:
+    product_name_in:
+      values:
+        - "Dulux® Duralloy® powder coat range - Australia"
+        - "Dulux® Fluoroset® powder coat range"
+      reason_code: "design-scope-mismatch"
+  standardPredicates:
+    en15804_scope_not_equals: "A1-A3"
+    declared_unit_norm_not_equals: "1 m²"
+    gwp_si_unit_not_equals: "kg CO2e/m²"
+  requiredMetrics: ["gwp_a1_a3"]
+  sentinelToUnknownColumns: ["gwp_biogenic_a1_a3", "areal_mass"]
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD", "ND", "MND", "INA"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  gwp: { hardMin: 0.01, hardMax: 10.0, softMin: 0.05, softMax: 3.0, unit: "kg CO2e/m²" }
+  gwpBiogenic: { hardMin: -5.0, hardMax: 5.0, softMin: -1.0, softMax: 1.0, unit: "kg CO2e/m²" }
+  arealMass: { hardMin: 0.01, hardMax: 2.0, softMin: 0.05, softMax: 0.6, unit: "kg/m²" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

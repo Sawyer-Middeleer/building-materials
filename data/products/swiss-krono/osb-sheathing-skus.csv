@@ -1,0 +1,4 @@
+sku_slug,variant_name,epd_id,source_id,density,gwp_a1_a3,quantity_basis,en15804_scope,geo_code,pcr_val,valid_until_iso,gwp_biogenic_a1_a3
+nepd-30106-30106-2,SKDE OSB,NEPD-30106-30106-2,source.epdnorway.swiss-krono-osb-48a44b21,615.0,-743.2820497512905,1 m³ of SKDE OSB,A1-A3,DE,EN 15804+A2 (EF 3.1),2031-12-31,-1014.4955500108501
+nepd-30438-30438-2,SWISS KRONO OSB3,NEPD-30438-30438-2,source.epdnorway.swiss-krono-osb-ee6c2f49,590.0,-792.6430067361367,1 m³ of SWISS KRONO OSB3,A1-A3,HU,EN 15804+A2 (EF 3.1),2031-12-31,-1000.258783393244
+epd-kro-20200203-ibd1-de,SWISS KRONO OSB,EPD-KRO-20200203-IBD1-DE,source.ibu.swiss-krono-osb-1cb94463,614.5,-890,1 m³ of SWISS KRONO OSB (1 m³ OSB Platte (615 kg)),A1-A3,RER,Holzwerkstoffe.pdf,2026-12-31,

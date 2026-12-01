@@ -1,0 +1,10 @@
+id: source.environdec.stora-enso-d4299707
+kind: source
+label: EPD International (Environdec) EPD — Industrial Components by Stora Enso (EPD-IES-0028395:004)
+source:
+  origin: https://data.environdec.com/resource/processes/d4299707-2484-47dd-a096-08de5d945e1c?format=json&view=extended
+  mediaType: application/json
+  sha256: 6dfdb66da6d594936c368eec1025e576bfba5cc41cb5482088b427a8e0c672d4
+  retrievedAt: 2026-12-01T21:27:25.642289+00:00
+  issuer: EPD International AB
+revision: '2026'

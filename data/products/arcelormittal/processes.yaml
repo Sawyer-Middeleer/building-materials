@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.environdec.arcelormittal-b501bbb6
+      locator: { section: "LCIAResults", anchor: "EPD-IES-0031707:002" }
+
+entities:
+  - id: process.fabrication.arcelormittal-steel-profiles
+    kind: process
+    label: ArcelorMittal cold roll-forming of galvanized steel wall and deck profiles
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.arcelormittal
+        qualifiers: { role: cold-formed steel building profile manufacturer }
+      - predicate: uses
+        target: material.galvanized-cfs
+        qualifiers: { role: hot-dip galvanized steel coil feedstock including XCarb recycled steel }
+      - predicate: produces
+        target: product.arcelormittal.steel-profiles
+        qualifiers: { role: galvanized cold-formed steel wall and deck profile line }

@@ -1,0 +1,10 @@
+id: source.epdnorway.derome-9a607a96
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Treated timber, NTR-AB, made of pine (NEPD-6424-5683)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/9a607a96-bb8e-4858-bfb8-b24517403b73?format=json&view=extended
+  mediaType: application/json
+  sha256: c195b26d88c60d186911f49522ae0c59ec79a3437461147a1d717c7ce24a8564
+  retrievedAt: 2026-12-01T21:27:09.446153+00:00
+  issuer: EPD-Norway
+revision: '2024'

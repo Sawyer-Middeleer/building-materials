@@ -1,0 +1,10 @@
+id: source.epdnorway.swiss-krono-osb-search-p1
+kind: source
+label: EPD-Norway Catalog Search — OSB / SWISS KRONO (Page 1)
+source:
+  origin: https://epdnorway.lca-data.com/resource/datastocks/91413340-7bf0-4f88-a952-0f91cba685df/processes?format=json&pageSize=200&search=true&name=OSB&startIndex=0
+  mediaType: application/json
+  sha256: 9128bae1f6ffc202084281d222f63917b65d7761f43d8b1d250ea7250b962cae
+  retrievedAt: 2026-12-01T21:25:40.154696+00:00
+  issuer: EPD-Norway
+revision: 2026-12-01

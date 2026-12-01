@@ -1,0 +1,173 @@
+{
+  "batch_id": "epd-concrete-holcim",
+  "created_at": "2026-12-01T21:24:28.964744+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.oekobaudat.holcim-ecopact-75db1c10",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/75db1c10-6002-4fa2-9cc9-aae4fb7e8345?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "c2c8d90e5b4e06b1721f5bcf202890615a116af76eec2dd0dbd17f0cd7d95271",
+      "asset_path": ".materials/blobs/c2c8d90e5b4e06b1721f5bcf202890615a116af76eec2dd0dbd17f0cd7d95271.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.holcim-ecopact-cb928d86",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/cb928d86-f997-495b-81ad-9fa5f37ccc86?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "6c4ecf192348b46ea61f831f505bcd6b9c8660692fd60cb799dfe7f27c88fb68",
+      "asset_path": ".materials/blobs/6c4ecf192348b46ea61f831f505bcd6b9c8660692fd60cb799dfe7f27c88fb68.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.holcim-ecopact-bb6970aa",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/bb6970aa-9d71-430f-8b81-930b9fe467c8?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "9321cd96ae2b8aa6b6301bfd8e429533b59e862e577623dea215e2b0369f2307",
+      "asset_path": ".materials/blobs/9321cd96ae2b8aa6b6301bfd8e429533b59e862e577623dea215e2b0369f2307.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.holcim-ecopact-8b65af4e",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/8b65af4e-4aa6-4ce2-bb6c-59b42e9d4b6a?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "11e23fed2a58e7cbddd8191636a9257afbe9a95ff777aae03241d6ef77b0eff4",
+      "asset_path": ".materials/blobs/11e23fed2a58e7cbddd8191636a9257afbe9a95ff777aae03241d6ef77b0eff4.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.holcim-ecopact-24484f95",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/24484f95-db48-4d40-9b06-c08ab7b4cd51?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "d7b21323203ed23a69078203580d0454219d1c0f8939199a314d1271150d30aa",
+      "asset_path": ".materials/blobs/d7b21323203ed23a69078203580d0454219d1c0f8939199a314d1271150d30aa.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.holcim-ecopact-0c407bf2",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/0c407bf2-c1f2-4a26-ace4-9c0fb1117e3f?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "1d8963ed877798e29192ebca129127fc69cde8132978e999344d59f57bae5b29",
+      "asset_path": ".materials/blobs/1d8963ed877798e29192ebca129127fc69cde8132978e999344d59f57bae5b29.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.holcim-ecopact-6da0d865",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/6da0d865-6db9-40fb-a469-c18a3d08c83a?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "f85961e60918c63a8c39d8e5061ba8379b0ac1fe4035644acd20de5a5f767673",
+      "asset_path": ".materials/blobs/f85961e60918c63a8c39d8e5061ba8379b0ac1fe4035644acd20de5a5f767673.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.holcim-ecopact-0ef0451e",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/0ef0451e-dbd5-4d71-b5c8-12b30d4375ba?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "f79f2cf43f9b3ecf7b2dd7641d508118d0500a82e2fa32ab4ed93985fe9b06a5",
+      "asset_path": ".materials/blobs/f79f2cf43f9b3ecf7b2dd7641d508118d0500a82e2fa32ab4ed93985fe9b06a5.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.holcim-ecopact-6ea7ceb4",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/6ea7ceb4-891b-489b-9fdb-d5220badebfa?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "426ca3923ffe4bf3a376c29d766f751094fc0fe04117466f385943e02edf888d",
+      "asset_path": ".materials/blobs/426ca3923ffe4bf3a376c29d766f751094fc0fe04117466f385943e02edf888d.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.holcim-ecopact-7e8f7083",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/7e8f7083-ced2-406a-adb0-b1ca46e4c059?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "1214b5f059158b41bbb27a411d212ee3deacd10ad330fcf4b67d7959342db55f",
+      "asset_path": ".materials/blobs/1214b5f059158b41bbb27a411d212ee3deacd10ad330fcf4b67d7959342db55f.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.holcim-ecopact-958d2114",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/958d2114-2406-424e-90cd-0fecde9a43e1?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "9f92d5ddf3e16e6358767100563091727eb6d54059f29a03abb0d5734920fe2f",
+      "asset_path": ".materials/blobs/9f92d5ddf3e16e6358767100563091727eb6d54059f29a03abb0d5734920fe2f.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.holcim-ecopact-bb35928b",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/bb35928b-b46f-4d18-a4ac-5a9cbbfc7834?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "ff180d3c20f9007ccd0ee3c6fea1208a12fb7cb486b3393a1b60a62fe0a3b521",
+      "asset_path": ".materials/blobs/ff180d3c20f9007ccd0ee3c6fea1208a12fb7cb486b3393a1b60a62fe0a3b521.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO_(2) eqv.",
+    "areal_mass": "kg/m^2",
+    "density": "kg/m^3",
+    "thickness": "m",
+    "mass_per_declared_unit": "-"
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "ÖKOBAUDAT (BMWSB)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.oekobaudat.holcim-ecopact-search",
+    "denominator_source_ids": [
+      "source.oekobaudat.holcim-ecopact-search"
+    ],
+    "target_category": "ReadyMix",
+    "registry_total_epds": 4326,
+    "category_total_epds": 289,
+    "total_certified_skus_in_scope": 289,
+    "manufacturers_in_batch": [
+      "Holcim (Deutschland) GmbH"
+    ],
+    "target_brand": "Holcim (Deutschland) GmbH",
+    "coverage_notes": "Extracted 12 verbatim EPD record(s) from 12 archived Bronze source(s) (ÖKOBAUDAT (BMWSB))."
+  }
+}

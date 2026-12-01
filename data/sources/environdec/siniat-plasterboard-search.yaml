@@ -1,0 +1,10 @@
+id: source.environdec.siniat-plasterboard-search
+kind: source
+label: EPD International (Environdec) Catalog Search (Siniat) Page 1
+source:
+  origin: https://data.environdec.com/resource/processes?format=json&pageSize=200&search=true&name=Siniat&startIndex=0
+  mediaType: application/json
+  sha256: 4ec2ee66b2dc02fc1a4e08debdcee3db951172e4292e9b34e0e88cd15953b646
+  retrievedAt: 2026-12-01T21:23:48.642941+00:00
+  issuer: EPD International AB
+revision: 2026-12-01

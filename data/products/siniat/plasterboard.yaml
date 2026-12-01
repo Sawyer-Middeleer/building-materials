@@ -1,0 +1,137 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+  - source: source.environdec.siniat-plasterboard-a44fde84
+    locator:
+      section: LCIAResults
+      anchor: EPD-IES-0024793:007
+entities:
+- id: product.siniat.plasterboard
+  kind: productModel
+  label: Siniat Interior Gypsum Plasterboard Line
+  description: Siniat (Etex / Pladur Gypsum S.A.U.) EN 520 interior paper-faced gypsum
+    plasterboards (Standard, GKB Scan, GKBI moisture-resistant, GKF fire-resistant,
+    Heavy/Robust, and Rehab) verified under EPD International EN 15804+A2 per 1 m².
+  identifiers:
+  - namespace: masterformat
+    value: 09 29 00
+  - namespace: uniformat2
+    value: C1010
+  links:
+  - predicate: manufacturedBy
+    target: actor.siniat
+    evidence:
+    - source: source.environdec.siniat-plasterboard-search
+      locator:
+        section: Search Results
+        anchor: Siniat
+  - predicate: realizesDesign
+    target: interiors.walls.gypsum-board
+  - predicate: compatibleWith
+    target: envelope.walls.wood-framing
+    qualifiers:
+      interface: framing-bearing
+      role: interior-partition-lining
+  - predicate: compatibleWith
+    target: envelope.walls.steel-framing
+    qualifiers:
+      interface: framing-bearing
+      role: commercial-fire-rated-lining
+  - predicate: compatibleWith
+    target: envelope.openings.window
+    qualifiers:
+      interface: interior-finish-return
+      role: drywall-jamb-return
+  properties:
+  - property: flameSpreadIndex
+    scope: surface
+    state: unknown
+    conditions: ASTM E84 flame spread index is not published in European EN 15804+A2
+      Environdec ILCD+EPD JSON records.
+  - property: smokeDevelopedIndex
+    scope: surface
+    state: unknown
+    conditions: ASTM E84 smoke developed index is not published in European EN 15804+A2
+      Environdec ILCD+EPD JSON records.
+  - property: recycledContent
+    scope: material
+    state: unknown
+    conditions: Recycled gypsum/paper mass fraction is not reported as a structured
+      property in the archived ILCD+EPD JSON records.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed pricing is not published in EPD International declarations.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not declared as a structured field in the
+      archived Environdec ILCD+EPD JSON records.
+  guide:
+    summary: EN 520 Siniat interior gypsum plasterboards (5.5–13.7 kg/m² areal mass)
+      with EN 15804+A2 cradle-to-gate GWP-total (-1.30 to -0.78 kg CO2e/m²) driven
+      by temporary biogenic carbon uptake in recycled cellulose paper facers (-2.32
+      to -1.66 kg CO2e/m²).
+    tradeoffs: Negative A1-A3 GWP-total reflects biogenic carbon stored in the cellulose
+      paper facing during production (released in C3/C4); evaluate alongside gwpBiogenic
+      and fossil emissions (~0.79–1.46 kg CO2e/m²).
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      scope: A1-A3
+      method: EN 15804+A2 (EF 3.1)
+      evidence:
+      - source: source.environdec.siniat-plasterboard-a44fde84
+        locator:
+          section: LCIAResults
+          anchor: EPD-IES-0024793:007
+    links:
+    - predicate: realizesDesign
+      target: interiors.walls.gypsum-board
+    - predicate: madeOf
+      target: material.interior-gypsum-board
+      qualifiers:
+        role: board
+  variantsTable:
+    csv: plasterboard-skus.csv
+    idTemplate: product.siniat.plasterboard.{sku_slug}
+    labelTemplate: '{product_name} ({epd_id})'
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: manufacturer-declared
+      scope: A1-A3
+      method: EN 15804+A2 (EF 3.1)
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: LCIAResults
+          anchor: '{epd_id}'
+    columns:
+      gwp_a1_a3:
+        property: gwp
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2 (EF 3.1)
+        geography: '{geography_code}'
+        pcr: '{pcr_summary}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      gwp_biogenic_a1_a3:
+        property: gwpBiogenic
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2 (EF 3.1)
+        geography: '{geography_code}'
+        pcr: '{pcr_summary}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      areal_mass:
+        property: arealMass
+        unit: kg/m²
+        basis: manufacturer-declared
+        scope: material
+        method: EN 520 / ILCD+EPD materialProperties

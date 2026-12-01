@@ -1,0 +1,10 @@
+id: source.environdec.siniat-plasterboard-ef4317f3
+kind: source
+label: EPD International (Environdec) EPD — SINIAT WAB plasterboard (EPD-IES-0024796:006)
+source:
+  origin: https://data.environdec.com/resource/processes/ef4317f3-4e62-4acc-fd2e-08ddb6f55b36?format=json&view=extended
+  mediaType: application/json
+  sha256: 62ed7db5f7628534179365719f04c1c2f4531eeeb19721ea9932960441142541
+  retrievedAt: 2026-12-01T21:23:47.964201+00:00
+  issuer: EPD International AB
+revision: '2026'

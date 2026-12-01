@@ -1,0 +1,184 @@
+{
+  "batch_id": "epd-wood-framing-derome",
+  "spec_id": "epd-wood-framing-derome-v1",
+  "target_design": "envelope.walls.wood-framing",
+  "generated_at": "2026-12-01T21:43:22.487758+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 7,
+    "silver_rows": 7,
+    "gold_mapped_rows": 7,
+    "quarantined_rows": 0,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 39,
+    "mapped": [
+      "epd_id",
+      "gwp_biogenic_a1_a3",
+      "gwp_fossil_a1_a3",
+      "product_name"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "areal_mass",
+      "category",
+      "compliance_standard",
+      "compressive_strength",
+      "declared_unit",
+      "declared_unit_unit",
+      "declared_unit_value",
+      "density",
+      "geography",
+      "gwp_a1_a3",
+      "gwp_a4",
+      "gwp_a5",
+      "gwp_c1",
+      "gwp_c2",
+      "gwp_c3",
+      "gwp_c4",
+      "gwp_d",
+      "gwp_luluc_a1_a3",
+      "gwp_unit",
+      "manufacturer",
+      "mass_per_declared_unit",
+      "pcr",
+      "plant",
+      "program_operator",
+      "r_value",
+      "recycled_content",
+      "reference_year",
+      "service_life",
+      "source_uuid",
+      "sri",
+      "sub_type",
+      "thermal_conductivity",
+      "thickness",
+      "valid_until",
+      "voc_content"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "gwp",
+        "scope": "A1-A3",
+        "count": 15,
+        "median": 37.1,
+        "q1": 29.75,
+        "q3": 57.85524,
+        "iqr": 28.10524,
+        "mad": 7.860739,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "gwpBiogenic",
+        "scope": "A1-A3",
+        "count": 15,
+        "median": -800.0,
+        "q1": -807.70595,
+        "q3": -738.417964,
+        "iqr": 69.287986,
+        "mad": 38.249029,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "EPD-Norway (EPD Norge)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.epdnorway.derome-search-p1",
+    "denominator_source_ids": [
+      "source.epdnorway.derome-search-p1"
+    ],
+    "target_category": "WoodFraming",
+    "registry_total_epds": 14303,
+    "category_total_epds": 7,
+    "total_certified_skus_in_scope": 7,
+    "manufacturers_in_batch": [
+      "Derome Timber AB"
+    ],
+    "target_brand": "Derome Timber AB",
+    "coverage_notes": "Extracted 7 verbatim EPD record(s) from 7 archived Bronze source(s) (EPD-Norway (EPD Norge)).",
+    "scope_filter": "realizesDesign == envelope.walls.wood-framing",
+    "silver_extracted_skus": 7,
+    "ingested_skus": 7,
+    "quarantined_skus": 0
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 7,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.derome.structural-timber.nepd-6371-5629",
+        "source_id": "source.epdnorway.derome-3d9e9b97",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.derome.structural-timber.nepd-6423-5684",
+        "source_id": "source.epdnorway.derome-7a7d375a",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.derome.structural-timber.nepd-6372-5631",
+        "source_id": "source.epdnorway.derome-b14da68c",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.derome.structural-timber.nepd-11832-11752",
+        "source_id": "source.epdnorway.derome-68011c84",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.derome.structural-timber.nepd-6424-5683",
+        "source_id": "source.epdnorway.derome-9a607a96",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.derome.structural-timber.nepd-6370-5630",
+        "source_id": "source.epdnorway.derome-f46e294a",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.derome.structural-timber.nepd-6421-5682",
+        "source_id": "source.epdnorway.derome-bb878fce",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

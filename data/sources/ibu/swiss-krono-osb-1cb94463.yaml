@@ -1,0 +1,10 @@
+id: source.ibu.swiss-krono-osb-1cb94463
+kind: source
+label: IBU.data (Institut Bauen und Umwelt) EPD — SWISS KRONO OSB (EPD-KRO-20200203-IBD1-DE)
+source:
+  origin: https://ibudata.lca-data.com/resource/processes/1cb94463-8401-44cf-8d36-d49c3b82a72b?format=json&view=extended
+  mediaType: application/json
+  sha256: bbb3c215b391b8ce37d6b40371b5d726d401abc167b4f1934820450ddd8263ae
+  retrievedAt: 2026-12-01T21:26:08.856849+00:00
+  issuer: Institut Bauen und Umwelt e.V. (IBU)
+revision: '2021'

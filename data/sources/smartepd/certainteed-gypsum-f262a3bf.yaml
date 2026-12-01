@@ -1,0 +1,10 @@
+id: source.smartepd.certainteed-gypsum-f262a3bf
+kind: source
+label: Smart EPD — Type X 5/8” Gypsum Board - Nashville (SmartEPD-2025-071-0533-02)
+source:
+  origin: https://app.smartepd.com/epd-library/692de1abd1c3f6c4f262a3bf
+  mediaType: text/html
+  sha256: 4f89b1a4afe870b8d57f590157d9d28b18c970d752ac78ced410b1c65a7bfcb3
+  retrievedAt: 2026-12-01T21:23:37.425137+00:00
+  issuer: Smart EPD
+revision: '2025'

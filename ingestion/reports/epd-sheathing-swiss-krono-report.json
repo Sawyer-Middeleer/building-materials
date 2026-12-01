@@ -1,0 +1,172 @@
+{
+  "batch_id": "epd-sheathing-swiss-krono",
+  "spec_id": "epd-sheathing-swiss-krono-v1",
+  "target_design": "envelope.walls.sheathing",
+  "generated_at": "2026-12-01T21:42:12.565849+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 4,
+    "silver_rows": 4,
+    "gold_mapped_rows": 3,
+    "quarantined_rows": 1,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 42,
+    "mapped": [
+      "density",
+      "epd_id",
+      "gwp_a1_a3",
+      "gwp_biogenic_a1_a3"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "areal_mass",
+      "category",
+      "compliance_standard",
+      "compressive_strength",
+      "declared_unit",
+      "declared_unit_unit",
+      "declared_unit_value",
+      "geography",
+      "gwp_a4",
+      "gwp_a5",
+      "gwp_c1",
+      "gwp_c2",
+      "gwp_c3",
+      "gwp_c4",
+      "gwp_d",
+      "gwp_fossil_a1_a3",
+      "gwp_luluc_a1_a3",
+      "gwp_unit",
+      "manufacturer",
+      "mass_per_declared_unit",
+      "pcr",
+      "plant",
+      "product_name",
+      "program_operator",
+      "r_value",
+      "recycled_content",
+      "reference_year",
+      "service_life",
+      "source_uuid",
+      "spec_conversion_factor",
+      "spec_conversion_factor_mass_declared_unit",
+      "spec_mass_reference",
+      "sri",
+      "sub_type",
+      "thermal_conductivity",
+      "thickness",
+      "valid_until",
+      "voc_content"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "density",
+        "scope": "material",
+        "count": 5,
+        "median": 614.5,
+        "q1": 590.0,
+        "q3": 615.0,
+        "iqr": 25.0,
+        "mad": 5.5,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "gwp",
+        "scope": "A1-A3",
+        "count": 9,
+        "median": -607.286008,
+        "q1": -743.28205,
+        "q3": 219.32,
+        "iqr": 962.60205,
+        "mad": 185.356999,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "gwpBiogenic",
+        "scope": "A1-A3",
+        "count": 6,
+        "median": -894.58431,
+        "q1": -1010.936358,
+        "q3": -777.230419,
+        "iqr": 233.70594,
+        "mad": 120.579136,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "EPD-Norway & IBU.data",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.epdnorway.swiss-krono-osb-search-p1",
+    "denominator_source_ids": [
+      "source.epdnorway.swiss-krono-osb-search-p1"
+    ],
+    "target_category": "SheathingPanels (SWISS KRONO OSB)",
+    "registry_total_epds": 21248,
+    "category_total_epds": 9,
+    "total_certified_skus_in_scope": 9,
+    "manufacturers_in_batch": [
+      "SWISS KRONO AG",
+      "SWISS KRONO TEX GmbH & Co. KG"
+    ],
+    "target_brand": "SWISS KRONO AG, SWISS KRONO TEX GmbH & Co. KG",
+    "coverage_notes": "Extracted 4 verbatim EPD record(s) from 4 archived Bronze source(s) (EPD-Norway & IBU.data).",
+    "scope_filter": "realizesDesign == envelope.walls.sheathing",
+    "silver_extracted_skus": 4,
+    "ingested_skus": 3,
+    "quarantined_skus": 1
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 3,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.swiss-krono.osb-sheathing.nepd-30438-30438-2",
+        "source_id": "source.epdnorway.swiss-krono-osb-ee6c2f49",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.swiss-krono.osb-sheathing.nepd-30106-30106-2",
+        "source_id": "source.epdnorway.swiss-krono-osb-48a44b21",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.swiss-krono.osb-sheathing.epd-kro-20200203-ibd1-de",
+        "source_id": "source.ibu.swiss-krono-osb-1cb94463",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

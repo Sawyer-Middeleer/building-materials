@@ -1,0 +1,11 @@
+id: source.oekobaudat.holcim-ecopact-0c407bf2
+kind: source
+label: ÖKOBAUDAT (BMWSB) EPD — Beton C25/30 XC4 XF1 XA1 F3 16 L ECOPact, Rezept Nummer
+  DA4232-DHMK Version 1, Transportbetonwerk Düsseldorf-Rath, Germany (IBU-CEI-HOL-2205120-DE2023000628-1SUG001-DE)
+source:
+  origin: https://oekobaudat.de/OEKOBAU.DAT/resource/processes/0c407bf2-c1f2-4a26-ace4-9c0fb1117e3f?format=json&view=extended
+  mediaType: application/json
+  sha256: 1d8963ed877798e29192ebca129127fc69cde8132978e999344d59f57bae5b29
+  retrievedAt: 2026-12-01T21:24:06.792727+00:00
+  issuer: German Federal Ministry for Housing, Urban Development and Building (BMWSB)
+revision: '2023'

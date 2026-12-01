@@ -1,0 +1,10 @@
+id: source.smartepd.certainteed-gypsum-f2649cc2
+kind: source
+label: Smart EPD — Type X 5/8” Gypsum Board - Vancouver (SmartEPD-2025-071-0500-02)
+source:
+  origin: https://app.smartepd.com/epd-library/69304e9ed1c3f6c4f2649cc2
+  mediaType: text/html
+  sha256: 908baa270a0262106e7601c8bc78f52da44c0aeadbf46f4ec2b37d5abca4d3b5
+  retrievedAt: 2026-12-01T21:23:40.421727+00:00
+  issuer: Smart EPD
+revision: '2025'

@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.environdec.ursa-xps-82212668
+      locator: { section: "processInformation / technology", anchor: "EPD-IES-0032358:002" }
+
+entities:
+  - id: process.fabrication.ursa-xps-extrusion
+    kind: process
+    label: URSA XPS continuous extruded polystyrene foam board manufacturing
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.ursa
+        qualifiers: { role: insulation manufacturer }
+      - predicate: uses
+        target: material.xps-foam-board
+        qualifiers: { role: extruded polystyrene rigid foam core }
+      - predicate: produces
+        target: product.ursa.xps-board
+        qualifiers: { role: continuous exterior rigid XPS insulation board line }

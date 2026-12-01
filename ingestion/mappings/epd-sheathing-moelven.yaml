@@ -1,0 +1,301 @@
+schemaVersion: 1
+specId: epd-sheathing-moelven-v1
+targetDesign: envelope.walls.sheathing
+productModel:
+  id: product.moelven.vanerply-plywood
+  label: Moelven Vänerply Structural Softwood Plywood Sheathing
+  description: Moelven Industrier ASA Nordic spruce structural softwood plywood panels (Vänerply, manufactured in Sweden),
+    verified via 3 EN 15804+A2 EPDs on EPD-Norway at 1 m³ declared unit.
+  manufacturedBy: actor.moelven
+  masterformat: 06 16 00
+  uniformat2: B2010
+  variantIdTemplate: product.moelven.vanerply-plywood.{sku_slug}
+  variantLabelTemplate: '{variant_name} ({epd_id})'
+  csvFile: vanerply-plywood-skus.csv
+  identifiers:
+  - namespace: epd
+    value: '{epd_id}'
+  links:
+  - predicate: manufacturedBy
+    target: actor.moelven
+    evidence:
+    - source: source.epdnorway.moelven-plywood-search-p1
+      locator:
+        section: Catalog Search Results
+        anchor: Vänerply
+  - predicate: realizesDesign
+    target: envelope.walls.sheathing
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: structural-wood-substrate
+  - predicate: compatibleWith
+    target: envelope.walls.sheathing
+    qualifiers:
+      interface: sheathing-seam
+      role: panel-butt-joint
+  properties:
+  - property: waterVaporPermeance
+    scope: material
+    state: unknown
+    conditions: Water vapor permeance not published in archived ILCD+EPD JSONs.
+  - property: flameSpreadIndex
+    scope: material
+    state: unknown
+    conditions: ASTM E84 flame spread index not published in European EN 15804 ILCD+EPD JSONs.
+  - property: arealMass
+    scope: material
+    state: unknown
+    conditions: Panel areal mass per unit area varies by sheet thickness and is not published in 1 m³ structural wood EPDs.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed pricing not published in EPD registries.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life not populated in structured ILCD technology metadata for this batch.
+  guide:
+    summary: Nordic structural softwood spruce plywood sheathing from Moelven (Vänerply) verified across 3 EN 15804+A2 EPDs
+      (-581.4 to -714.6 kg CO₂e/m³ net A1–A3 GWP-total driven by -773 to -789 kg CO₂e/m³ biogenic timber carbon storage).
+    tradeoffs: Superior wet-dry dimensional stability and faster drying than OSB with strong biogenic carbon uptake, at higher
+      per-sheet cost than OSB.
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      method: EN 15804+A2
+      evidence:
+      - source: source.epdnorway.moelven-plywood-ffb7acdd
+        locator:
+          section: processInformation
+          anchor: NEPD-5399-4713-SE
+    links:
+    - predicate: realizesDesign
+      target: envelope.walls.sheathing
+    - predicate: madeOf
+      target: material.softwood-plywood
+      qualifiers:
+        role: core
+derivedColumns:
+  sku_slug:
+    fromContext: epd_id_slug
+    transforms:
+    - strip
+    - slugify
+  variant_name:
+    from: product_name
+    transforms:
+    - strip
+  en15804_scope:
+    fromContext: en15804_scope
+    transforms:
+    - strip
+  quantity_basis:
+    fromContext: quantity_basis
+    transforms:
+    - strip
+  pcr_val:
+    fromContext: pcr_summary
+    transforms:
+    - strip
+  valid_until_iso:
+    fromContext: valid_until_iso
+    transforms:
+    - strip
+  geo_code:
+    fromContext: geography_code
+    transforms:
+    - strip
+sourceRef:
+  sourceIdColumn: source_id
+  locatorTemplate:
+    section: LCIAResults (EN 15804 A1-A3)
+    anchor: '{epd_id}'
+columns:
+  source_uuid:
+    disposition: unmapped_residual
+    reason: Registry internal ILCD process UUID; canonical unique variant identifier is epd_id.
+  product_name:
+    disposition: unmapped_residual
+    reason: Source product title used via derivedColumns.variant_name for Gold variant labels; retained verbatim in Silver.
+  manufacturer:
+    disposition: unmapped_residual
+    reason: Manufacturer entity modeled once as productModel.manufacturedBy actor link.
+  plant:
+    disposition: unmapped_residual
+    reason: Facility name not structured as an actor node in ILCD+EPD summary; retained in Silver.
+  category:
+    disposition: unmapped_residual
+    reason: Registry taxonomy string; Gold classification uses targetDesign Uniformat II / MasterFormat / IFC.
+  sub_type:
+    disposition: unmapped_residual
+    reason: ILCD dataset specificity tag (specific vs. average dataset); retained in Silver.
+  declared_unit:
+    disposition: unmapped_residual
+    reason: Raw declared unit string; normalized into context.declared_unit_norm and statement quantity.basis.
+  declared_unit_value:
+    disposition: unmapped_residual
+    reason: Numeric factor of declared unit; reflected in quantity.basis.
+  declared_unit_unit:
+    disposition: unmapped_residual
+    reason: Unit token of declared unit; reflected in mapped GWP SI unit and quantity.basis.
+  pcr:
+    disposition: unmapped_residual
+    reason: Normalized into context.pcr_summary and emitted onto GWP statements as statement.pcr.
+  compliance_standard:
+    disposition: unmapped_residual
+    reason: EN 15804+A2 / ISO 14025 compliance metadata reflected in statement method and retained in Silver.
+  program_operator:
+    disposition: unmapped_residual
+    reason: Program operator captured as source.issuer on archived Bronze manifests.
+  geography:
+    disposition: unmapped_residual
+    reason: Normalized into context.geography_code and emitted onto GWP statements as statement.geography.
+  reference_year:
+    disposition: unmapped_residual
+    reason: EPD reference year captured on archived Bronze source revision and retained in Silver.
+  valid_until:
+    disposition: unmapped_residual
+    reason: Normalized to ISO YYYY-MM-DD in context.valid_until_iso and emitted as statement.validUntil.
+  service_life:
+    disposition: unmapped_residual
+    reason: 'Reference service life absent in archived ILCD+EPD JSONs; declared honestly as state: unknown on productModel.'
+  gwp_fossil_a1_a3:
+    disposition: unmapped_residual
+    reason: EN 15804+A2 GWP-fossil sub-indicator not separately registered in data/guides/properties/; retained in Silver.
+  gwp_luluc_a1_a3:
+    disposition: unmapped_residual
+    reason: EN 15804+A2 GWP-luluc sub-indicator not separately registered in data/guides/properties/; retained in Silver.
+  gwp_a4:
+    disposition: unmapped_residual
+    reason: Downstream transport module A4 retained in Silver; Gold maps primary A1-A3 cradle-to-gate GWP.
+  gwp_a5:
+    disposition: unmapped_residual
+    reason: Installation module A5 retained in Silver; Gold maps primary A1-A3 cradle-to-gate GWP.
+  gwp_c1:
+    disposition: unmapped_residual
+    reason: End-of-life deconstruction module C1 retained in Silver.
+  gwp_c2:
+    disposition: unmapped_residual
+    reason: End-of-life transport module C2 retained in Silver.
+  gwp_c3:
+    disposition: unmapped_residual
+    reason: Waste processing module C3 retained in Silver.
+  gwp_c4:
+    disposition: unmapped_residual
+    reason: Disposal module C4 retained in Silver.
+  gwp_d:
+    disposition: unmapped_residual
+    reason: Beyond-system-boundary module D retained in Silver.
+  gwp_unit:
+    disposition: unmapped_residual
+    reason: Verified kg CO2e unit string validated via standardPredicates.gwp_unit_is_kg_co2e and mapped to exact SI_CONVERSIONS
+      key.
+  density:
+    disposition: unmapped_residual
+    reason: Not consistently published in bulk kg/m³ across this EPD batch; retained in Silver.
+  areal_mass:
+    disposition: unmapped_residual
+    reason: Not published across this EPD batch; retained in Silver.
+  thickness:
+    disposition: unmapped_residual
+    reason: Nominal product thickness is a productModel parameter rather than a variant statement; retained in Silver.
+  thermal_conductivity:
+    disposition: unmapped_residual
+    reason: Not published in structured ILCD materialProperties for this batch; retained in Silver.
+  r_value:
+    disposition: unmapped_residual
+    reason: Not published in structured ILCD materialProperties for this batch; retained in Silver.
+  compressive_strength:
+    disposition: unmapped_residual
+    reason: Not published in structured ILCD materialProperties for this batch; retained in Silver.
+  sri:
+    disposition: unmapped_residual
+    reason: Solar reflectance index not applicable to wall insulation/sheathing EPDs.
+  voc_content:
+    disposition: unmapped_residual
+    reason: VOC content not reported in ILCD+EPD JSON; retained in Silver.
+  recycled_content:
+    disposition: unmapped_residual
+    reason: Recycled content not structured in ILCD+EPD JSON; retained in Silver.
+  mass_per_declared_unit:
+    disposition: unmapped_residual
+    reason: Reference flow conversion mass per declared unit retained in Silver.
+  epd_id:
+    disposition: mapped
+    target: identifier
+    namespace: epd
+    csvColumn: epd_id
+    transforms:
+    - strip
+  gwp_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwp
+    csvColumn: gwp_a1_a3
+    unit: kg CO2e/m³
+    scope: '{en15804_scope}'
+    basis: manufacturer-declared
+    method: EN 15804+A2
+    quantityBasis: '{quantity_basis}'
+    pcr: '{pcr_val}'
+    validUntil: '{valid_until_iso}'
+    geography: '{geo_code}'
+    transforms:
+    - strip
+    - strip_thousands
+    - parse_float
+  gwp_biogenic_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwpBiogenic
+    csvColumn: gwp_biogenic_a1_a3
+    unit: kg CO2e/m³
+    scope: '{en15804_scope}'
+    basis: manufacturer-declared
+    method: EN 15804+A2
+    quantityBasis: '{quantity_basis}'
+    pcr: '{pcr_val}'
+    validUntil: '{valid_until_iso}'
+    geography: '{geo_code}'
+    transforms:
+    - strip
+    - sentinel_to_unknown
+    - strip_thousands
+    - parse_float
+quarantineRules:
+  contextPredicates:
+    declared_unit_norm_not_in:
+    - 1 m³
+  standardPredicates:
+    en15804_scope_not_equals: A1-A3
+    gwp_unit_is_kg_co2e_not_equals: true
+    gwp_si_unit_not_equals: kg CO2e/m³
+  requiredMetrics:
+  - gwp_a1_a3
+  sentinelToUnknownColumns:
+  - gwp_biogenic_a1_a3
+  sentinelTokens:
+  - '-'
+  - N/A
+  - NA
+  - NR
+  - TBD
+  - ND
+  - MND
+  - INA
+  deduplicateExactDuplicates: false
+bounds:
+  gwp:
+    hardMin: -2000.0
+    hardMax: 2000.0
+    softMin: -1500.0
+    softMax: 800.0
+    unit: kg CO2e/m³
+  gwpBiogenic:
+    hardMin: -2500.0
+    hardMax: 500.0
+    unit: kg CO2e/m³
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

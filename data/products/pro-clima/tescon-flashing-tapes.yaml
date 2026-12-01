@@ -1,0 +1,128 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+  - source: source.environdec.pro-clima-flashing-cea027e1
+    locator:
+      section: ILCD+EPD Process Summary
+      anchor: EPD-IES-0017291:001
+entities:
+- id: product.pro-clima.tescon-flashing-tapes
+  kind: productModel
+  label: pro clima TESCON & CONTEGA SOLIDO Acrylic Flashing & Sealing Tapes
+  description: pro clima (MOLL bauökologische Produkte GmbH) solid-acrylic self-adhered
+    flashing, corner, and window-connection sealing tapes (TESCON VANA, INVIS, EXTORA,
+    PROFECT, PROFIL; CONTEGA SOLIDO EXO-D, IQ-D, SL-D) verified under EN 15804+A2
+    on EPD International (Environdec). Liquid paste adhesives (CONTEGA HF, 1 kg declared
+    unit) are quarantined.
+  identifiers:
+  - namespace: masterformat
+    value: 07 65 00
+  - namespace: uniformat2
+    value: B2020
+  links:
+  - predicate: manufacturedBy
+    target: actor.pro-clima
+    evidence:
+    - source: source.environdec.pro-clima-flashing-search-p1
+      locator:
+        section: Catalog Search Results
+        anchor: pro clima - MOLL bauökologische Produkte GmbH
+  - predicate: realizesDesign
+    target: envelope.openings.flashing
+  - predicate: compatibleWith
+    target: envelope.openings.window
+    qualifiers:
+      interface: rough-opening
+      role: perimeter-water-seal
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: shingling-water-shed
+  properties:
+  - property: performanceClass
+    scope: whole-assembly
+    state: unknown
+    conditions: AAMA 711 / DIN 4108-11 flashing performance class not populated in
+      structured Environdec ILCD+EPD dataset.
+  - property: airInfiltration
+    scope: whole-assembly
+    state: unknown
+    conditions: Air leakage rate not declared in Environdec ILCD+EPD dataset.
+  - property: waterVaporPermeance
+    scope: material
+    state: unknown
+    conditions: ASTM E96 vapor permeance / sd-value not populated in structured ILCD+EPD
+      dataset.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed pricing not published in EPD International registry.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life not populated in structured ILCD+EPD dataset
+      fields.
+  guide:
+    summary: Self-adhered solid-acrylic air-sealing and window-perimeter flashing
+      tapes from pro clima (8 verified EN 15804+A2 EPDs, A1–A3 GWP 1.07–1.56 kg CO₂e/m²);
+      2 liquid CONTEGA HF cartridge/tube joint adhesives (1 kg declared unit) quarantined.
+    tradeoffs: Solvent-free waterproof solid acrylic adhesive bonds across wood, WRB,
+      masonry, and window frames with low cradle-to-gate carbon (1.07–1.56 kg CO₂e/m²);
+      peel adhesion and vapor-permeance curves require manufacturer technical datasheets.
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+      - source: source.environdec.pro-clima-flashing-cea027e1
+        locator:
+          section: ILCD+EPD Process Summary
+          anchor: EPD-IES-0017291:001
+    links:
+    - predicate: realizesDesign
+      target: envelope.openings.flashing
+    - predicate: madeOf
+      target: material.acrylic-flashing-tape
+      qualifiers:
+        role: self-adhered acrylic flashing and sealing tape
+  variantsTable:
+    csv: tescon-flashing-tapes-skus.csv
+    idTemplate: product.pro-clima.tescon-flashing-tapes.{sku_slug}
+    labelTemplate: '{product_name} ({epd_id})'
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: ILCD+EPD LCIAResults
+          anchor: '{epd_id}'
+    columns:
+      gwp_a1_a3:
+        property: gwp
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geography_code}'
+        pcr: '{pcr_summary}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      gwp_biogenic_a1_a3:
+        property: gwpBiogenic
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geography_code}'
+        pcr: '{pcr_summary}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      areal_mass:
+        property: arealMass
+        unit: kg/m²
+        basis: manufacturer-declared
+        scope: material
+        method: EN 15804+A2

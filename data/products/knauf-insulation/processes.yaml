@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.environdec.knauf-insulation-wool-69bf39a4
+      locator: { section: "processInformation / technology", anchor: "EPD-IES-0022246:001" }
+
+entities:
+  - id: process.fabrication.knauf-insulation-glass-wool
+    kind: process
+    label: Knauf Insulation glass mineral wool fiberizing with bio-based ECOSE binder
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.knauf-insulation
+        qualifiers: { role: mineral wool manufacturer }
+      - predicate: uses
+        target: material.fiberglass-batt
+        qualifiers: { role: glass mineral wool cavity batt }
+      - predicate: produces
+        target: product.knauf-insulation.climowool-glass-wool
+        qualifiers: { role: glass mineral wool cavity insulation line }

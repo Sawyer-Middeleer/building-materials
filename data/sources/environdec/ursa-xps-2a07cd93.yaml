@@ -1,0 +1,11 @@
+id: source.environdec.ursa-xps-2a07cd93
+kind: source
+label: EPD International (Environdec) EPD — URSA XPS F N-VII L (EPD-IES-0009725:001
+  (S-P-09725))
+source:
+  origin: https://data.environdec.com/resource/processes/2a07cd93-2625-4213-45b5-08db71fe4796?format=json&view=extended
+  mediaType: application/json
+  sha256: afc50c1e714643864c0ad126dc72440cb005880fa37b3cfe6320d2be2b99eeab
+  retrievedAt: 2026-12-01T21:25:43.124265+00:00
+  issuer: EPD International AB
+revision: '2023'

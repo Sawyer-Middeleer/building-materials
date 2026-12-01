@@ -1,0 +1,10 @@
+id: source.smartepd.certainteed-gypsum-f2641e78
+kind: source
+label: Smart EPD — Type X 5/8” Gypsum Board - Moundsville (SmartEPD-2025-071-0512-02)
+source:
+  origin: https://app.smartepd.com/epd-library/692f3c0bd1c3f6c4f2641e78
+  mediaType: text/html
+  sha256: 5c3aa29b974e1784aa5951e01f6de9e69d772f463d998bacd677562b5f4826e1
+  retrievedAt: 2026-12-01T21:23:36.729624+00:00
+  issuer: Smart EPD
+revision: '2025'

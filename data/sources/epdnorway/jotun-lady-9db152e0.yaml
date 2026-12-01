@@ -1,0 +1,10 @@
+id: source.epdnorway.jotun-lady-9db152e0
+kind: source
+label: EPD-Norway (EPD Norge) EPD — LADY Perfection, Jotun A/S (NEPD-3390-2010-NO)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/9db152e0-b0d4-4c4b-b034-6ed5ea471cf7?format=json&view=extended
+  mediaType: application/json
+  sha256: e263f86cc1f014f0b9651c935dcc28c9fc609a93db862004e9de06fdf5e33209
+  retrievedAt: 2026-12-01T21:23:52.916763+00:00
+  issuer: EPD-Norway
+revision: '2022'

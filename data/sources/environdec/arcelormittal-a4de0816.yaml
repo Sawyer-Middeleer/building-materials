@@ -1,0 +1,10 @@
+id: source.environdec.arcelormittal-a4de0816
+kind: source
+label: EPD International (Environdec) EPD — Wall & Facade profile (EPD-IES-0025042:001)
+source:
+  origin: https://data.environdec.com/resource/processes/a4de0816-ccbc-4ab9-b776-08debd555690?format=json&view=extended
+  mediaType: application/json
+  sha256: 1e67702e41ed257fd656160b4c5cd07cb5421e77a221e61a4f1b431631477cd3
+  retrievedAt: 2026-12-01T21:26:56.506285+00:00
+  issuer: EPD International AB
+revision: '2026'

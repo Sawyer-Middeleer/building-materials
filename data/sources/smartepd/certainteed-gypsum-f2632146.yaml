@@ -1,0 +1,10 @@
+id: source.smartepd.certainteed-gypsum-f2632146
+kind: source
+label: Smart EPD — Type X 5/8” Gypsum Board - Roxboro (SmartEPD-2025-071-0523-02)
+source:
+  origin: https://app.smartepd.com/epd-library/692e49d3d1c3f6c4f2632146
+  mediaType: text/html
+  sha256: 4b01d6742dd4f1917e82287fad9c74fa199de340aaafc80e8acb02911ea6f888
+  retrievedAt: 2026-12-01T21:23:38.160941+00:00
+  issuer: Smart EPD
+revision: '2025'

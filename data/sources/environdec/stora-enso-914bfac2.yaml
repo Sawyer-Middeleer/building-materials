@@ -1,0 +1,11 @@
+id: source.environdec.stora-enso-914bfac2
+kind: source
+label: EPD International (Environdec) EPD — CLT (Cross Laminated Timber) by Stora
+  Enso (EPD-IES-0009949:003 (S-P-09949))
+source:
+  origin: https://data.environdec.com/resource/processes/914bfac2-b5a5-4d12-af4f-08db7e36184f?format=json&view=extended
+  mediaType: application/json
+  sha256: 8dca6ef1624ecde67551ddaffdcb845226e68afa721af329967ec1958fae8579
+  retrievedAt: 2026-12-01T21:27:24.160052+00:00
+  issuer: EPD International AB
+revision: '2024'

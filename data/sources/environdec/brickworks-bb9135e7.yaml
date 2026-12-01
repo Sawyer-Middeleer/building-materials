@@ -1,0 +1,11 @@
+id: source.environdec.brickworks-bb9135e7
+kind: source
+label: EPD International (Environdec) EPD — Bowral Bricks & Pavers (EPD-IES-0010930:002
+  (S-P-10930))
+source:
+  origin: https://data.environdec.com/resource/processes/bb9135e7-d8cb-4c49-a293-08dbc3ea2324?format=json&view=extended
+  mediaType: application/json
+  sha256: 8356108c21a773e1a2da525e8919cdc4f653d32c0b26be0416b597bab7c67089
+  retrievedAt: 2026-12-01T21:26:59.341823+00:00
+  issuer: EPD International AB
+revision: '2025'

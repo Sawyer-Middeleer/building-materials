@@ -1,0 +1,10 @@
+id: source.epdnorway.derome-7a7d375a
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Trall Exclusive, NTR-AB, Treated pine timber (NEPD-6423-5684)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/7a7d375a-c9ba-4527-99c8-956ee60552d7?format=json&view=extended
+  mediaType: application/json
+  sha256: 6ce9783e44fd4fed5fcd270294f3a12d1a8aa685f0550fbf7afc4e3c0cb5a07e
+  retrievedAt: 2026-12-01T21:27:08.008145+00:00
+  issuer: EPD-Norway
+revision: '2024'

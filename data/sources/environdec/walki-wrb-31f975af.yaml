@@ -1,0 +1,10 @@
+id: source.environdec.walki-wrb-31f975af
+kind: source
+label: EPD International (Environdec) EPD — Walki®Wall ECO VCL (EPD-IES-0028074:001)
+source:
+  origin: https://data.environdec.com/resource/processes/31f975af-fd51-4ca1-a52a-08de4f5da45b?format=json&view=extended
+  mediaType: application/json
+  sha256: b74207dedef2d24231d04e9086e014b5097da0893a9bc7e056349871bb43848b
+  retrievedAt: 2026-12-01T21:30:00.056012+00:00
+  issuer: EPD International AB
+revision: '2026'

@@ -1,0 +1,10 @@
+id: source.environdec.brickworks-19765676
+kind: source
+label: EPD International (Environdec) EPD — Wollert Bricks (EPD-IES-0010936:002 (S-P-10936))
+source:
+  origin: https://data.environdec.com/resource/processes/19765676-3595-4d31-a299-08dbc3ea2324?format=json&view=extended
+  mediaType: application/json
+  sha256: ebc5d1b93333350affa14eb245a2200e05a084bc16011e5aa0c567aed55c9211
+  retrievedAt: 2026-12-01T21:27:03.685370+00:00
+  issuer: EPD International AB
+revision: '2025'

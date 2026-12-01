@@ -1,0 +1,11 @@
+id: source.environdec.watermann-wrb-39e4a7eb
+kind: source
+label: EPD International (Environdec) EPD — PE Waterproofing membrane LPM4 of 140
+  μm (EPD-IES-0010794:001 (S-P-10794))
+source:
+  origin: https://data.environdec.com/resource/processes/39e4a7eb-83a7-495d-748d-08dbb6589a9d?format=json&view=extended
+  mediaType: application/json
+  sha256: 9dbb5f3bc807a136fa728a56cad49e492e83721df8f6b65333c2febe1393b5b2
+  retrievedAt: 2026-12-01T21:30:08.120126+00:00
+  issuer: EPD International AB
+revision: '2023'

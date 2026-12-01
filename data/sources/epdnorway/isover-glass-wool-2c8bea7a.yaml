@@ -1,0 +1,10 @@
+id: source.epdnorway.isover-glass-wool-2c8bea7a
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Isover CSE 35 (NEPD-11429-11367)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/2c8bea7a-d20b-4ec0-8800-26f0de40bc2a?format=json&view=extended
+  mediaType: application/json
+  sha256: 95871a1fdd02c3508ec16bd741b5d302c04a60f79aad01c2050065972e85651d
+  retrievedAt: 2026-12-01T21:26:06.044409+00:00
+  issuer: EPD-Norway
+revision: '2026'

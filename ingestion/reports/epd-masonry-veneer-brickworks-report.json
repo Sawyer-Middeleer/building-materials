@@ -1,0 +1,264 @@
+{
+  "batch_id": "epd-masonry-veneer-brickworks",
+  "spec_id": "epd-masonry-veneer-brickworks-v1",
+  "target_design": "envelope.walls.masonry-veneer",
+  "generated_at": "2026-12-01T21:43:45.640751+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 7,
+    "silver_rows": 7,
+    "gold_mapped_rows": 7,
+    "quarantined_rows": 0,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 39,
+    "mapped": [
+      "epd_id",
+      "gwp_a1_a3",
+      "product_name"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "areal_mass",
+      "category",
+      "compliance_standard",
+      "compressive_strength",
+      "declared_unit",
+      "declared_unit_unit",
+      "declared_unit_value",
+      "density",
+      "geography",
+      "gwp_a4",
+      "gwp_a5",
+      "gwp_biogenic_a1_a3",
+      "gwp_c1",
+      "gwp_c2",
+      "gwp_c3",
+      "gwp_c4",
+      "gwp_d",
+      "gwp_fossil_a1_a3",
+      "gwp_luluc_a1_a3",
+      "gwp_unit",
+      "manufacturer",
+      "mass_per_declared_unit",
+      "pcr",
+      "plant",
+      "program_operator",
+      "r_value",
+      "recycled_content",
+      "reference_year",
+      "service_life",
+      "source_uuid",
+      "sri",
+      "sub_type",
+      "thermal_conductivity",
+      "thickness",
+      "valid_until",
+      "voc_content"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [
+      {
+        "variant_id": "product.brickworks.clay-brick.epd-ies-0010930-002-s-p-10930",
+        "property": "gwp",
+        "scope": "A1-A3",
+        "si_value": 288.31183,
+        "si_unit": "kg CO2e/t",
+        "median": 0.466411,
+        "modified_z": 534.8768,
+        "detectors": [
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.brickworks.clay-brick.epd-ies-0010931-002-s-p-10931",
+        "property": "gwp",
+        "scope": "A1-A3",
+        "si_value": 215.0,
+        "si_unit": "kg CO2e/t",
+        "median": 0.466411,
+        "modified_z": 398.6482,
+        "detectors": [
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.brickworks.clay-brick.epd-ies-0010932-002-s-p-10932",
+        "property": "gwp",
+        "scope": "A1-A3",
+        "si_value": 192.67777,
+        "si_unit": "kg CO2e/t",
+        "median": 0.466411,
+        "modified_z": 357.1688,
+        "detectors": [
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.brickworks.clay-brick.epd-ies-0010933-002-s-p-10933",
+        "property": "gwp",
+        "scope": "A1-A3",
+        "si_value": 108.9367,
+        "si_unit": "kg CO2e/t",
+        "median": 0.466411,
+        "modified_z": 201.5604,
+        "detectors": [
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.brickworks.clay-brick.epd-ies-0010934-002-s-p-10934",
+        "property": "gwp",
+        "scope": "A1-A3",
+        "si_value": 252.65837,
+        "si_unit": "kg CO2e/t",
+        "median": 0.466411,
+        "modified_z": 468.6253,
+        "detectors": [
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.brickworks.clay-brick.epd-ies-0010935-002-s-p-10935",
+        "property": "gwp",
+        "scope": "A1-A3",
+        "si_value": 184.28816,
+        "si_unit": "kg CO2e/t",
+        "median": 0.466411,
+        "modified_z": 341.5792,
+        "detectors": [
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.brickworks.clay-brick.epd-ies-0010936-002-s-p-10936",
+        "property": "gwp",
+        "scope": "A1-A3",
+        "si_value": 181.40608,
+        "si_unit": "kg CO2e/t",
+        "median": 0.466411,
+        "modified_z": 336.2237,
+        "detectors": [
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      }
+    ],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "gwp",
+        "scope": "A1-A3",
+        "count": 19,
+        "median": 0.466411,
+        "q1": 0.286291,
+        "q3": 188.482965,
+        "iqr": 188.196674,
+        "mad": 0.362984,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "EPD International (Environdec)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.environdec.brickworks-search-p1",
+    "denominator_source_ids": [
+      "source.environdec.brickworks-search-p1"
+    ],
+    "target_category": "Brick",
+    "registry_total_epds": 21855,
+    "category_total_epds": 7,
+    "total_certified_skus_in_scope": 7,
+    "manufacturers_in_batch": [
+      "Brickworks Building Products Pty Ltd"
+    ],
+    "target_brand": "Brickworks Building Products Pty Ltd",
+    "coverage_notes": "Extracted 7 verbatim EPD record(s) from 7 archived Bronze source(s) (EPD International (Environdec)).",
+    "scope_filter": "realizesDesign == envelope.walls.masonry-veneer",
+    "silver_extracted_skus": 7,
+    "ingested_skus": 7,
+    "quarantined_skus": 0
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 7,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.brickworks.clay-brick.epd-ies-0010933-002-s-p-10933",
+        "source_id": "source.environdec.brickworks-2c133c8a",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.brickworks.clay-brick.epd-ies-0010930-002-s-p-10930",
+        "source_id": "source.environdec.brickworks-bb9135e7",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.brickworks.clay-brick.epd-ies-0010932-002-s-p-10932",
+        "source_id": "source.environdec.brickworks-0bc53ccb",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.brickworks.clay-brick.epd-ies-0010936-002-s-p-10936",
+        "source_id": "source.environdec.brickworks-19765676",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.brickworks.clay-brick.epd-ies-0010935-002-s-p-10935",
+        "source_id": "source.environdec.brickworks-00128337",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.brickworks.clay-brick.epd-ies-0010931-002-s-p-10931",
+        "source_id": "source.environdec.brickworks-d36d6747",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.brickworks.clay-brick.epd-ies-0010934-002-s-p-10934",
+        "source_id": "source.environdec.brickworks-b0670c37",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

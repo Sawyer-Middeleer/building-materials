@@ -1,0 +1,153 @@
+{
+  "batch_id": "epd-masonry-veneer-marlon",
+  "created_at": "2026-12-01T21:28:13.066421+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.epdnorway.marlon-8e63f425",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/8e63f425-35a4-48f8-8c2f-6f8cfc45bb53?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "d38aab434f2e8f834dd3167353c23ba885e0153e5e3eb708a35acf70b21d0c0f",
+      "asset_path": ".materials/blobs/d38aab434f2e8f834dd3167353c23ba885e0153e5e3eb708a35acf70b21d0c0f.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.marlon-9a087d3d",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/9a087d3d-e3bf-4629-a107-01baab293bdf?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "d79df0c9b74a55fb4eac9d3dcae8373f32d313e7651a9b5854a86c4053162972",
+      "asset_path": ".materials/blobs/d79df0c9b74a55fb4eac9d3dcae8373f32d313e7651a9b5854a86c4053162972.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.marlon-f6ae59d3",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/f6ae59d3-2615-4cba-ba31-28f1339256d8?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "4e6e3c1451f8ff2bac51c67f245c0f538b7a66e7c78cf046ab963c2f85ab27ae",
+      "asset_path": ".materials/blobs/4e6e3c1451f8ff2bac51c67f245c0f538b7a66e7c78cf046ab963c2f85ab27ae.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.marlon-5fb4e121",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/5fb4e121-4809-44e4-8889-c0dd6d360ab6?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "e0c708bd3811eed5947604c0e2cdf4e6a355698b1c4f1fe70d7a1781e3295815",
+      "asset_path": ".materials/blobs/e0c708bd3811eed5947604c0e2cdf4e6a355698b1c4f1fe70d7a1781e3295815.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.marlon-13a6a455",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/13a6a455-73fc-4bfc-bcd7-3fdf3d32e7cd?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "db54c6bcf7ef3a3e4269ebfe6e860f735b22a88e6e57f2f614c810bc770efec5",
+      "asset_path": ".materials/blobs/db54c6bcf7ef3a3e4269ebfe6e860f735b22a88e6e57f2f614c810bc770efec5.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.marlon-0643ad2f",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/0643ad2f-52c9-4792-9033-3dcf2231ad5c?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "b2e65db02db35d61e760fa82e0cbf3fc56cca7cdbbc59d20310f6a059af8ecae",
+      "asset_path": ".materials/blobs/b2e65db02db35d61e760fa82e0cbf3fc56cca7cdbbc59d20310f6a059af8ecae.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.marlon-123736d9",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/123736d9-3edb-4b88-a43d-1980f5a2fdb6?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "003f1f33554f5b189f1c3454bc98542ea3415bd192779c193fd2e6bd23466288",
+      "asset_path": ".materials/blobs/003f1f33554f5b189f1c3454bc98542ea3415bd192779c193fd2e6bd23466288.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.marlon-a047d0ba",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/a047d0ba-5add-4229-afd2-10705ad34cc1?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "4de43da2f9db35bb61f42a9990540d58f59f6d350a6cbf6901c490d24f02e2b5",
+      "asset_path": ".materials/blobs/4de43da2f9db35bb61f42a9990540d58f59f6d350a6cbf6901c490d24f02e2b5.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.marlon-9fffcc00",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/9fffcc00-659e-4ee8-bb38-917961a6136a?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "b4fb5ff5ff7277329d97ed27e214076e69f074beba3714cb4d0315cd6f84cc6c",
+      "asset_path": ".materials/blobs/b4fb5ff5ff7277329d97ed27e214076e69f074beba3714cb4d0315cd6f84cc6c.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.marlon-be748e70",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/be748e70-5a66-4a9f-b009-88fec2f96391?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "1ef2b99bd73a0bed5663952ba2fc061ddc17459dc5eb8ed81d60ec7bbe47a3fe",
+      "asset_path": ".materials/blobs/1ef2b99bd73a0bed5663952ba2fc061ddc17459dc5eb8ed81d60ec7bbe47a3fe.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO2 eqv."
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "EPD-Norway (EPD Norge)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.epdnorway.marlon-search-p1",
+    "denominator_source_ids": [
+      "source.epdnorway.marlon-search-p1"
+    ],
+    "target_category": "Brick / Masonry Mortar",
+    "registry_total_epds": 14303,
+    "category_total_epds": 19,
+    "total_certified_skus_in_scope": 19,
+    "manufacturers_in_batch": [
+      "Marlon Tørmørtel A/S"
+    ],
+    "target_brand": "Marlon Tørmørtel A/S",
+    "coverage_notes": "Extracted 10 verbatim EPD record(s) from 10 archived Bronze source(s) (EPD-Norway (EPD Norge))."
+  }
+}

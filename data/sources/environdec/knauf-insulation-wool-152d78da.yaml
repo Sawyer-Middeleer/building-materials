@@ -1,0 +1,10 @@
+id: source.environdec.knauf-insulation-wool-152d78da
+kind: source
+label: EPD International (Environdec) EPD — Climowool DF1, DF1-Duo, DF39 (EPD-IES-0024597:002)
+source:
+  origin: https://data.environdec.com/resource/processes/152d78da-5103-49a2-ce75-08ddae51845d?format=json&view=extended
+  mediaType: application/json
+  sha256: 954e8a5f2427520c12a3dd15d9d843f2f0db3d029b67ff2cae50d70231eb080c
+  retrievedAt: 2026-12-01T21:25:52.916623+00:00
+  issuer: EPD International AB
+revision: '2025'

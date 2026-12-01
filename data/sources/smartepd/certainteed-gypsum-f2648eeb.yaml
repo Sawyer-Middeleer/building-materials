@@ -1,0 +1,10 @@
+id: source.smartepd.certainteed-gypsum-f2648eeb
+kind: source
+label: Smart EPD — Type X 5/8” Gypsum Board - Calgary (SmartEPD-2025-071-0509-02)
+source:
+  origin: https://app.smartepd.com/epd-library/69304a51d1c3f6c4f2648eeb
+  mediaType: text/html
+  sha256: 3ad4e8908eca8271a3fc96a61faeca926dc01c69b36ad826737dacd5d8b0dc14
+  retrievedAt: 2026-12-01T21:23:16.559894+00:00
+  issuer: Smart EPD
+revision: '2025'

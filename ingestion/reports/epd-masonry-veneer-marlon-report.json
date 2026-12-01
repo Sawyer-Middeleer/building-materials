@@ -1,0 +1,193 @@
+{
+  "batch_id": "epd-masonry-veneer-marlon",
+  "spec_id": "epd-masonry-veneer-marlon-v1",
+  "target_design": "envelope.walls.masonry-veneer",
+  "generated_at": "2026-12-01T21:43:53.488706+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 10,
+    "silver_rows": 10,
+    "gold_mapped_rows": 10,
+    "quarantined_rows": 0,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 39,
+    "mapped": [
+      "epd_id",
+      "gwp_a1_a3",
+      "product_name"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "areal_mass",
+      "category",
+      "compliance_standard",
+      "compressive_strength",
+      "declared_unit",
+      "declared_unit_unit",
+      "declared_unit_value",
+      "density",
+      "geography",
+      "gwp_a4",
+      "gwp_a5",
+      "gwp_biogenic_a1_a3",
+      "gwp_c1",
+      "gwp_c2",
+      "gwp_c3",
+      "gwp_c4",
+      "gwp_d",
+      "gwp_fossil_a1_a3",
+      "gwp_luluc_a1_a3",
+      "gwp_unit",
+      "manufacturer",
+      "mass_per_declared_unit",
+      "pcr",
+      "plant",
+      "program_operator",
+      "r_value",
+      "recycled_content",
+      "reference_year",
+      "service_life",
+      "source_uuid",
+      "sri",
+      "sub_type",
+      "thermal_conductivity",
+      "thickness",
+      "valid_until",
+      "voc_content"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "gwp",
+        "scope": "A1-A3",
+        "count": 19,
+        "median": 0.466411,
+        "q1": 0.286291,
+        "q3": 188.482965,
+        "iqr": 188.196674,
+        "mad": 0.362984,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "EPD-Norway (EPD Norge)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.epdnorway.marlon-search-p1",
+    "denominator_source_ids": [
+      "source.epdnorway.marlon-search-p1"
+    ],
+    "target_category": "Brick / Masonry Mortar",
+    "registry_total_epds": 14303,
+    "category_total_epds": 19,
+    "total_certified_skus_in_scope": 19,
+    "manufacturers_in_batch": [
+      "Marlon Tørmørtel A/S"
+    ],
+    "target_brand": "Marlon Tørmørtel A/S",
+    "coverage_notes": "Extracted 10 verbatim EPD record(s) from 10 archived Bronze source(s) (EPD-Norway (EPD Norge)).",
+    "scope_filter": "realizesDesign == envelope.walls.masonry-veneer",
+    "silver_extracted_skus": 10,
+    "ingested_skus": 10,
+    "quarantined_skus": 0
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 10,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.marlon.masonry-mortar.nepd-6559-5827",
+        "source_id": "source.epdnorway.marlon-9fffcc00",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.marlon.masonry-mortar.nepd-7710-7085",
+        "source_id": "source.epdnorway.marlon-a047d0ba",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.marlon.masonry-mortar.nepd-17798-22336",
+        "source_id": "source.epdnorway.marlon-0643ad2f",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.marlon.masonry-mortar.nepd-9350-8936",
+        "source_id": "source.epdnorway.marlon-5fb4e121",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.marlon.masonry-mortar.nepd-9214-8807",
+        "source_id": "source.epdnorway.marlon-be748e70",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.marlon.masonry-mortar.nepd-6238-5517-se",
+        "source_id": "source.epdnorway.marlon-f6ae59d3",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.marlon.masonry-mortar.nepd-7948-7612",
+        "source_id": "source.epdnorway.marlon-123736d9",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.marlon.masonry-mortar.nepd-6244-5507",
+        "source_id": "source.epdnorway.marlon-13a6a455",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.marlon.masonry-mortar.nepd-6240-5513-dk",
+        "source_id": "source.epdnorway.marlon-9a087d3d",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.marlon.masonry-mortar.nepd-6792-6114",
+        "source_id": "source.epdnorway.marlon-8e63f425",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

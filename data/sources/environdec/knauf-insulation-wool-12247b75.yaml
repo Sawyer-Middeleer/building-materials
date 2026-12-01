@@ -1,0 +1,10 @@
+id: source.environdec.knauf-insulation-wool-12247b75
+kind: source
+label: EPD International (Environdec) EPD — Earthwool 34 (EPD-IES-0018814:001)
+source:
+  origin: https://data.environdec.com/resource/processes/12247b75-eb4f-4818-7bff-08dd91ede563?format=json&view=extended
+  mediaType: application/json
+  sha256: 7a0223a2a4521103e4b41dad385044d8faa89ec2772a4beabb36320a9d10fec1
+  retrievedAt: 2026-12-01T21:25:57.709870+00:00
+  issuer: EPD International AB
+revision: '2025'

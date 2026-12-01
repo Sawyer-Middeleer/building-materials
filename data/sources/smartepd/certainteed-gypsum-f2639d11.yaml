@@ -1,0 +1,10 @@
+id: source.smartepd.certainteed-gypsum-f2639d11
+kind: source
+label: Smart EPD — Type X 5/8” Gypsum Board - Carrollton (SmartEPD-2025-071-0520-02)
+source:
+  origin: https://app.smartepd.com/epd-library/692f17d5d1c3f6c4f2639d11
+  mediaType: text/html
+  sha256: d1b828705f400054741b3eded4b8b425e3f67a5ed7f025838cb06ad1f876dce5
+  retrievedAt: 2026-12-01T21:23:34.643324+00:00
+  issuer: Smart EPD
+revision: '2025'

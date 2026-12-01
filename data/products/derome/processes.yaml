@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.epdnorway.derome-3d9e9b97
+      locator: { section: "LCIAResults", anchor: "NEPD-6371-5629" }
+
+entities:
+  - id: process.fabrication.derome-structural-timber
+    kind: process
+    label: Derome Timber sawmilling, kiln-drying, planing, and NTR preservative treatment
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.derome
+        qualifiers: { role: structural softwood lumber manufacturer }
+      - predicate: uses
+        target: material.softwood-lumber
+        qualifiers: { role: kiln-dried spruce and pine structural framing lumber }
+      - predicate: produces
+        target: product.derome.structural-timber
+        qualifiers: { role: "sawn, planed, and NTR-treated structural timber line" }

@@ -1,0 +1,11 @@
+id: source.environdec.ursa-xps-4fa807b9
+kind: source
+label: EPD International (Environdec) EPD — URSA PUREONE Pure Floc KD / WBWPFKD /
+  URSA PUREFLOC Cavity / URSA PUREFLOC  Universal (EPD-IES-0008681:003 (S-P-08681))
+source:
+  origin: https://data.environdec.com/resource/processes/4fa807b9-5673-4893-8723-08db1f814439?format=json&view=extended
+  mediaType: application/json
+  sha256: 2c51337966be219fe56f1e4c9376f6b9e8e84a44a315560ef20d47896425dfae
+  retrievedAt: 2026-12-01T21:25:46.564641+00:00
+  issuer: EPD International AB
+revision: '2023'

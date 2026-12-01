@@ -1,0 +1,234 @@
+schemaVersion: 1
+specId: epd-architectural-coatings-jotun-v1
+targetDesign: interiors.finishes.architectural-coatings
+
+productModel:
+  id: product.jotun.lady-interior-paint
+  label: "Jotun LADY & Fenomastic Interior Architectural Paints"
+  description: "Jotun A/S waterborne interior decorative wall, ceiling, and trim architectural paints (LADY Perfection, LADY Interior Finish, LADY Supreme Finish, and Fenomastic Wonderwall) verified under EPD-Norway EN 15804 per 1 kg declared unit."
+  manufacturedBy: actor.jotun
+  masterformat: "09 91 23"
+  uniformat2: C3010
+  variantIdTemplate: "product.jotun.lady-interior-paint.{sku_slug}"
+  variantLabelTemplate: "Jotun {product_name} ({epd_id})"
+  csvFile: lady-interior-paint-skus.csv
+  identifiers:
+    - namespace: epd
+      value: "{epd_id}"
+  links:
+    - predicate: manufacturedBy
+      target: actor.jotun
+      evidence:
+        - source: source.epdnorway.jotun-lady-search
+          locator: { section: "Search Results", anchor: "LADY" }
+    - predicate: realizesDesign
+      target: interiors.finishes.architectural-coatings
+    - predicate: compatibleWith
+      target: interiors.walls.gypsum-board
+      qualifiers: { interface: interior-finish-return, role: interior-paint-system }
+  properties:
+    - property: vocContent
+      scope: material
+      state: unknown
+      conditions: "VOC content (g/L) is not published as a structured field in the archived EPD-Norway ILCD+EPD JSON records; requires product technical datasheet."
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Installed pricing is not published in EPD-Norway declarations."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life / repaint interval is not published as a structured field in the archived EPD-Norway ILCD+EPD JSON records."
+  guide:
+    summary: "Jotun waterborne interior architectural coatings declared per 1 kg of wet paint (1.80–3.23 kg CO2e/kg A1-A3) across ceiling flat, wall silkematt, and trim pure-matt/semi-gloss/super-gloss finishes."
+    tradeoffs: "Mass-based (1 kg) declarations require multiplying by spreading rate (kg/m²) for direct area comparisons against 1 m² coating EPDs; trim enamels carry higher A1-A3 GWP per kg than ceiling paints due to higher binder/pigment solids."
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      scope: A1-A3
+      method: "EN 15804 / EPD-Norway"
+      evidence:
+        - source: source.epdnorway.jotun-lady-9db152e0
+          locator: { section: "LCIAResults", anchor: "NEPD-3390-2010-NO" }
+    links:
+      - predicate: realizesDesign
+        target: interiors.finishes.architectural-coatings
+      - predicate: madeOf
+        target: material.acrylic-latex-paint
+        qualifiers: { role: coating }
+
+derivedColumns:
+  sku_slug:
+    from: epd_id
+    transforms: [strip, slugify]
+  en15804_scope:
+    fromContext: en15804_scope
+  quantity_basis:
+    fromContext: quantity_basis
+  geography_code:
+    fromContext: geography_code
+  pcr_summary:
+    fromContext: pcr_summary
+  valid_until_iso:
+    fromContext: valid_until_iso
+
+sourceRef:
+  sourceIdColumn: source_id
+  locatorTemplate:
+    section: "LCIAResults"
+    anchor: "{epd_id}"
+
+columns:
+  epd_id:
+    disposition: mapped
+    target: identifier
+    namespace: epd
+    csvColumn: epd_id
+    transforms: [strip]
+  source_uuid:
+    disposition: unmapped_residual
+    reason: "EPD-Norway ILCD process UUID retained in Silver; registration number (epd_id) is the canonical EPD identifier."
+  product_name:
+    disposition: mapped
+    target: label
+    csvColumn: product_name
+    transforms: [strip]
+  manufacturer:
+    disposition: unmapped_residual
+    reason: "Modeled via manufacturedBy link to actor.jotun."
+  plant:
+    disposition: unmapped_residual
+    reason: "Plant/subsidiary info is embedded in product_name and geography_code; retained in Silver."
+  category:
+    disposition: unmapped_residual
+    reason: "EPD-Norway classification ('Bygg / Maling') retained in Silver; industrial coatings are isolated via quarantineRules."
+  sub_type:
+    disposition: unmapped_residual
+    reason: "Dataset specificity ('specific dataset') retained in Silver."
+  declared_unit:
+    disposition: unmapped_residual
+    reason: "Captured in normalized context quantity_basis ('1.0 kg (...)') on GWP statements."
+  declared_unit_value:
+    disposition: unmapped_residual
+    reason: "Numeric component of declared_unit; retained in Silver."
+  declared_unit_unit:
+    disposition: unmapped_residual
+    reason: "Unit component of declared_unit; retained in Silver."
+  pcr:
+    disposition: unmapped_residual
+    reason: "Normalized into statement-level pcr via derived context column pcr_summary."
+  compliance_standard:
+    disposition: unmapped_residual
+    reason: "EN 15804 compliance captured in statement method and Silver."
+  program_operator:
+    disposition: unmapped_residual
+    reason: "Program operator (EPD-Norway) is archived on Bronze source manifests."
+  geography:
+    disposition: unmapped_residual
+    reason: "Mapped via normalized context geography_code on EPD statements."
+  reference_year:
+    disposition: unmapped_residual
+    reason: "EPD reference year retained in Silver and Bronze source revision metadata."
+  valid_until:
+    disposition: unmapped_residual
+    reason: "Normalized to ISO YYYY-MM-DD in statement-level validUntil via context valid_until_iso."
+  service_life:
+    disposition: unmapped_residual
+    reason: "Not populated as a structured field in archived EPD-Norway ILCD JSON records."
+  gwp_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwp
+    csvColumn: gwp_a1_a3
+    unit: "kg CO2e/kg"
+    scope: "{en15804_scope}"
+    basis: manufacturer-declared
+    method: "EN 15804 / EPD-Norway"
+    quantityBasis: "{quantity_basis}"
+    geography: "{geography_code}"
+    pcr: "{pcr_summary}"
+    validUntil: "{valid_until_iso}"
+    transforms: [strip, strip_thousands, parse_float]
+  gwp_fossil_a1_a3:
+    disposition: unmapped_residual
+    reason: "gwpFossil is not registered in data/guides/properties/; retained in Silver."
+  gwp_biogenic_a1_a3:
+    disposition: unmapped_residual
+    reason: "Not declared separately in EN 15804+A1 Jotun 1 kg interior paint EPDs; retained in Silver."
+  gwp_luluc_a1_a3:
+    disposition: unmapped_residual
+    reason: "gwpLuluc is not registered in data/guides/properties/; retained in Silver."
+  gwp_a4:
+    disposition: unmapped_residual
+    reason: "Transport module A4 GWP retained in Silver."
+  gwp_a5:
+    disposition: unmapped_residual
+    reason: "Installation module A5 GWP retained in Silver."
+  gwp_c1:
+    disposition: unmapped_residual
+    reason: "Deconstruction module C1 GWP retained in Silver."
+  gwp_c2:
+    disposition: unmapped_residual
+    reason: "End-of-life transport module C2 GWP retained in Silver."
+  gwp_c3:
+    disposition: unmapped_residual
+    reason: "Waste processing module C3 GWP retained in Silver."
+  gwp_c4:
+    disposition: unmapped_residual
+    reason: "Disposal module C4 GWP retained in Silver."
+  gwp_d:
+    disposition: unmapped_residual
+    reason: "Beyond-system-boundary module D GWP retained in Silver."
+  gwp_unit:
+    disposition: unmapped_residual
+    reason: "Raw unit label verified via context gwp_si_unit ('kg CO2e/kg')."
+  density:
+    disposition: unmapped_residual
+    reason: "Not populated as a structured field in archived EPD-Norway ILCD JSON records."
+  areal_mass:
+    disposition: unmapped_residual
+    reason: "Not populated as a structured field in archived EPD-Norway ILCD JSON records."
+  thickness:
+    disposition: unmapped_residual
+    reason: "Not populated as a structured field in archived EPD-Norway ILCD JSON records."
+  thermal_conductivity:
+    disposition: unmapped_residual
+    reason: "Not applicable to interior architectural paints."
+  r_value:
+    disposition: unmapped_residual
+    reason: "Not applicable to interior architectural paints."
+  compressive_strength:
+    disposition: unmapped_residual
+    reason: "Not applicable to interior architectural paints."
+  sri:
+    disposition: unmapped_residual
+    reason: "Not applicable to interior architectural paints."
+  voc_content:
+    disposition: unmapped_residual
+    reason: "Not populated as a structured field in archived EPD-Norway ILCD JSON records."
+  recycled_content:
+    disposition: unmapped_residual
+    reason: "Not populated as a structured field in archived EPD-Norway ILCD JSON records."
+  mass_per_declared_unit:
+    disposition: unmapped_residual
+    reason: "Declared unit is 1 kg wet paint; retained in Silver."
+
+quarantineRules:
+  rawPredicates:
+    product_name_in:
+      values:
+        - "Baltoflake Ecolife, Jotun Paints (Europe) Ltd (UK)"
+      reason_code: "design-scope-mismatch"
+  standardPredicates:
+    en15804_scope_not_equals: "A1-A3"
+    declared_unit_norm_not_equals: "1 kg"
+    gwp_si_unit_not_equals: "kg CO2e/kg"
+  requiredMetrics: ["gwp_a1_a3"]
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD", "ND", "MND", "INA"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  gwp: { hardMin: 0.05, hardMax: 25.0, softMin: 0.5, softMax: 10.0, unit: "kg CO2e/kg" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.environdec.europrofil-2f814105
+      locator: { section: "LCIAResults", anchor: "EPD-IES-0024831:004" }
+
+entities:
+  - id: process.fabrication.europrofil-steel-profiles
+    kind: process
+    label: Europrofil cold roll-forming of galvanized steel framing profiles
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.europrofil
+        qualifiers: { role: cold-formed steel profile manufacturer }
+      - predicate: uses
+        target: material.galvanized-cfs
+        qualifiers: { role: hot-dip galvanized cold-formed steel coil feedstock }
+      - predicate: produces
+        target: product.europrofil.steel-profiles
+        qualifiers: { role: galvanized cold-formed steel wall framing profile line }

@@ -1,0 +1,11 @@
+id: source.ibu.swiss-krono-particleboard-6131d735
+kind: source
+label: IBU.data (Institut Bauen und Umwelt) EPD — SWISS KRONO Particleboards - coated
+  (EPD-KRO-20210237-IBB1-DE)
+source:
+  origin: https://ibudata.lca-data.com/resource/processes/6131d735-223a-4160-b485-02d2d4b8e4f5?format=json&view=extended
+  mediaType: application/json
+  sha256: 5ef1c13ea9f24b73eaec8e8f1c60403bfab9dbf4f3837623a6a8e2fba2110c0e
+  retrievedAt: 2026-12-01T21:26:09.582034+00:00
+  issuer: Institut Bauen und Umwelt e.V. (IBU)
+revision: '2021'

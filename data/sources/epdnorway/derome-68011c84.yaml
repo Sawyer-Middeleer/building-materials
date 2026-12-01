@@ -1,0 +1,10 @@
+id: source.epdnorway.derome-68011c84
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Planed timber made of pine, u 18% (NEPD-11832-11752)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/68011c84-4b92-485f-87ff-c1e344a0c2c4?format=json&view=extended
+  mediaType: application/json
+  sha256: 4efa10c1c73d8e4eeab90188d991be5197522ab8396acd2825579917530ad313
+  retrievedAt: 2026-12-01T21:27:05.134492+00:00
+  issuer: EPD-Norway
+revision: '2025'

@@ -1,0 +1,10 @@
+id: source.epdnorway.marlon-9a087d3d
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Elementfugemørtel 35 vinter (NEPD-6240-5513-DK)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/9a087d3d-e3bf-4629-a107-01baab293bdf?format=json&view=extended
+  mediaType: application/json
+  sha256: d79df0c9b74a55fb4eac9d3dcae8373f32d313e7651a9b5854a86c4053162972
+  retrievedAt: 2026-12-01T21:27:15.379837+00:00
+  issuer: EPD-Norway
+revision: '2024'

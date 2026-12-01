@@ -1,0 +1,187 @@
+{
+  "batch_id": "epd-wrb-walki",
+  "created_at": "2026-12-01T21:30:04.910201+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.environdec.walki-wrb-dcf15b6f",
+      "origin": "https://data.environdec.com/resource/processes/dcf15b6f-b9d1-434d-f68c-08de412a645a?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "d6c9380491bc278ebac03f2d600b72a8f62175a76319ca94782dcc92cd07e533",
+      "asset_path": ".materials/blobs/d6c9380491bc278ebac03f2d600b72a8f62175a76319ca94782dcc92cd07e533.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.walki-wrb-4576ffbe",
+      "origin": "https://data.environdec.com/resource/processes/4576ffbe-5a32-4c98-a528-08de4f5da45b?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "fb28d744dbffdc81275762242f57cf61e45b5adb625a2ff06327ecc67477e6e5",
+      "asset_path": ".materials/blobs/fb28d744dbffdc81275762242f57cf61e45b5adb625a2ff06327ecc67477e6e5.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.walki-wrb-84f0e6ff",
+      "origin": "https://data.environdec.com/resource/processes/84f0e6ff-272b-4b78-a52f-08de4f5da45b?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "8750631298968fecdca6798939372c0c4c76744185bb86d28ee97680f39c6d32",
+      "asset_path": ".materials/blobs/8750631298968fecdca6798939372c0c4c76744185bb86d28ee97680f39c6d32.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.walki-wrb-000a2ff1",
+      "origin": "https://data.environdec.com/resource/processes/000a2ff1-8ed3-49a1-a52e-08de4f5da45b?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "8000615ec1e34266237f359f3f1da6bd84fa264fdeebc5f746dbfbebf0d49cb4",
+      "asset_path": ".materials/blobs/8000615ec1e34266237f359f3f1da6bd84fa264fdeebc5f746dbfbebf0d49cb4.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.walki-wrb-f083d715",
+      "origin": "https://data.environdec.com/resource/processes/f083d715-12cb-41d3-a531-08de4f5da45b?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "7f7aa91800ccf9a7582f4f2fdf429f788e7b66459cecc0316d936057aefb8012",
+      "asset_path": ".materials/blobs/7f7aa91800ccf9a7582f4f2fdf429f788e7b66459cecc0316d936057aefb8012.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.walki-wrb-9b27e71d",
+      "origin": "https://data.environdec.com/resource/processes/9b27e71d-b771-49af-a532-08de4f5da45b?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "427e139781ba9e37e26ca58d1071c317d15a6d172254a5cbab5bd686a5dad613",
+      "asset_path": ".materials/blobs/427e139781ba9e37e26ca58d1071c317d15a6d172254a5cbab5bd686a5dad613.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.walki-wrb-8e0a92ab",
+      "origin": "https://data.environdec.com/resource/processes/8e0a92ab-43a9-41a2-a52b-08de4f5da45b?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "59d68259cab6f8a06d309a0f9be67c27f91ff77ce46884e6ae16daf2c7fddfa8",
+      "asset_path": ".materials/blobs/59d68259cab6f8a06d309a0f9be67c27f91ff77ce46884e6ae16daf2c7fddfa8.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.walki-wrb-31f975af",
+      "origin": "https://data.environdec.com/resource/processes/31f975af-fd51-4ca1-a52a-08de4f5da45b?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "b74207dedef2d24231d04e9086e014b5097da0893a9bc7e056349871bb43848b",
+      "asset_path": ".materials/blobs/b74207dedef2d24231d04e9086e014b5097da0893a9bc7e056349871bb43848b.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.walki-wrb-84e74827",
+      "origin": "https://data.environdec.com/resource/processes/84e74827-3a59-466f-a530-08de4f5da45b?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "be1356f2ad3428a9b457265912c1a9a08ed2dfd7595957c3853b1015530620a3",
+      "asset_path": ".materials/blobs/be1356f2ad3428a9b457265912c1a9a08ed2dfd7595957c3853b1015530620a3.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.walki-wrb-8af249ad",
+      "origin": "https://data.environdec.com/resource/processes/8af249ad-0216-4d0f-a52c-08de4f5da45b?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "320055b6da9043d484560076aef85967fac070195f514d61d7b80d3068e88def",
+      "asset_path": ".materials/blobs/320055b6da9043d484560076aef85967fac070195f514d61d7b80d3068e88def.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.walki-wrb-66f80f39",
+      "origin": "https://data.environdec.com/resource/processes/66f80f39-4e0b-4825-a52d-08de4f5da45b?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "24d629a0200a7f0c76fc9ce2aaf9b68a80392748323842b1de974f54aab2ccf5",
+      "asset_path": ".materials/blobs/24d629a0200a7f0c76fc9ce2aaf9b68a80392748323842b1de974f54aab2ccf5.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.walki-wrb-4abf2080",
+      "origin": "https://data.environdec.com/resource/processes/4abf2080-e9f6-4cc5-a529-08de4f5da45b?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "53b2f920ee349dad883bde5fa8bb83e409c17bbc6a3c0228fd0a9d337fba233b",
+      "asset_path": ".materials/blobs/53b2f920ee349dad883bde5fa8bb83e409c17bbc6a3c0228fd0a9d337fba233b.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.walki-wrb-6af81296",
+      "origin": "https://data.environdec.com/resource/processes/6af81296-a89d-431a-9309-08de38a9d9a1?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "69841f693fc9342c7ae8ebc588869ca2c3ab6bec511d8f3bd53c5cb3ea5097b0",
+      "asset_path": ".materials/blobs/69841f693fc9342c7ae8ebc588869ca2c3ab6bec511d8f3bd53c5cb3ea5097b0.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.walki-wrb-e37a005e",
+      "origin": "https://data.environdec.com/resource/processes/e37a005e-5aed-461a-1eb0-08de3fc5e606?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "c4c9167be20a3b2ece2b170e37905d6978935df9cf54b26fa5b2f8c08fd1eaee",
+      "asset_path": ".materials/blobs/c4c9167be20a3b2ece2b170e37905d6978935df9cf54b26fa5b2f8c08fd1eaee.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO2 eq.",
+    "thickness": "m",
+    "areal_mass": "kg/m^2"
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "EPD International (Environdec)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.environdec.walki-wrb-search-p1",
+    "denominator_source_ids": [
+      "source.environdec.walki-wrb-search-p1"
+    ],
+    "target_category": "WeatherBarriers",
+    "registry_total_epds": 21855,
+    "category_total_epds": 14,
+    "total_certified_skus_in_scope": 14,
+    "manufacturers_in_batch": [
+      "Walki Group Oy"
+    ],
+    "target_brand": "Walki Group Oy",
+    "coverage_notes": "Extracted 14 verbatim EPD record(s) from 14 archived Bronze source(s) (EPD International (Environdec))."
+  }
+}

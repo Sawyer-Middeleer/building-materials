@@ -1,0 +1,10 @@
+id: source.environdec.dulux-enviro2-42ec8f93
+kind: source
+label: EPD International (Environdec) EPD — Dulux® envirO2™ Interior Low Sheen (EPD-IES-0025875:001)
+source:
+  origin: https://data.environdec.com/resource/processes/42ec8f93-62f3-4ea1-5877-08ddf71a7c25?format=json&view=extended
+  mediaType: application/json
+  sha256: 6861a44ca6ee19d0976ff99e56f8b9efabb1f81e09ab7fd4f5d20128f905c57e
+  retrievedAt: 2026-12-01T21:23:59.690314+00:00
+  issuer: EPD International AB
+revision: '2025'

@@ -1,0 +1,10 @@
+id: source.epdnorway.carlisle-roofing-8d896360
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Sure-Seal® FleeceBACK® AFX-90 EPDM Membrane (NEPD-11479-11479-2)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/8d896360-a2e5-4620-a61d-ab72e07f527f?format=json&view=extended
+  mediaType: application/json
+  sha256: 65f330930aa00e4b20522d4b328f3e9905aff4a8ad18830cc61b764abd84f5f1
+  retrievedAt: 2026-12-01T21:30:38.310169+00:00
+  issuer: EPD-Norway
+revision: '2026'

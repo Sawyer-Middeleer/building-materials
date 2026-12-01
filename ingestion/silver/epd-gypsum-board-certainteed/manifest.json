@@ -1,0 +1,163 @@
+{
+  "batch_id": "epd-gypsum-board-certainteed",
+  "created_at": "2026-12-01T21:24:28.833313+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.smartepd.certainteed-gypsum-f2648eeb",
+      "origin": "https://app.smartepd.com/epd-library/69304a51d1c3f6c4f2648eeb",
+      "media_type": "text/html",
+      "sha256": "3ad4e8908eca8271a3fc96a61faeca926dc01c69b36ad826737dacd5d8b0dc14",
+      "asset_path": ".materials/blobs/3ad4e8908eca8271a3fc96a61faeca926dc01c69b36ad826737dacd5d8b0dc14.html",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.smartepd.certainteed-gypsum-f2639d11",
+      "origin": "https://app.smartepd.com/epd-library/692f17d5d1c3f6c4f2639d11",
+      "media_type": "text/html",
+      "sha256": "d1b828705f400054741b3eded4b8b425e3f67a5ed7f025838cb06ad1f876dce5",
+      "asset_path": ".materials/blobs/d1b828705f400054741b3eded4b8b425e3f67a5ed7f025838cb06ad1f876dce5.html",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.smartepd.certainteed-gypsum-f263cd67",
+      "origin": "https://app.smartepd.com/epd-library/692f337cd1c3f6c4f263cd67",
+      "media_type": "text/html",
+      "sha256": "1332a3d4278c783e0bb0fa761dae8d8403c4529a4b0a933114b70b90091f088b",
+      "asset_path": ".materials/blobs/1332a3d4278c783e0bb0fa761dae8d8403c4529a4b0a933114b70b90091f088b.html",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.smartepd.certainteed-gypsum-861726ea",
+      "origin": "https://app.smartepd.com/epd-library/68f8c86d706e2b9d861726ea",
+      "media_type": "text/html",
+      "sha256": "f00b7e997753b0e61a11e29296afc5823804b40b59dc2b75432ef5b076815975",
+      "asset_path": ".materials/blobs/f00b7e997753b0e61a11e29296afc5823804b40b59dc2b75432ef5b076815975.html",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.smartepd.certainteed-gypsum-f2641e78",
+      "origin": "https://app.smartepd.com/epd-library/692f3c0bd1c3f6c4f2641e78",
+      "media_type": "text/html",
+      "sha256": "5c3aa29b974e1784aa5951e01f6de9e69d772f463d998bacd677562b5f4826e1",
+      "asset_path": ".materials/blobs/5c3aa29b974e1784aa5951e01f6de9e69d772f463d998bacd677562b5f4826e1.html",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.smartepd.certainteed-gypsum-f262a3bf",
+      "origin": "https://app.smartepd.com/epd-library/692de1abd1c3f6c4f262a3bf",
+      "media_type": "text/html",
+      "sha256": "4f89b1a4afe870b8d57f590157d9d28b18c970d752ac78ced410b1c65a7bfcb3",
+      "asset_path": ".materials/blobs/4f89b1a4afe870b8d57f590157d9d28b18c970d752ac78ced410b1c65a7bfcb3.html",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.smartepd.certainteed-gypsum-f2632146",
+      "origin": "https://app.smartepd.com/epd-library/692e49d3d1c3f6c4f2632146",
+      "media_type": "text/html",
+      "sha256": "4b01d6742dd4f1917e82287fad9c74fa199de340aaafc80e8acb02911ea6f888",
+      "asset_path": ".materials/blobs/4b01d6742dd4f1917e82287fad9c74fa199de340aaafc80e8acb02911ea6f888.html",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.smartepd.certainteed-gypsum-f262d5de",
+      "origin": "https://app.smartepd.com/epd-library/692e3701d1c3f6c4f262d5de",
+      "media_type": "text/html",
+      "sha256": "f17a112a6a6fb4130a656993e76abb467becaffcab97020bffe2651d5f509946",
+      "asset_path": ".materials/blobs/f17a112a6a6fb4130a656993e76abb467becaffcab97020bffe2651d5f509946.html",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.smartepd.certainteed-gypsum-f264abb5",
+      "origin": "https://app.smartepd.com/epd-library/6930531ad1c3f6c4f264abb5",
+      "media_type": "text/html",
+      "sha256": "8320427c178fa59566cff3e0b0491fc4440df614f818a0a245918b2fe3b4a333",
+      "asset_path": ".materials/blobs/8320427c178fa59566cff3e0b0491fc4440df614f818a0a245918b2fe3b4a333.html",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.smartepd.certainteed-gypsum-f2649cc2",
+      "origin": "https://app.smartepd.com/epd-library/69304e9ed1c3f6c4f2649cc2",
+      "media_type": "text/html",
+      "sha256": "908baa270a0262106e7601c8bc78f52da44c0aeadbf46f4ec2b37d5abca4d3b5",
+      "asset_path": ".materials/blobs/908baa270a0262106e7601c8bc78f52da44c0aeadbf46f4ec2b37d5abca4d3b5.html",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.smartepd.certainteed-gypsum-f264bbd3",
+      "origin": "https://app.smartepd.com/epd-library/693055e0d1c3f6c4f264bbd3",
+      "media_type": "text/html",
+      "sha256": "f731e0487da4cea338de8cf7e8250b0803f94e6db9a7fabdb4aec8c506292a6b",
+      "asset_path": ".materials/blobs/f731e0487da4cea338de8cf7e8250b0803f94e6db9a7fabdb4aec8c506292a6b.html",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit",
+    "product_sku",
+    "system_boundary"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO2 eq"
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "Smart EPD",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.smartepd.certainteed-library-index",
+    "denominator_source_ids": [
+      "source.smartepd.certainteed-library-index"
+    ],
+    "target_category": "Gypsum",
+    "registry_total_epds": 946,
+    "category_total_epds": 47,
+    "total_certified_skus_in_scope": 47,
+    "manufacturers_in_batch": [
+      "CertainTeed Saint-Gobain"
+    ],
+    "target_brand": "CertainTeed Saint-Gobain",
+    "coverage_notes": "Extracted 11 verbatim EPD record(s) from 11 archived Bronze source(s) (Smart EPD)."
+  }
+}

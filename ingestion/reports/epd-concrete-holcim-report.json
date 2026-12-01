@@ -1,0 +1,217 @@
+{
+  "batch_id": "epd-concrete-holcim",
+  "spec_id": "epd-concrete-holcim-v1",
+  "target_design": "substructure.foundations.concrete",
+  "generated_at": "2026-12-01T21:44:32.123947+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 12,
+    "silver_rows": 12,
+    "gold_mapped_rows": 12,
+    "quarantined_rows": 0,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 39,
+    "mapped": [
+      "density",
+      "epd_id",
+      "gwp_a1_a3",
+      "gwp_biogenic_a1_a3",
+      "product_name"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "areal_mass",
+      "category",
+      "compliance_standard",
+      "compressive_strength",
+      "declared_unit",
+      "declared_unit_unit",
+      "declared_unit_value",
+      "geography",
+      "gwp_a4",
+      "gwp_a5",
+      "gwp_c1",
+      "gwp_c2",
+      "gwp_c3",
+      "gwp_c4",
+      "gwp_d",
+      "gwp_fossil_a1_a3",
+      "gwp_luluc_a1_a3",
+      "gwp_unit",
+      "manufacturer",
+      "mass_per_declared_unit",
+      "pcr",
+      "plant",
+      "program_operator",
+      "r_value",
+      "recycled_content",
+      "reference_year",
+      "service_life",
+      "source_uuid",
+      "sri",
+      "sub_type",
+      "thermal_conductivity",
+      "thickness",
+      "valid_until",
+      "voc_content"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "density",
+        "scope": "material",
+        "count": 15,
+        "median": 2323.0,
+        "q1": 2291.0,
+        "q3": 2364.0,
+        "iqr": 73.0,
+        "mad": 37.0,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "gwp",
+        "scope": "A1-A3",
+        "count": 17,
+        "median": 160.586901,
+        "q1": 145.459747,
+        "q3": 238.71,
+        "iqr": 93.250253,
+        "mad": 28.613049,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "gwpBiogenic",
+        "scope": "A1-A3",
+        "count": 15,
+        "median": 0.191492,
+        "q1": 0.155588,
+        "q3": 0.325796,
+        "iqr": 0.170208,
+        "mad": 0.055508,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "ÖKOBAUDAT (BMWSB)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.oekobaudat.holcim-ecopact-search",
+    "denominator_source_ids": [
+      "source.oekobaudat.holcim-ecopact-search"
+    ],
+    "target_category": "ReadyMix",
+    "registry_total_epds": 4326,
+    "category_total_epds": 289,
+    "total_certified_skus_in_scope": 289,
+    "manufacturers_in_batch": [
+      "Holcim (Deutschland) GmbH"
+    ],
+    "target_brand": "Holcim (Deutschland) GmbH",
+    "coverage_notes": "Extracted 12 verbatim EPD record(s) from 12 archived Bronze source(s) (ÖKOBAUDAT (BMWSB)).",
+    "scope_filter": "realizesDesign == substructure.foundations.concrete",
+    "silver_extracted_skus": 12,
+    "ingested_skus": 12,
+    "quarantined_skus": 0
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 10,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.holcim.ecopact-ready-mix.ibu-cei-hol-2205120-de2023000560-1sug001-de",
+        "source_id": "source.oekobaudat.holcim-ecopact-8b65af4e",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.holcim.ecopact-ready-mix.ibu-cei-hol-2205120-de2025000358-isug001-de",
+        "source_id": "source.oekobaudat.holcim-ecopact-6ea7ceb4",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.holcim.ecopact-ready-mix.ibu-cei-hol-2205120-de2023000671-1sug001-de",
+        "source_id": "source.oekobaudat.holcim-ecopact-0ef0451e",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.holcim.ecopact-ready-mix.ibu-cei-hol-2205120-de2023000547-1sug001-de",
+        "source_id": "source.oekobaudat.holcim-ecopact-6da0d865",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.holcim.ecopact-ready-mix.ibu-cei-hol-2205120-de2023000553-1sug001-de",
+        "source_id": "source.oekobaudat.holcim-ecopact-24484f95",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.holcim.ecopact-ready-mix.ibu-cei-hol-2205120-de2023000548-1sug001-de",
+        "source_id": "source.oekobaudat.holcim-ecopact-75db1c10",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.holcim.ecopact-ready-mix.ibu-cei-hol-2205120-de2023000628-1sug001-de",
+        "source_id": "source.oekobaudat.holcim-ecopact-0c407bf2",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.holcim.ecopact-ready-mix.ibu-cei-hol-2205120-de2023000590-1sug001-de",
+        "source_id": "source.oekobaudat.holcim-ecopact-958d2114",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.holcim.ecopact-ready-mix.ibu-cei-hol-2205120-de2023000673-1sug001-de",
+        "source_id": "source.oekobaudat.holcim-ecopact-cb928d86",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.holcim.ecopact-ready-mix.ibu-cei-hol-2205120-de2023000660-1sug001-de",
+        "source_id": "source.oekobaudat.holcim-ecopact-bb35928b",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+id: source.environdec.stora-enso-3c128d8c
+kind: source
+label: EPD International (Environdec) EPD — Glue-laminated Posts and Beams by Stora
+  Enso (EPD-IES-0017091:002)
+source:
+  origin: https://data.environdec.com/resource/processes/3c128d8c-f51d-42b6-1eae-08dcec4fe60b?format=json&view=extended
+  mediaType: application/json
+  sha256: f6a706d64e01ed0da926b7fa754e27a2a9eaff7538798f794bd7dee89d2b180d
+  retrievedAt: 2026-12-01T21:27:24.899054+00:00
+  issuer: EPD International AB
+revision: '2024'

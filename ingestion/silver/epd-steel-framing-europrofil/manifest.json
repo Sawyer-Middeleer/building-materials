@@ -1,0 +1,106 @@
+{
+  "batch_id": "epd-steel-framing-europrofil",
+  "created_at": "2026-12-01T21:28:11.929333+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.environdec.europrofil-c3c50bc0",
+      "origin": "https://data.environdec.com/resource/processes/c3c50bc0-e79b-4ead-bf5c-08dcdca6740b?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "0032cbebf8420790223cbc6a55c88dfb2e95825198943001f4e16db27c89f1ab",
+      "asset_path": ".materials/blobs/0032cbebf8420790223cbc6a55c88dfb2e95825198943001f4e16db27c89f1ab.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.europrofil-2f814105",
+      "origin": "https://data.environdec.com/resource/processes/2f814105-7ff1-4511-1ab9-08ddb95df25d?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "1d903c405e001e457bfa2f67f63438150122b582751285b19844bbf673fd6bb0",
+      "asset_path": ".materials/blobs/1d903c405e001e457bfa2f67f63438150122b582751285b19844bbf673fd6bb0.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.europrofil-4eeae86a",
+      "origin": "https://data.environdec.com/resource/processes/4eeae86a-4931-4ec6-de22-08ddb93b79ba?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "c2b38f650e26f09949c66235855596b091fc9b3ccf2da26eb7951a003bbc78e1",
+      "asset_path": ".materials/blobs/c2b38f650e26f09949c66235855596b091fc9b3ccf2da26eb7951a003bbc78e1.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.europrofil-13708e33",
+      "origin": "https://data.environdec.com/resource/processes/13708e33-38ec-44d7-d2b9-08ddb9408e53?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "ffb91dcb4909cfb3ca21de14d54d0d676b2906ab97162daeeeae2f7f3b29dbfc",
+      "asset_path": ".materials/blobs/ffb91dcb4909cfb3ca21de14d54d0d676b2906ab97162daeeeae2f7f3b29dbfc.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO2 eq.",
+    "density": "kg/m^3"
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "EPD International (Environdec)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.environdec.europrofil-search-p1",
+    "denominator_source_ids": [
+      "source.environdec.europrofil-search-p1"
+    ],
+    "target_category": "ColdFormedFraming",
+    "registry_total_epds": 21855,
+    "category_total_epds": 20,
+    "total_certified_skus_in_scope": 20,
+    "manufacturers_in_batch": [
+      "Europrofil AB"
+    ],
+    "target_brand": "Europrofil AB",
+    "coverage_notes": "Extracted 4 verbatim EPD record(s) from 4 archived Bronze source(s) (EPD International (Environdec))."
+  }
+}

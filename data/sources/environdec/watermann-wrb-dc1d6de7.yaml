@@ -1,0 +1,11 @@
+id: source.environdec.watermann-wrb-dc1d6de7
+kind: source
+label: EPD International (Environdec) EPD — PE Waterproofing membrane extruded LPW
+  4 of 140 µm (EPD-IES-0019858:001)
+source:
+  origin: https://data.environdec.com/resource/processes/dc1d6de7-613b-4384-0a56-08dd4c18508e?format=json&view=extended
+  mediaType: application/json
+  sha256: 11b60f44c20afe3549b079a43a61ebfcf71e828984312c80153830fb3875fbb9
+  retrievedAt: 2026-12-01T21:30:06.515976+00:00
+  issuer: EPD International AB
+revision: '2026'

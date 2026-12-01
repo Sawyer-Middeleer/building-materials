@@ -1,0 +1,101 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+  - source: source.epdnorway.jotun-lady-9db152e0
+    locator:
+      section: LCIAResults
+      anchor: NEPD-3390-2010-NO
+entities:
+- id: product.jotun.lady-interior-paint
+  kind: productModel
+  label: Jotun LADY & Fenomastic Interior Architectural Paints
+  description: Jotun A/S waterborne interior decorative wall, ceiling, and trim architectural
+    paints (LADY Perfection, LADY Interior Finish, LADY Supreme Finish, and Fenomastic
+    Wonderwall) verified under EPD-Norway EN 15804 per 1 kg declared unit.
+  identifiers:
+  - namespace: masterformat
+    value: 09 91 23
+  - namespace: uniformat2
+    value: C3010
+  links:
+  - predicate: manufacturedBy
+    target: actor.jotun
+    evidence:
+    - source: source.epdnorway.jotun-lady-search
+      locator:
+        section: Search Results
+        anchor: LADY
+  - predicate: realizesDesign
+    target: interiors.finishes.architectural-coatings
+  - predicate: compatibleWith
+    target: interiors.walls.gypsum-board
+    qualifiers:
+      interface: interior-finish-return
+      role: interior-paint-system
+  properties:
+  - property: vocContent
+    scope: material
+    state: unknown
+    conditions: VOC content (g/L) is not published as a structured field in the archived
+      EPD-Norway ILCD+EPD JSON records; requires product technical datasheet.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed pricing is not published in EPD-Norway declarations.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life / repaint interval is not published as a structured
+      field in the archived EPD-Norway ILCD+EPD JSON records.
+  guide:
+    summary: Jotun waterborne interior architectural coatings declared per 1 kg of
+      wet paint (1.80–3.23 kg CO2e/kg A1-A3) across ceiling flat, wall silkematt,
+      and trim pure-matt/semi-gloss/super-gloss finishes.
+    tradeoffs: Mass-based (1 kg) declarations require multiplying by spreading rate
+      (kg/m²) for direct area comparisons against 1 m² coating EPDs; trim enamels
+      carry higher A1-A3 GWP per kg than ceiling paints due to higher binder/pigment
+      solids.
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      scope: A1-A3
+      method: EN 15804 / EPD-Norway
+      evidence:
+      - source: source.epdnorway.jotun-lady-9db152e0
+        locator:
+          section: LCIAResults
+          anchor: NEPD-3390-2010-NO
+    links:
+    - predicate: realizesDesign
+      target: interiors.finishes.architectural-coatings
+    - predicate: madeOf
+      target: material.acrylic-latex-paint
+      qualifiers:
+        role: coating
+  variantsTable:
+    csv: lady-interior-paint-skus.csv
+    idTemplate: product.jotun.lady-interior-paint.{sku_slug}
+    labelTemplate: Jotun {product_name} ({epd_id})
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: manufacturer-declared
+      scope: A1-A3
+      method: EN 15804 / EPD-Norway
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: LCIAResults
+          anchor: '{epd_id}'
+    columns:
+      gwp_a1_a3:
+        property: gwp
+        unit: kg CO2e/kg
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804 / EPD-Norway
+        geography: '{geography_code}'
+        pcr: '{pcr_summary}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'

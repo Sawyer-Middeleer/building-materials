@@ -1,0 +1,11 @@
+id: source.epdnorway.carlisle-roofing-d815e913
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Sure-Seal® 1,2 mm FR Non-reinforced Kleen EPDM
+  Membrane (NEPD-11376-11376-2)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/d815e913-f4bf-425d-ae77-b5766300eb3f?format=json&view=extended
+  mediaType: application/json
+  sha256: c70a1e56a9a14f432defa3c0bacaa592207ed32d75ea027e40f1c858183ca478
+  retrievedAt: 2026-12-01T21:30:36.468336+00:00
+  issuer: EPD-Norway
+revision: '2026'

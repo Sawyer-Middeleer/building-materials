@@ -1,0 +1,107 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.environdec.arcelormittal-b501bbb6
+    locator:
+      section: LCIAResults
+      anchor: EPD-IES-0031707:002
+entities:
+- id: product.arcelormittal.steel-profiles
+  kind: productModel
+  label: ArcelorMittal Cold-Formed Galvanized Steel Building Profiles
+  description: ArcelorMittal Building Solutions European cold-formed galvanized steel
+    wall, facade, roof-deck, and composite floor profiles (conventional and XCarb
+    recycled and renewably produced steel) backed by EPD International EN 15804+A2
+    EPDs (1 m² declared unit).
+  identifiers:
+  - namespace: masterformat
+    value: 05 40 00
+  - namespace: uniformat2
+    value: B1010
+  links:
+  - predicate: manufacturedBy
+    target: actor.arcelormittal
+    evidence:
+    - source: source.environdec.arcelormittal-search-p1
+      locator:
+        section: Catalog Search Results
+        anchor: ArcelorMittal Building Solutions
+  - predicate: realizesDesign
+    target: envelope.walls.steel-framing
+  - predicate: compatibleWith
+    target: envelope.walls.sheathing
+    qualifiers:
+      interface: framing-bearing
+      role: structural-steel-stud-framing
+  properties:
+  - property: tensileStrength
+    scope: material
+    state: unknown
+    conditions: Steel grade yield/tensile strength is not published as a structured
+      materialProperty in the archived EPD International JSON records.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed framing/profile cost is not published in EPD International
+      ILCD+EPD declarations.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not declared in the archived ArcelorMittal
+      ILCD+EPD JSON records.
+  guide:
+    summary: European cold-formed steel wall, facade, deck, and composite floor profiles
+      from ArcelorMittal Building Solutions (5.58–8.89 kg/m² areal mass; 5.57–8.47
+      kg CO₂e/m² A1–A3 for XCarb recycled-steel profiles vs. 23.0 kg CO₂e/m² for conventional
+      profiles).
+    tradeoffs: XCarb EAF recycled-steel profiles achieve ~64–75% lower upfront embodied
+      carbon per m² than conventional blast-furnace steel profiles at identical areal
+      mass and gauge.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.environdec.arcelormittal-b501bbb6
+        locator:
+          section: LCIAResults
+          anchor: EPD-IES-0031707:002
+    links:
+    - predicate: realizesDesign
+      target: envelope.walls.steel-framing
+    - predicate: madeOf
+      target: material.galvanized-cfs
+      qualifiers:
+        role: galvanized cold-formed steel stud and building profile
+  variantsTable:
+    csv: steel-profiles-skus.csv
+    idTemplate: product.arcelormittal.steel-profiles.{sku_slug}
+    labelTemplate: '{product_name} ({epd_id})'
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: measured
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: LCIAResults
+          anchor: '{epd_id}'
+    columns:
+      gwp_a1_a3:
+        property: gwp
+        unit: kg CO2e/m²
+        basis: measured
+        scope: '{en15804_scope}'
+        method: EN 15804+A2 (GWP-total)
+        geography: '{geo_code}'
+        pcr: '{pcr_str}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{qty_basis}'
+        conditions: A1-A3 cradle-to-gate GWP-total per 1 m² cold-formed galvanized
+          steel profile.
+      areal_mass:
+        property: arealMass
+        unit: kg/m²
+        basis: manufacturer-declared
+        scope: whole-assembly
+        conditions: Areal mass (grammage) per 1 m² steel profile from ILCD+EPD materialProperties.

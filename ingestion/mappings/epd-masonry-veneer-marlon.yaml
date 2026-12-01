@@ -1,0 +1,247 @@
+schemaVersion: 1
+specId: epd-masonry-veneer-marlon-v1
+targetDesign: envelope.walls.masonry-veneer
+
+productModel:
+  id: product.marlon.masonry-mortar
+  label: "Marlon Dry-Mix Masonry & Element Joint Mortars"
+  description: "Marlon Tørmørtel A/S Danish dry-mix cementitious and natural hydraulic lime (NHL) masonry mortars, element joint mortars, and beam/grouting mortars backed by EPD-Norway EN 15804+A2 EPDs (1 kg declared unit)."
+  manufacturedBy: actor.marlon
+  masterformat: "04 05 13"
+  uniformat2: B2010
+  variantIdTemplate: "product.marlon.masonry-mortar.{sku_slug}"
+  variantLabelTemplate: "{product_name} ({epd_id})"
+  csvFile: masonry-mortar-skus.csv
+  identifiers:
+    - namespace: epd
+      value: "{epd_id}"
+  links:
+    - predicate: manufacturedBy
+      target: actor.marlon
+      evidence:
+        - source: source.epdnorway.marlon-search-p1
+          locator: { section: "Catalog Search Results", anchor: "Marlon Tørmørtel A/S" }
+    - predicate: realizesDesign
+      target: envelope.walls.masonry-veneer
+    - predicate: compatibleWith
+      target: envelope.walls.wrb
+      qualifiers: { interface: drainage-plane, role: masonry-mortar-bed-behind-cavity }
+    - predicate: compatibleWith
+      target: envelope.walls.sheathing
+      qualifiers: { interface: cladding-attachment, role: mortar-bedded-masonry-ties }
+  properties:
+    - property: compressiveStrength
+      scope: material
+      state: unknown
+      conditions: "28-day mortar compressive strength classes (e.g., M5, 35–90 MPa) are indicated in product names but not published as structured materialProperties in the archived EPD-Norway JSON records."
+    - property: density
+      scope: material
+      state: unknown
+      conditions: "Dry/hardened mortar density is not published as a structured materialProperty in the archived EPD-Norway JSON records."
+    - property: arealMass
+      scope: whole-assembly
+      state: unknown
+      conditions: "Installed mortar areal mass depends on unit format and joint width and is not published in 1 kg dry-mix EPDs."
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Installed masonry mortar cost is not published in EPD-Norway ILCD+EPD declarations."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life is not declared in the archived Marlon EPD-Norway ILCD+EPD JSON records."
+  guide:
+    summary: "Danish factory-batched dry-mix masonry and element joint mortars from Marlon Tørmørtel A/S spanning 0.103 kg CO₂e/kg (Funktionsmørtel M5 masonry mortar) up to 0.466 kg CO₂e/kg (high-strength winter flow/joint mortars) A1–A3."
+    tradeoffs: "Standard M5 masonry mortar achieves the lowest clinker intensity (0.103 kg CO₂e/kg), whereas high-early-strength winter and high-compressive-strength element joint mortars carry 2.5–4.5× higher upfront GWP due to higher cement binder ratios."
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+        - source: source.epdnorway.marlon-9fffcc00
+          locator: { section: "LCIAResults", anchor: "NEPD-6559-5827" }
+    links:
+      - predicate: realizesDesign
+        target: envelope.walls.masonry-veneer
+      - predicate: madeOf
+        target: material.portland-cement-mortar
+        qualifiers: { role: dry-mix masonry mortar }
+
+derivedColumns:
+  sku_slug:
+    from: epd_id
+    transforms: [strip, slugify]
+  en15804_scope:
+    fromContext: en15804_scope
+    transforms: [strip]
+  qty_basis:
+    fromContext: quantity_basis
+    transforms: [strip]
+  geo_code:
+    fromContext: geography_code
+    transforms: [strip]
+  pcr_str:
+    fromContext: pcr_summary
+    transforms: [strip]
+  valid_until_iso:
+    fromContext: valid_until_iso
+    transforms: [strip]
+
+sourceRef:
+  sourceIdColumn: source_id
+  locatorTemplate:
+    section: "LCIAResults"
+    anchor: "{epd_id}"
+
+columns:
+  epd_id:
+    disposition: mapped
+    target: identifier
+    namespace: epd
+    csvColumn: epd_id
+    transforms: [strip]
+  source_uuid:
+    disposition: unmapped_residual
+    reason: "Internal ILCD+EPD dataset UUID retained in Silver; registration number (epd_id) is the canonical unique EPD identifier."
+  product_name:
+    disposition: mapped
+    target: label
+    csvColumn: product_name
+    transforms: [strip]
+  manufacturer:
+    disposition: unmapped_residual
+    reason: "Normalized to productModel.manufacturedBy (actor.marlon)."
+  plant:
+    disposition: unmapped_residual
+    reason: "Plant address not separately populated in ILCD+EPD JSON; geographic scope captured via statement geography (DK)."
+  category:
+    disposition: unmapped_residual
+    reason: "EPD-Norway classification string retained in Silver; product realizes envelope.walls.masonry-veneer mortar role."
+  sub_type:
+    disposition: unmapped_residual
+    reason: "ILCD dataset specificity descriptor retained in Silver."
+  declared_unit:
+    disposition: unmapped_residual
+    reason: "Verbatim declared unit string; enforced via context.declared_unit_norm and emitted via quantityBasis."
+  declared_unit_value:
+    disposition: unmapped_residual
+    reason: "Numeric component of declared unit; enforced via context.declared_unit_norm."
+  declared_unit_unit:
+    disposition: unmapped_residual
+    reason: "Unit token of declared unit; enforced via context.declared_unit_norm."
+  pcr:
+    disposition: unmapped_residual
+    reason: "PCR string emitted onto GWP statements via derivedColumns.pcr_str from context.pcr_summary."
+  compliance_standard:
+    disposition: unmapped_residual
+    reason: "EN 15804 compliance declaration retained in Silver."
+  program_operator:
+    disposition: unmapped_residual
+    reason: "Program operator captured on archived source issuer metadata (EPD-Norway)."
+  geography:
+    disposition: unmapped_residual
+    reason: "Geographic code emitted onto GWP statements via derivedColumns.geo_code from context.geography_code."
+  reference_year:
+    disposition: unmapped_residual
+    reason: "EPD reference year captured on archived source revision metadata."
+  valid_until:
+    disposition: unmapped_residual
+    reason: "Normalized ISO expiry date emitted onto GWP statements via derivedColumns.valid_until_iso."
+  service_life:
+    disposition: unmapped_residual
+    reason: "Not populated in archived Marlon EPD-Norway JSON records; tracked honestly as state: unknown on productModel."
+  gwp_a1_a3:
+    disposition: mapped
+    target: property
+    property: gwp
+    csvColumn: gwp_a1_a3
+    unit: "kg CO2e/kg"
+    scope: "{en15804_scope}"
+    basis: measured
+    method: "EN 15804+A2 (GWP-total)"
+    quantityBasis: "{qty_basis}"
+    geography: "{geo_code}"
+    pcr: "{pcr_str}"
+    validUntil: "{valid_until_iso}"
+    conditions: "A1-A3 cradle-to-gate GWP-total per 1 kg dry-mix masonry or element joint mortar."
+    transforms: [strip, parse_float]
+  gwp_fossil_a1_a3:
+    disposition: unmapped_residual
+    reason: "Sub-indicator GWP-fossil retained in Silver alongside mapped EN 15804+A2 GWP-total."
+  gwp_biogenic_a1_a3:
+    disposition: unmapped_residual
+    reason: "Minor paper-bag/pallet packaging biogenic carbon sub-indicator retained in Silver; dry-mix mortars are mineral products."
+  gwp_luluc_a1_a3:
+    disposition: unmapped_residual
+    reason: "GWP-luluc has no registered propertyGuide in data/guides/properties/lifecycle-cost.yaml; retained in Silver."
+  gwp_a4:
+    disposition: unmapped_residual
+    reason: "Transport module A4 retained in Silver."
+  gwp_a5:
+    disposition: unmapped_residual
+    reason: "Installation module A5 retained in Silver."
+  gwp_c1:
+    disposition: unmapped_residual
+    reason: "Deconstruction module C1 retained in Silver."
+  gwp_c2:
+    disposition: unmapped_residual
+    reason: "End-of-life transport module C2 retained in Silver."
+  gwp_c3:
+    disposition: unmapped_residual
+    reason: "Waste processing module C3 retained in Silver."
+  gwp_c4:
+    disposition: unmapped_residual
+    reason: "Disposal module C4 retained in Silver."
+  gwp_d:
+    disposition: unmapped_residual
+    reason: "Beyond-system-boundary module D retained in Silver."
+  gwp_unit:
+    disposition: unmapped_residual
+    reason: "LCIA unit validated via context.gwp_unit_is_kg_co2e and context.gwp_si_unit."
+  density:
+    disposition: unmapped_residual
+    reason: "Not declared in archived Marlon EPD-Norway JSON records; tracked honestly as state: unknown on productModel."
+  areal_mass:
+    disposition: unmapped_residual
+    reason: "Not declared in archived Marlon EPD-Norway JSON records; tracked honestly as state: unknown on productModel."
+  thickness:
+    disposition: unmapped_residual
+    reason: "Not declared in archived Marlon EPD-Norway JSON records."
+  thermal_conductivity:
+    disposition: unmapped_residual
+    reason: "Not declared in archived Marlon EPD-Norway JSON records."
+  r_value:
+    disposition: unmapped_residual
+    reason: "Not declared in archived Marlon EPD-Norway JSON records."
+  compressive_strength:
+    disposition: unmapped_residual
+    reason: "Not declared as a structured materialProperty in archived Marlon EPD-Norway JSON records; tracked honestly as state: unknown on productModel."
+  sri:
+    disposition: unmapped_residual
+    reason: "Not applicable to masonry mortar."
+  voc_content:
+    disposition: unmapped_residual
+    reason: "Not declared in archived Marlon EPD-Norway JSON records."
+  recycled_content:
+    disposition: unmapped_residual
+    reason: "Not declared in archived Marlon EPD-Norway JSON records."
+  mass_per_declared_unit:
+    disposition: unmapped_residual
+    reason: "Reference flow mass equals 1 kg declared unit; retained in Silver."
+
+quarantineRules:
+  contextPredicates:
+    declared_unit_norm_not_in: ["1 kg"]
+  standardPredicates:
+    en15804_scope_not_equals: "A1-A3"
+    gwp_unit_is_kg_co2e_not_equals: true
+    gwp_si_unit_not_equals: "kg CO2e/kg"
+  requiredMetrics: ["gwp_a1_a3"]
+  sentinelToUnknownColumns: []
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD", "ND", "MND", "INA"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  gwp: { hardMin: 0.0, hardMax: 3.0, softMin: 0.05, softMax: 1.0, unit: "kg CO2e/kg" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

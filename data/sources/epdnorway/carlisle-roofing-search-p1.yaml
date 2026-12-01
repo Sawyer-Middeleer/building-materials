@@ -1,0 +1,9 @@
+id: source.epdnorway.carlisle-roofing-search-p1
+kind: source
+label: EPD-Norway (EPD Norge) Catalog Search (EPDM) Page 1
+source:
+  origin: https://epdnorway.lca-data.com/resource/datastocks/91413340-7bf0-4f88-a952-0f91cba685df/processes?format=json&pageSize=200&search=true&name=EPDM&startIndex=0
+  mediaType: application/json
+  sha256: bc87a2602e34254009b9ab52fb35d8a61355fb5180372498cb4d9e432e3f3ddd
+  retrievedAt: 2026-12-01T21:30:30.205219+00:00
+  issuer: EPD-Norway

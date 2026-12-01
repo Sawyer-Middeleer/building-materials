@@ -1,0 +1,10 @@
+id: source.epdnorway.isover-glass-wool-8e019361
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Isover Duo 34, Grundplade (NEPD-11435-11368)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/8e019361-65cb-4413-8f06-bbaa9476bd13?format=json&view=extended
+  mediaType: application/json
+  sha256: 32842a0f3fbfdad3f1dd580463f7b1a7360830706ce72464801f3f9ec0182b1c
+  retrievedAt: 2026-12-01T21:26:04.674327+00:00
+  issuer: EPD-Norway
+revision: '2026'

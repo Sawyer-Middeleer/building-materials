@@ -1,0 +1,10 @@
+id: source.epdnorway.derome-b14da68c
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Planed timber made of spruce, u 16% (NEPD-6372-5631)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/b14da68c-0a30-4ec8-aa9e-135b6122b2f9?format=json&view=extended
+  mediaType: application/json
+  sha256: d3a692505a225c06d69120360179f7c8f10823c322128d6ef469700c5ecca73a
+  retrievedAt: 2026-12-01T21:27:05.846021+00:00
+  issuer: EPD-Norway
+revision: '2024'

@@ -1,0 +1,10 @@
+id: source.oekobaudat.sika-roofing-b083b849
+kind: source
+label: ÖKOBAUDAT (BMWSB) EPD — Sarnafil® AT E - Roof waterproofing membrane (EPD-SIK-20240387-CBA2-EN)
+source:
+  origin: https://oekobaudat.de/OEKOBAU.DAT/resource/processes/b083b849-79fe-4848-aac7-d22cfa676194?format=json&view=extended
+  mediaType: application/json
+  sha256: d555cb4274469c9fbdf2e1c38b105f3f97f7791dc7f836a293f3d8a0ac755d2f
+  retrievedAt: 2026-12-01T21:30:47.638848+00:00
+  issuer: German Federal Ministry for Housing, Urban Development and Building (BMWSB)
+revision: '2025'

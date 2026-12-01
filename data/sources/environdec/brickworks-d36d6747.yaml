@@ -1,0 +1,11 @@
+id: source.environdec.brickworks-d36d6747
+kind: source
+label: EPD International (Environdec) EPD — Golden Grove Bricks (EPD-IES-0010931:002
+  (S-P-10931))
+source:
+  origin: https://data.environdec.com/resource/processes/d36d6747-fa56-4c22-a294-08dbc3ea2324?format=json&view=extended
+  mediaType: application/json
+  sha256: 20b09134f988566e496a21afb29edc0139ffa0edfd8139c540e02c4e210128e6
+  retrievedAt: 2026-12-01T21:27:00.070498+00:00
+  issuer: EPD International AB
+revision: '2024'

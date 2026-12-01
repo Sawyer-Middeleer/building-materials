@@ -1,0 +1,11 @@
+id: source.environdec.knauf-insulation-wool-2a2accbf
+kind: source
+label: EPD International (Environdec) EPD — Naturoll Pro, Earthwool 39 - Eskisehir
+  Plant (EPD-IES-0011908:002 (S-P-11908))
+source:
+  origin: https://data.environdec.com/resource/processes/2a2accbf-9eba-48b0-c2ff-08dbfcbd856b?format=json&view=extended
+  mediaType: application/json
+  sha256: 04b5dacdcfbd0efd00d3dd6823a44fca5552316f80a9aff61a21671ec9a88fa5
+  retrievedAt: 2026-12-01T21:25:59.053454+00:00
+  issuer: EPD International AB
+revision: '2023'

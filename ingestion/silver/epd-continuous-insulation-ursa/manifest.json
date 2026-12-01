@@ -1,0 +1,145 @@
+{
+  "batch_id": "epd-continuous-insulation-ursa",
+  "created_at": "2026-12-01T21:26:34.649327+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.environdec.ursa-xps-82212668",
+      "origin": "https://data.environdec.com/resource/processes/82212668-5f51-433f-cad7-08dec52e519f?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "768f7d90951de49d1a1df8035e46e4aba985bfbedc1f0a92665988a2a7afee46",
+      "asset_path": ".materials/blobs/768f7d90951de49d1a1df8035e46e4aba985bfbedc1f0a92665988a2a7afee46.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.ursa-xps-b3c617c5",
+      "origin": "https://data.environdec.com/resource/processes/b3c617c5-f67c-4470-644f-08db4c6777db?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "7d7be6848db093dba7fa894006294fa1cf658aae1f115d009f0362bbedb525ec",
+      "asset_path": ".materials/blobs/7d7be6848db093dba7fa894006294fa1cf658aae1f115d009f0362bbedb525ec.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.ursa-xps-2a07cd93",
+      "origin": "https://data.environdec.com/resource/processes/2a07cd93-2625-4213-45b5-08db71fe4796?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "afc50c1e714643864c0ad126dc72440cb005880fa37b3cfe6320d2be2b99eeab",
+      "asset_path": ".materials/blobs/afc50c1e714643864c0ad126dc72440cb005880fa37b3cfe6320d2be2b99eeab.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.ursa-xps-69dbca4c",
+      "origin": "https://data.environdec.com/resource/processes/69dbca4c-1b73-48f1-870d-08db12ef4389?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "1cd8461202c0868b73694913b3e47844b174b0f11572944226cb54cec767e5fe",
+      "asset_path": ".materials/blobs/1cd8461202c0868b73694913b3e47844b174b0f11572944226cb54cec767e5fe.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.ursa-xps-90bdae20",
+      "origin": "https://data.environdec.com/resource/processes/90bdae20-4d28-4cdc-45b6-08db71fe4796?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "0081a5fa58ca27354cfd53b6e471c3adb48e22ea17f8486ff7868e393fb23b72",
+      "asset_path": ".materials/blobs/0081a5fa58ca27354cfd53b6e471c3adb48e22ea17f8486ff7868e393fb23b72.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.ursa-xps-70a743dc",
+      "origin": "https://data.environdec.com/resource/processes/70a743dc-0450-4917-45b8-08db71fe4796?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "77cb520b4e2249cd176a8c8d736fffa187547748e675fc02cd7382372ea706a6",
+      "asset_path": ".materials/blobs/77cb520b4e2249cd176a8c8d736fffa187547748e675fc02cd7382372ea706a6.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.ursa-xps-81d593ca",
+      "origin": "https://data.environdec.com/resource/processes/81d593ca-0986-46ee-af30-08db7e36184f?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "473f74c299762636639b23df08be1ce5b6787c428ce18bbe66592c5e752b3417",
+      "asset_path": ".materials/blobs/473f74c299762636639b23df08be1ce5b6787c428ce18bbe66592c5e752b3417.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.ursa-xps-4fa807b9",
+      "origin": "https://data.environdec.com/resource/processes/4fa807b9-5673-4893-8723-08db1f814439?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "2c51337966be219fe56f1e4c9376f6b9e8e84a44a315560ef20d47896425dfae",
+      "asset_path": ".materials/blobs/2c51337966be219fe56f1e4c9376f6b9e8e84a44a315560ef20d47896425dfae.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit",
+    "spec_metres"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO2 eq.",
+    "thickness": "m",
+    "areal_mass": "kg/m^2",
+    "spec_metres": "m",
+    "density": "kg/m^2",
+    "mass_per_declared_unit": "-"
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "EPD International (Environdec)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.environdec.ursa-xps-search-p1",
+    "denominator_source_ids": [
+      "source.environdec.ursa-xps-search-p1"
+    ],
+    "target_category": "BoardInsulation (URSA XPS)",
+    "registry_total_epds": 21855,
+    "category_total_epds": 39,
+    "total_certified_skus_in_scope": 39,
+    "manufacturers_in_batch": [
+      "URSA Ibérica",
+      "URSA Insulation",
+      "URSA Italy"
+    ],
+    "target_brand": "URSA Ibérica, URSA Insulation, URSA Italy",
+    "coverage_notes": "Extracted 8 verbatim EPD record(s) from 8 archived Bronze source(s) (EPD International (Environdec))."
+  }
+}

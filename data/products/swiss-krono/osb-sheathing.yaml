@@ -1,0 +1,129 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+  - source: source.epdnorway.swiss-krono-osb-48a44b21
+    locator:
+      section: processInformation
+      anchor: NEPD-30106-30106-2
+entities:
+- id: product.swiss-krono.osb-sheathing
+  kind: productModel
+  label: SWISS KRONO OSB Structural Sheathing Panels
+  description: SWISS KRONO Group structural Oriented Strand Board (OSB/3) wall sheathing
+    panels manufactured in Germany (SKDE) and Hungary (SWISS KRONO Kft.), verified
+    via 3 EN 15804+A2 EPDs on EPD-Norway and IBU.data at 1 m³ declared unit (1 m²
+    coated interior particleboard EPD quarantined).
+  identifiers:
+  - namespace: masterformat
+    value: 06 16 00
+  - namespace: uniformat2
+    value: B2010
+  links:
+  - predicate: manufacturedBy
+    target: actor.swiss-krono
+    evidence:
+    - source: source.epdnorway.swiss-krono-osb-search-p1
+      locator:
+        section: Catalog Search Results
+        anchor: OSB
+  - predicate: realizesDesign
+    target: envelope.walls.sheathing
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: structural-wood-substrate
+  - predicate: compatibleWith
+    target: envelope.walls.sheathing
+    qualifiers:
+      interface: sheathing-seam
+      role: panel-butt-joint
+  properties:
+  - property: waterVaporPermeance
+    scope: material
+    state: unknown
+    conditions: Water vapor permeance not published in archived ILCD+EPD JSONs.
+  - property: flameSpreadIndex
+    scope: material
+    state: unknown
+    conditions: ASTM E84 flame spread index not published in European EN 15804 ILCD+EPD
+      JSONs.
+  - property: arealMass
+    scope: material
+    state: unknown
+    conditions: Panel areal mass per unit area varies by sheet thickness and is not
+      published in 1 m³ structural wood EPDs.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed pricing not published in EPD registries.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life not populated in structured ILCD technology
+      metadata for this batch.
+  guide:
+    summary: European structural OSB/3 sheathing panels from SWISS KRONO (590–615
+      kg/m³) verified across 3 EN 15804+A2 EPDs reporting -743 to -890 kg CO₂e/m³
+      net A1–A3 GWP-total driven by ~1,000–1,014 kg CO₂e/m³ timber biogenic carbon
+      storage.
+    tradeoffs: High shear stiffness and strong biogenic carbon sequestration per m³;
+      requires proper WRB/flashing moisture protection at seams and rough openings.
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      method: EN 15804+A2
+      evidence:
+      - source: source.epdnorway.swiss-krono-osb-48a44b21
+        locator:
+          section: processInformation
+          anchor: NEPD-30106-30106-2
+    links:
+    - predicate: realizesDesign
+      target: envelope.walls.sheathing
+    - predicate: madeOf
+      target: material.osb-sheathing
+      qualifiers:
+        role: core
+  variantsTable:
+    csv: osb-sheathing-skus.csv
+    idTemplate: product.swiss-krono.osb-sheathing.{sku_slug}
+    labelTemplate: '{variant_name} ({epd_id})'
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: manufacturer-declared
+      method: EN 15804+A2
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: LCIAResults (EN 15804 A1-A3)
+          anchor: '{epd_id}'
+    columns:
+      density:
+        property: density
+        unit: kg/m³
+        basis: manufacturer-declared
+        scope: material
+        method: EN 15804+A2
+      gwp_a1_a3:
+        property: gwp
+        unit: kg CO2e/m³
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geo_code}'
+        pcr: '{pcr_val}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      gwp_biogenic_a1_a3:
+        property: gwpBiogenic
+        unit: kg CO2e/m³
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geo_code}'
+        pcr: '{pcr_val}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'

@@ -1,0 +1,10 @@
+id: source.environdec.europrofil-c3c50bc0
+kind: source
+label: EPD International (Environdec) EPD — Evolution Steel Profiles (EPD-IES-0016795:003)
+source:
+  origin: https://data.environdec.com/resource/processes/c3c50bc0-e79b-4ead-bf5c-08dcdca6740b?format=json&view=extended
+  mediaType: application/json
+  sha256: 0032cbebf8420790223cbc6a55c88dfb2e95825198943001f4e16db27c89f1ab
+  retrievedAt: 2026-12-01T21:27:10.964970+00:00
+  issuer: EPD International AB
+revision: '2024'

@@ -1,0 +1,10 @@
+id: source.environdec.brickworks-search-p1
+kind: source
+label: EPD International (Environdec) Catalog Search (brick) Page 1
+source:
+  origin: https://data.environdec.com/resource/processes?format=json&pageSize=200&search=true&name=brick&startIndex=0
+  mediaType: application/json
+  sha256: b36255c7d96d9a56ad46355935a6885cfff44c0896cf268286c858c358f0b3e1
+  retrievedAt: 2026-12-01T21:26:58.651615+00:00
+  issuer: EPD International AB
+revision: 2026-12-01

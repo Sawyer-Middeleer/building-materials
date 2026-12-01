@@ -1,0 +1,4 @@
+sku_slug,variant_name,epd_id,source_id,gwp_a1_a3,quantity_basis,en15804_scope,geo_code,pcr_val,valid_until_iso,gwp_biogenic_a1_a3
+nepd-5399-4713-se,Moelven Vänerply Plywood,NEPD-5399-4713-SE,source.epdnorway.moelven-plywood-ffb7acdd,-581.43942129806,1 m³ of Moelven Vänerply Plywood,A1-A3,SE,NPCR 015:2021 Part B for wood and wood-based products for use in construction,2029-12-31,-773.290985939857
+nepd-14455-14908,Vänerply Plywood,NEPD-14455-14908,source.epdnorway.moelven-plywood-b1740eff,-714.637052699749,1 m³ of Vänerply Plywood,A1-A3,SE,NPCR 015:2021 Part B for wood and wood-based products for use in construction,2030-12-31,-788.909837405111
+nepd-8913-8576,Vänerply Plywood,NEPD-8913-8576,source.epdnorway.moelven-plywood-9cd2c1eb,-607.286008198485,1 m³ of Vänerply Plywood,A1-A3,SE,NPCR 015:2021 Part B for wood and wood-based products for use in construction,2030-12-31,-773.337279202491

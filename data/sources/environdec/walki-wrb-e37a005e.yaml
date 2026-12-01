@@ -1,0 +1,10 @@
+id: source.environdec.walki-wrb-e37a005e
+kind: source
+label: EPD International (Environdec) EPD — Walki®Wall Tight FR Tape (EPD-IES-0027838:001)
+source:
+  origin: https://data.environdec.com/resource/processes/e37a005e-5aed-461a-1eb0-08de3fc5e606?format=json&view=extended
+  mediaType: application/json
+  sha256: c4c9167be20a3b2ece2b170e37905d6978935df9cf54b26fa5b2f8c08fd1eaee
+  retrievedAt: 2026-12-01T21:30:04.558374+00:00
+  issuer: EPD International AB
+revision: '2025'

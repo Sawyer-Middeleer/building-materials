@@ -1,0 +1,24 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.environdec.stora-enso-24bb4a5c
+      locator: { section: "LCIAResults", anchor: "EPD-IES-0024511:001" }
+
+entities:
+  - id: process.fabrication.stora-enso-structural-timber
+    kind: process
+    label: Stora Enso sawmilling, kiln-drying, and engineered timber fabrication
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.stora-enso
+        qualifiers: { role: structural timber and LVL manufacturer }
+      - predicate: uses
+        target: material.softwood-lumber
+        qualifiers: { role: kiln-dried softwood structural lumber and KVH }
+      - predicate: uses
+        target: material.lvl-engineered-wood
+        qualifiers: { role: laminated veneer lumber and engineered mass timber }
+      - predicate: produces
+        target: product.stora-enso.structural-timber
+        qualifiers: { role: structural wood framing and engineered timber line }

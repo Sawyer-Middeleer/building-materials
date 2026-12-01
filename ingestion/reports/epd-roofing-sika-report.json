@@ -1,0 +1,169 @@
+{
+  "batch_id": "epd-roofing-sika",
+  "spec_id": "epd-roofing-sika-v1",
+  "target_design": "envelope.roofing.membrane",
+  "generated_at": "2026-12-01T21:43:07.047066+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 5,
+    "silver_rows": 5,
+    "gold_mapped_rows": 3,
+    "quarantined_rows": 2,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 39,
+    "mapped": [
+      "areal_mass",
+      "epd_id",
+      "gwp_a1_a3",
+      "gwp_biogenic_a1_a3",
+      "product_name"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "category",
+      "compliance_standard",
+      "compressive_strength",
+      "declared_unit",
+      "declared_unit_unit",
+      "declared_unit_value",
+      "density",
+      "geography",
+      "gwp_a4",
+      "gwp_a5",
+      "gwp_c1",
+      "gwp_c2",
+      "gwp_c3",
+      "gwp_c4",
+      "gwp_d",
+      "gwp_fossil_a1_a3",
+      "gwp_luluc_a1_a3",
+      "gwp_unit",
+      "manufacturer",
+      "mass_per_declared_unit",
+      "pcr",
+      "plant",
+      "program_operator",
+      "r_value",
+      "recycled_content",
+      "reference_year",
+      "service_life",
+      "source_uuid",
+      "sri",
+      "sub_type",
+      "thermal_conductivity",
+      "thickness",
+      "valid_until",
+      "voc_content"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "arealMass",
+        "scope": "whole-assembly",
+        "count": 21,
+        "median": 1.89,
+        "q1": 1.6,
+        "q3": 2.025,
+        "iqr": 0.425,
+        "mad": 0.135,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "gwp",
+        "scope": "A1-A3",
+        "count": 22,
+        "median": 5.339126,
+        "q1": 4.712427,
+        "q3": 6.302173,
+        "iqr": 1.589746,
+        "mad": 0.734058,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "gwpBiogenic",
+        "scope": "A1-A3",
+        "count": 20,
+        "median": -0.135044,
+        "q1": -0.266574,
+        "q3": -0.077629,
+        "iqr": 0.188945,
+        "mad": 0.077387,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "ÖKOBAUDAT (BMWSB)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.oekobaudat.sika-roofing-search-p1",
+    "denominator_source_ids": [
+      "source.oekobaudat.sika-roofing-search-p1"
+    ],
+    "target_category": "MembraneRoofing",
+    "registry_total_epds": 4326,
+    "category_total_epds": 16,
+    "total_certified_skus_in_scope": 16,
+    "manufacturers_in_batch": [
+      "Sika Norge AS",
+      "Sika Services AG"
+    ],
+    "target_brand": "Sika Norge AS, Sika Services AG",
+    "coverage_notes": "Extracted 5 verbatim EPD record(s) from 5 archived Bronze source(s) (ÖKOBAUDAT (BMWSB)).",
+    "scope_filter": "realizesDesign == envelope.roofing.membrane",
+    "silver_extracted_skus": 5,
+    "ingested_skus": 3,
+    "quarantined_skus": 2
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 3,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.sika.sarnafil-tpo-roofing.epd-sik-20240386-cba2-en",
+        "source_id": "source.oekobaudat.sika-roofing-f6e69768",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.sika.sarnafil-tpo-roofing.epd-sik-20240387-cba2-en",
+        "source_id": "source.oekobaudat.sika-roofing-b083b849",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.sika.sarnafil-tpo-roofing.epd-sik-20240388-cba3-en",
+        "source_id": "source.oekobaudat.sika-roofing-ad1a9d04",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

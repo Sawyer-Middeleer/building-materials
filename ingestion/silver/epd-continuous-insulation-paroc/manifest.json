@@ -1,0 +1,121 @@
+{
+  "batch_id": "epd-continuous-insulation-paroc",
+  "created_at": "2026-12-01T21:26:34.970228+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.epdnorway.paroc-stone-wool-96f1eeeb",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/96f1eeeb-e42e-4afa-863a-645d6b84f92c?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "b56cf6a5ec010150f1677b876b44c8c1ee580f58673f82fd41754328407528f3",
+      "asset_path": ".materials/blobs/b56cf6a5ec010150f1677b876b44c8c1ee580f58673f82fd41754328407528f3.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.paroc-stone-wool-c898b335",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/c898b335-b39b-4d55-bd38-ac5bf864ebf2?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "8bcdc1182c52d60c78edfaaa914cde3bb4423d1c4d5be0553c6281e7e57960cd",
+      "asset_path": ".materials/blobs/8bcdc1182c52d60c78edfaaa914cde3bb4423d1c4d5be0553c6281e7e57960cd.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.paroc-stone-wool-6f21df6a",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/6f21df6a-465b-4965-a484-bd52aed1cd62?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "00fbc609425007cb11e525870c31b85d8f75c68017de78c66592473d79455922",
+      "asset_path": ".materials/blobs/00fbc609425007cb11e525870c31b85d8f75c68017de78c66592473d79455922.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.paroc-stone-wool-d1924117",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/d1924117-071b-4d9a-8bc7-c902f2383322?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "50f3b57336e1a84b51c9d5b314f4265c3252afbdd61f9a7657a5cab8a8c75faf",
+      "asset_path": ".materials/blobs/50f3b57336e1a84b51c9d5b314f4265c3252afbdd61f9a7657a5cab8a8c75faf.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.paroc-stone-wool-696ecb0f",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/696ecb0f-4f58-4112-bf7f-42c44d06eda7?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "d34aebbd44c506cee9f17a2bdc02ae3a5d00f3b71ef71512ee247465cf69a2ee",
+      "asset_path": ".materials/blobs/d34aebbd44c506cee9f17a2bdc02ae3a5d00f3b71ef71512ee247465cf69a2ee.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.epdnorway.paroc-stone-wool-3e607a35",
+      "origin": "https://epdnorway.lca-data.com/resource/processes/3e607a35-6f0c-4bae-adb0-bb64677ab203?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "8344b632fc4f3f0c186082406d34d7872302c42771f99609b3bc406096bfbcc5",
+      "asset_path": ".materials/blobs/8344b632fc4f3f0c186082406d34d7872302c42771f99609b3bc406096bfbcc5.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO2 eqv."
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "EPD-Norway (EPD Norge)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.epdnorway.paroc-stone-wool-search-p1",
+    "denominator_source_ids": [
+      "source.epdnorway.paroc-stone-wool-search-p1"
+    ],
+    "target_category": "BoardInsulation (PAROC Stone Wool)",
+    "registry_total_epds": 14303,
+    "category_total_epds": 15,
+    "total_certified_skus_in_scope": 15,
+    "manufacturers_in_batch": [
+      "Paroc Group Oy"
+    ],
+    "target_brand": "Paroc Group Oy",
+    "coverage_notes": "Extracted 6 verbatim EPD record(s) from 6 archived Bronze source(s) (EPD-Norway (EPD Norge))."
+  }
+}

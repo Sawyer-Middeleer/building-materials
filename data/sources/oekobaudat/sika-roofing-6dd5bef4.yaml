@@ -1,0 +1,11 @@
+id: source.oekobaudat.sika-roofing-6dd5bef4
+kind: source
+label: ÖKOBAUDAT (BMWSB) EPD — Waterproofing membrane – Schönox WSF/Casco Wetstop/SikaCeram
+  Sealing Membrane W (Sika Services AG) (EPD-SikaServicesAG-279-EN)
+source:
+  origin: https://oekobaudat.de/OEKOBAU.DAT/resource/processes/6dd5bef4-d25f-4f42-abc7-2ba3357a3a83?format=json&view=extended
+  mediaType: application/json
+  sha256: 5c15e53641697d1c6e708585d653ccc20c64b132111b12ff4eef9671f0241f19
+  retrievedAt: 2026-12-01T21:30:50.311576+00:00
+  issuer: German Federal Ministry for Housing, Urban Development and Building (BMWSB)
+revision: '2021'

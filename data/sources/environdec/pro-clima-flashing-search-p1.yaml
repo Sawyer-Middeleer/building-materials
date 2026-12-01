@@ -1,0 +1,9 @@
+id: source.environdec.pro-clima-flashing-search-p1
+kind: source
+label: EPD International (Environdec) Catalog Search (TESCON) Page 1
+source:
+  origin: https://data.environdec.com/resource/processes?format=json&pageSize=200&search=true&name=TESCON&startIndex=0
+  mediaType: application/json
+  sha256: 1a7ebe05e666eb7c79a68d3d0bf4360ae8b9a51e94b24e6619c6cf82692d3967
+  retrievedAt: 2026-12-01T21:30:11.452096+00:00
+  issuer: EPD International AB

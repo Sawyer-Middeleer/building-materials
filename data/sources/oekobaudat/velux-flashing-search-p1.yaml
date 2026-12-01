@@ -1,0 +1,9 @@
+id: source.oekobaudat.velux-flashing-search-p1
+kind: source
+label: ÖKOBAUDAT (BMWSB) Catalog Search (VELUX) Page 1
+source:
+  origin: https://oekobaudat.de/OEKOBAU.DAT/resource/datastocks/bca3670a-8dcf-44d0-be1f-0633d9ba1a75/processes?format=json&pageSize=200&search=true&name=VELUX&startIndex=0
+  mediaType: application/json
+  sha256: 0d64abe998d1d43bbe5bc408b178cbb6eb6f558b41f1be511ec9abb395ab3308
+  retrievedAt: 2026-12-01T21:30:20.301463+00:00
+  issuer: German Federal Ministry for Housing, Urban Development and Building (BMWSB)

@@ -1,0 +1,11 @@
+id: source.environdec.pro-clima-flashing-20880dbf
+kind: source
+label: EPD International (Environdec) EPD — CONTEGA HF foil tube, all-round joint
+  adhesive (EPD-IES-0016037:001)
+source:
+  origin: https://data.environdec.com/resource/processes/20880dbf-f365-48f9-3c95-08dcb7908591?format=json&view=extended
+  mediaType: application/json
+  sha256: d806ed7cf4eb8f16e3a10bf2e20caa229084627ca6762853ed416548f95d8a1d
+  retrievedAt: 2026-12-01T21:30:19.087557+00:00
+  issuer: EPD International AB
+revision: '2024'

@@ -1,0 +1,8 @@
+{
+  "batch_id": "epd-roofing-sika",
+  "quarantined_count": 2,
+  "by_reason": {
+    "design-scope-mismatch": 2
+  },
+  "deduplicated_count": 0
+}

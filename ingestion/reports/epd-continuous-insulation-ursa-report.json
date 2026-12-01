@@ -1,0 +1,194 @@
+{
+  "batch_id": "epd-continuous-insulation-ursa",
+  "spec_id": "epd-continuous-insulation-ursa-v1",
+  "target_design": "envelope.walls.continuous-insulation",
+  "generated_at": "2026-12-01T21:41:41.283322+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 8,
+    "silver_rows": 8,
+    "gold_mapped_rows": 7,
+    "quarantined_rows": 1,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 40,
+    "mapped": [
+      "areal_mass",
+      "epd_id",
+      "gwp_a1_a3",
+      "gwp_biogenic_a1_a3"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "category",
+      "compliance_standard",
+      "compressive_strength",
+      "declared_unit",
+      "declared_unit_unit",
+      "declared_unit_value",
+      "density",
+      "geography",
+      "gwp_a4",
+      "gwp_a5",
+      "gwp_c1",
+      "gwp_c2",
+      "gwp_c3",
+      "gwp_c4",
+      "gwp_d",
+      "gwp_fossil_a1_a3",
+      "gwp_luluc_a1_a3",
+      "gwp_unit",
+      "manufacturer",
+      "mass_per_declared_unit",
+      "pcr",
+      "plant",
+      "product_name",
+      "program_operator",
+      "r_value",
+      "recycled_content",
+      "reference_year",
+      "service_life",
+      "source_uuid",
+      "spec_metres",
+      "sri",
+      "sub_type",
+      "thermal_conductivity",
+      "thickness",
+      "valid_until",
+      "voc_content"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [],
+    "skipped_small_peer_groups": [
+      {
+        "property": "arealMass",
+        "scope": "material",
+        "count": 3,
+        "reason": "skipped_small_peer_group"
+      }
+    ],
+    "peer_group_stats": [
+      {
+        "property": "gwp",
+        "scope": "A1-A3",
+        "count": 16,
+        "median": 2.63,
+        "q1": 1.3075,
+        "q3": 4.9275,
+        "iqr": 3.62,
+        "mad": 1.67,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "gwpBiogenic",
+        "scope": "A1-A3",
+        "count": 13,
+        "median": 0.007411,
+        "q1": -0.0657,
+        "q3": 0.155,
+        "iqr": 0.2207,
+        "mad": 0.115411,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "EPD International (Environdec)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.environdec.ursa-xps-search-p1",
+    "denominator_source_ids": [
+      "source.environdec.ursa-xps-search-p1"
+    ],
+    "target_category": "BoardInsulation (URSA XPS)",
+    "registry_total_epds": 21855,
+    "category_total_epds": 39,
+    "total_certified_skus_in_scope": 39,
+    "manufacturers_in_batch": [
+      "URSA Ibérica",
+      "URSA Insulation",
+      "URSA Italy"
+    ],
+    "target_brand": "URSA Ibérica, URSA Insulation, URSA Italy",
+    "coverage_notes": "Extracted 8 verbatim EPD record(s) from 8 archived Bronze source(s) (EPD International (Environdec)).",
+    "scope_filter": "realizesDesign == envelope.walls.continuous-insulation",
+    "silver_extracted_skus": 8,
+    "ingested_skus": 7,
+    "quarantined_skus": 1
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 7,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.ursa.xps-board.epd-ies-0032358-002",
+        "source_id": "source.environdec.ursa-xps-82212668",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ursa.xps-board.epd-ies-0009927-002-s-p-09927",
+        "source_id": "source.environdec.ursa-xps-81d593ca",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ursa.xps-board.epd-ies-0009727-002-s-p-09727",
+        "source_id": "source.environdec.ursa-xps-70a743dc",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ursa.xps-board.epd-ies-0008389-002-s-p-08389",
+        "source_id": "source.environdec.ursa-xps-69dbca4c",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ursa.xps-board.epd-ies-0009725-001-s-p-09725",
+        "source_id": "source.environdec.ursa-xps-2a07cd93",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ursa.xps-board.epd-ies-0009054-001-s-p-09054",
+        "source_id": "source.environdec.ursa-xps-b3c617c5",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ursa.xps-board.epd-ies-0009720-001-s-p-09720",
+        "source_id": "source.environdec.ursa-xps-90bdae20",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

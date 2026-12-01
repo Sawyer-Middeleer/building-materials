@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.environdec.walki-wrb-dcf15b6f
+      locator: { section: "Technology Description", anchor: "EPD-IES-0027551:001" }
+
+entities:
+  - id: process.fabrication.walki-wrb-coextrusion
+    kind: process
+    label: Walki coextrusion lamination of weather-resistive and vapor control membranes
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.walki
+        qualifiers: { role: WRB and vapor control membrane manufacturer }
+      - predicate: uses
+        target: material.spunbonded-hdpe-wrb
+        qualifiers: { role: polyolefin non-woven and extruded barrier membrane substrate }
+      - predicate: produces
+        target: product.walki.wall-wrb-membranes
+        qualifiers: { role: finished WRB and vapor control membrane rolls }

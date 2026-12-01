@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.smartepd.certainteed-gypsum-f2648eeb
+      locator: { section: "Product Description", anchor: "SmartEPD-2025-071-0509-02" }
+
+entities:
+  - id: process.fabrication.certainteed-gypsum-board-casting
+    kind: process
+    label: CertainTeed 5/8-in Type X gypsum calcination, wet slurry casting & paper lamination
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.certainteed
+        qualifiers: { role: North American gypsum wallboard plants }
+      - predicate: uses
+        target: material.interior-gypsum-board
+        qualifiers: { role: paper-faced Type X gypsum wallboard core and facers }
+      - predicate: produces
+        target: product.certainteed.type-x-gypsum-board
+        qualifiers: { role: facility-specific 5/8-in Type X interior gypsum wallboard }

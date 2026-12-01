@@ -1,0 +1,133 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+  - source: source.environdec.watermann-wrb-dc1d6de7
+    locator:
+      section: ILCD+EPD Process Summary
+      anchor: EPD-IES-0019858:001
+entities:
+- id: product.watermann.polyolefin-wrb-membranes
+  kind: productModel
+  label: Watermann Extruded PE/PP Waterproofing & WRB Membranes
+  description: Watermann Polyworks GmbH extruded polyethylene (LPM2, LPM4, LPM5, LPW
+    4) and polypropylene (A1, PP 200 µm) waterproofing and weather-resistive barrier
+    membranes (100–200 µm) with EN 15804+A2 EPDs published on EPD International (Environdec).
+  identifiers:
+  - namespace: masterformat
+    value: 07 25 00
+  - namespace: uniformat2
+    value: B2010
+  links:
+  - predicate: manufacturedBy
+    target: actor.watermann
+    evidence:
+    - source: source.environdec.watermann-wrb-search-p1
+      locator:
+        section: Catalog Search Results
+        anchor: Watermann Polyworks GmbH
+  - predicate: realizesDesign
+    target: envelope.walls.wrb
+  - predicate: compatibleWith
+    target: envelope.openings.flashing
+    qualifiers:
+      interface: drainage-plane
+      role: primary-wrb-sheet
+  - predicate: compatibleWith
+    target: envelope.openings.window
+    qualifiers:
+      interface: rough-opening
+      role: perimeter-air-water-lap
+  properties:
+  - property: waterVaporPermeance
+    scope: material
+    state: unknown
+    conditions: ASTM E96 water vapor permeance not declared in Environdec ILCD+EPD
+      dataset.
+  - property: airInfiltration
+    scope: material
+    state: unknown
+    conditions: ASTM E2178 air permeance rate not declared in Environdec ILCD+EPD
+      dataset.
+  - property: flameSpreadIndex
+    scope: material
+    state: unknown
+    conditions: ASTM E84 flame spread index not declared in European EN 15804+A2 EPD
+      dataset.
+  - property: uvExposureLimit
+    scope: material
+    state: unknown
+    conditions: Maximum uncovered UV exposure duration not declared in Environdec
+      EPD dataset.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Private-label extruded membrane; installed pricing not published in
+      EPD International registry.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life not populated in structured ILCD+EPD dataset
+      fields.
+  guide:
+    summary: Continuous-extruded PE and PP waterproofing and weather-resistive barrier
+      sheets (100–200 µm) from Watermann Polyworks GmbH (6 verified EN 15804+A2 EPDs,
+      A1–A3 GWP 0.315–0.553 kg CO₂e/m²).
+    tradeoffs: Low cradle-to-gate embodied carbon (0.315–0.553 kg CO₂e/m²) across
+      100–200 µm PE/PP grades; private-label OEM supply requires brand-specific technical
+      datasheets for ASTM E96 permeance and UV exposure limits.
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+      - source: source.environdec.watermann-wrb-dc1d6de7
+        locator:
+          section: ILCD+EPD Process Summary
+          anchor: EPD-IES-0019858:001
+    links:
+    - predicate: realizesDesign
+      target: envelope.walls.wrb
+    - predicate: madeOf
+      target: material.spunbonded-hdpe-wrb
+      qualifiers:
+        role: extruded polyolefin weather-resistive membrane
+  variantsTable:
+    csv: polyolefin-wrb-membranes-skus.csv
+    idTemplate: product.watermann.polyolefin-wrb-membranes.{sku_slug}
+    labelTemplate: '{product_name} ({epd_id})'
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: ILCD+EPD LCIAResults
+          anchor: '{epd_id}'
+    columns:
+      gwp_a1_a3:
+        property: gwp
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geography_code}'
+        pcr: '{pcr_summary}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      gwp_biogenic_a1_a3:
+        property: gwpBiogenic
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geography_code}'
+        pcr: '{pcr_summary}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      areal_mass:
+        property: arealMass
+        unit: kg/m²
+        basis: manufacturer-declared
+        scope: material
+        method: EN 15804+A2

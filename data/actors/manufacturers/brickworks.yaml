@@ -1,0 +1,8 @@
+id: actor.brickworks
+kind: actor
+label: Brickworks Building Products Pty Ltd
+guide:
+  summary: Australian masonry manufacturer producing kiln-fired clay face bricks and masonry units across multiple regional clay brickworks (Austral Bricks, Bowral Bricks).
+  firm:
+    segment: Fired clay face brick and masonry veneer
+    website: https://www.brickworks.com.au/

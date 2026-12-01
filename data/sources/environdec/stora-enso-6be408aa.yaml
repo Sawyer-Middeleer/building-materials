@@ -1,0 +1,10 @@
+id: source.environdec.stora-enso-6be408aa
+kind: source
+label: EPD International (Environdec) EPD — ThermoWood® by Stora Enso (EPD-IES-0028489:003)
+source:
+  origin: https://data.environdec.com/resource/processes/6be408aa-9976-4bfe-1fd3-08de624216f9?format=json&view=extended
+  mediaType: application/json
+  sha256: 1acf46149072f7a9e8e3216694409d45ac1702865fadea9287b17be68f77a246
+  retrievedAt: 2026-12-01T21:27:29.284482+00:00
+  issuer: EPD International AB
+revision: '2026'

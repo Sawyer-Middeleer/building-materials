@@ -1,0 +1,10 @@
+id: source.environdec.arcelormittal-57304ea8
+kind: source
+label: EPD International (Environdec) EPD — Composite floor profile (EPD-IES-0022426:001)
+source:
+  origin: https://data.environdec.com/resource/processes/57304ea8-4e02-401c-cc14-08debd574979?format=json&view=extended
+  mediaType: application/json
+  sha256: 0633afeded82565baf2544c9d7338200b6a3df439b87c26f86577825c29f6e08
+  retrievedAt: 2026-12-01T21:26:54.349277+00:00
+  issuer: EPD International AB
+revision: '2026'

@@ -1,0 +1,10 @@
+id: source.environdec.walki-wrb-6af81296
+kind: source
+label: EPD International (Environdec) EPD — Walki®Wall Tight A2 (EPD-IES-0027554:001)
+source:
+  origin: https://data.environdec.com/resource/processes/6af81296-a89d-431a-9309-08de38a9d9a1?format=json&view=extended
+  mediaType: application/json
+  sha256: 69841f693fc9342c7ae8ebc588869ca2c3ab6bec511d8f3bd53c5cb3ea5097b0
+  retrievedAt: 2026-12-01T21:30:03.821566+00:00
+  issuer: EPD International AB
+revision: '2025'

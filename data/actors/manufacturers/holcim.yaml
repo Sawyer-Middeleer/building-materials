@@ -1,0 +1,8 @@
+id: actor.holcim
+kind: actor
+label: Holcim (Deutschland) GmbH
+guide:
+  summary: Global building materials producer supplying plant-specific ECOPact low-carbon structural ready-mixed concrete across EN 206 compressive strength classes.
+  firm:
+    segment: Ready-mixed concrete and hydraulic cementitious materials
+    website: https://www.holcim.de/

@@ -1,0 +1,11 @@
+id: source.environdec.stora-enso-99ce7ec1
+kind: source
+label: EPD International (Environdec) EPD — Sylva (TM) LVL Rib by Stora Enso (EPD-IES-0006725:003
+  (S-P-06725))
+source:
+  origin: https://data.environdec.com/resource/processes/99ce7ec1-33f7-4555-7256-08da598ce856?format=json&view=extended
+  mediaType: application/json
+  sha256: 8d8123cf9ce6c615ad932d8ddb6fe8a78ad11c60276e51ac8da58e993c9d0d3d
+  retrievedAt: 2026-12-01T21:27:28.525894+00:00
+  issuer: EPD International AB
+revision: '2023'

@@ -1,0 +1,11 @@
+id: source.environdec.cemex-vertua-4cf6f344
+kind: source
+label: EPD International (Environdec) EPD — Prestressed Concrete T-beam – 155mm  (3
+  wire) (EPD-IES-0024505:001)
+source:
+  origin: https://data.environdec.com/resource/processes/4cf6f344-46cc-4ac6-a8be-08ddad6e7cd9?format=json&view=extended
+  mediaType: application/json
+  sha256: e21f5e5a9592b68e507e5f9989cb9ae7257aaa24f58d094e1ca24e8848b8a8a7
+  retrievedAt: 2026-12-01T21:24:14.088498+00:00
+  issuer: EPD International AB
+revision: '2025'

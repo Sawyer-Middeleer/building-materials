@@ -1,0 +1,11 @@
+id: source.environdec.cemex-vertua-13a555d2
+kind: source
+label: EPD International (Environdec) EPD — Ready mix concrete (Vertua Cement (CEM
+  II/AP) + GGBS+ Micro Silica) (EPD-IES-0032445:001)
+source:
+  origin: https://data.environdec.com/resource/processes/13a555d2-c940-4a3b-e945-08dec55849d8?format=json&view=extended
+  mediaType: application/json
+  sha256: 144bb9bea2150d0bc1c69cfcfa3c36c8abe518ad8b51ae615ac4c3b7e42bc1b4
+  retrievedAt: 2026-12-01T21:24:13.411882+00:00
+  issuer: EPD International AB
+revision: '2026'

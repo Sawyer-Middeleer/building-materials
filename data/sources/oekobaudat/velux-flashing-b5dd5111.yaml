@@ -1,0 +1,10 @@
+id: source.oekobaudat.velux-flashing-b5dd5111
+kind: source
+label: ÖKOBAUDAT (BMWSB) EPD — VELUX flashings for profiled roofing material (EPD-VEL-20220113-CBB3-EN)
+source:
+  origin: https://oekobaudat.de/OEKOBAU.DAT/resource/processes/b5dd5111-c72a-4895-abea-5ba39c0f746f?format=json&view=extended
+  mediaType: application/json
+  sha256: 40fdc064ee77dc3e7a14eafb081911c731a7daba60ca51e3184e9fa187a12eff
+  retrievedAt: 2026-12-01T21:30:28.970460+00:00
+  issuer: German Federal Ministry for Housing, Urban Development and Building (BMWSB)
+revision: '2022'

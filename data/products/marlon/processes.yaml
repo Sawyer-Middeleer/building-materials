@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.epdnorway.marlon-9fffcc00
+      locator: { section: "LCIAResults", anchor: "NEPD-6559-5827" }
+
+entities:
+  - id: process.fabrication.marlon-masonry-mortar
+    kind: process
+    label: Marlon dry-batching and bagging of cementitious and NHL masonry mortars
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.marlon
+        qualifiers: { role: dry-mix masonry mortar manufacturer }
+      - predicate: uses
+        target: material.portland-cement-mortar
+        qualifiers: { role: cementitious and natural hydraulic lime masonry mortar }
+      - predicate: produces
+        target: product.marlon.masonry-mortar
+        qualifiers: { role: dry-mix masonry and element joint mortar line }

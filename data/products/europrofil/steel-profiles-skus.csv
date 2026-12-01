@@ -1,0 +1,5 @@
+sku_slug,product_name,epd_id,source_id,gwp_a1_a3,qty_basis,en15804_scope,geo_code,pcr_str,valid_until_iso,density
+epd-ies-0016795-003,Evolution Steel Profiles,EPD-IES-0016795:003,source.environdec.europrofil-c3c50bc0,0.922,1 kg of 1 kg of Product,A1-A3,RER,Construction products (EN 15804A2),2029-12-31,
+epd-ies-0024831-004,Steel Profiles,EPD-IES-0024831:004,source.environdec.europrofil-2f814105,2.332140352189,1 kg of 1 kg Steel Profile,A1-A3,RER,Construction products (EN 15804+A2) (version 2.0.1),2030-12-31,8174.0
+epd-ies-0024833-004,Steel Profiles with Dry Joint Sealant,EPD-IES-0024833:004,source.environdec.europrofil-4eeae86a,2.402268600618,1 kg of 1 kg Steel Profile,A1-A3,RER,Construction products (EN 15804+A2) (version 2.0.1),2030-12-31,7422.0
+epd-ies-0024832-004,Steel Profiles with PE-Cloth Sealant,EPD-IES-0024832:004,source.environdec.europrofil-13708e33,2.357792240598,1 kg of 1 kg Steel Profile,A1-A3,RER,Construction products (EN 15804+A2) (version 2.0.1),2030-12-31,7739.0

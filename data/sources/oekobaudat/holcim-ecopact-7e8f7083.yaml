@@ -1,0 +1,11 @@
+id: source.oekobaudat.holcim-ecopact-7e8f7083
+kind: source
+label: ÖKOBAUDAT (BMWSB) EPD — Beton C30/37 XC4 XF1 XA1 F3 16 M ECOPact, Rezept Nummer
+  DA5234-DHZS Version 1, Transportbetonwerk Unna, Germany (IBU-CEI-HOL-2205120-DE2023000592-1SUG001-DE)
+source:
+  origin: https://oekobaudat.de/OEKOBAU.DAT/resource/processes/7e8f7083-ced2-406a-adb0-b1ca46e4c059?format=json&view=extended
+  mediaType: application/json
+  sha256: 1214b5f059158b41bbb27a411d212ee3deacd10ad330fcf4b67d7959342db55f
+  retrievedAt: 2026-12-01T21:24:09.389010+00:00
+  issuer: German Federal Ministry for Housing, Urban Development and Building (BMWSB)
+revision: '2023'

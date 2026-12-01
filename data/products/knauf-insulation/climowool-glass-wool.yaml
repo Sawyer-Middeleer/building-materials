@@ -1,0 +1,109 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+  - source: source.environdec.knauf-insulation-wool-69bf39a4
+    locator:
+      section: processInformation
+      anchor: EPD-IES-0022246:001
+entities:
+- id: product.knauf-insulation.climowool-glass-wool
+  kind: productModel
+  label: Knauf Insulation Climowool & Earthwool Glass Mineral Wool
+  description: Knauf Insulation European glass mineral wool cavity batts, rolls, and
+    unfaced slabs (Climowool DF/KF/SSP/BOARD and Earthwool / Naturoll lines) manufactured
+    with bio-based ECOSE Technology binder, verified via 12 EN 15804+A2 EPDs on EPD
+    International (Environdec) at 1 m² declared unit.
+  identifiers:
+  - namespace: masterformat
+    value: 07 21 16
+  - namespace: uniformat2
+    value: B2010
+  links:
+  - predicate: manufacturedBy
+    target: actor.knauf-insulation
+    evidence:
+    - source: source.environdec.knauf-insulation-wool-search-p1
+      locator:
+        section: Catalog Search Results
+        anchor: Knauf Insulation
+  - predicate: realizesDesign
+    target: envelope.walls.cavity-insulation
+  - predicate: compatibleWith
+    target: envelope.walls.wood-framing
+    qualifiers:
+      interface: thermal-envelope-continuity
+      role: stud-cavity-fill
+  properties:
+  - property: recycledContent
+    scope: material
+    state: unknown
+    conditions: Recycled cullet fraction not published as a structured numeric field
+      in archived ILCD+EPD JSONs.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed pricing not published in EPD registries.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life not populated in structured ILCD technology
+      metadata for this batch.
+  guide:
+    summary: Bio-based-binder (ECOSE) glass mineral wool cavity batts and rolls from
+      Knauf Insulation across 12 verified EN 15804+A2 EPDs (0.356–2.41 kg CO₂e/m²
+      A1–A3 total GWP, including -0.09 to -0.82 kg CO₂e/m² biogenic binder uptake).
+    tradeoffs: Low cradle-to-gate embodied carbon with formaldehyde-free plant-based
+      binder and vapor-open stud-cavity drying; requires careful air sealing around
+      framing cavities.
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      method: EN 15804+A2
+      evidence:
+      - source: source.environdec.knauf-insulation-wool-69bf39a4
+        locator:
+          section: processInformation
+          anchor: EPD-IES-0022246:001
+    links:
+    - predicate: realizesDesign
+      target: envelope.walls.cavity-insulation
+    - predicate: madeOf
+      target: material.fiberglass-batt
+      qualifiers:
+        role: insulation
+  variantsTable:
+    csv: climowool-glass-wool-skus.csv
+    idTemplate: product.knauf-insulation.climowool-glass-wool.{sku_slug}
+    labelTemplate: '{variant_name} ({epd_id})'
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: manufacturer-declared
+      method: EN 15804+A2
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: LCIAResults (EN 15804 A1-A3)
+          anchor: '{epd_id}'
+    columns:
+      gwp_a1_a3:
+        property: gwp
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geo_code}'
+        pcr: '{pcr_val}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      gwp_biogenic_a1_a3:
+        property: gwpBiogenic
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geo_code}'
+        pcr: '{pcr_val}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'

@@ -1,0 +1,155 @@
+{
+  "batch_id": "epd-flashing-pro-clima",
+  "created_at": "2026-12-01T21:30:19.404391+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.environdec.pro-clima-flashing-04f918a2",
+      "origin": "https://data.environdec.com/resource/processes/04f918a2-f6c6-4484-c686-08dcf28c667a?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "fe44b1898f1dd375ccc7ef169fa178a6b48e9187221fec22a01ce71b28ed3ebd",
+      "asset_path": ".materials/blobs/fe44b1898f1dd375ccc7ef169fa178a6b48e9187221fec22a01ce71b28ed3ebd.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.pro-clima-flashing-ce257b38",
+      "origin": "https://data.environdec.com/resource/processes/ce257b38-f17a-45c2-c685-08dcf28c667a?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "1580dc0c522a5203821114591c28b70c460f8371353b77fed0a1cd91cd0e225d",
+      "asset_path": ".materials/blobs/1580dc0c522a5203821114591c28b70c460f8371353b77fed0a1cd91cd0e225d.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.pro-clima-flashing-fba926f0",
+      "origin": "https://data.environdec.com/resource/processes/fba926f0-68a4-4260-08ea-08dcf28c8c93?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "64bc85387606cca7c1bdcd5df25cae0224bb6737d385605815494934f60bb952",
+      "asset_path": ".materials/blobs/64bc85387606cca7c1bdcd5df25cae0224bb6737d385605815494934f60bb952.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.pro-clima-flashing-5cf9bf60",
+      "origin": "https://data.environdec.com/resource/processes/5cf9bf60-aa1e-4690-c687-08dcf28c667a?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "94f9ec67b826413bcc248f008edf9ee2e359574da1f5de759ce24b6bdacdfb9f",
+      "asset_path": ".materials/blobs/94f9ec67b826413bcc248f008edf9ee2e359574da1f5de759ce24b6bdacdfb9f.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.pro-clima-flashing-cea027e1",
+      "origin": "https://data.environdec.com/resource/processes/cea027e1-3306-4c2f-c684-08dcf28c667a?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "1df9d379b65ac7a61c11dc82a09b643d309078d18bda7953767085b312b4a97c",
+      "asset_path": ".materials/blobs/1df9d379b65ac7a61c11dc82a09b643d309078d18bda7953767085b312b4a97c.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.pro-clima-flashing-3c5525d4",
+      "origin": "https://data.environdec.com/resource/processes/3c5525d4-326f-49ee-d4d5-08deec8b2adf?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "0c996ab46b510897237cf8cc729794e78827377ab4b1c434bd599c15d06c9412",
+      "asset_path": ".materials/blobs/0c996ab46b510897237cf8cc729794e78827377ab4b1c434bd599c15d06c9412.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.pro-clima-flashing-f7238952",
+      "origin": "https://data.environdec.com/resource/processes/f7238952-2295-4a90-d4d4-08deec8b2adf?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "771063454ffb0a3db3f62cc6df8ee746a059afaaaef1bff9e86633821b84d7bc",
+      "asset_path": ".materials/blobs/771063454ffb0a3db3f62cc6df8ee746a059afaaaef1bff9e86633821b84d7bc.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.pro-clima-flashing-4463d803",
+      "origin": "https://data.environdec.com/resource/processes/4463d803-d8f3-4d56-7f58-08decd61070c?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "7920dbd582877cd5d778778c23002e4f1f7500651cb5db8a2393470ba5776874",
+      "asset_path": ".materials/blobs/7920dbd582877cd5d778778c23002e4f1f7500651cb5db8a2393470ba5776874.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.pro-clima-flashing-df02bdbe",
+      "origin": "https://data.environdec.com/resource/processes/df02bdbe-ce48-477e-3c94-08dcb7908591?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "adf34cdae4093cd80a8311db02da24418f96f844044393b33a0b5f0309028aed",
+      "asset_path": ".materials/blobs/adf34cdae4093cd80a8311db02da24418f96f844044393b33a0b5f0309028aed.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.environdec.pro-clima-flashing-20880dbf",
+      "origin": "https://data.environdec.com/resource/processes/20880dbf-f365-48f9-3c95-08dcb7908591?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "d806ed7cf4eb8f16e3a10bf2e20caa229084627ca6762853ed416548f95d8a1d",
+      "asset_path": ".materials/blobs/d806ed7cf4eb8f16e3a10bf2e20caa229084627ca6762853ed416548f95d8a1d.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO2 eq.",
+    "thickness": "m",
+    "areal_mass": "kg/m^2"
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "EPD International (Environdec)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.environdec.pro-clima-flashing-search-p1",
+    "denominator_source_ids": [
+      "source.environdec.pro-clima-flashing-search-p1"
+    ],
+    "target_category": "FlashingAndSheetMetal",
+    "registry_total_epds": 21855,
+    "category_total_epds": 10,
+    "total_certified_skus_in_scope": 10,
+    "manufacturers_in_batch": [
+      "pro clima - MOLL bauökologische Produkte GmbH"
+    ],
+    "target_brand": "pro clima - MOLL bauökologische Produkte GmbH",
+    "coverage_notes": "Extracted 10 verbatim EPD record(s) from 10 archived Bronze source(s) (EPD International (Environdec))."
+  }
+}

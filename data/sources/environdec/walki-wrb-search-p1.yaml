@@ -1,0 +1,9 @@
+id: source.environdec.walki-wrb-search-p1
+kind: source
+label: EPD International (Environdec) Catalog Search (Walki) Page 1
+source:
+  origin: https://data.environdec.com/resource/processes?format=json&pageSize=200&search=true&name=Walki&startIndex=0
+  mediaType: application/json
+  sha256: f9884246c4b61614a7ecf85e24c2ff7d309838d5b62da68573d2706d563c397a
+  retrievedAt: 2026-12-01T21:29:53.920777+00:00
+  issuer: EPD International AB

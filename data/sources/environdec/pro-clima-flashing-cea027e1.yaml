@@ -1,0 +1,11 @@
+id: source.environdec.pro-clima-flashing-cea027e1
+kind: source
+label: EPD International (Environdec) EPD — TESCON VANA, all-round adhesive tape for
+  interior and exterior use (EPD-IES-0017291:001)
+source:
+  origin: https://data.environdec.com/resource/processes/cea027e1-3306-4c2f-c684-08dcf28c667a?format=json&view=extended
+  mediaType: application/json
+  sha256: 1df9d379b65ac7a61c11dc82a09b643d309078d18bda7953767085b312b4a97c
+  retrievedAt: 2026-12-01T21:30:15.208168+00:00
+  issuer: EPD International AB
+revision: '2024'

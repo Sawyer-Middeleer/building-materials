@@ -1,0 +1,10 @@
+id: source.environdec.siniat-plasterboard-29a88381
+kind: source
+label: EPD International (Environdec) EPD — SINIAT Standard plasterboard (EPD-IES-0024791:005)
+source:
+  origin: https://data.environdec.com/resource/processes/29a88381-a9a1-4a63-f691-08ddb6ebd018?format=json&view=extended
+  mediaType: application/json
+  sha256: 36de849df9b74e4ef20c7814f7d362fbb20490b4397d8c85e12d6f695dcdeef8
+  retrievedAt: 2026-12-01T21:23:47.277431+00:00
+  issuer: EPD International AB
+revision: '2026'

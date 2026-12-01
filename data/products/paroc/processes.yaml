@@ -1,0 +1,21 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.epdnorway.paroc-stone-wool-96f1eeeb
+      locator: { section: "processInformation / technology", anchor: "NEPD-4607-3858-EN" }
+
+entities:
+  - id: process.fabrication.paroc-stone-wool-spinning
+    kind: process
+    label: Paroc basalt stone wool fiberizing, curing, and board cutting
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.paroc
+        qualifiers: { role: stone wool manufacturer }
+      - predicate: uses
+        target: material.stone-wool-board
+        qualifiers: { role: noncombustible basalt stone wool insulation board }
+      - predicate: produces
+        target: product.paroc.stone-wool-board
+        qualifiers: { role: continuous exterior stone wool insulation board line }

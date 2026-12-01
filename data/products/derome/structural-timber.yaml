@@ -1,0 +1,110 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.epdnorway.derome-3d9e9b97
+    locator:
+      section: LCIAResults
+      anchor: NEPD-6371-5629
+entities:
+- id: product.derome.structural-timber
+  kind: productModel
+  label: Derome Sawn, Planed & Treated Structural Timber
+  description: Derome Timber AB Swedish structural softwood framing lumber (kiln-dried
+    sawn and planed pine and spruce at 16–18% moisture content plus NTR-A/NTR-AB preservative-treated
+    pine) backed by EPD-Norway EN 15804+A2 EPDs (1 m³ declared unit).
+  identifiers:
+  - namespace: masterformat
+    value: 06 11 00
+  - namespace: uniformat2
+    value: B2010
+  links:
+  - predicate: manufacturedBy
+    target: actor.derome
+    evidence:
+    - source: source.epdnorway.derome-search-p1
+      locator:
+        section: Catalog Search Results
+        anchor: Derome Timber AB
+  - predicate: realizesDesign
+    target: envelope.walls.wood-framing
+  - predicate: compatibleWith
+    target: envelope.walls.sheathing
+    qualifiers:
+      interface: framing-bearing
+      role: wood-stud-wall-bearing
+  properties:
+  - property: density
+    scope: material
+    state: unknown
+    conditions: Bulk density is not populated as a structured materialProperty in
+      the archived EPD-Norway ILCD+EPD JSON records.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed framing cost is not published in EPD-Norway ILCD+EPD declarations.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not declared in the archived Derome EPD-Norway
+      ILCD+EPD JSON records.
+  guide:
+    summary: Swedish kiln-dried sawn, planed, and NTR-treated pine and spruce structural
+      framing lumber from Derome Timber AB (29.4–63.4 kg CO₂e/m³ A1–A3 fossil GWP;
+      -738 to -800 kg CO₂e/m³ A1–A3 biogenic carbon storage).
+    tradeoffs: Very low fossil carbon footprint powered by Nordic forestry and sawmill
+      bio-energy; preservative-treated NTR-A/AB pine adds modest fossil GWP (+7 to
+      +34 kg CO₂e/m³) for exterior ground/above-ground decay resistance.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.epdnorway.derome-3d9e9b97
+        locator:
+          section: LCIAResults
+          anchor: NEPD-6371-5629
+    links:
+    - predicate: realizesDesign
+      target: envelope.walls.wood-framing
+    - predicate: madeOf
+      target: material.softwood-lumber
+      qualifiers:
+        role: structural softwood stud and framing timber
+  variantsTable:
+    csv: structural-timber-skus.csv
+    idTemplate: product.derome.structural-timber.{sku_slug}
+    labelTemplate: '{product_name} ({epd_id})'
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: measured
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: LCIAResults
+          anchor: '{epd_id}'
+    columns:
+      gwp_fossil_a1_a3:
+        property: gwp
+        unit: kg CO2e/m³
+        basis: measured
+        scope: '{en15804_scope}'
+        method: EN 15804+A2 (GWP-fossil)
+        geography: '{geo_code}'
+        pcr: '{pcr_str}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{qty_basis}'
+        conditions: A1-A3 cradle-to-gate fossil GWP (GWP-fossil) per 1 m³ structural
+          timber; biogenic uptake reported separately in gwpBiogenic.
+      gwp_biogenic_a1_a3:
+        property: gwpBiogenic
+        unit: kg CO2e/m³
+        basis: measured
+        scope: '{en15804_scope}'
+        method: EN 15804+A2 (GWP-biogenic)
+        geography: '{geo_code}'
+        pcr: '{pcr_str}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{qty_basis}'
+        conditions: A1-A3 cradle-to-gate biogenic carbon uptake/storage (GWP-biogenic)
+          per 1 m³ structural timber.

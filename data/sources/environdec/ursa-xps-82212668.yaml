@@ -1,0 +1,10 @@
+id: source.environdec.ursa-xps-82212668
+kind: source
+label: EPD International (Environdec) EPD — URSA XPS ECO D N-III-PZ (EPD-IES-0032358:002)
+source:
+  origin: https://data.environdec.com/resource/processes/82212668-5f51-433f-cad7-08dec52e519f?format=json&view=extended
+  mediaType: application/json
+  sha256: 768f7d90951de49d1a1df8035e46e4aba985bfbedc1f0a92665988a2a7afee46
+  retrievedAt: 2026-12-01T21:25:41.693026+00:00
+  issuer: EPD International AB
+revision: '2026'

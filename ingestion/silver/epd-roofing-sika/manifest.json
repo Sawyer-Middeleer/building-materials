@@ -1,0 +1,117 @@
+{
+  "batch_id": "epd-roofing-sika",
+  "created_at": "2026-12-01T21:30:51.520026+00:00",
+  "adapter": "ingestion/adapters/openepd.py",
+  "sources": [
+    {
+      "source_id": "source.oekobaudat.sika-roofing-b083b849",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/b083b849-79fe-4848-aac7-d22cfa676194?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "d555cb4274469c9fbdf2e1c38b105f3f97f7791dc7f836a293f3d8a0ac755d2f",
+      "asset_path": ".materials/blobs/d555cb4274469c9fbdf2e1c38b105f3f97f7791dc7f836a293f3d8a0ac755d2f.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.sika-roofing-ad1a9d04",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/ad1a9d04-eb07-4b3c-af09-bae5d724e7e4?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "e4958c88d1d5f680da82521ba64ab183a62826884d1d0df412e4ad3fd24f0530",
+      "asset_path": ".materials/blobs/e4958c88d1d5f680da82521ba64ab183a62826884d1d0df412e4ad3fd24f0530.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.sika-roofing-f6e69768",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/f6e69768-6714-4381-a376-be0caf5c7441?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "40a6344221a90d08eaeb26b1aee1d21b654073b0250a90b34570fda27ca72c08",
+      "asset_path": ".materials/blobs/40a6344221a90d08eaeb26b1aee1d21b654073b0250a90b34570fda27ca72c08.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.sika-roofing-6dd5bef4",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/6dd5bef4-d25f-4f42-abc7-2ba3357a3a83?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "5c15e53641697d1c6e708585d653ccc20c64b132111b12ff4eef9671f0241f19",
+      "asset_path": ".materials/blobs/5c15e53641697d1c6e708585d653ccc20c64b132111b12ff4eef9671f0241f19.json",
+      "row_count": 1
+    },
+    {
+      "source_id": "source.oekobaudat.sika-roofing-7603ed00",
+      "origin": "https://oekobaudat.de/OEKOBAU.DAT/resource/processes/7603ed00-0f08-4127-9501-2cef8ee4bd85?format=json&view=extended",
+      "media_type": "application/json",
+      "sha256": "6d84dd6cbf56d76cae85aae825912f14c775b7ecad33b96e11625ce2b30fa90f",
+      "asset_path": ".materials/blobs/6d84dd6cbf56d76cae85aae825912f14c775b7ecad33b96e11625ce2b30fa90f.json",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "epd_id",
+    "source_uuid",
+    "product_name",
+    "manufacturer",
+    "plant",
+    "category",
+    "sub_type",
+    "declared_unit",
+    "declared_unit_value",
+    "declared_unit_unit",
+    "pcr",
+    "compliance_standard",
+    "program_operator",
+    "geography",
+    "reference_year",
+    "valid_until",
+    "service_life",
+    "gwp_a1_a3",
+    "gwp_fossil_a1_a3",
+    "gwp_biogenic_a1_a3",
+    "gwp_luluc_a1_a3",
+    "gwp_a4",
+    "gwp_a5",
+    "gwp_c1",
+    "gwp_c2",
+    "gwp_c3",
+    "gwp_c4",
+    "gwp_d",
+    "gwp_unit",
+    "density",
+    "areal_mass",
+    "thickness",
+    "thermal_conductivity",
+    "r_value",
+    "compressive_strength",
+    "sri",
+    "voc_content",
+    "recycled_content",
+    "mass_per_declared_unit"
+  ],
+  "units": {
+    "gwp_a1_a3": "kg CO_(2) eq",
+    "areal_mass": "kg/m^2",
+    "thickness": "m",
+    "density": "kg/m^3"
+  },
+  "footnotes": [
+    "All numeric GWP and physical property strings in Silver 'raw' are preserved verbatim from archived Bronze JSON/HTML.",
+    "'ND', 'MND', or 'INA' indicate Module Not Declared / Indicator Not Assessed in EN 15804 / ISO 21930.",
+    "Normalized ISO validUntil dates, SI GWP unit keys, and quantity.basis strings live in record 'context' for declarative mapping."
+  ],
+  "denominator": {
+    "registry": "ÖKOBAUDAT (BMWSB)",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.oekobaudat.sika-roofing-search-p1",
+    "denominator_source_ids": [
+      "source.oekobaudat.sika-roofing-search-p1"
+    ],
+    "target_category": "MembraneRoofing",
+    "registry_total_epds": 4326,
+    "category_total_epds": 16,
+    "total_certified_skus_in_scope": 16,
+    "manufacturers_in_batch": [
+      "Sika Norge AS",
+      "Sika Services AG"
+    ],
+    "target_brand": "Sika Norge AS, Sika Services AG",
+    "coverage_notes": "Extracted 5 verbatim EPD record(s) from 5 archived Bronze source(s) (ÖKOBAUDAT (BMWSB))."
+  }
+}

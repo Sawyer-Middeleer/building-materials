@@ -1,0 +1,132 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+  - source: source.epdnorway.paroc-stone-wool-96f1eeeb
+    locator:
+      section: processInformation
+      anchor: NEPD-4607-3858-EN
+entities:
+- id: product.paroc.stone-wool-board
+  kind: productModel
+  label: PAROC Basalt Stone Wool Thermal Insulation Board
+  description: Paroc Group Oy European stone wool thermal insulation boards produced
+    across Finland (Parainen), Sweden (Hällekis/Hässleholm), Poland (Trzemeszno),
+    and Lithuania (Vilnius), verified via 6 EN 15804+A2 EPDs on EPD-Norway at 1 m²
+    declared unit.
+  identifiers:
+  - namespace: masterformat
+    value: 07 21 13
+  - namespace: uniformat2
+    value: B2010
+  links:
+  - predicate: manufacturedBy
+    target: actor.paroc
+    evidence:
+    - source: source.epdnorway.paroc-stone-wool-search-p1
+      locator:
+        section: Catalog Search Results
+        anchor: PAROC
+  - predicate: realizesDesign
+    target: envelope.walls.continuous-insulation
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: vapor-open-exterior-insulation
+  - predicate: compatibleWith
+    target: envelope.openings.window
+    qualifiers:
+      interface: thermal-envelope-continuity
+      role: noncombustible-perimeter-overcladding
+  properties:
+  - property: rValue
+    scope: material
+    state: unknown
+    conditions: Thermal resistance per unit thickness not published as a structured
+      field in archived ILCD+EPD JSONs.
+  - property: waterVaporPermeance
+    scope: material
+    state: unknown
+    conditions: Water vapor permeance not published in archived ILCD+EPD JSONs.
+  - property: compressiveStrength
+    scope: material
+    state: unknown
+    conditions: Compressive strength not published in archived ILCD+EPD JSONs.
+  - property: flameSpreadIndex
+    scope: material
+    state: unknown
+    conditions: ASTM E84 flame spread index not published in European EN 15804 ILCD+EPD
+      JSONs.
+  - property: smokeDevelopedIndex
+    scope: material
+    state: unknown
+    conditions: ASTM E84 smoke developed index not published in European EN 15804
+      ILCD+EPD JSONs.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed pricing not published in EPD registries.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life not populated in structured ILCD technology
+      metadata for this batch.
+  guide:
+    summary: Noncombustible Nordic basalt stone wool continuous thermal insulation
+      boards from Paroc Group Oy spanning 6 plant-specific EN 15804+A2 EPDs (0.175–1.59
+      kg CO₂e/m² A1–A3, including low-carbon electric-melting PAROC Natura lines).
+    tradeoffs: Very low embodied carbon at Nordic electric-furnace lines (0.28–0.29
+      kg CO₂e/m² at Parainen vs. 1.30–1.59 kg CO₂e/m² at cupola lines), noncombustible,
+      and vapor-open.
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      method: EN 15804+A2
+      evidence:
+      - source: source.epdnorway.paroc-stone-wool-96f1eeeb
+        locator:
+          section: processInformation
+          anchor: NEPD-4607-3858-EN
+    links:
+    - predicate: realizesDesign
+      target: envelope.walls.continuous-insulation
+    - predicate: madeOf
+      target: material.stone-wool-board
+      qualifiers:
+        role: insulation
+  variantsTable:
+    csv: stone-wool-board-skus.csv
+    idTemplate: product.paroc.stone-wool-board.{sku_slug}
+    labelTemplate: '{variant_name} ({epd_id})'
+    identifiers:
+    - namespace: epd
+      value: '{epd_id}'
+    defaults:
+      basis: manufacturer-declared
+      method: EN 15804+A2
+      evidence:
+      - source: '{source_id}'
+        locator:
+          section: LCIAResults (EN 15804 A1-A3)
+          anchor: '{epd_id}'
+    columns:
+      gwp_a1_a3:
+        property: gwp
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geo_code}'
+        pcr: '{pcr_val}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'
+      gwp_biogenic_a1_a3:
+        property: gwpBiogenic
+        unit: kg CO2e/m²
+        basis: manufacturer-declared
+        scope: '{en15804_scope}'
+        method: EN 15804+A2
+        geography: '{geo_code}'
+        pcr: '{pcr_val}'
+        validUntil: '{valid_until_iso}'
+        quantityBasis: '{quantity_basis}'

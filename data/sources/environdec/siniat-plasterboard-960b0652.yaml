@@ -1,0 +1,11 @@
+id: source.environdec.siniat-plasterboard-960b0652
+kind: source
+label: EPD International (Environdec) EPD — SINIAT GKF Scan / Brann / Brandplade plasterboard
+  (EPD-IES-0024080:005)
+source:
+  origin: https://data.environdec.com/resource/processes/960b0652-ad70-477e-90c8-08dda4f831c4?format=json&view=extended
+  mediaType: application/json
+  sha256: 204e40c2c2b587a0c9c8bfd938e335c5dcf797f8a058dbc5b2a85db8c0d6ce40
+  retrievedAt: 2026-12-01T21:23:44.227341+00:00
+  issuer: EPD International AB
+revision: '2026'

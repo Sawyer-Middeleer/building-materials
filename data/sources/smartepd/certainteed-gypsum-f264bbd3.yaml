@@ -1,0 +1,10 @@
+id: source.smartepd.certainteed-gypsum-f264bbd3
+kind: source
+label: Smart EPD — Type X 5/8” Gypsum Board - Winnipeg (SmartEPD-2025-071-0501-02)
+source:
+  origin: https://app.smartepd.com/epd-library/693055e0d1c3f6c4f264bbd3
+  mediaType: text/html
+  sha256: f731e0487da4cea338de8cf7e8250b0803f94e6db9a7fabdb4aec8c506292a6b
+  retrievedAt: 2026-12-01T21:23:41.171504+00:00
+  issuer: Smart EPD
+revision: '2025'

@@ -1,0 +1,10 @@
+id: source.oekobaudat.sika-roofing-f6e69768
+kind: source
+label: ÖKOBAUDAT (BMWSB) EPD — Sikaplan® TM - polymeric waterproofing membrane (EPD-SIK-20240386-CBA2-EN)
+source:
+  origin: https://oekobaudat.de/OEKOBAU.DAT/resource/processes/f6e69768-6714-4381-a376-be0caf5c7441?format=json&view=extended
+  mediaType: application/json
+  sha256: 40a6344221a90d08eaeb26b1aee1d21b654073b0250a90b34570fda27ca72c08
+  retrievedAt: 2026-12-01T21:30:49.433682+00:00
+  issuer: German Federal Ministry for Housing, Urban Development and Building (BMWSB)
+revision: '2025'

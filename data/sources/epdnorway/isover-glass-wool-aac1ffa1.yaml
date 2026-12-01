@@ -1,0 +1,10 @@
+id: source.epdnorway.isover-glass-wool-aac1ffa1
+kind: source
+label: EPD-Norway (EPD Norge) EPD — Isover Formstykke 34 (NEPD-11418-11365)
+source:
+  origin: https://epdnorway.lca-data.com/resource/processes/aac1ffa1-7cbc-4f56-85b2-c66b9b0adf44?format=json&view=extended
+  mediaType: application/json
+  sha256: 2d02749b42862ca3f3a1f2607d691a6ce72493d84afd182e398590c1128c586f
+  retrievedAt: 2026-12-01T21:26:01.100826+00:00
+  issuer: EPD-Norway
+revision: '2026'
