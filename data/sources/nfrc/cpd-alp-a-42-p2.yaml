@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-alp-a-42-p2
+kind: source
+label: NFRC CPD Detail ALP-A-42 (ZENITH Awning) Page 2
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=ALP-A-42
+  mediaType: text/html
+  sha256: 42350e2b8e8391a6d5a0bb5bf66938c10834fe4440fc8b6aef58e1f575979f23
+  retrievedAt: 2026-12-01T19:32:22.155472+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

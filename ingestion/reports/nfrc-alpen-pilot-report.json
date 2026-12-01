@@ -1,0 +1,226 @@
+{
+  "batch_id": "nfrc-alpen-pilot",
+  "spec_id": "nfrc-window-v1",
+  "target_design": "envelope.openings.window",
+  "generated_at": "2026-12-01T19:33:57.626486+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 118,
+    "silver_rows": 118,
+    "gold_mapped_rows": 93,
+    "quarantined_rows": 25,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 9,
+    "mapped": [
+      "Air Leakage",
+      "CPD #",
+      "SHGC",
+      "U-factor",
+      "VT"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "Condensation Index",
+      "Condensation Resistance",
+      "Manufacturer Product Code",
+      "Product Description"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [
+      {
+        "variant_id": "product.alpen.zenith-alp-a-42.alp-a-42-00634-00001",
+        "property": "visibleLightTransmittance",
+        "scope": "whole-window",
+        "si_value": 0.24,
+        "si_unit": "1",
+        "median": 0.43,
+        "modified_z": -2.5631,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      }
+    ],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "airInfiltration",
+        "scope": "whole-window",
+        "count": 97,
+        "median": 1.524,
+        "q1": 1.524,
+        "q3": 1.524,
+        "iqr": 0.0,
+        "mad": 0.0,
+        "iqr_skipped_zero": true,
+        "mad_zero": true
+      },
+      {
+        "property": "solarHeatGainCoefficient",
+        "scope": "whole-window",
+        "count": 121,
+        "median": 0.24,
+        "q1": 0.18,
+        "q3": 0.32,
+        "iqr": 0.14,
+        "mad": 0.07,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "uFactor",
+        "scope": "whole-window",
+        "count": 123,
+        "median": 1.022087,
+        "q1": 0.965305,
+        "q3": 1.419566,
+        "iqr": 0.454261,
+        "mad": 0.170348,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "visibleLightTransmittance",
+        "scope": "whole-window",
+        "count": 121,
+        "median": 0.43,
+        "q1": 0.38,
+        "q3": 0.47,
+        "iqr": 0.09,
+        "mad": 0.05,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {
+      "airInfiltration": 93
+    }
+  },
+  "denominator_coverage": {
+    "registry": "NFRC CPD",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.nfrc.cpd-alpen-lines-awning-windows",
+    "denominator_source_ids": [
+      "source.nfrc.cpd-alpen-lines-awning-windows",
+      "source.nfrc.cpd-alpen-lines-casement-windows",
+      "source.nfrc.cpd-alpen-lines-picture-windows",
+      "source.nfrc.cpd-alpen-lines-single-and-double-hung-windows",
+      "source.nfrc.cpd-alpen-lines-sliding-glass-doors",
+      "source.nfrc.cpd-alpen-lines-sliding-windows",
+      "source.nfrc.cpd-alpen-lines-specialty-windows"
+    ],
+    "total_brands": 761,
+    "target_brand": "Alpen HPP, LLC dba Alpen High Performance Products",
+    "total_lines": 27,
+    "target_brand_lines": 27,
+    "target_brand_window_lines": 23,
+    "target_brand_door_lines": 4,
+    "ingested_lines": 1,
+    "quarantined_lines": 1,
+    "total_certified_skus_in_scope": 93,
+    "line_declared_products": {
+      "ALP-A-42": 93,
+      "ALP-M-28": 228
+    },
+    "coverage_notes": "Archived 1 in-scope window line(s) (93 certified SKUs) plus out-of-scope door line capture(s) for quarantine verification.",
+    "scope_filter": "realizesDesign == envelope.openings.window",
+    "silver_extracted_skus": 118,
+    "ingested_skus": 93,
+    "quarantined_skus": 25
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 10,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.alpen.zenith-alp-a-42.alp-a-42-00689-00001",
+        "source_id": "source.nfrc.cpd-alp-a-42-p4",
+        "source_row": 18,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.alpen.zenith-alp-a-42.alp-a-42-00612-00001",
+        "source_id": "source.nfrc.cpd-alp-a-42-p1",
+        "source_row": 4,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.alpen.zenith-alp-a-42.alp-a-42-00634-00001",
+        "source_id": "source.nfrc.cpd-alp-a-42-p2",
+        "source_row": 13,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.alpen.zenith-alp-a-42.alp-a-42-00609-00001",
+        "source_id": "source.nfrc.cpd-alp-a-42-p1",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.alpen.zenith-alp-a-42.alp-a-42-00681-00001",
+        "source_id": "source.nfrc.cpd-alp-a-42-p4",
+        "source_row": 10,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.alpen.zenith-alp-a-42.alp-a-42-00620-00001",
+        "source_id": "source.nfrc.cpd-alp-a-42-p1",
+        "source_row": 17,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.alpen.zenith-alp-a-42.alp-a-42-00614-00001",
+        "source_id": "source.nfrc.cpd-alp-a-42-p1",
+        "source_row": 6,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.alpen.zenith-alp-a-42.alp-a-42-00635-00001",
+        "source_id": "source.nfrc.cpd-alp-a-42-p2",
+        "source_row": 14,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.alpen.zenith-alp-a-42.alp-a-42-00630-00001",
+        "source_id": "source.nfrc.cpd-alp-a-42-p2",
+        "source_row": 9,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.alpen.zenith-alp-a-42.alp-a-42-00627-00001",
+        "source_id": "source.nfrc.cpd-alp-a-42-p2",
+        "source_row": 6,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

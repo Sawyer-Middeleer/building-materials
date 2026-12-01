@@ -54,3 +54,18 @@ entities:
     identifiers:
       - namespace: cas
         value: "7440-66-6"
+
+  - id: chem.kr
+    kind: chemicalEntity
+    label: Krypton (Kr)
+    identifiers:
+      - namespace: cas
+        value: "7439-90-9"
+    guide:
+      summary: Heavy inert noble gas used in high-performance insulating glass unit cavities where narrow gap widths require lower thermal conductivity than argon.
+      chemistry:
+        formula: Kr
+        atomicNumber: 36
+        molarMass: 83.798 g/mol
+        category: Noble gas
+        role: Low-conductivity IGU cavity gas

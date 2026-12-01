@@ -1,0 +1,10 @@
+id: source.manufacturers.alpen.zenith-casement-awning
+kind: source
+label: Alpen Zenith Series Casement & Awning Window Section Details
+source:
+  origin: https://cdn.prod.website-files.com/66961e38f03bf826f8ff981e/66f3c412b41f96af5abde32e_ALPEN-Zenith-CASEMENT-AWNING_4-2024-ALL%20(2).pdf
+  mediaType: application/pdf
+  sha256: 5047704d0dcc647039be4be856f8e2c5ef132b25a6acd06063c5543a76bcd487
+  retrievedAt: 2026-12-01T19:32:24.522797+00:00
+  issuer: Alpen High Performance Products
+revision: 2024-04

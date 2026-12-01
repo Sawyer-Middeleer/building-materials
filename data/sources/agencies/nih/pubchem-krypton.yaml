@@ -1,0 +1,10 @@
+id: source.agencies.nih.pubchem-krypton
+kind: source
+label: PubChem Compound Summary for CID 5416, Krypton (CAS 7439-90-9)
+source:
+  origin: https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/5416/JSON
+  mediaType: application/json
+  sha256: 6e55e2302c66cfa79049e461e7700e497ceaa7948faf73ad38f3d254d282a474
+  retrievedAt: 2026-12-01T19:32:25.764776+00:00
+  issuer: National Center for Biotechnology Information (NIH)
+revision: 2026-12-01

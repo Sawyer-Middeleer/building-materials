@@ -1,0 +1,11 @@
+id: source.nfrc.cpd-alpen-lines-picture-windows
+kind: source
+label: NFRC CPD Alpen HPP, LLC dba Alpen High Performance Products Product Lines —
+  Picture Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: e0cbe06b2a7491158599431a9fb209de00123e6a3960dc837f0ac259e65d9518
+  retrievedAt: 2026-12-01T19:32:18.582778+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

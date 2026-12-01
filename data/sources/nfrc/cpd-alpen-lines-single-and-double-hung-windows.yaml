@@ -1,0 +1,11 @@
+id: source.nfrc.cpd-alpen-lines-single-and-double-hung-windows
+kind: source
+label: NFRC CPD Alpen HPP, LLC dba Alpen High Performance Products Product Lines —
+  Single and Double Hung Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 7d6967a78fd9dd5c45df3d90d58da1f3f336108b0f9b659e1f42994e929ef631
+  retrievedAt: 2026-12-01T19:32:19.216205+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

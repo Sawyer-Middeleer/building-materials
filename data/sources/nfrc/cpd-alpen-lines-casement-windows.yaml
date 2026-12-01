@@ -1,0 +1,11 @@
+id: source.nfrc.cpd-alpen-lines-casement-windows
+kind: source
+label: NFRC CPD Alpen HPP, LLC dba Alpen High Performance Products Product Lines —
+  Casement Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 6338038e8e7a0abd773a25cebf93b03f8b6482032e825b84ad4e6ac3d896cdcf
+  retrievedAt: 2026-12-01T19:32:18.007086+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

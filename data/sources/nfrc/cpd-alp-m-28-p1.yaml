@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-alp-m-28-p1
+kind: source
+label: NFRC CPD Detail ALP-M-28 (Zenith Narrowline Sliding Glass Door) Page 1
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=ALP-M-28
+  mediaType: text/html
+  sha256: 5512855ad108bfa9c76a897ac83996066c81d085e706cdad07d9ba6d59a68553
+  retrievedAt: 2026-12-01T19:32:23.956845+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

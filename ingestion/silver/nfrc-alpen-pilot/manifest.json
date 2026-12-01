@@ -1,0 +1,101 @@
+{
+  "batch_id": "nfrc-alpen-pilot",
+  "created_at": "2026-12-01T19:32:43.128593+00:00",
+  "adapter": "ingestion/adapters/nfrc_cpd.py",
+  "sources": [
+    {
+      "source_id": "source.nfrc.cpd-alp-a-42-p1",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=ALP-A-42",
+      "media_type": "text/html",
+      "sha256": "c7d4df56518773ce2a4d6225a0e3f9610529fc2b885e033d4088ce063412092a",
+      "asset_path": ".materials/blobs/c7d4df56518773ce2a4d6225a0e3f9610529fc2b885e033d4088ce063412092a.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-alp-a-42-p2",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=ALP-A-42",
+      "media_type": "text/html",
+      "sha256": "42350e2b8e8391a6d5a0bb5bf66938c10834fe4440fc8b6aef58e1f575979f23",
+      "asset_path": ".materials/blobs/42350e2b8e8391a6d5a0bb5bf66938c10834fe4440fc8b6aef58e1f575979f23.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-alp-a-42-p3",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=ALP-A-42",
+      "media_type": "text/html",
+      "sha256": "fdbb139a8f5e28aa782db80cf173abe741cfdbef03ac1ad766db4adaea40bfc8",
+      "asset_path": ".materials/blobs/fdbb139a8f5e28aa782db80cf173abe741cfdbef03ac1ad766db4adaea40bfc8.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-alp-a-42-p4",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=ALP-A-42",
+      "media_type": "text/html",
+      "sha256": "4762d6814289c8004989069a0b777b150e73eced9e591b9f3ea681bfa2a66ef8",
+      "asset_path": ".materials/blobs/4762d6814289c8004989069a0b777b150e73eced9e591b9f3ea681bfa2a66ef8.html",
+      "row_count": 18
+    },
+    {
+      "source_id": "source.nfrc.cpd-alp-m-28-p1",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=ALP-M-28",
+      "media_type": "text/html",
+      "sha256": "5512855ad108bfa9c76a897ac83996066c81d085e706cdad07d9ba6d59a68553",
+      "asset_path": ".materials/blobs/5512855ad108bfa9c76a897ac83996066c81d085e706cdad07d9ba6d59a68553.html",
+      "row_count": 25
+    }
+  ],
+  "columns": [
+    "CPD #",
+    "Manufacturer Product Code",
+    "U-factor",
+    "SHGC",
+    "VT",
+    "Condensation Index",
+    "Product Description",
+    "Air Leakage",
+    "Condensation Resistance"
+  ],
+  "units": {
+    "U-factor": "Btu/(h·ft²·°F)",
+    "SHGC": "1",
+    "VT": "1",
+    "Condensation Index": "1",
+    "Air Leakage": "cfm/ft²",
+    "Condensation Resistance": "1"
+  },
+  "footnotes": [
+    "'-' indicates no NFRC certified value for that SKU",
+    "Air Leakage values prefixed with '<=' or '≤' denote NFRC 400 upper-bound test threshold",
+    "Key:",
+    "Click the colum headers to sort the data acording to the column header.",
+    "A dash “-” in a rating column (SHGC / VT) indicates that there are no NFRC certified values for that individual product."
+  ],
+  "denominator": {
+    "registry": "NFRC CPD",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.nfrc.cpd-alpen-lines-awning-windows",
+    "denominator_source_ids": [
+      "source.nfrc.cpd-alpen-lines-awning-windows",
+      "source.nfrc.cpd-alpen-lines-casement-windows",
+      "source.nfrc.cpd-alpen-lines-picture-windows",
+      "source.nfrc.cpd-alpen-lines-single-and-double-hung-windows",
+      "source.nfrc.cpd-alpen-lines-sliding-glass-doors",
+      "source.nfrc.cpd-alpen-lines-sliding-windows",
+      "source.nfrc.cpd-alpen-lines-specialty-windows"
+    ],
+    "total_brands": 761,
+    "target_brand": "Alpen HPP, LLC dba Alpen High Performance Products",
+    "total_lines": 27,
+    "target_brand_lines": 27,
+    "target_brand_window_lines": 23,
+    "target_brand_door_lines": 4,
+    "ingested_lines": 1,
+    "quarantined_lines": 1,
+    "total_certified_skus_in_scope": 93,
+    "line_declared_products": {
+      "ALP-A-42": 93,
+      "ALP-M-28": 228
+    },
+    "coverage_notes": "Archived 1 in-scope window line(s) (93 certified SKUs) plus out-of-scope door line capture(s) for quarantine verification."
+  }
+}

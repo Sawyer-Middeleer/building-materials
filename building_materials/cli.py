@@ -7,6 +7,7 @@ import sys
 
 from .audit import run_audit
 from .compiler import compile_dir
+from .ingest import ingest_map, ingest_verify
 from .model import (
     CompileError,
     DEFAULT_ASSETS,
@@ -91,6 +92,23 @@ def build_parser() -> argparse.ArgumentParser:
     srv.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1)")
     srv.add_argument("--port", type=int, default=8000, help="Bind port (default: 8000)")
 
+    imap = commands.add_parser("ingest-map", help="Deterministically map Silver records into Gold YAML/CSV and Quarantine")
+    imap.add_argument("--silver", required=True, type=Path, help="Silver batch directory (manifest.json + records.jsonl)")
+    imap.add_argument("--mapping", required=True, type=Path, help="Declarative mapping specification YAML")
+    imap.add_argument("--out-data", type=Path, default=None, help="Output Gold data directory (default: --data)")
+    imap.add_argument("--quarantine", required=True, type=Path, help="Quarantine output directory")
+    imap.add_argument("--dry-run", action="store_true", help="Evaluate mapping and quarantine without writing files")
+
+    iver = commands.add_parser("ingest-verify", help="Verify Silver/Gold conservation, 100%% column coverage, bounds/outliers, and 3-hop spot checks")
+    iver.add_argument("--silver", required=True, type=Path, help="Silver batch directory (manifest.json + records.jsonl)")
+    iver.add_argument("--mapping", required=True, type=Path, help="Declarative mapping specification YAML")
+    iver.add_argument("--data", dest="verify_data", type=Path, default=None, help="Gold data directory (default: top-level --data)")
+    iver.add_argument("--assets", dest="verify_assets", type=Path, default=None, help="Source blob directory (default: top-level --assets)")
+    iver.add_argument("--db", dest="verify_db", type=Path, default=None, help="Optional SQLite DB path (defaults to isolated temp DB)")
+    iver.add_argument("--quarantine", required=True, type=Path, help="Quarantine directory")
+    iver.add_argument("--out", required=True, type=Path, help="Report output path prefix (writes <out>-report.json and <out>-report.md)")
+    iver.add_argument("--spot-check", type=int, default=10, help="Number of stratified SKUs to spot-check across 3 hops (default: 10)")
+
     return cli
 
 
@@ -122,6 +140,45 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "build":
             bundle = validate_bundle(compile_dir(args.data))
             result = build_db(bundle, args.db)
+        elif args.command == "ingest-map":
+            out_data = args.out_data if args.out_data is not None else args.data
+            result = ingest_map(
+                args.silver,
+                args.mapping,
+                out_data,
+                args.quarantine,
+                dry_run=args.dry_run,
+            )
+        elif args.command == "ingest-verify":
+            verify_data = args.verify_data if args.verify_data is not None else args.data
+            if args.verify_assets is not None:
+                verify_assets = args.verify_assets
+            elif args.assets != DEFAULT_ASSETS:
+                verify_assets = args.assets
+            elif verify_data.resolve() != DEFAULT_DATA.resolve() and (verify_data.parent / ".materials").is_dir():
+                verify_assets = verify_data.parent / ".materials"
+            else:
+                verify_assets = args.assets
+
+            if args.verify_db is not None:
+                verify_db = args.verify_db
+            elif args.db != DEFAULT_DB:
+                verify_db = args.db
+            else:
+                verify_db = None
+
+            result = ingest_verify(
+                args.silver,
+                args.mapping,
+                verify_data,
+                args.quarantine,
+                args.out,
+                assets_dir=verify_assets,
+                db_path=verify_db,
+                spot_check=args.spot_check,
+            )
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+            return 0 if result["passed"] else 1
         elif args.command == "serve":
             db_path = ensure_db(args.data, args.db, auto_rebuild=not args.no_rebuild)
             server = make_server(db_path, args.assets, host=args.host, port=args.port)

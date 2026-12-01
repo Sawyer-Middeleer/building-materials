@@ -1,5 +1,6 @@
 """Minimal end-to-end tests for the Building Materials graph pipeline (per AGENTS.md)."""
 
+import csv
 import json
 from pathlib import Path
 import subprocess
@@ -453,6 +454,741 @@ properties:
                 server.shutdown()
                 server.server_close()
                 thread.join(timeout=5)
+
+    def test_catalog_ingestion_silver_to_gold_quarantine_and_verify(self):
+        with TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            data_dir = t / "data"
+            assets_dir = t / "assets"
+            db_path = t / "ingest.db"
+            silver_dir = t / "silver" / "batch-1"
+            quarantine_dir = t / "quarantine" / "batch-1"
+            out_prefix = t / "reports" / "batch-1"
+
+            # 1. Bronze primary HTML capture archived via import-source
+            html_rows = [
+                ("CPD-001", "VC-1", "0.18", "0.25", "0.42", "0.2", "View"),
+                ("CPD-002", "VC-2", "0.19", "0.26", "0.43", "&le; 0.3", "View"),
+                ("CPD-003", "VC-3", "0.20", "-", "0.44", "0.2", "View"),
+                ("CPD-004", "VC-4", "1.60", "0.30", "0.45", "0.2", "View"),
+                ("CPD-005", "VC-5", "0.17", "0.24", "0.41", "0.2", "View"),
+                ("CPD-DOOR", "VC-6", "0.25", "0.30", "0.40", "0.2", "View"),
+                ("CPD-MISS", "VC-7", "-", "0.25", "0.40", "0.2", "View"),
+                ("CPD-ZERO", "VC-8", "0.0", "0.25", "0.40", "0.2", "View"),
+                ("CPD-001", "VC-9", "0.99", "0.25", "0.42", "0.2", "View"),
+                ("EXIST-001", "VC-10", "0.22", "0.25", "0.42", "0.2", "View"),
+                ("CPD-001", "VC-1", "0.18", "0.25", "0.42", "0.2", "View"),
+            ]
+            tr_html = "\n".join(
+                f"<tr>{''.join(f'<td>{cell}</td>' for cell in row)}</tr>"
+                for row in html_rows
+            )
+            html_file = t / "cpd.html"
+            html_file.write_text(
+                f"<html><body><table id='gvResults'>{tr_html}</table></body></html>",
+                encoding="utf-8",
+            )
+            imp = self.cli_json(
+                "--data", data_dir, "--assets", assets_dir,
+                "import-source", html_file, "--id", "testreg.cpd-batch-1",
+                "--url", "https://example.com/cpd.html", "--issuer", "Test Registry",
+            )
+            source_id = imp["source"]["id"]
+            source_sha = imp["source"]["source"]["sha256"]
+            saved_blob = Path(imp["savedPath"])
+
+            # 2. Minimal Gold ontology & pre-existing colliding variant
+            (data_dir / "guides.yaml").write_text(
+                """propertyGuides:
+  uFactor: { title: U-Factor, summary: Thermal transmittance, ucumUnit: W/(m2.K) }
+  solarHeatGainCoefficient: { title: SHGC, summary: Solar heat gain, ucumUnit: "1" }
+  visibleLightTransmittance: { title: VT, summary: Visible transmittance, ucumUnit: "1" }
+  airInfiltration: { title: Air Leakage, summary: Air leakage, ucumUnit: L/(s.m2) }
+parameterGuides:
+  operationType: { title: Operation, shape: enum, role: performance, summary: Window operation }
+interfaceGuides:
+  rough-opening: { title: Rough Opening, summary: Frame opening }
+""",
+                encoding="utf-8",
+            )
+            (data_dir / "ontology.yaml").write_text(
+                f"""defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: {source_id}
+      locator: {{ table: gvResults, section: Header }}
+entities:
+  - id: actor.testco
+    kind: actor
+    label: TestCo Manufacturing
+  - id: material.fiberglass-pultruded
+    kind: material
+    label: Pultruded Fiberglass
+  - id: envelope.openings.window
+    kind: referenceDesign
+    label: Reference Window
+    expectedProfile:
+      properties: [uFactor, solarHeatGainCoefficient, visibleLightTransmittance, airInfiltration]
+      parameters: [operationType]
+      interfaces: [rough-opening]
+      materialRoles: [frame]
+  - id: product.testco.existing
+    kind: productModel
+    label: Existing Window Model
+    links:
+      - {{ predicate: manufacturedBy, target: actor.testco }}
+      - {{ predicate: realizesDesign, target: envelope.openings.window }}
+  - id: product.testco.existing.sku1
+    kind: productVariant
+    label: Existing SKU
+    identifiers:
+      - {{ namespace: nfrc, value: EXIST-001 }}
+    links:
+      - {{ predicate: isVariantOf, target: product.testco.existing }}
+      - {{ predicate: realizesDesign, target: envelope.openings.window }}
+    properties:
+      - property: uFactor
+        scope: whole-window
+        basis: simulated
+        quantity: {{ value: 0.21, unit: "Btu/(h·ft²·°F)" }}
+""",
+                encoding="utf-8",
+            )
+
+            # 3. Silver manifest.json & records.jsonl (11 rows matching html_rows)
+            silver_dir.mkdir(parents=True, exist_ok=True)
+            cols = ["CPD #", "Vendor Code", "U-factor", "SHGC", "VT", "Air Leakage", "View"]
+            manifest = {
+                "batch_id": "test-batch-1",
+                "created_at": "2026-12-01T18:00:00Z",
+                "adapter": "tests/synthetic_adapter",
+                "sources": [
+                    {
+                        "source_id": source_id,
+                        "origin": "https://example.com/cpd.html",
+                        "media_type": "text/html",
+                        "sha256": source_sha,
+                        "asset_path": str(saved_blob),
+                        "row_count": len(html_rows),
+                    }
+                ],
+                "columns": cols,
+                "units": {"U-factor": "Btu/(h·ft²·°F)", "SHGC": "1", "VT": "1", "Air Leakage": "cfm/ft²"},
+                "footnotes": ["'-' indicates uncertified value"],
+                "denominator": {
+                    "registry": "Test Registry",
+                    "total_brands": 10,
+                    "total_lines": 2,
+                    "target_brand_lines": 1,
+                    "total_certified_skus_in_scope": 5,
+                },
+            }
+            (silver_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+
+            raw_records = [
+                (1, "PRAW", "CPD-001", "VC-1", "0.18", "0.25", "0.42", "0.2", "View"),
+                (2, "CA", "CPD-002", "VC-2", "0.19", "0.26", "0.43", "≤ 0.3", "View"),
+                (3, "PRAW", "CPD-003", "VC-3", "0.20", "-", "0.44", "0.2", "View"),
+                (4, "CA", "CPD-004", "VC-4", "1.60", "0.30", "0.45", "0.2", "View"),
+                (5, "PRAW", "CPD-005", "VC-5", "0.17", "0.24", "0.41", "0.2", "View"),
+                (6, "DDSG", "CPD-DOOR", "VC-6", "0.25", "0.30", "0.40", "0.2", "View"),
+                (7, "PRAW", "CPD-MISS", "VC-7", "-", "0.25", "0.40", "0.2", "View"),
+                (8, "PRAW", "CPD-ZERO", "VC-8", "0.0", "0.25", "0.40", "0.2", "View"),
+                (9, "PRAW", "CPD-001", "VC-9", "0.99", "0.25", "0.42", "0.2", "View"),
+                (10, "PRAW", "EXIST-001", "VC-10", "0.22", "0.25", "0.42", "0.2", "View"),
+                (11, "PRAW", "CPD-001", "VC-1", "0.18", "0.25", "0.42", "0.2", "View"),
+            ]
+            with (silver_dir / "records.jsonl").open("w", encoding="utf-8") as handle:
+                for row_num, op_type, cpd, vcode, uf, shgc, vt, air, view in raw_records:
+                    rec = {
+                        "source_id": source_id,
+                        "source_sha256": source_sha,
+                        "source_row": row_num,
+                        "raw": {
+                            "CPD #": cpd,
+                            "Vendor Code": vcode,
+                            "U-factor": uf,
+                            "SHGC": shgc,
+                            "VT": vt,
+                            "Air Leakage": air,
+                            "View": view,
+                        },
+                        "context": {"operator_type": op_type, "frame_material": "Fiberglass"},
+                        "footnotes": [],
+                    }
+                    handle.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+            mapping_path = t / "mapping.yaml"
+            mapping_path.write_text(
+                """schemaVersion: 1
+specId: test-window-v1
+targetDesign: envelope.openings.window
+
+productModel:
+  id: product.testco.alpha
+  label: TestCo Alpha Window
+  manufacturedBy: actor.testco
+  masterformat: "08 53 13"
+  uniformat2: B2020
+  variantIdTemplate: "product.testco.alpha.{sku_slug}"
+  variantLabelTemplate: "TestCo Alpha ({nfrc_id})"
+  csvFile: alpha-skus.csv
+  identifiers:
+    - namespace: nfrc
+      value: "{nfrc_id}"
+  variantDefaults:
+    defaults:
+      basis: simulated
+      scope: whole-window
+      method: NFRC 100
+    links:
+      - predicate: realizesDesign
+        target: envelope.openings.window
+
+variantLinks:
+  - predicate: madeOf
+    target: "{frame_mat}"
+    qualifiers: { role: frame }
+
+derivedColumns:
+  sku_slug:
+    from: "CPD #"
+    transforms: [strip, slugify]
+  frame_mat:
+    fromContext: frame_material
+    valueMap:
+      Fiberglass: material.fiberglass-pultruded
+
+sourceRef:
+  sourceIdColumn: source_id
+  locatorTemplate:
+    table: gvResults
+    row: "{nfrc_id}"
+
+columns:
+  "CPD #":
+    disposition: mapped
+    target: identifier
+    namespace: nfrc
+    csvColumn: nfrc_id
+    transforms: [strip]
+  "Vendor Code":
+    disposition: unmapped_residual
+    reason: "Internal code retained in Silver."
+  "View":
+    disposition: ignored
+    reason: "UI action column."
+  "U-factor":
+    disposition: mapped
+    target: property
+    property: uFactor
+    csvColumn: u_factor
+    unit: "Btu/(h·ft²·°F)"
+    scope: whole-window
+    basis: simulated
+    method: NFRC 100
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  "SHGC":
+    disposition: mapped
+    target: property
+    property: solarHeatGainCoefficient
+    csvColumn: shgc
+    unit: "1"
+    scope: whole-window
+    basis: simulated
+    method: NFRC 200
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  "VT":
+    disposition: mapped
+    target: property
+    property: visibleLightTransmittance
+    csvColumn: vt
+    unit: "1"
+    scope: whole-window
+    basis: simulated
+    method: NFRC 200
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  "Air Leakage":
+    disposition: mapped
+    target: property
+    property: airInfiltration
+    csvColumn: air_infiltration
+    unit: "cfm/ft²"
+    scope: whole-window
+    basis: measured
+    method: NFRC 400
+    conditionsColumn: air_conditions
+    transforms: [strip, sentinel_to_unknown, strip_inequality_with_condition, parse_float]
+
+quarantineRules:
+  contextPredicates:
+    operator_type_not_in: ["PRAW", "CA"]
+  requiredMetrics: ["U-factor"]
+  sentinelToUnknownColumns: ["SHGC", "VT", "Air Leakage"]
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  uFactor: { hardMin: 0.01, hardMax: 17.0, softMin: 0.45, softMax: 8.52, unit: "W/(m²·K)" }
+  solarHeatGainCoefficient: { hardMin: 0.0, hardMax: 1.0 }
+  visibleLightTransmittance: { hardMin: 0.0, hardMax: 1.0 }
+  airInfiltration: { hardMin: 0.0, hardMax: 25.4, unit: "L/(s·m²)" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5
+""",
+                encoding="utf-8",
+            )
+
+            # 4. Dry-run must perform zero writes
+            dry = self.cli_json(
+                "ingest-map",
+                "--silver", silver_dir,
+                "--mapping", mapping_path,
+                "--out-data", data_dir,
+                "--quarantine", quarantine_dir,
+                "--dry-run",
+            )
+            self.assertTrue(dry["dry_run"])
+            self.assertEqual(dry["gold_mapped_rows"], 5)
+            self.assertEqual(dry["quarantined_rows"], 5)
+            self.assertEqual(dry["deduplicated_rows"], 1)
+            self.assertFalse((data_dir / "products").exists())
+            self.assertFalse(quarantine_dir.exists())
+
+            # 5. Execute ingest-map
+            mapped = self.cli_json(
+                "ingest-map",
+                "--silver", silver_dir,
+                "--mapping", mapping_path,
+                "--out-data", data_dir,
+                "--quarantine", quarantine_dir,
+            )
+            self.assertEqual(mapped["gold_mapped_rows"], 5)
+            self.assertEqual(mapped["quarantined_rows"], 5)
+            self.assertEqual(mapped["deduplicated_rows"], 1)
+            self.assertEqual(
+                mapped["by_reason"],
+                {
+                    "design-scope-mismatch": 1,
+                    "missing-or-unparseable-core-metric": 1,
+                    "bounds-hard-violation": 1,
+                    "duplicate-id-conflict": 2,
+                },
+            )
+
+            gold_csv = Path(mapped["gold_csv_path"])
+            self.assertTrue(Path(mapped["gold_yaml_path"]).is_file())
+            self.assertTrue(gold_csv.is_file())
+            with gold_csv.open("r", encoding="utf-8", newline="") as handle:
+                emitted_rows = list(csv.DictReader(handle))
+            self.assertEqual(len(emitted_rows), 5)
+            for erow in emitted_rows:
+                self.assertNotIn("-", erow.values())
+                self.assertTrue(erow["air_conditions"].strip())
+                self.assertFalse(erow["air_infiltration"].startswith(("≤", "<=")))
+
+            # 6. Gold gates: validate, build, audit, facts
+            val = self.cli_json("--data", data_dir, "validate")
+            self.assertTrue(val["valid"])
+            self.cli_json("--data", data_dir, "--assets", assets_dir, "--db", db_path, "build")
+            aud = self.cli_json("--data", data_dir, "--assets", assets_dir, "--db", db_path, "audit")
+            self.assertTrue(aud["ok"], aud)
+
+            facts_sentinel = self.cli_json(
+                "--data", data_dir, "--assets", assets_dir, "--db", db_path,
+                "facts", "product.testco.alpha.cpd-003",
+            )
+            shgc_stmt = next(s for s in facts_sentinel["statements"] if s["property"] == "solarHeatGainCoefficient")
+            self.assertEqual(shgc_stmt["state"], "unknown")
+
+            facts_ineq = self.cli_json(
+                "--data", data_dir, "--assets", assets_dir, "--db", db_path,
+                "facts", "product.testco.alpha.cpd-002",
+            )
+            air_stmt = next(s for s in facts_ineq["statements"] if s["property"] == "airInfiltration")
+            self.assertEqual(air_stmt["quantity"]["value"], 0.3)
+            self.assertIn("≤ 0.3", air_stmt["conditions"])
+            self.assertEqual(air_stmt["siQuantity"]["unit"], "L/(s·m²)")
+
+            # 7. Verify via ingest-verify (3-hop spot check, soft bound + peer outlier flags)
+            ver = self.cli_json(
+                "ingest-verify",
+                "--silver", silver_dir,
+                "--mapping", mapping_path,
+                "--data", data_dir,
+                "--assets", assets_dir,
+                "--quarantine", quarantine_dir,
+                "--out", out_prefix,
+                "--spot-check", "5",
+            )
+            self.assertTrue(ver["passed"], ver)
+            self.assertTrue(ver["row_accounting"]["bronze_equals_silver"])
+            self.assertTrue(ver["row_accounting"]["silver_conserved"])
+            self.assertEqual(ver["column_accounting"]["coverage_pct"], 100.0)
+            self.assertEqual(ver["column_accounting"]["unaccounted"], [])
+            self.assertEqual(ver["bounds_and_outliers"]["sentinel_counts"]["solarHeatGainCoefficient"], 1)
+            self.assertEqual(ver["bounds_and_outliers"]["inequality_counts"]["airInfiltration"], 1)
+            self.assertTrue(
+                any(
+                    v["variant_id"] == "product.testco.alpha.cpd-004" and v["severity"] == "warning"
+                    for v in ver["bounds_and_outliers"]["bounds_violations"]
+                )
+            )
+            self.assertTrue(
+                any(
+                    o["variant_id"] == "product.testco.alpha.cpd-004"
+                    for o in ver["bounds_and_outliers"]["peer_outliers"]
+                )
+            )
+            self.assertTrue(ver["spot_checks"]["passed"])
+            self.assertEqual(ver["spot_checks"]["sampled_count"], 5)
+            self.assertTrue(Path(f"{out_prefix}-report.json").is_file())
+            self.assertTrue(Path(f"{out_prefix}-report.md").is_file())
+
+            # 8. Negative verification: unaccounted Silver column fails exit code 1
+            bad_manifest = dict(manifest)
+            bad_manifest["columns"] = [*cols, "Extra Column"]
+            (silver_dir / "manifest.json").write_text(json.dumps(bad_manifest, indent=2), encoding="utf-8")
+            bad_ver = run_cli(
+                "ingest-verify",
+                "--silver", silver_dir,
+                "--mapping", mapping_path,
+                "--data", data_dir,
+                "--assets", assets_dir,
+                "--quarantine", quarantine_dir,
+                "--out", out_prefix,
+            )
+            self.assertNotEqual(bad_ver.returncode, 0)
+            bad_report = json.loads(bad_ver.stdout)
+            self.assertFalse(bad_report["passed"])
+            self.assertEqual(bad_report["column_accounting"]["unaccounted"], ["Extra Column"])
+
+            # Negative verification: tampered Gold CSV value fails 3-hop spot check
+            (silver_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+            csv_text = gold_csv.read_text(encoding="utf-8")
+            gold_csv.write_text(csv_text.replace("0.18", "0.95", 1), encoding="utf-8")
+            tamper_ver = run_cli(
+                "ingest-verify",
+                "--silver", silver_dir,
+                "--mapping", mapping_path,
+                "--data", data_dir,
+                "--assets", assets_dir,
+                "--quarantine", quarantine_dir,
+                "--out", out_prefix,
+                "--spot-check", "5",
+            )
+            self.assertNotEqual(tamper_ver.returncode, 0)
+            tamper_report = json.loads(tamper_ver.stdout)
+            self.assertFalse(tamper_report["passed"])
+            self.assertFalse(tamper_report["spot_checks"]["passed"])
+
+            # 9. EPD quantityBasis + multi-scope + valueType:boolean + quarantine integrity
+            epd_root = t / "epd_case"
+            epd_data = epd_root / "data"
+            epd_assets = epd_root / "assets"
+            epd_db = epd_root / "epd.db"
+            epd_silver = epd_root / "silver"
+            epd_quarantine = epd_root / "quarantine"
+            epd_out = epd_root / "reports" / "epd-batch"
+
+            epd_rows = [
+                ("EPD-001", "120.5", "15.2", "C1-C4", "true"),
+                ("EPD-002", "110.0", "12.0", "C1-C4", "0"),
+                ("EPD-BAD", "105.0", "10.0", "cradle-to-gate", "true"),
+                ("EPD-BADBOOL", "100.0", "10.0", "C1-C4", "maybe"),
+            ]
+            epd_tr = "\n".join(
+                f"<tr>{''.join(f'<td>{cell}</td>' for cell in row)}</tr>"
+                for row in epd_rows
+            )
+            epd_html = epd_root / "epd.html"
+            epd_root.mkdir(parents=True, exist_ok=True)
+            epd_html.write_text(
+                f"<html><body><table id='epdTable'>{epd_tr}</table></body></html>",
+                encoding="utf-8",
+            )
+            epd_imp = self.cli_json(
+                "--data", epd_data, "--assets", epd_assets,
+                "import-source", epd_html, "--id", "testepd.batch-1",
+                "--url", "https://example.com/epd.html", "--issuer", "Test EPD",
+            )
+            epd_src_id = epd_imp["source"]["id"]
+            epd_src_sha = epd_imp["source"]["source"]["sha256"]
+            epd_blob = Path(epd_imp["savedPath"])
+
+            (epd_data / "guides.yaml").write_text(
+                """propertyGuides:
+  gwp: { title: GWP, summary: Global warming potential, ucumUnit: kg CO2e/m2 }
+  verifiedFlag: { title: Verified Flag, summary: Third-party verified }
+parameterGuides:
+  frameType: { title: Frame, shape: enum, role: performance, summary: Frame type }
+interfaceGuides:
+  rough-opening: { title: Rough Opening, summary: Frame opening }
+""",
+                encoding="utf-8",
+            )
+            (epd_data / "ontology.yaml").write_text(
+                f"""defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: {epd_src_id}
+      locator: {{ table: epdTable, section: Header }}
+entities:
+  - id: actor.epdco
+    kind: actor
+    label: EPDCo Manufacturing
+  - id: envelope.openings.window
+    kind: referenceDesign
+    label: Reference Window
+    expectedProfile:
+      properties: [gwp, verifiedFlag]
+      parameters: [frameType]
+      interfaces: [rough-opening]
+      materialRoles: [frame]
+""",
+                encoding="utf-8",
+            )
+
+            epd_silver.mkdir(parents=True, exist_ok=True)
+            epd_manifest = {
+                "batch_id": "epd-batch-1",
+                "created_at": "2026-12-01T18:30:00Z",
+                "adapter": "tests/epd_adapter",
+                "sources": [
+                    {
+                        "source_id": epd_src_id,
+                        "origin": "https://example.com/epd.html",
+                        "media_type": "text/html",
+                        "sha256": epd_src_sha,
+                        "asset_path": str(epd_blob),
+                        "row_count": len(epd_rows),
+                    }
+                ],
+                "columns": ["EPD ID", "GWP A1-A3", "GWP C1-C4", "Scope C", "Verified"],
+                "units": {"GWP A1-A3": "kg CO2e/m²", "GWP C1-C4": "kg CO2e/m²"},
+                "footnotes": [],
+                "denominator": {"registry": "Test EPD", "total_certified_skus_in_scope": 4},
+            }
+            (epd_silver / "manifest.json").write_text(json.dumps(epd_manifest, indent=2), encoding="utf-8")
+            with (epd_silver / "records.jsonl").open("w", encoding="utf-8") as handle:
+                for rnum, (eid, ga, gc, sc_c, ver_val) in enumerate(epd_rows, start=1):
+                    handle.write(
+                        json.dumps(
+                            {
+                                "source_id": epd_src_id,
+                                "source_sha256": epd_src_sha,
+                                "source_row": rnum,
+                                "raw": {
+                                    "EPD ID": eid,
+                                    "GWP A1-A3": ga,
+                                    "GWP C1-C4": gc,
+                                    "Scope C": sc_c,
+                                    "Verified": ver_val,
+                                },
+                                "context": {},
+                                "footnotes": [],
+                            },
+                            ensure_ascii=False,
+                        )
+                        + "\n"
+                    )
+
+            epd_mapping = epd_root / "epd-mapping.yaml"
+            epd_mapping.write_text(
+                """schemaVersion: 1
+specId: test-epd-v1
+targetDesign: envelope.openings.window
+
+productModel:
+  id: product.epdco.panel
+  label: EPDCo Panel
+  manufacturedBy: actor.epdco
+  variantIdTemplate: "product.epdco.panel.{sku_slug}"
+  variantLabelTemplate: "EPDCo Panel ({epd_id})"
+  csvFile: panel-skus.csv
+  identifiers:
+    - namespace: epd
+      value: "{epd_id}"
+  variantDefaults:
+    defaults:
+      basis: manufacturer-declared
+      scope: A1-A3
+      method: EN 15804
+    links:
+      - predicate: realizesDesign
+        target: envelope.openings.window
+
+derivedColumns:
+  sku_slug:
+    from: "EPD ID"
+    transforms: [strip, slugify]
+  gwp_c_scope:
+    from: "Scope C"
+    transforms: [strip]
+
+sourceRef:
+  sourceIdColumn: source_id
+  locatorTemplate:
+    table: epdTable
+    row: "{epd_id}"
+
+columns:
+  "EPD ID":
+    disposition: mapped
+    target: identifier
+    namespace: epd
+    csvColumn: epd_id
+    transforms: [strip]
+  "GWP A1-A3":
+    disposition: mapped
+    target: property
+    property: gwp
+    csvColumn: gwp_a
+    unit: "kg CO2e/m²"
+    quantityBasis: "1 m² assembly"
+    basis: manufacturer-declared
+    method: EN 15804
+    transforms: [strip, parse_float]
+  "GWP C1-C4":
+    disposition: mapped
+    target: property
+    property: gwp
+    csvColumn: gwp_c
+    unit: "kg CO2e/m²"
+    scope: "{gwp_c_scope}"
+    quantityBasis: "1 m² assembly"
+    basis: manufacturer-declared
+    method: EN 15804
+    transforms: [strip, parse_float]
+  "Scope C":
+    disposition: unmapped_residual
+    reason: "Module scope column consumed via derivedColumns."
+  "Verified":
+    disposition: mapped
+    target: property
+    property: verifiedFlag
+    valueType: boolean
+    csvColumn: verified
+    scope: whole-window
+    basis: manufacturer-declared
+    method: EN 15804
+    transforms: [strip]
+
+quarantineRules:
+  requiredMetrics: ["GWP A1-A3", "GWP C1-C4"]
+
+bounds:
+  gwp: { hardMin: 0.0, hardMax: 5000.0 }
+""",
+                encoding="utf-8",
+            )
+
+            epd_mapped = self.cli_json(
+                "ingest-map",
+                "--silver", epd_silver,
+                "--mapping", epd_mapping,
+                "--out-data", epd_data,
+                "--quarantine", epd_quarantine,
+            )
+            self.assertEqual(epd_mapped["gold_mapped_rows"], 2)
+            self.assertEqual(epd_mapped["quarantined_rows"], 2)
+            self.assertEqual(
+                epd_mapped["by_reason"],
+                {"standard-or-scope-conflict": 1, "missing-or-unparseable-core-metric": 1},
+            )
+
+            epd_val = self.cli_json("--data", epd_data, "validate")
+            self.assertTrue(epd_val["valid"])
+            self.cli_json("--data", epd_data, "--assets", epd_assets, "--db", epd_db, "build")
+            epd_facts = self.cli_json(
+                "--data", epd_data, "--assets", epd_assets, "--db", epd_db,
+                "facts", "product.epdco.panel.epd-001",
+            )
+            gwp_by_scope = {s["scope"]: s for s in epd_facts["statements"] if s["property"] == "gwp"}
+            self.assertEqual(set(gwp_by_scope.keys()), {"A1-A3", "C1-C4"})
+            self.assertEqual(gwp_by_scope["A1-A3"]["quantity"]["value"], 120.5)
+            self.assertEqual(gwp_by_scope["A1-A3"]["quantity"]["basis"], "1 m² assembly")
+            self.assertEqual(gwp_by_scope["C1-C4"]["quantity"]["value"], 15.2)
+            self.assertEqual(gwp_by_scope["C1-C4"]["quantity"]["basis"], "1 m² assembly")
+            ver_stmt_1 = next(s for s in epd_facts["statements"] if s["property"] == "verifiedFlag")
+            self.assertIs(ver_stmt_1["value"], True)
+            epd_facts_2 = self.cli_json(
+                "--data", epd_data, "--assets", epd_assets, "--db", epd_db,
+                "facts", "product.epdco.panel.epd-002",
+            )
+            ver_stmt_2 = next(s for s in epd_facts_2["statements"] if s["property"] == "verifiedFlag")
+            self.assertIs(ver_stmt_2["value"], False)
+
+            epd_ver = self.cli_json(
+                "ingest-verify",
+                "--silver", epd_silver,
+                "--mapping", epd_mapping,
+                "--data", epd_data,
+                "--assets", epd_assets,
+                "--quarantine", epd_quarantine,
+                "--out", epd_out,
+                "--spot-check", "2",
+            )
+            self.assertTrue(epd_ver["passed"], epd_ver)
+            self.assertTrue(epd_ver["spot_checks"]["passed"], epd_ver["spot_checks"])
+            self.assertEqual(epd_ver["spot_checks"]["sampled_count"], 2)
+
+            # Negative verification: duplicate quarantine row, invalid reason_code, & fabricated key fail row_accounting
+            q_file = epd_quarantine / "quarantine.jsonl"
+            orig_q = q_file.read_text(encoding="utf-8")
+            q_lines = [ln for ln in orig_q.splitlines() if ln.strip()]
+            q_file.write_text(orig_q + q_lines[0] + "\n", encoding="utf-8")
+            dup_q_ver = run_cli(
+                "ingest-verify",
+                "--silver", epd_silver,
+                "--mapping", epd_mapping,
+                "--data", epd_data,
+                "--assets", epd_assets,
+                "--quarantine", epd_quarantine,
+                "--out", epd_out,
+            )
+            self.assertNotEqual(dup_q_ver.returncode, 0)
+            dup_q_report = json.loads(dup_q_ver.stdout)
+            self.assertFalse(dup_q_report["passed"])
+            self.assertFalse(dup_q_report["row_accounting"]["silver_conserved"])
+            self.assertFalse(dup_q_report["row_accounting"]["quarantine_unique_rows"])
+
+            bad_q_entry = json.loads(q_lines[0])
+            bad_q_entry["reason_code"] = "bogus-reason"
+            q_file.write_text("\n".join([json.dumps(bad_q_entry), *q_lines[1:]]) + "\n", encoding="utf-8")
+            bad_rc_ver = run_cli(
+                "ingest-verify",
+                "--silver", epd_silver,
+                "--mapping", epd_mapping,
+                "--data", epd_data,
+                "--assets", epd_assets,
+                "--quarantine", epd_quarantine,
+                "--out", epd_out,
+            )
+            self.assertNotEqual(bad_rc_ver.returncode, 0)
+            bad_rc_report = json.loads(bad_rc_ver.stdout)
+            self.assertFalse(bad_rc_report["passed"])
+            self.assertFalse(bad_rc_report["row_accounting"]["silver_conserved"])
+            self.assertFalse(bad_rc_report["row_accounting"]["quarantine_valid_reasons"])
+
+            fab_q_entry = json.loads(q_lines[0])
+            fab_q_entry["source_row"] = 999
+            q_file.write_text("\n".join([json.dumps(fab_q_entry), *q_lines[1:]]) + "\n", encoding="utf-8")
+            fab_ver = run_cli(
+                "ingest-verify",
+                "--silver", epd_silver,
+                "--mapping", epd_mapping,
+                "--data", epd_data,
+                "--assets", epd_assets,
+                "--quarantine", epd_quarantine,
+                "--out", epd_out,
+            )
+            self.assertNotEqual(fab_ver.returncode, 0)
+            fab_report = json.loads(fab_ver.stdout)
+            self.assertFalse(fab_report["passed"])
+            self.assertFalse(fab_report["row_accounting"]["silver_conserved"])
+            self.assertFalse(fab_report["row_accounting"]["quarantine_in_silver"])
 
 
 if __name__ == "__main__":

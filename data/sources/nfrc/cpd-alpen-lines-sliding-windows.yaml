@@ -1,0 +1,11 @@
+id: source.nfrc.cpd-alpen-lines-sliding-windows
+kind: source
+label: NFRC CPD Alpen HPP, LLC dba Alpen High Performance Products Product Lines —
+  Sliding Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 7c2ef67f46c045eb071fd436f735373e5f721b89209a48c9db563a9ff87dee7d
+  retrievedAt: 2026-12-01T19:32:20.348922+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

@@ -1,0 +1,11 @@
+id: source.nfrc.cpd-alpen-lines-awning-windows
+kind: source
+label: NFRC CPD Alpen HPP, LLC dba Alpen High Performance Products Product Lines —
+  Awning Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: b51ab39cc66c12b029c2d9139f4801263a776003e25e7d9deee81d79ce65aad7
+  retrievedAt: 2026-12-01T19:32:17.426664+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

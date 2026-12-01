@@ -142,3 +142,49 @@ entities:
       - predicate: produces
         target: material.polypropylene-weatherstrip
         qualifiers: { role: extruded weatherstripping profile }
+
+  - id: material.fiberglass-pultruded
+    kind: material
+    label: Foam-filled pultruded fiberglass frame and sash profile
+    description: Long-strand continuous glass-fiber pultruded composite window frame and sash members filled with closed-cell insulating foam (NFRC frame/sash code FF); thermoset resin chemistry is not publicly disclosed in the cited Alpen datasheet.
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.nfrc.cpd-code-listing
+          locator: { page: 4, section: "FRAME AND SASH CODES" }
+        - source: source.manufacturers.alpen.zenith-residential
+          locator: { section: "Zenith Series Fiberglass Windows", quote: "Long strand pultruded fiberglass frame" }
+    links:
+      - predicate: hasComposition
+        target: chem.sio2
+        qualifiers: { role: continuous glass-fiber reinforcement }
+      - predicate: hasComposition
+        target: chem.polyurethane
+        qualifiers: { role: closed-cell insulating cavity foam }
+    guide:
+      summary: Pultruded glass-fiber composite profiles filled with closed-cell insulating foam, combining low thermal conductivity with high structural stiffness and low thermal expansion.
+
+  - id: process.fabrication.pultruded-fiberglass-profile
+    kind: process
+    label: Long-strand fiberglass pultrusion & closed-cell cavity foam filling
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.nfrc.cpd-code-listing
+          locator: { page: 4, section: "FRAME AND SASH CODES" }
+        - source: source.manufacturers.alpen.zenith-residential
+          locator: { section: "Zenith Series Fiberglass Windows", quote: "Super-insulating closed-cell foam in both the frame and sash cavities" }
+    links:
+      - predicate: performedBy
+        target: actor.alpen
+        qualifiers: { role: pultruded fiberglass window manufacturer }
+      - predicate: uses
+        target: chem.sio2
+        qualifiers: { role: continuous glass-fiber roving feedstock }
+      - predicate: uses
+        target: chem.polyurethane
+        qualifiers: { role: closed-cell cavity foam fill }
+      - predicate: produces
+        target: material.fiberglass-pultruded
+        qualifiers: { role: foam-filled pultruded fiberglass frame and sash }

@@ -1,0 +1,162 @@
+defaults:
+  basis: simulated
+  evidence:
+  - source: source.nfrc.cpd-alp-a-42-p1
+    locator:
+      table: gvResults
+      section: General Information
+entities:
+- id: product.alpen.zenith-alp-a-42
+  kind: productModel
+  label: Alpen Zenith ALP-A-42 Fiberglass Awning Window
+  description: Alpen High Performance Products Zenith Awning (ALP-A-42) window series
+    with foam-filled pultruded fiberglass frame and sash (NFRC FF/FF) and triple-
+    or quad-pane suspended-film glazing options.
+  identifiers:
+  - namespace: masterformat
+    value: 08 54 13
+  - namespace: uniformat2
+    value: B2020
+  parameters:
+    operationType:
+      values:
+      - awning
+      evidence:
+      - source: source.nfrc.cpd-alp-a-42-p1
+        locator:
+          section: General Information
+          anchor: ctl00_MainContent_lblOperator
+      - source: source.nfrc.cpd-code-listing
+        locator:
+          page: 1
+          section: PRODUCT TYPE CODES
+    jambDepth:
+      values:
+      - 3.25
+      unit: in
+      evidence:
+      - source: source.manufacturers.alpen.zenith-casement-awning
+        locator:
+          page: 2
+          section: 'WINDOW DETAILS: SECTIONS AND DIMENSIONS'
+  links:
+  - predicate: manufacturedBy
+    target: actor.alpen
+    evidence:
+    - source: source.nfrc.cpd-alpen-lines-awning-windows
+      locator:
+        table: Product Lines
+        row: ALP-A-42
+  - predicate: realizesDesign
+    target: envelope.openings.window
+  - predicate: compatibleWith
+    target: envelope.openings
+    qualifiers:
+      interface: rough-opening
+      role: flange-or-nail-fin-frame
+    evidence:
+    - source: source.manufacturers.alpen.zenith-casement-awning
+      locator:
+        page: 2
+        section: 'WINDOW DETAILS: SECTIONS AND DIMENSIONS'
+  - predicate: compatibleWith
+    target: envelope.openings.flashing
+    qualifiers:
+      interface: drainage-plane
+      role: non-integral-aluminum-nail-fin
+    evidence:
+    - source: source.manufacturers.alpen.zenith-casement-awning
+      locator:
+        page: 3
+        section: 'WINDOW DETAILS: NON INTEGRAL ALUMINUM NAIL FIN'
+  properties:
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: No published product-specific EPD archived for Alpen Zenith ALP-A-42
+      in this NFRC CPD pilot.
+  - property: installedCostPerArea
+    scope: whole-window
+    state: unknown
+    conditions: Dealer-quoted residential/commercial product; installed pricing not
+      published in NFRC CPD.
+  - property: serviceLife
+    scope: whole-window
+    state: unknown
+    conditions: Full reference service life not declared in NFRC CPD or Zenith section
+      details.
+  guide:
+    summary: Pultruded foam-filled fiberglass awning window line (Alpen Zenith ALP-A-42,
+      NFRC PRAW) with 93 NFRC-certified argon and krypton glazing configurations achieving
+      whole-window U-factors down to 0.13 Btu/(h·ft²·°F).
+    tradeoffs: Ultra-low conductive heat loss (U 0.13–0.27) via foam-filled pultruded
+      fiberglass frames and triple/quad suspended-film IGU packages, with higher glazing
+      cost for krypton-filled configurations.
+  variantDefaults:
+    defaults:
+      basis: simulated
+      scope: whole-window
+      method: NFRC 100 / 200 / 400
+      evidence:
+      - source: source.nfrc.cpd-alp-a-42-p1
+        locator:
+          table: gvResults
+          section: General Information
+    links:
+    - predicate: realizesDesign
+      target: envelope.openings.window
+    - predicate: madeOf
+      target: material.soda-lime-glass
+      qualifiers:
+        role: glazing substrate
+  variantsTable:
+    csv: zenith-alp-a-42-skus.csv
+    idTemplate: product.alpen.zenith-alp-a-42.{sku_slug}
+    labelTemplate: Alpen Zenith ALP-A-42 ({nfrc_id})
+    identifiers:
+    - namespace: nfrc
+      value: '{nfrc_id}'
+    defaults:
+      basis: simulated
+      scope: whole-window
+      method: NFRC 100 / 200 / 400
+      evidence:
+      - source: '{source_id}'
+        locator:
+          table: gvResults
+          row: '{nfrc_id}'
+    links:
+    - predicate: madeOf
+      target: '{frame_material}'
+      qualifiers:
+        role: frame and sash
+    - predicate: madeOf
+      target: '{gas_fill_material}'
+      qualifiers:
+        role: insulating cavity gas
+    columns:
+      u_factor:
+        property: uFactor
+        unit: Btu/(h·ft²·°F)
+        basis: simulated
+        scope: whole-window
+        method: NFRC 100
+      shgc:
+        property: solarHeatGainCoefficient
+        unit: '1'
+        basis: simulated
+        scope: whole-window
+        method: NFRC 200
+      vt:
+        property: visibleLightTransmittance
+        unit: '1'
+        basis: simulated
+        scope: whole-window
+        method: NFRC 200
+      air_infiltration:
+        property: airInfiltration
+        unit: cfm/ft²
+        basis: measured
+        scope: whole-window
+        method: NFRC 400
+        conditions: '{air_conditions}'

@@ -1,0 +1,11 @@
+id: source.nfrc.cpd-alpen-lines-sliding-glass-doors
+kind: source
+label: NFRC CPD Alpen HPP, LLC dba Alpen High Performance Products Product Lines —
+  Sliding Glass Doors
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 757c6778c616c111bff1917bc6be91d318ca7f8ee405165f111f39f57f81def2
+  retrievedAt: 2026-12-01T19:32:19.789512+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

@@ -1,0 +1,11 @@
+id: source.nfrc.cpd-alpen-lines-specialty-windows
+kind: source
+label: NFRC CPD Alpen HPP, LLC dba Alpen High Performance Products Product Lines —
+  Specialty Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 8027f970eaaeb4f5df358609a1b307c434eadd7b09fd1b03eead9309cee1f039
+  retrievedAt: 2026-12-01T19:32:20.935980+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

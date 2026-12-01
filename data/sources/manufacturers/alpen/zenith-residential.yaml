@@ -1,0 +1,10 @@
+id: source.manufacturers.alpen.zenith-residential
+kind: source
+label: Alpen Zenith Series Fiberglass Windows Product Overview
+source:
+  origin: https://www.thinkalpen.com/zenith-residential-windows
+  mediaType: text/html
+  sha256: d9a32440372c3768389dbc3a6c96a494e93a6d231531aa2f4051865a06475a92
+  retrievedAt: 2026-12-01T19:32:25.209681+00:00
+  issuer: Alpen High Performance Products
+revision: 2026-12-01

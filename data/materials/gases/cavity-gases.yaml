@@ -23,3 +23,38 @@ entities:
         evidence:
           - source: source.manufacturers.vitro.solarban-70
             locator: { page: 2, table: Insulating Glass Unit Performance Comparisons, column: Winter Argon }
+
+  - id: material.krypton-fill
+    kind: material
+    label: Krypton gas cavity fill
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.nfrc.cpd-code-listing
+          locator: { page: 6, section: "GAP (GAS) FILL CODES" }
+        - source: source.agencies.nih.pubchem-krypton
+          locator: { section: "Names and Identifiers", quote: "7439-90-9" }
+    links:
+      - predicate: hasComposition
+        target: chem.kr
+        qualifiers: { role: noble-gas thermal cavity fill }
+
+  - id: process.fabrication.krypton-gas-separation
+    kind: process
+    label: Cryogenic air-separation krypton purification for IGU cavities
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.manufacturers.alpen.zenith-casement-awning
+          locator: { page: 1, section: "WINDOW DETAILS: GLAZING OPTIONS" }
+    links:
+      - predicate: performedBy
+        target: actor.gas-supplier
+        qualifiers: { role: industrial gas supplier }
+      - predicate: uses
+        target: chem.kr
+        qualifiers: { role: purified krypton gas }
+      - predicate: produces
+        target: material.krypton-fill
+        qualifiers: { role: krypton IGU cavity fill }

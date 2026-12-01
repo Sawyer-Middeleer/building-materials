@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-mfr-directory
+kind: source
+label: NFRC CPD Manufacturer Directory Search Page
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_default_ByMfr.aspx?SearchOption=M
+  mediaType: text/html
+  sha256: a1268995a06f17aa416ac576a96091467c6dc9722dfc119a7c24b5f25712e092
+  retrievedAt: 2026-12-01T19:32:16.855939+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

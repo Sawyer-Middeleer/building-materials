@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-code-listing
+kind: source
+label: NFRC Certified Products Directory (CPD) 2.0 Code Listing
+source:
+  origin: https://cdn.ymaws.com/nfrccommunity.org/resource/resmgr/cpd-2_0info/nfrc_cpd_code_listing.pdf
+  mediaType: application/pdf
+  sha256: a85df011e35177bb7baab9c461477a207ac5ae3c842349ad32b17ac5f7aa5970
+  retrievedAt: 2026-12-01T19:32:16.251389+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01
