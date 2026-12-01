@@ -4,3 +4,5 @@ __pycache__/
 .venv/
 web/node_modules/
 web/dist/
+# Temporary pre-archival fetch captures (archive primary files via import-source into .materials/blobs/)
+ingestion/tmp/

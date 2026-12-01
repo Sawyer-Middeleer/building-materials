@@ -1,0 +1,8 @@
+{
+  "batch_id": "nfrc-oldcastle-via-k-90",
+  "quarantined_count": 25,
+  "by_reason": {
+    "design-scope-mismatch": 25
+  },
+  "deduplicated_count": 0
+}

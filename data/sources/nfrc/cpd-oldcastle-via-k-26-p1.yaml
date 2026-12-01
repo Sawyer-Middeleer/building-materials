@@ -1,0 +1,9 @@
+id: source.nfrc.cpd-oldcastle-via-k-26-p1
+kind: source
+label: NFRC CPD Detail VIA-K-26 (Reliance Curtain Wall) Page 1
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=VIA-K-26
+  mediaType: text/html
+  sha256: f070d8cac79c7e02cd23fa0cde44eea91ccb7b9787c9813cd63869bf61842e48
+  retrievedAt: 2026-12-01T20:37:54.786333+00:00
+  issuer: National Fenestration Rating Council

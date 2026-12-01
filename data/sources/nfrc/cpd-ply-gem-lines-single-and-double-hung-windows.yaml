@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-ply-gem-lines-single-and-double-hung-windows
+kind: source
+label: NFRC CPD Ply Gem Window Group Product Lines — Single and Double Hung Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: de877a6359a78b42a42ee90d636090b8fd57de9f558bda8af8c0cbe7695682c9
+  retrievedAt: 2026-12-01T20:31:51.078277+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

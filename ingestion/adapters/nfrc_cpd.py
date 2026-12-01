@@ -35,12 +35,44 @@ NFRC_CODE_LISTING_URL = (
     "https://cdn.ymaws.com/nfrccommunity.org/resource/resmgr/cpd-2_0info/nfrc_cpd_code_listing.pdf"
 )
 
-MIN_DELAY_SECONDS = 1.8
+MIN_DELAY_SECONDS = 2.0
 DEFAULT_TIMEOUT_SECONDS = 30.0
 DEFAULT_RETRIES = 3
 
 GAP_FILL_RE = re.compile(r"Fill\s+\d+\s*:\s*([A-Z0-9]+)\b")
-SERIES_PREFIX_RE = re.compile(r"^([A-Z]+-[A-Z0-9]+-\d+)-")
+SERIES_PREFIX_RE = re.compile(r"^([A-Z0-9]+-[A-Z0-9]+-[A-Z0-9]+)-")
+WINDOW_OPERATOR_TYPES = frozenset({
+    "PRAW",
+    "CSSV",
+    "CSDV",
+    "FIXD",
+    "VSSH",
+    "VSDH",
+    "HSOX",
+    "HSXX",
+    "FXTR",
+    "DATT",
+    "GWGH",
+    "PVHR",
+    "AW",
+    "CA",
+    "PRCA",
+    "SH",
+    "DH",
+    "HS",
+    "FX",
+    "PC",
+    "TR",
+})
+
+
+def _classify_product_type_bucket(text: str) -> str:
+    low = text.lower()
+    if "door" in low or "sidelite" in low:
+        return "door"
+    if ("window" in low or "transom" in low) and "window wall" not in low:
+        return "window"
+    return "other"
 
 
 def _slugify(text: str) -> str:
@@ -152,28 +184,66 @@ def _parse_select_options(html_text: str, select_id: str) -> list[tuple[str, str
     return out
 
 
+def search_mfr_directory(
+    *,
+    data_dir: Path,
+    assets_dir: Path,
+    query: str,
+    mfr_directory_source_id: str = "source.nfrc.cpd-mfr-directory",
+) -> dict[str, Any]:
+    """Search the already-archived NFRC CPD manufacturer directory without HTTP requests."""
+    mdir_doc = _load_source_manifest(Path(data_dir), mfr_directory_source_id)
+    mdir_blob = asset_path(Path(assets_dir), mdir_doc["source"]["sha256"], mdir_doc["source"]["mediaType"])
+    if not mdir_blob.is_file():
+        raise FileNotFoundError(f"Archived NFRC directory blob missing: {mdir_blob}")
+    html_text = mdir_blob.read_text(encoding="utf-8", errors="replace")
+    opts = _parse_select_options(html_text, "ctl00_MainContent_ddlMfrs")
+    valid = [(v, l) for v, l in opts if v and v not in {"0", "-1"}]
+    needle = query.strip().lower()
+    matches = [
+        {"mfr_id": v, "mfr_label": l}
+        for v, l in valid
+        if not needle or needle in l.lower() or needle == v.lower()
+    ]
+    return {
+        "source_id": mdir_doc["id"],
+        "total_brands": len(valid),
+        "query": query,
+        "match_count": len(matches),
+        "matches": matches,
+    }
+
+
 def fetch_nfrc_pilot(
     *,
     out_dir: Path,
-    mfr_id: str = "1366",
+    mfr_id: str | None = None,
+    mfr_name: str | None = None,
+    brand_slug: str | None = None,
     lines: list[str] | None = None,
     max_pages_map: dict[str, int] | None = None,
+    default_max_pages: int | None = None,
     delay: float = MIN_DELAY_SECONDS,
     timeout: float = DEFAULT_TIMEOUT_SECONDS,
     retries: int = DEFAULT_RETRIES,
     include_code_listing: bool = True,
+    include_mfr_directory: bool = True,
+    include_denominator: bool = True,
 ) -> dict[str, Any]:
-    """Politely capture NFRC CPD code listing, brand denominator exports, and SKU HTML pages."""
+    """Politely capture NFRC CPD brand denominator exports and/or SKU detail HTML pages."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    lines = lines or ["ALP-A-42", "ALP-M-28"]
+    lines = list(lines) if lines else []
     max_pages_map = max_pages_map or {}
+
+    if not include_denominator and not lines and not include_code_listing:
+        raise ValueError("Nothing to fetch: provide --lines or omit --skip-denominator.")
 
     session = PoliteNfrcSession(delay=delay, timeout=timeout, retries=retries)
     captured: list[dict[str, Any]] = []
 
     if include_code_listing:
-        pdf_bytes, pdf_url, _ = session.request(NFRC_CODE_LISTING_URL)
+        pdf_bytes, _, _ = session.request(NFRC_CODE_LISTING_URL)
         pdf_path = out_dir / "nfrc_cpd_code_listing.pdf"
         pdf_path.write_bytes(pdf_bytes)
         captured.append({
@@ -186,92 +256,164 @@ def fetch_nfrc_pilot(
             "bytes": len(pdf_bytes),
         })
 
-    # 1. GET ByMfr search page (establishes session cookie + captures brand directory denominator)
-    bymfr_bytes, bymfr_url, _ = session.request(NFRC_BY_MFR_URL)
-    bymfr_html = bymfr_bytes.decode("utf-8", errors="replace")
-    bymfr_path = out_dir / "nfrc_cpd_by_mfr.html"
-    bymfr_path.write_bytes(bymfr_bytes)
+    resolved_mfr_id = mfr_id.strip() if mfr_id else None
+    mfr_label = f"Manufacturer {resolved_mfr_id}" if resolved_mfr_id else (mfr_name or "")
+    total_brands: int | None = None
+    prod_options: list[tuple[str, str]] = []
+    product_lines_summary: dict[str, Any] = {}
+    resolved_brand_slug = _slugify(brand_slug) if brand_slug else ""
 
-    mfr_options = _parse_select_options(bymfr_html, "ctl00_MainContent_ddlMfrs")
-    non_zero_mfrs = [(v, l) for v, l in mfr_options if v and v != "0" and v != "-1"]
-    mfr_label = next((l for v, l in non_zero_mfrs if v == mfr_id), f"Manufacturer {mfr_id}")
-    captured.append({
-        "role": "mfr_directory",
-        "suggested_id": "nfrc.cpd-mfr-directory",
-        "file": str(bymfr_path),
-        "url": NFRC_BY_MFR_URL,
-        "title": "NFRC CPD Manufacturer Directory Search Page",
-        "issuer": "National Fenestration Rating Council",
-        "total_brands": len(non_zero_mfrs),
-        "bytes": len(bymfr_bytes),
-    })
+    if include_denominator:
+        if not resolved_mfr_id and not mfr_name:
+            raise ValueError("Provide --mfr-id or --mfr-name when capturing brand denominator exports.")
 
-    # 2. Postback selecting manufacturer to populate ddlAvailProds
-    fields = _extract_asp_form_fields(bymfr_html)
-    fields["__EVENTTARGET"] = "ctl00$MainContent$ddlMfrs"
-    fields["__EVENTARGUMENT"] = ""
-    fields["ctl00$MainContent$ddlMfrs"] = mfr_id
-    mfr_sel_bytes, _, _ = session.request(NFRC_BY_MFR_URL, data=fields, referer=bymfr_url)
-    mfr_sel_html = mfr_sel_bytes.decode("utf-8", errors="replace")
-    prod_options = [
-        (v, l)
-        for v, l in _parse_select_options(mfr_sel_html, "ctl00_MainContent_ddlAvailProds")
-        if v and not v.lower().startswith("select")
-    ]
+        # 1. GET ByMfr search page (establishes session cookie + captures brand directory denominator)
+        bymfr_bytes, bymfr_url, _ = session.request(NFRC_BY_MFR_URL)
+        bymfr_html = bymfr_bytes.decode("utf-8", errors="replace")
 
-    # 3. Export Product_Lines across every ddlAvailProds category for denominator accounting
-    for prod_val, prod_label in prod_options:
-        search_fields = _extract_asp_form_fields(mfr_sel_html)
-        search_fields["__EVENTTARGET"] = ""
-        search_fields["__EVENTARGUMENT"] = ""
-        search_fields["ctl00$MainContent$ddlMfrs"] = mfr_id
-        search_fields["ctl00$MainContent$ddlAvailProds"] = prod_val
-        search_fields["ctl00$MainContent$btnSimple"] = "Find Product Lines"
-        pl_bytes, pl_url, _ = session.request(NFRC_BY_MFR_URL, data=search_fields, referer=NFRC_BY_MFR_URL)
-        pl_html = pl_bytes.decode("utf-8", errors="replace")
+        mfr_options = _parse_select_options(bymfr_html, "ctl00_MainContent_ddlMfrs")
+        non_zero_mfrs = [(v, l) for v, l in mfr_options if v and v not in {"0", "-1"}]
+        total_brands = len(non_zero_mfrs)
 
-        export_fields = _extract_asp_form_fields(pl_html)
-        export_fields["__EVENTTARGET"] = ""
-        export_fields["__EVENTARGUMENT"] = ""
-        export_fields["ctl00$MainContent$btnExport"] = "Export Product Line list to Excel"
-        exp_bytes, _, _ = session.request(pl_url, data=export_fields, referer=pl_url)
+        if not resolved_mfr_id and mfr_name:
+            needle = mfr_name.strip().lower()
+            exact = [(v, l) for v, l in non_zero_mfrs if l.lower() == needle]
+            cands = exact or [(v, l) for v, l in non_zero_mfrs if needle in l.lower()]
+            if not cands:
+                raise ValueError(f"No NFRC CPD manufacturer matched --mfr-name '{mfr_name}'")
+            if len(cands) > 1:
+                formatted = ", ".join(f"{v}={l}" for v, l in cands[:10])
+                raise ValueError(f"Ambiguous --mfr-name '{mfr_name}'; pass --mfr-id from: {formatted}")
+            resolved_mfr_id, mfr_label = cands[0]
+        else:
+            mfr_label = next((l for v, l in non_zero_mfrs if v == resolved_mfr_id), f"Manufacturer {resolved_mfr_id}")
 
-        prod_slug = _slugify(prod_label)
-        exp_path = out_dir / f"alpen_product_lines_{prod_slug}.html"
-        exp_path.write_bytes(exp_bytes)
-        captured.append({
-            "role": "denominator_product_lines",
-            "product_type": prod_label,
-            "suggested_id": f"nfrc.cpd-alpen-lines-{prod_slug}",
-            "file": str(exp_path),
-            "url": NFRC_PRODUCTLINE_URL,
-            "title": f"NFRC CPD {mfr_label} Product Lines — {prod_label}",
-            "issuer": "National Fenestration Rating Council",
-            "bytes": len(exp_bytes),
-        })
+        if not resolved_brand_slug:
+            if resolved_mfr_id == "1366":
+                resolved_brand_slug = "alpen"
+            else:
+                resolved_brand_slug = _slugify(mfr_label.split()[0]) or f"mfr-{resolved_mfr_id}"
+
+        if include_mfr_directory:
+            bymfr_path = out_dir / "nfrc_cpd_by_mfr.html"
+            bymfr_path.write_bytes(bymfr_bytes)
+            captured.append({
+                "role": "mfr_directory",
+                "suggested_id": "nfrc.cpd-mfr-directory",
+                "file": str(bymfr_path),
+                "url": NFRC_BY_MFR_URL,
+                "title": "NFRC CPD Manufacturer Directory Search Page",
+                "issuer": "National Fenestration Rating Council",
+                "total_brands": total_brands,
+                "bytes": len(bymfr_bytes),
+            })
+
+        # 2. Postback selecting manufacturer to populate ddlAvailProds
+        fields = _extract_asp_form_fields(bymfr_html)
+        fields["__EVENTTARGET"] = "ctl00$MainContent$ddlMfrs"
+        fields["__EVENTARGUMENT"] = ""
+        fields["ctl00$MainContent$ddlMfrs"] = resolved_mfr_id
+        mfr_sel_bytes, _, _ = session.request(NFRC_BY_MFR_URL, data=fields, referer=bymfr_url)
+        mfr_sel_html = mfr_sel_bytes.decode("utf-8", errors="replace")
+        prod_options = [
+            (v, l)
+            for v, l in _parse_select_options(mfr_sel_html, "ctl00_MainContent_ddlAvailProds")
+            if v and not v.lower().startswith("select")
+        ]
+
+        # 3. Export Product_Lines across every ddlAvailProds category for denominator accounting
+        all_lines_seen: set[str] = set()
+        window_lines_seen: set[str] = set()
+        door_lines_seen: set[str] = set()
+        other_lines_seen: set[str] = set()
+        by_product_type: dict[str, list[dict[str, str]]] = {}
+
+        for prod_val, prod_label in prod_options:
+            search_fields = _extract_asp_form_fields(mfr_sel_html)
+            search_fields["__EVENTTARGET"] = ""
+            search_fields["__EVENTARGUMENT"] = ""
+            search_fields["ctl00$MainContent$ddlMfrs"] = resolved_mfr_id
+            search_fields["ctl00$MainContent$ddlAvailProds"] = prod_val
+            search_fields["ctl00$MainContent$btnSimple"] = "Find Product Lines"
+            pl_bytes, pl_url, _ = session.request(NFRC_BY_MFR_URL, data=search_fields, referer=NFRC_BY_MFR_URL)
+            pl_html = pl_bytes.decode("utf-8", errors="replace")
+
+            export_fields = _extract_asp_form_fields(pl_html)
+            export_fields["__EVENTTARGET"] = ""
+            export_fields["__EVENTARGUMENT"] = ""
+            export_fields["ctl00$MainContent$btnExport"] = "Export Product Line list to Excel"
+            exp_bytes, _, _ = session.request(pl_url, data=export_fields, referer=pl_url)
+
+            prod_slug = _slugify(prod_label)
+            exp_path = out_dir / f"{resolved_brand_slug}_product_lines_{prod_slug}.html"
+            exp_path.write_bytes(exp_bytes)
+
+            exp_rows = _parse_product_line_export(exp_bytes.decode("utf-8", errors="replace"))
+            bucket = _classify_product_type_bucket(prod_label)
+            parsed_lines: list[dict[str, str]] = []
+            for r in exp_rows:
+                code = r.get("Product Line", "")
+                series = r.get("Series/Model", "")
+                if code:
+                    all_lines_seen.add(code)
+                    if bucket == "window":
+                        window_lines_seen.add(code)
+                    elif bucket == "door":
+                        door_lines_seen.add(code)
+                    else:
+                        other_lines_seen.add(code)
+                    parsed_lines.append({"product_line": code, "series_model": series})
+            by_product_type[prod_label] = parsed_lines
+
+            captured.append({
+                "role": "denominator_product_lines",
+                "product_type": prod_label,
+                "bucket": bucket,
+                "line_count": len(parsed_lines),
+                "suggested_id": f"nfrc.cpd-{resolved_brand_slug}-lines-{prod_slug}",
+                "file": str(exp_path),
+                "url": NFRC_PRODUCTLINE_URL,
+                "title": f"NFRC CPD {mfr_label} Product Lines — {prod_label}",
+                "issuer": "National Fenestration Rating Council",
+                "bytes": len(exp_bytes),
+            })
+
+        product_lines_summary = {
+            "total_lines": len(all_lines_seen),
+            "window_lines": len(window_lines_seen),
+            "door_lines": len(door_lines_seen),
+            "other_lines": len(other_lines_seen),
+            "by_product_type": by_product_type,
+        }
 
     # 4. Capture paginated cpd_search_detail.aspx HTML pages for each requested CPD line
+    id_prefix = f"{resolved_brand_slug}-" if brand_slug else ""
+    file_prefix = f"{resolved_brand_slug}_" if brand_slug else ""
     for cpd_line in lines:
         detail_url = NFRC_DETAIL_URL_TEMPLATE.format(cpdnum=cpd_line)
         line_slug = _slugify(cpd_line)
         p1_bytes, _, _ = session.request(detail_url, referer=NFRC_PRODUCTLINE_URL)
         p1_html = p1_bytes.decode("utf-8", errors="replace")
-        p1_path = out_dir / f"{line_slug}_p1.html"
+        p1_path = out_dir / f"{file_prefix}{line_slug}_p1.html"
         p1_path.write_bytes(p1_bytes)
 
         meta_p1 = _parse_detail_metadata(p1_html)
+        if not mfr_label and meta_p1["manufacturer"]:
+            mfr_label = meta_p1["manufacturer"]
         declared = meta_p1["declared_products"] or 0
         total_pages = max(1, (declared + 24) // 25) if declared else 1
-        max_pages = max_pages_map.get(cpd_line, total_pages)
-        target_pages = min(total_pages, max_pages)
+        line_cap = max_pages_map.get(cpd_line, default_max_pages if default_max_pages is not None else total_pages)
+        target_pages = min(total_pages, line_cap)
 
         captured.append({
             "role": "sku_detail_page",
             "cpd_line": cpd_line,
             "page": 1,
+            "total_pages": total_pages,
             "declared_products": declared,
             "operator_type": meta_p1["operator_type"],
-            "suggested_id": f"nfrc.cpd-{line_slug}-p1",
+            "series_name": meta_p1["series_name"],
+            "suggested_id": f"nfrc.cpd-{id_prefix}{line_slug}-p1",
             "file": str(p1_path),
             "url": detail_url,
             "title": f"NFRC CPD Detail {cpd_line} ({meta_p1['series_name']}) Page 1",
@@ -286,15 +428,23 @@ def fetch_nfrc_pilot(
             page_fields["__EVENTARGUMENT"] = f"Page${page_idx}"
             pk_bytes, _, _ = session.request(detail_url, data=page_fields, referer=detail_url)
             cur_html = pk_bytes.decode("utf-8", errors="replace")
-            pk_path = out_dir / f"{line_slug}_p{page_idx}.html"
+            meta_pk = _parse_detail_metadata(cur_html)
+            if meta_pk["page_index"] != page_idx:
+                raise RuntimeError(
+                    f"NFRC pagination for {cpd_line} requested page {page_idx} "
+                    f"but received page {meta_pk['page_index']} (ASP.NET pager window limit is 10 pages)."
+                )
+            pk_path = out_dir / f"{file_prefix}{line_slug}_p{page_idx}.html"
             pk_path.write_bytes(pk_bytes)
             captured.append({
                 "role": "sku_detail_page",
                 "cpd_line": cpd_line,
                 "page": page_idx,
+                "total_pages": total_pages,
                 "declared_products": declared,
                 "operator_type": meta_p1["operator_type"],
-                "suggested_id": f"nfrc.cpd-{line_slug}-p{page_idx}",
+                "series_name": meta_p1["series_name"],
+                "suggested_id": f"nfrc.cpd-{id_prefix}{line_slug}-p{page_idx}",
                 "file": str(pk_path),
                 "url": detail_url,
                 "title": f"NFRC CPD Detail {cpd_line} ({meta_p1['series_name']}) Page {page_idx}",
@@ -302,12 +452,14 @@ def fetch_nfrc_pilot(
                 "bytes": len(pk_bytes),
             })
 
-    index = {
+    index: dict[str, Any] = {
         "captured_at": datetime.now(UTC).isoformat(),
-        "mfr_id": mfr_id,
+        "mfr_id": resolved_mfr_id,
         "mfr_label": mfr_label,
-        "total_brands": len(non_zero_mfrs),
+        "brand_slug": resolved_brand_slug or None,
+        "total_brands": total_brands,
         "product_types_count": len(prod_options),
+        "product_lines_summary": product_lines_summary,
         "artifacts": captured,
     }
     (out_dir / "capture_index.json").write_text(
@@ -371,6 +523,7 @@ def _parse_detail_rows(html_text: str) -> tuple[dict[str, Any], list[str], list[
     tbody = gv.find("tbody", recursive=False)
     tr_list = tbody.find_all("tr", recursive=False) if tbody is not None else gv.find_all("tr", recursive=False)
 
+    has_air_el = soup.find(id="ctl00_MainContent_lblAirLeakage") is not None
     headers: list[str] = []
     rows: list[dict[str, str]] = []
     for tr in tr_list:
@@ -386,7 +539,7 @@ def _parse_detail_rows(html_text: str) -> tuple[dict[str, Any], list[str], list[
         if len(tds) != len(headers):
             raise ValueError(f"Column count mismatch in gvResults row: {len(tds)} != {len(headers)}")
         raw_row = {headers[i]: _clean_text(tds[i].get_text()) for i in range(len(headers))}
-        if meta["air_leakage"]:
+        if meta["air_leakage"] or has_air_el:
             raw_row["Air Leakage"] = meta["air_leakage"]
         rows.append(raw_row)
 
@@ -422,21 +575,45 @@ def _parse_product_line_export(html_text: str) -> list[dict[str, str]]:
     return out
 
 
+def _normalize_frame_sash_material(frame_sash_raw: str) -> str:
+    low = frame_sash_raw.lower()
+    if not low:
+        return ""
+    if "metal clad wood" in low or "wood/metal" in low:
+        return "Metal Clad Wood"
+    if "vinyl/wood" in low:
+        return "Vinyl/Wood"
+    if "fiberglass/wood" in low:
+        return "Fiberglass/Wood"
+    if "composite/wood" in low:
+        return "Composite/Wood"
+    if "aluminum/vinyl" in low:
+        return "Aluminum/Vinyl"
+    if low.startswith("fiberglass"):
+        return "Fiberglass"
+    if low.startswith("vinyl") or low.startswith("cellular pvc"):
+        return "Vinyl"
+    if low.startswith("aluminum"):
+        return "Aluminum"
+    if low.startswith("wood"):
+        return "Wood"
+    if low.startswith("composite"):
+        return "Composite"
+    if low.startswith("steel"):
+        return "Steel"
+    if low.startswith("bronze") or low.startswith("brass"):
+        return "Bronze"
+    return frame_sash_raw.split("/", 1)[0].strip()
+
+
 def _derive_row_context(raw_row: dict[str, str], meta: dict[str, Any]) -> dict[str, Any]:
     cpd = raw_row.get("CPD #", "")
     series_m = SERIES_PREFIX_RE.match(cpd)
     series_code = series_m.group(1) if series_m else ""
 
     desc = raw_row.get("Product Description", "")
-    frame_sash = ""
-    if desc.lower().startswith("fiberglass"):
-        frame_sash = "Fiberglass"
-    elif desc.lower().startswith("vinyl"):
-        frame_sash = "Vinyl"
-    elif desc.lower().startswith("aluminum"):
-        frame_sash = "Aluminum"
-    elif desc:
-        frame_sash = desc.split("/", 1)[0].strip()
+    frame_sash_raw = desc.split(",", 1)[0].strip() if desc else ""
+    frame_sash = _normalize_frame_sash_material(frame_sash_raw)
 
     fills = GAP_FILL_RE.findall(desc)
     unique_fills = list(dict.fromkeys(fills))
@@ -449,6 +626,7 @@ def _derive_row_context(raw_row: dict[str, str], meta: dict[str, Any]) -> dict[s
         "operator_type": meta["operator_type"],
         "air_leakage": meta["air_leakage"],
         "frame_sash_material": frame_sash,
+        "frame_sash_raw": frame_sash_raw,
         "gap_fill_code": gap_fill_code,
         "gap_fill_codes": unique_fills,
         "page_index": meta["page_index"],
@@ -543,6 +721,7 @@ def extract_silver_from_bronze(
     all_lines: set[str] = set()
     window_lines: set[str] = set()
     door_lines: set[str] = set()
+    other_lines: set[str] = set()
     norm_denom_ids: list[str] = []
     for dsid in denominator_source_ids:
         ddoc = _load_source_manifest(data_dir, dsid)
@@ -550,15 +729,17 @@ def extract_silver_from_bronze(
         dblob = asset_path(assets_dir, ddoc["source"]["sha256"], ddoc["source"]["mediaType"])
         dhtml = dblob.read_text(encoding="utf-8", errors="replace")
         drows = _parse_product_line_export(dhtml)
-        is_door = "door" in ddoc["id"].lower() or "door" in ddoc.get("label", "").lower()
+        bucket = _classify_product_type_bucket(f"{ddoc['id']} {ddoc.get('label', '')}")
         for r in drows:
             sm = r.get("Product Line") or r.get("Series/Model", "")
             if sm:
                 all_lines.add(sm)
-                if is_door:
+                if bucket == "door":
                     door_lines.add(sm)
-                else:
+                elif bucket == "window":
                     window_lines.add(sm)
+                else:
+                    other_lines.add(sm)
 
     units: dict[str, str] = {}
     unit_map = {
@@ -576,9 +757,22 @@ def extract_silver_from_bronze(
     in_scope_lines = {
         rec["context"]["series"]
         for rec in silver_records
-        if rec["context"].get("operator_type") != "DDSG" and rec["context"].get("series")
+        if rec["context"].get("operator_type") in WINDOW_OPERATOR_TYPES and rec["context"].get("series")
+    }
+    out_of_scope_lines = {
+        rec["context"]["series"]
+        for rec in silver_records
+        if rec["context"].get("operator_type") not in WINDOW_OPERATOR_TYPES and rec["context"].get("series")
     }
     total_certified_in_scope = sum(line_declared_products.get(line, 0) for line in in_scope_lines)
+    coverage_notes = (
+        f"Archived {len(in_scope_lines)} in-scope window line(s) ({total_certified_in_scope} declared certified SKUs)"
+        + (
+            f" plus {len(out_of_scope_lines)} out-of-scope line capture(s) for quarantine verification."
+            if out_of_scope_lines
+            else "."
+        )
+    )
 
     denominator: dict[str, Any] = {
         "registry": "NFRC CPD",
@@ -591,18 +785,12 @@ def extract_silver_from_bronze(
         "target_brand_lines": len(all_lines),
         "target_brand_window_lines": len(window_lines),
         "target_brand_door_lines": len(door_lines),
+        "target_brand_other_lines": len(other_lines),
         "ingested_lines": len(in_scope_lines),
-        "quarantined_lines": len({
-            rec["context"]["series"]
-            for rec in silver_records
-            if rec["context"].get("operator_type") == "DDSG" and rec["context"].get("series")
-        }),
+        "quarantined_lines": len(out_of_scope_lines),
         "total_certified_skus_in_scope": total_certified_in_scope,
         "line_declared_products": line_declared_products,
-        "coverage_notes": (
-            f"Archived {len(in_scope_lines)} in-scope window line(s) ({total_certified_in_scope} certified SKUs) "
-            f"plus out-of-scope door line capture(s) for quarantine verification."
-        ),
+        "coverage_notes": coverage_notes,
     }
 
     manifest = {
@@ -637,20 +825,52 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="NFRC CPD polite capture & Bronze-to-Silver extractor")
     sub = parser.add_subparsers(dest="command", required=True)
 
+    p_search = sub.add_parser(
+        "search-mfr",
+        help="Search archived source.nfrc.cpd-mfr-directory for manufacturer IDs (no HTTP)",
+    )
+    p_search.add_argument("query", nargs="?", default="", help="Case-insensitive brand substring or mfr_id")
+    p_search.add_argument("--data", type=Path, default=Path("data"))
+    p_search.add_argument("--assets", type=Path, default=Path(".materials"))
+    p_search.add_argument("--mfr-directory-source", default="source.nfrc.cpd-mfr-directory")
+
     p_fetch = sub.add_parser("fetch", help="Politely capture NFRC CPD HTML/PDF into a temp output dir")
     p_fetch.add_argument("--out", type=Path, required=True, help="Caller-specified temporary output directory")
-    p_fetch.add_argument("--mfr-id", default="1366", help="NFRC ddlMfrs value (default 1366 = Alpen HPP)")
-    p_fetch.add_argument("--lines", nargs="+", default=["ALP-A-42", "ALP-M-28"], help="CPD lines to capture")
+    p_fetch.add_argument("--mfr-id", default=None, help="NFRC ddlMfrs value (use search-mfr to look up)")
+    p_fetch.add_argument("--mfr-name", default=None, help="Manufacturer substring to resolve against ddlMfrs")
+    p_fetch.add_argument(
+        "--brand-slug",
+        default=None,
+        help="Short lowercase brand slug for filenames & suggested_id (e.g. pella, marvin, ykk-ap)",
+    )
+    p_fetch.add_argument(
+        "--lines",
+        nargs="*",
+        default=[],
+        help="Optional CPD line codes to capture detail pages for (omit to fetch denominator product-line exports only)",
+    )
     p_fetch.add_argument(
         "--max-pages",
         nargs="*",
-        default=["ALP-M-28=1"],
-        help="Optional LINE=N page caps (e.g. ALP-M-28=1)",
+        default=[],
+        help="Optional LINE=N page caps (e.g. PEL-M-100=8)",
     )
-    p_fetch.add_argument("--delay", type=float, default=MIN_DELAY_SECONDS, help="Minimum delay >= 1.8s")
+    p_fetch.add_argument(
+        "--default-max-pages",
+        type=int,
+        default=None,
+        help="Optional default max pages per line when not overridden in --max-pages (e.g. 8)",
+    )
+    p_fetch.add_argument("--delay", type=float, default=MIN_DELAY_SECONDS, help="Minimum delay >= 2.0s")
     p_fetch.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT_SECONDS, help="HTTP timeout in seconds")
     p_fetch.add_argument("--retries", type=int, default=DEFAULT_RETRIES, help="Retry attempts")
-    p_fetch.add_argument("--skip-code-listing", action="store_true")
+    p_fetch.add_argument("--skip-code-listing", action="store_true", help="Skip already-archived CPD code listing PDF")
+    p_fetch.add_argument("--skip-mfr-directory", action="store_true", help="Skip saving duplicate cpd-mfr-directory HTML")
+    p_fetch.add_argument(
+        "--skip-denominator",
+        action="store_true",
+        help="Skip ByMfr product-line exports and fetch only --lines detail pages",
+    )
 
     p_ext = sub.add_parser("extract", help="Extract lossless Silver batch from archived Bronze blobs")
     p_ext.add_argument("--data", type=Path, default=Path("data"))
@@ -662,6 +882,16 @@ def main(argv: list[str] | None = None) -> int:
     p_ext.add_argument("--out", type=Path, required=True)
 
     args = parser.parse_args(argv)
+    if args.command == "search-mfr":
+        res = search_mfr_directory(
+            data_dir=args.data,
+            assets_dir=args.assets,
+            query=args.query,
+            mfr_directory_source_id=args.mfr_directory_source,
+        )
+        print(json.dumps(res, indent=2))
+        return 0
+
     if args.command == "fetch":
         max_pages_map: dict[str, int] = {}
         for item in args.max_pages:
@@ -671,12 +901,17 @@ def main(argv: list[str] | None = None) -> int:
         res = fetch_nfrc_pilot(
             out_dir=args.out,
             mfr_id=args.mfr_id,
+            mfr_name=args.mfr_name,
+            brand_slug=args.brand_slug,
             lines=args.lines,
             max_pages_map=max_pages_map,
+            default_max_pages=args.default_max_pages,
             delay=args.delay,
             timeout=args.timeout,
             retries=args.retries,
             include_code_listing=not args.skip_code_listing,
+            include_mfr_directory=not args.skip_mfr_directory,
+            include_denominator=not args.skip_denominator,
         )
         print(json.dumps(res, indent=2))
         return 0

@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-pella-lines-casement-windows
+kind: source
+label: NFRC CPD Pella Corporation Product Lines — Casement Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: e62102a1f2337bfd060ee390f67496cd0ac5d221caedbbb288a48eae3c413fc0
+  retrievedAt: 2026-12-01T20:35:39.400959+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

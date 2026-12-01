@@ -1,0 +1,9 @@
+id: source.nfrc.cpd-graham-lines-casement-windows
+kind: source
+label: NFRC CPD Graham Architectural Products Product Lines — Casement Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 4f4f544b4310caf6a9ae22a9a53cb73d0ce26b3c216dcda2ce05f428e714bda5
+  retrievedAt: 2026-12-01T20:39:04.190101+00:00
+  issuer: National Fenestration Rating Council

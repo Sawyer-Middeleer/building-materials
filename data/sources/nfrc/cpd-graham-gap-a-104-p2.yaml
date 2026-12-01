@@ -1,0 +1,9 @@
+id: source.nfrc.cpd-graham-gap-a-104-p2
+kind: source
+label: NFRC CPD Detail GAP-A-104 (SR6800 Outswing Casement) Page 2
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=GAP-A-104
+  mediaType: text/html
+  sha256: 8e48cb708ebece1d3f2d15dabb0e58a9b5a6a1697b92d77160153678aba2c357
+  retrievedAt: 2026-12-01T20:39:08.054371+00:00
+  issuer: National Fenestration Rating Council

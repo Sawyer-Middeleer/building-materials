@@ -1,0 +1,9 @@
+id: source.nfrc.cpd-oldcastle-lines-glazed-wall-systems
+kind: source
+label: NFRC CPD Oldcastle BuildingEnvelope Product Lines — Glazed Wall Systems
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: ffdeb5a3ac21110a83cd06e4c54fa09e5742c7b53ff18b7cadc11cedbb560376
+  retrievedAt: 2026-12-01T20:37:51.622663+00:00
+  issuer: National Fenestration Rating Council

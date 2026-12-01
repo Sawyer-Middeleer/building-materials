@@ -1,0 +1,125 @@
+{
+  "batch_id": "nfrc-kolbe-kkm-n-5",
+  "created_at": "2026-12-01T20:37:37.021379+00:00",
+  "adapter": "ingestion/adapters/nfrc_cpd.py",
+  "sources": [
+    {
+      "source_id": "source.nfrc.cpd-kolbe-kkm-n-5-p1",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=KKM-N-5",
+      "media_type": "text/html",
+      "sha256": "c8985ceea2f52c52bd7a447c02a00c7c09bd29fe736bd8e84e4e860eb7003782",
+      "asset_path": ".materials/blobs/c8985ceea2f52c52bd7a447c02a00c7c09bd29fe736bd8e84e4e860eb7003782.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-kolbe-kkm-n-5-p2",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=KKM-N-5",
+      "media_type": "text/html",
+      "sha256": "9410531547101e1248ed7578130d6ca6ed1f45b90e562a7f86300ee0cf1da71d",
+      "asset_path": ".materials/blobs/9410531547101e1248ed7578130d6ca6ed1f45b90e562a7f86300ee0cf1da71d.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-kolbe-kkm-n-5-p3",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=KKM-N-5",
+      "media_type": "text/html",
+      "sha256": "781794a92e4c2fe620361a2277c20f274ac1893b02f0fbf929edb32410ee1f52",
+      "asset_path": ".materials/blobs/781794a92e4c2fe620361a2277c20f274ac1893b02f0fbf929edb32410ee1f52.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-kolbe-kkm-n-5-p4",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=KKM-N-5",
+      "media_type": "text/html",
+      "sha256": "f1f1aa7f9c35bba0ebe35a26e91eb54e7e2ce2c8459c38fdf54936950f5d7e9c",
+      "asset_path": ".materials/blobs/f1f1aa7f9c35bba0ebe35a26e91eb54e7e2ce2c8459c38fdf54936950f5d7e9c.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-kolbe-kkm-n-5-p5",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=KKM-N-5",
+      "media_type": "text/html",
+      "sha256": "65c7b7ea4745f4cbaeadd1fc1564d054b5feb68c287e54863b92cb494704e30b",
+      "asset_path": ".materials/blobs/65c7b7ea4745f4cbaeadd1fc1564d054b5feb68c287e54863b92cb494704e30b.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-kolbe-kkm-n-5-p6",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=KKM-N-5",
+      "media_type": "text/html",
+      "sha256": "def563ca98f40673099548cc8d8bc773b60afd5669cbbb38b48a79bb93991679",
+      "asset_path": ".materials/blobs/def563ca98f40673099548cc8d8bc773b60afd5669cbbb38b48a79bb93991679.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-kolbe-kkm-n-5-p7",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=KKM-N-5",
+      "media_type": "text/html",
+      "sha256": "7ba13ddb3a404950a29675f451544bbd222f0a856d7747ce0f5ca871823a791c",
+      "asset_path": ".materials/blobs/7ba13ddb3a404950a29675f451544bbd222f0a856d7747ce0f5ca871823a791c.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-kolbe-kkm-n-5-p8",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=KKM-N-5",
+      "media_type": "text/html",
+      "sha256": "3a0268b8f8aba5d5302d58d22d1131301bcbebb84e8057849ea5e8ba40f917e9",
+      "asset_path": ".materials/blobs/3a0268b8f8aba5d5302d58d22d1131301bcbebb84e8057849ea5e8ba40f917e9.html",
+      "row_count": 25
+    }
+  ],
+  "columns": [
+    "CPD #",
+    "Manufacturer Product Code",
+    "U-factor",
+    "SHGC",
+    "VT",
+    "Condensation Resistance",
+    "Product Description",
+    "Air Leakage"
+  ],
+  "units": {
+    "U-factor": "Btu/(h·ft²·°F)",
+    "SHGC": "1",
+    "VT": "1",
+    "Condensation Resistance": "1",
+    "Air Leakage": "cfm/ft²"
+  },
+  "footnotes": [
+    "'-' indicates no NFRC certified value for that SKU",
+    "Air Leakage values prefixed with '<=' or '≤' denote NFRC 400 upper-bound test threshold",
+    "Key:",
+    "Click the colum headers to sort the data acording to the column header.",
+    "A dash “-” in a rating column (SHGC / VT) indicates that there are no NFRC certified values for that individual product."
+  ],
+  "denominator": {
+    "registry": "NFRC CPD",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.nfrc.cpd-kolbe-lines-awning-windows",
+    "denominator_source_ids": [
+      "source.nfrc.cpd-kolbe-lines-awning-windows",
+      "source.nfrc.cpd-kolbe-lines-casement-windows",
+      "source.nfrc.cpd-kolbe-lines-picture-windows",
+      "source.nfrc.cpd-kolbe-lines-sidelites",
+      "source.nfrc.cpd-kolbe-lines-single-and-double-hung-windows",
+      "source.nfrc.cpd-kolbe-lines-sliding-glass-doors",
+      "source.nfrc.cpd-kolbe-lines-sliding-windows",
+      "source.nfrc.cpd-kolbe-lines-specialty-windows",
+      "source.nfrc.cpd-kolbe-lines-swinging-exterior-doors"
+    ],
+    "total_brands": 761,
+    "target_brand": "Kolbe and Kolbe Millwork Co., Inc",
+    "total_lines": 79,
+    "target_brand_lines": 79,
+    "target_brand_window_lines": 60,
+    "target_brand_door_lines": 19,
+    "target_brand_other_lines": 0,
+    "ingested_lines": 1,
+    "quarantined_lines": 0,
+    "total_certified_skus_in_scope": 390,
+    "line_declared_products": {
+      "KKM-N-5": 390
+    },
+    "coverage_notes": "Archived 1 in-scope window line(s) (390 declared certified SKUs)."
+  }
+}

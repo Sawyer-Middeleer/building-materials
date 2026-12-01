@@ -1,0 +1,138 @@
+defaults:
+  basis: simulated
+  evidence:
+  - source: source.nfrc.cpd-marvin-mar-n-375-p1
+    locator:
+      table: gvResults
+      section: General Information
+entities:
+- id: product.marvin.essential-casement-mar-n-375
+  kind: productModel
+  label: Marvin Essential Casement Fiberglass Window (MAR-N-375)
+  description: Marvin Essential Casement window series (NFRC CPD MAR-N-375, CSSV)
+    with reinforced pultruded fiberglass frame and sash (Ultrex, NFRC Fiberglass/Fiberglass
+    w/ Reinforcement) and air- or argon-filled glazing options.
+  identifiers:
+  - namespace: masterformat
+    value: 08 54 13
+  - namespace: uniformat2
+    value: B2020
+  parameters:
+    operationType:
+      values:
+      - casement
+      evidence:
+      - source: source.nfrc.cpd-marvin-mar-n-375-p1
+        locator:
+          section: General Information
+          anchor: ctl00_MainContent_lblOperator
+      - source: source.nfrc.cpd-code-listing
+        locator:
+          page: 1
+          section: PRODUCT TYPE CODES
+  links:
+  - predicate: manufacturedBy
+    target: actor.marvin
+    evidence:
+    - source: source.nfrc.cpd-marvin-lines-casement-windows
+      locator:
+        table: Product Lines
+        row: MAR-N-375
+  - predicate: realizesDesign
+    target: envelope.openings.window
+  properties:
+  - property: airInfiltration
+    scope: whole-window
+    state: unknown
+    conditions: NFRC 400 Air Leakage rating not published on NFRC CPD detail record
+      for MAR-N-375.
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: No product-specific EPD archived for Marvin Essential Casement (MAR-N-375)
+      in this NFRC CPD ingestion batch.
+  - property: installedCostPerArea
+    scope: whole-window
+    state: unknown
+    conditions: Dealer-quoted residential product; installed pricing not published
+      in NFRC CPD.
+  - property: serviceLife
+    scope: whole-window
+    state: unknown
+    conditions: Reference service life not declared in NFRC CPD.
+  guide:
+    summary: All-fiberglass casement window line (Marvin Essential Casement, NFRC
+      MAR-N-375 / CSSV) built with non-foam pultruded fiberglass profiles and 132
+      NFRC-certified air- and argon-filled glazing configurations achieving whole-window
+      U-factors of 0.26–0.47 Btu/(h·ft²·°F).
+    tradeoffs: High structural rigidity and low thermal expansion from pultruded Ultrex
+      fiberglass frames with low maintenance; unfilled fiberglass frames yield higher
+      U-factors (0.26–0.47) than foam-filled triple-pane fiberglass systems.
+  variantDefaults:
+    defaults:
+      basis: simulated
+      scope: whole-window
+      method: NFRC 100 / 200
+      evidence:
+      - source: source.nfrc.cpd-marvin-mar-n-375-p1
+        locator:
+          table: gvResults
+          section: General Information
+    links:
+    - predicate: realizesDesign
+      target: envelope.openings.window
+    - predicate: madeOf
+      target: material.soda-lime-glass
+      qualifiers:
+        role: glazing substrate
+  variantsTable:
+    csv: essential-casement-mar-n-375-skus.csv
+    idTemplate: product.marvin.essential-casement-mar-n-375.{sku_slug}
+    labelTemplate: Marvin Essential Casement ({nfrc_id})
+    identifiers:
+    - namespace: nfrc
+      value: '{nfrc_id}'
+    defaults:
+      basis: simulated
+      scope: whole-window
+      method: NFRC 100 / 200
+      evidence:
+      - source: '{source_id}'
+        locator:
+          table: gvResults
+          row: '{nfrc_id}'
+    links:
+    - predicate: madeOf
+      target: '{frame_material}'
+      qualifiers:
+        role: frame and sash
+    - predicate: madeOf
+      target: '{gas_fill_material}'
+      qualifiers:
+        role: insulating cavity gas
+    columns:
+      u_factor:
+        property: uFactor
+        unit: Btu/(h·ft²·°F)
+        basis: simulated
+        scope: whole-window
+        method: NFRC 100
+      shgc:
+        property: solarHeatGainCoefficient
+        unit: '1'
+        basis: simulated
+        scope: whole-window
+        method: NFRC 200
+      vt:
+        property: visibleLightTransmittance
+        unit: '1'
+        basis: simulated
+        scope: whole-window
+        method: NFRC 200
+      air_infiltration:
+        property: airInfiltration
+        unit: cfm/ft²
+        basis: measured
+        scope: whole-window
+        method: NFRC 400
+        conditions: '{air_conditions}'

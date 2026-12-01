@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-pella-lines-sliding-glass-doors
+kind: source
+label: NFRC CPD Pella Corporation Product Lines — Sliding Glass Doors
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: d186773a9d4d1efc527461c5c4a993a7d70bfe66b37909cc8a03e5fea8f919fe
+  retrievedAt: 2026-12-01T20:35:41.643401+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

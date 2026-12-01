@@ -1,0 +1,11 @@
+id: source.nfrc.cpd-milgard-lines-single-and-double-hung-windows
+kind: source
+label: NFRC CPD Milgard Manufacturing, Inc. Product Lines — Single and Double Hung
+  Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 773224f19ae61eaf68ee05bd853a1a08c4f5cdbe8a894d3e3c9c62d4b069736f
+  retrievedAt: 2026-12-01T20:29:44.674903+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

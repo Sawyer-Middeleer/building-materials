@@ -1,0 +1,125 @@
+{
+  "batch_id": "nfrc-ply-gem-pwg-m-4",
+  "created_at": "2026-12-01T20:42:49.416642+00:00",
+  "adapter": "ingestion/adapters/nfrc_cpd.py",
+  "sources": [
+    {
+      "source_id": "source.nfrc.cpd-ply-gem-pwg-m-4-p1",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=PWG-M-4",
+      "media_type": "text/html",
+      "sha256": "6bb5a3d0ff279ea5ea0ee8b1c5fcca4071edf96b889aedab0b69112519517922",
+      "asset_path": ".materials/blobs/6bb5a3d0ff279ea5ea0ee8b1c5fcca4071edf96b889aedab0b69112519517922.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-ply-gem-pwg-m-4-p2",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=PWG-M-4",
+      "media_type": "text/html",
+      "sha256": "38525e4682e180fb11800fbbde4d05e09acccc4f73bc48281a5143cd7bb66bc1",
+      "asset_path": ".materials/blobs/38525e4682e180fb11800fbbde4d05e09acccc4f73bc48281a5143cd7bb66bc1.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-ply-gem-pwg-m-4-p3",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=PWG-M-4",
+      "media_type": "text/html",
+      "sha256": "449c3e0ed65b78df372228fbba2c2e64d67ef91de8b56fe142648c5049e63775",
+      "asset_path": ".materials/blobs/449c3e0ed65b78df372228fbba2c2e64d67ef91de8b56fe142648c5049e63775.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-ply-gem-pwg-m-4-p4",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=PWG-M-4",
+      "media_type": "text/html",
+      "sha256": "6d2a7c36a6c5fb2556d3221057bcf9feb8d3b174a00327c2b9069ba0b355958f",
+      "asset_path": ".materials/blobs/6d2a7c36a6c5fb2556d3221057bcf9feb8d3b174a00327c2b9069ba0b355958f.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-ply-gem-pwg-m-4-p5",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=PWG-M-4",
+      "media_type": "text/html",
+      "sha256": "5cd3fab55e77297fc6fdd57843c131e42d472461579b9cca8b7a624355b67462",
+      "asset_path": ".materials/blobs/5cd3fab55e77297fc6fdd57843c131e42d472461579b9cca8b7a624355b67462.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-ply-gem-pwg-m-4-p6",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=PWG-M-4",
+      "media_type": "text/html",
+      "sha256": "53b235b55a7d04feb25b901fca537d950565f347259113dc6e8772094c04ed7c",
+      "asset_path": ".materials/blobs/53b235b55a7d04feb25b901fca537d950565f347259113dc6e8772094c04ed7c.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-ply-gem-pwg-m-4-p7",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=PWG-M-4",
+      "media_type": "text/html",
+      "sha256": "548883305157c31289aba7d913bff3b51bdc64aa8a9fd4f0f84664b728182825",
+      "asset_path": ".materials/blobs/548883305157c31289aba7d913bff3b51bdc64aa8a9fd4f0f84664b728182825.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-ply-gem-pwg-m-4-p8",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=PWG-M-4",
+      "media_type": "text/html",
+      "sha256": "f8d020981abf838cbf16b8cd47251a19f93dcf0de4c870d14c7ead81feba68f3",
+      "asset_path": ".materials/blobs/f8d020981abf838cbf16b8cd47251a19f93dcf0de4c870d14c7ead81feba68f3.html",
+      "row_count": 25
+    }
+  ],
+  "columns": [
+    "CPD #",
+    "Manufacturer Product Code",
+    "U-factor",
+    "SHGC",
+    "VT",
+    "Condensation Resistance",
+    "Product Description",
+    "Air Leakage"
+  ],
+  "units": {
+    "U-factor": "Btu/(h·ft²·°F)",
+    "SHGC": "1",
+    "VT": "1",
+    "Condensation Resistance": "1",
+    "Air Leakage": "cfm/ft²"
+  },
+  "footnotes": [
+    "'-' indicates no NFRC certified value for that SKU",
+    "Air Leakage values prefixed with '<=' or '≤' denote NFRC 400 upper-bound test threshold",
+    "Key:",
+    "Click the colum headers to sort the data acording to the column header.",
+    "A dash “-” in a rating column (SHGC / VT) indicates that there are no NFRC certified values for that individual product."
+  ],
+  "denominator": {
+    "registry": "NFRC CPD",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.nfrc.cpd-ply-gem-lines-awning-windows",
+    "denominator_source_ids": [
+      "source.nfrc.cpd-ply-gem-lines-awning-windows",
+      "source.nfrc.cpd-ply-gem-lines-casement-windows",
+      "source.nfrc.cpd-ply-gem-lines-picture-windows",
+      "source.nfrc.cpd-ply-gem-lines-sidelites",
+      "source.nfrc.cpd-ply-gem-lines-single-and-double-hung-windows",
+      "source.nfrc.cpd-ply-gem-lines-sliding-glass-doors",
+      "source.nfrc.cpd-ply-gem-lines-sliding-windows",
+      "source.nfrc.cpd-ply-gem-lines-swinging-exterior-doors",
+      "source.nfrc.cpd-ply-gem-lines-transoms"
+    ],
+    "total_brands": 761,
+    "target_brand": "Ply Gem Window Group",
+    "total_lines": 79,
+    "target_brand_lines": 79,
+    "target_brand_window_lines": 62,
+    "target_brand_door_lines": 17,
+    "target_brand_other_lines": 0,
+    "ingested_lines": 1,
+    "quarantined_lines": 0,
+    "total_certified_skus_in_scope": 18972,
+    "line_declared_products": {
+      "PWG-M-4": 18972
+    },
+    "coverage_notes": "Archived 1 in-scope window line(s) (18972 declared certified SKUs)."
+  }
+}

@@ -1,0 +1,9 @@
+id: source.nfrc.cpd-graham-lines-sliding-glass-doors
+kind: source
+label: NFRC CPD Graham Architectural Products Product Lines — Sliding Glass Doors
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: bbf51d7a2e57ba5d3ad8b2b97517db4955afb26058ac60a6fda7e1b357c8c356
+  retrievedAt: 2026-12-01T20:39:06.042292+00:00
+  issuer: National Fenestration Rating Council

@@ -1,0 +1,83 @@
+{
+  "batch_id": "nfrc-graham-gap-a-104",
+  "created_at": "2026-12-01T20:39:09.135228+00:00",
+  "adapter": "ingestion/adapters/nfrc_cpd.py",
+  "sources": [
+    {
+      "source_id": "source.nfrc.cpd-graham-gap-a-104-p1",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=GAP-A-104",
+      "media_type": "text/html",
+      "sha256": "a4c47261e6c5086e8170a26c61e4435b3bb73fce3c9bad4c227ceedfd4380c98",
+      "asset_path": ".materials/blobs/a4c47261e6c5086e8170a26c61e4435b3bb73fce3c9bad4c227ceedfd4380c98.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-graham-gap-a-104-p2",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=GAP-A-104",
+      "media_type": "text/html",
+      "sha256": "8e48cb708ebece1d3f2d15dabb0e58a9b5a6a1697b92d77160153678aba2c357",
+      "asset_path": ".materials/blobs/8e48cb708ebece1d3f2d15dabb0e58a9b5a6a1697b92d77160153678aba2c357.html",
+      "row_count": 24
+    },
+    {
+      "source_id": "source.nfrc.cpd-graham-gap-a-105-p1",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=GAP-A-105",
+      "media_type": "text/html",
+      "sha256": "ef022579f064e621a928ebaa0bcb806f03f3ed779d67d2f57eb9fc4b33d07fb2",
+      "asset_path": ".materials/blobs/ef022579f064e621a928ebaa0bcb806f03f3ed779d67d2f57eb9fc4b33d07fb2.html",
+      "row_count": 14
+    }
+  ],
+  "columns": [
+    "CPD #",
+    "Manufacturer Product Code",
+    "U-factor",
+    "SHGC",
+    "VT",
+    "Condensation Resistance",
+    "Product Description",
+    "Air Leakage"
+  ],
+  "units": {
+    "U-factor": "Btu/(h·ft²·°F)",
+    "SHGC": "1",
+    "VT": "1",
+    "Condensation Resistance": "1",
+    "Air Leakage": "cfm/ft²"
+  },
+  "footnotes": [
+    "'-' indicates no NFRC certified value for that SKU",
+    "Air Leakage values prefixed with '<=' or '≤' denote NFRC 400 upper-bound test threshold",
+    "Key:",
+    "Click the colum headers to sort the data acording to the column header.",
+    "A dash “-” in a rating column (SHGC / VT) indicates that there are no NFRC certified values for that individual product."
+  ],
+  "denominator": {
+    "registry": "NFRC CPD",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.nfrc.cpd-graham-lines-awning-windows",
+    "denominator_source_ids": [
+      "source.nfrc.cpd-graham-lines-awning-windows",
+      "source.nfrc.cpd-graham-lines-casement-windows",
+      "source.nfrc.cpd-graham-lines-picture-windows",
+      "source.nfrc.cpd-graham-lines-single-and-double-hung-windows",
+      "source.nfrc.cpd-graham-lines-sliding-glass-doors",
+      "source.nfrc.cpd-graham-lines-swinging-exterior-doors"
+    ],
+    "total_brands": 761,
+    "target_brand": "Graham Architectural Products",
+    "total_lines": 21,
+    "target_brand_lines": 21,
+    "target_brand_window_lines": 19,
+    "target_brand_door_lines": 2,
+    "target_brand_other_lines": 0,
+    "ingested_lines": 1,
+    "quarantined_lines": 1,
+    "total_certified_skus_in_scope": 49,
+    "line_declared_products": {
+      "GAP-A-104": 49,
+      "GAP-A-105": 14
+    },
+    "coverage_notes": "Archived 1 in-scope window line(s) (49 declared certified SKUs) plus 1 out-of-scope line capture(s) for quarantine verification."
+  }
+}

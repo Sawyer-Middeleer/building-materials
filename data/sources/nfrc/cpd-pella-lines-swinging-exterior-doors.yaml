@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-pella-lines-swinging-exterior-doors
+kind: source
+label: NFRC CPD Pella Corporation Product Lines — Swinging Exterior Doors
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: b4f8f0da322a8d2d9567d5a323ca93818357341cdf79baaa3cf77e6b4c7130bb
+  retrievedAt: 2026-12-01T20:35:42.780099+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

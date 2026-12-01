@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-kolbe-lines-sliding-windows
+kind: source
+label: NFRC CPD Kolbe and Kolbe Millwork Co., Inc Product Lines — Sliding Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: d0c53e5eb2c59fccfb3b667984cff97edb901be4668906b3f61a15e57ef28611
+  retrievedAt: 2026-12-01T20:35:52.768730+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

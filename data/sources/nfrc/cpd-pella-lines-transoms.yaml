@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-pella-lines-transoms
+kind: source
+label: NFRC CPD Pella Corporation Product Lines — Transoms
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 40bcdc670abf837fa5040cb242e3b6391ec4817ef98f2e46a9072a0d326cf768
+  retrievedAt: 2026-12-01T20:35:43.360636+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

@@ -1,0 +1,9 @@
+id: source.nfrc.cpd-oldcastle-lines-swinging-exterior-doors
+kind: source
+label: NFRC CPD Oldcastle BuildingEnvelope Product Lines — Swinging Exterior Doors
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 196477e53d1041cd6c564e06bb5f4fc0e493e85591566273778b68c6b87546d9
+  retrievedAt: 2026-12-01T20:37:52.848386+00:00
+  issuer: National Fenestration Rating Council

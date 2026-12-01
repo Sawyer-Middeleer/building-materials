@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-marvin-lines-swinging-exterior-doors
+kind: source
+label: NFRC CPD Marvin Product Lines — Swinging Exterior Doors
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 354e43b79701cdce241e7ed2506490b23c75cf65deed4d3ad4492f23cb80c063
+  retrievedAt: 2026-12-01T20:35:48.576917+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

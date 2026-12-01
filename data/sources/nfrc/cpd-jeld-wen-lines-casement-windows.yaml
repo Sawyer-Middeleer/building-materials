@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-jeld-wen-lines-casement-windows
+kind: source
+label: NFRC CPD JELD-WEN, inc. Product Lines — Casement Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 74575059bd2cd3821c75503820a1c64a1bc34de69c568ec9be732c96c24e5872
+  retrievedAt: 2026-12-01T20:30:07.420138+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-ply-gem-lines-transoms
+kind: source
+label: NFRC CPD Ply Gem Window Group Product Lines — Transoms
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: d7f8aff5ec82e4cb7e21fa5a5b2969dfcee4a33466298652efb3b79410e16b9b
+  retrievedAt: 2026-12-01T20:31:53.499883+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

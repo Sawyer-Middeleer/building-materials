@@ -1,0 +1,27 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.nfrc.cpd-ply-gem-pwg-m-4-p1
+      locator: { table: gvResults, section: "General Information" }
+
+entities:
+  - id: process.fabrication.ply-gem-window-assembly
+    kind: process
+    label: Ply Gem Builder Series 1120 Horizontal Slider (PWG-M-4) vinyl window fabrication & glazing
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.ply-gem
+        qualifiers: { role: window manufacturer }
+      - predicate: uses
+        target: material.upvc-frame
+        qualifiers: { role: reinforced extruded rigid uPVC frame and sash }
+      - predicate: uses
+        target: material.soda-lime-glass
+        qualifiers: { role: glazing substrate lites }
+      - predicate: uses
+        target: material.air-fill
+        qualifiers: { role: dry air insulating cavity fill }
+      - predicate: produces
+        target: product.ply-gem.builder-1120-hs-pwg-m-4
+        qualifiers: { role: factory-glazed extruded uPVC horizontal sliding window line }

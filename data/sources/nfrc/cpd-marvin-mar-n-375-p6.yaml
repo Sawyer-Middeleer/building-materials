@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-marvin-mar-n-375-p6
+kind: source
+label: NFRC CPD Detail MAR-N-375 (Essential Casement) Page 6
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=MAR-N-375
+  mediaType: text/html
+  sha256: 98ffb181535978b89611027cded35190fc6f02c610ec7a058da4ba16d2f975ba
+  retrievedAt: 2026-12-01T20:37:15.605068+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

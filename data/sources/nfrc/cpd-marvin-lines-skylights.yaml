@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-marvin-lines-skylights
+kind: source
+label: NFRC CPD Marvin Product Lines — Skylights
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: caaf59d3d924f4d08d8f96f64eb8c5bd09cc1d5f2db95d4d2d364434cd75d424
+  retrievedAt: 2026-12-01T20:35:46.856948+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

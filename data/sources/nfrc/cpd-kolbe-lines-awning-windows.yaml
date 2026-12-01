@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-kolbe-lines-awning-windows
+kind: source
+label: NFRC CPD Kolbe and Kolbe Millwork Co., Inc Product Lines — Awning Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 7b834d6a8695f518194f1d58d8da695727c9fab6d2a1d7aa19410c6ca8dd09fd
+  retrievedAt: 2026-12-01T20:35:49.154883+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

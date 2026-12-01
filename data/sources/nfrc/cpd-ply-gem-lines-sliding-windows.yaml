@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-ply-gem-lines-sliding-windows
+kind: source
+label: NFRC CPD Ply Gem Window Group Product Lines — Sliding Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: d179b3ba6c820198cc06fc15a04352ba19e2a2f41c73af3f56784e2b3d95af28
+  retrievedAt: 2026-12-01T20:31:52.322983+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

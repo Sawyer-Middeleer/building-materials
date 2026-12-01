@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-ply-gem-lines-awning-windows
+kind: source
+label: NFRC CPD Ply Gem Window Group Product Lines — Awning Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 7f226d15dc200ffd5b8fcb2bdea146ef975da10003ab4ef46d211178567ebeae
+  retrievedAt: 2026-12-01T20:31:48.528005+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

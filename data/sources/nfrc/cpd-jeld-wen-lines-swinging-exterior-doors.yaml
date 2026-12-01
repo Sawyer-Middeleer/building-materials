@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-jeld-wen-lines-swinging-exterior-doors
+kind: source
+label: NFRC CPD JELD-WEN, inc. Product Lines — Swinging Exterior Doors
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 2bef672efbaba222c2280b0411f312cf5145671e0fb61cdaf3723dd387a13925
+  retrievedAt: 2026-12-01T20:30:10.487122+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

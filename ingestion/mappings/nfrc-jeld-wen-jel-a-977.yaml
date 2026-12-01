@@ -1,0 +1,180 @@
+schemaVersion: 1
+specId: nfrc-jeld-wen-jel-a-977-v1
+targetDesign: envelope.openings.window
+
+productModel:
+  id: product.jeld-wen.united-versa-sh-jel-a-977
+  label: "JELD-WEN United Versa Single Hung Vinyl Window (JEL-A-977)"
+  description: "JELD-WEN United Versa Single Hung residential vinyl window series (NFRC CPD JEL-A-977, VSSH) with extruded rigid uPVC frame and sash (NFRC Vinyl/Vinyl) and argon-filled Low-E insulating glass units."
+  manufacturedBy: actor.jeld-wen
+  masterformat: "08 53 13"
+  uniformat2: B2020
+  variantIdTemplate: "product.jeld-wen.united-versa-sh-jel-a-977.{sku_slug}"
+  variantLabelTemplate: "JELD-WEN United Versa Single Hung ({nfrc_id})"
+  csvFile: united-versa-sh-jel-a-977-skus.csv
+  identifiers:
+    - namespace: nfrc
+      value: "{nfrc_id}"
+  parameters:
+    operationType:
+      values: [single-hung]
+      evidence:
+        - source: source.nfrc.cpd-jeld-wen-jel-a-977-p1
+          locator: { section: "General Information", anchor: "ctl00_MainContent_lblOperator" }
+        - source: source.nfrc.cpd-code-listing
+          locator: { page: 1, section: "PRODUCT TYPE CODES" }
+  links:
+    - predicate: manufacturedBy
+      target: actor.jeld-wen
+      evidence:
+        - source: source.nfrc.cpd-jeld-wen-lines-single-and-double-hung-windows
+          locator: { table: "Product Lines", row: "JEL-A-977" }
+    - predicate: realizesDesign
+      target: envelope.openings.window
+  properties:
+    - property: gwp
+      scope: A1-A3
+      state: unknown
+      conditions: "No product-specific EPD archived for JELD-WEN United Versa Single Hung (JEL-A-977) in this NFRC CPD ingestion batch."
+    - property: installedCostPerArea
+      scope: whole-window
+      state: unknown
+      conditions: "Dealer-quoted residential vinyl window; installed pricing not published in NFRC CPD."
+    - property: serviceLife
+      scope: whole-window
+      state: unknown
+      conditions: "Reference service life not declared in NFRC CPD."
+  guide:
+    summary: "Mass-market residential extruded uPVC single-hung window line (JELD-WEN United Versa, NFRC JEL-A-977 / VSSH) with 200 captured NFRC-certified argon-filled Low-E SKUs (of 704 declared) achieving whole-window U-factors of 0.25–0.32 Btu/(h·ft²·°F) and NFRC 400 air leakage <= 0.3 cfm/ft²."
+    tradeoffs: "Economical single-hung vinyl construction with consistently low argon-filled Low-E U-factors (0.25–0.32) and wide SHGC tuning (0.16–0.53); fixed upper sash limits top-ventilation flexibility compared to double-hung or casement units."
+  variantDefaults:
+    defaults:
+      basis: simulated
+      scope: whole-window
+      method: NFRC 100 / 200 / 400
+      evidence:
+        - source: source.nfrc.cpd-jeld-wen-jel-a-977-p1
+          locator: { table: gvResults, section: "General Information" }
+    links:
+      - predicate: realizesDesign
+        target: envelope.openings.window
+      - predicate: madeOf
+        target: material.soda-lime-glass
+        qualifiers: { role: glazing substrate }
+
+variantLinks:
+  - predicate: madeOf
+    target: "{frame_material}"
+    qualifiers: { role: frame and sash }
+  - predicate: madeOf
+    target: "{gas_fill_material}"
+    qualifiers: { role: insulating cavity gas }
+
+derivedColumns:
+  sku_slug:
+    from: "CPD #"
+    transforms: [strip, slugify]
+  frame_material:
+    fromContext: frame_sash_material
+    valueMap:
+      Vinyl: material.upvc-frame
+  gas_fill_material:
+    fromContext: gap_fill_code
+    valueMap:
+      ARG: material.argon-fill
+      KRY: material.krypton-fill
+      AIR: material.air-fill
+
+sourceRef:
+  sourceIdColumn: source_id
+  locatorTemplate:
+    table: gvResults
+    row: "{nfrc_id}"
+
+columns:
+  "CPD #":
+    disposition: mapped
+    target: identifier
+    namespace: nfrc
+    csvColumn: nfrc_id
+    transforms: [strip]
+  "Manufacturer Product Code":
+    disposition: unmapped_residual
+    reason: "Vendor internal glazing/option code string; NFRC CPD # is the canonical unique variant identifier."
+  "U-factor":
+    disposition: mapped
+    target: property
+    property: uFactor
+    csvColumn: u_factor
+    unit: "Btu/(h·ft²·°F)"
+    scope: whole-window
+    basis: simulated
+    method: NFRC 100
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  "SHGC":
+    disposition: mapped
+    target: property
+    property: solarHeatGainCoefficient
+    csvColumn: shgc
+    unit: "1"
+    scope: whole-window
+    basis: simulated
+    method: NFRC 200
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  "VT":
+    disposition: mapped
+    target: property
+    property: visibleLightTransmittance
+    csvColumn: vt
+    unit: "1"
+    scope: whole-window
+    basis: simulated
+    method: NFRC 200
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  "Condensation Resistance":
+    disposition: unmapped_residual
+    reason: "NFRC 500 Condensation Resistance (1-100) uses a different standard than registered condensationResistanceFactor (AAMA 1503); retained in Silver without conflation."
+  "Air Leakage":
+    disposition: mapped
+    target: property
+    property: airInfiltration
+    csvColumn: air_infiltration
+    unit: "cfm/ft²"
+    scope: whole-window
+    basis: measured
+    method: NFRC 400
+    conditionsColumn: air_conditions
+    defaultCondition: "Certified per NFRC 400"
+    transforms: [strip, sentinel_to_unknown, strip_inequality_with_condition, parse_float]
+  "Product Description":
+    disposition: unmapped_residual
+    reason: "Free-text NFRC frame/fill/coating/grid configuration summary; structured frame and cavity gas links derive from vetted context rules."
+
+quarantineRules:
+  contextPredicates:
+    operator_type_not_in:
+      - PRAW
+      - CSSV
+      - CSDV
+      - FIXD
+      - VSSH
+      - VSDH
+      - HSOX
+      - HSXX
+      - FXTR
+      - DATT
+      - GWGH
+      - PVHR
+  requiredMetrics: ["U-factor"]
+  sentinelToUnknownColumns: ["SHGC", "VT", "Air Leakage"]
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  uFactor: { hardMin: 0.01, hardMax: 17.0, softMin: 0.45, softMax: 8.52, unit: "W/(m²·K)" }
+  solarHeatGainCoefficient: { hardMin: 0.0, hardMax: 1.0, softMin: 0.05, softMax: 0.85, unit: "1" }
+  visibleLightTransmittance: { hardMin: 0.0, hardMax: 1.0, softMin: 0.05, softMax: 0.85, unit: "1" }
+  airInfiltration: { hardMin: 0.0, hardMax: 25.4, softMin: 0.0, softMax: 2.54, unit: "L/(s·m²)" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

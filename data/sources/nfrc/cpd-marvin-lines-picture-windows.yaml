@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-marvin-lines-picture-windows
+kind: source
+label: NFRC CPD Marvin Product Lines — Picture Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: db2972944c35ea1857de8e04b67faf82c0467cc64b2750fd4fb7ad309aa5287f
+  retrievedAt: 2026-12-01T20:35:45.127042+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

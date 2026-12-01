@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-pella-lines-single-and-double-hung-windows
+kind: source
+label: NFRC CPD Pella Corporation Product Lines — Single and Double Hung Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 34bb572cba4e3e47e4a4a5f029b5fd21a93d53ae3b4940c702e753064fcaa605
+  retrievedAt: 2026-12-01T20:35:41.082367+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

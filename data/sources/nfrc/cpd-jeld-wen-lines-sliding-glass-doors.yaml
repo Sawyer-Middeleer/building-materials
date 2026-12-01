@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-jeld-wen-lines-sliding-glass-doors
+kind: source
+label: NFRC CPD JELD-WEN, inc. Product Lines — Sliding Glass Doors
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 4b325ad9c5027857c83e8ac0651286a6c2ba58fffd928b7924ea38edad63b05a
+  retrievedAt: 2026-12-01T20:30:09.302267+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

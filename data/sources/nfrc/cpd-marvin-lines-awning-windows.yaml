@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-marvin-lines-awning-windows
+kind: source
+label: NFRC CPD Marvin Product Lines — Awning Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 595abb490af900418d49ae28a2fd36bcd43eba8993be22654e94d6b4d2a6e2b7
+  retrievedAt: 2026-12-01T20:35:43.945414+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

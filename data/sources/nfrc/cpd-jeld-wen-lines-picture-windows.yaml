@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-jeld-wen-lines-picture-windows
+kind: source
+label: NFRC CPD JELD-WEN, inc. Product Lines — Picture Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 5890eaf0220ae127597ff995a7447d041ba416101108a8f122ea356cc9edd2d9
+  retrievedAt: 2026-12-01T20:30:08.014015+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

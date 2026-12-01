@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-milgard-mil-a-319-p5
+kind: source
+label: NFRC CPD Detail MIL-A-319 (13500 Casement) Page 5
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=MIL-A-319
+  mediaType: text/html
+  sha256: e36bb731d626c7f02fe40731c6a63dfac9cf510766b6f9b68e8d506b141c9fc1
+  retrievedAt: 2026-12-01T20:42:00.836282+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

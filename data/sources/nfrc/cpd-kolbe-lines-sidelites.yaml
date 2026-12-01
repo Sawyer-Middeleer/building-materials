@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-kolbe-lines-sidelites
+kind: source
+label: NFRC CPD Kolbe and Kolbe Millwork Co., Inc Product Lines — Sidelites
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 2b0321d982a1accf1cce7fd769447119901f15d85b8c35d387855f9bc570d454
+  retrievedAt: 2026-12-01T20:35:51.009434+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

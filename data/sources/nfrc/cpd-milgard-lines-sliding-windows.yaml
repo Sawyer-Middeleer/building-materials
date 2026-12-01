@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-milgard-lines-sliding-windows
+kind: source
+label: NFRC CPD Milgard Manufacturing, Inc. Product Lines — Sliding Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: c38db2e48fb0e236a4213eec9dbad8a26ef4bc8297e8f53e15147dc0cff3b1f3
+  retrievedAt: 2026-12-01T20:29:45.707067+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

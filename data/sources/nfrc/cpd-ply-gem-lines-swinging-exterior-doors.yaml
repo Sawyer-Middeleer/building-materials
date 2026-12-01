@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-ply-gem-lines-swinging-exterior-doors
+kind: source
+label: NFRC CPD Ply Gem Window Group Product Lines — Swinging Exterior Doors
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 300fb6f2c41d343389783f935c2079a879fa468d6735fb491adbeee4ed1c1c3d
+  retrievedAt: 2026-12-01T20:31:52.898196+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

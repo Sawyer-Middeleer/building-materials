@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-pella-pel-n-35-p4
+kind: source
+label: NFRC CPD Detail PEL-N-35 (CDH01 - Clad Wood Double Hung) Page 4
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=PEL-N-35
+  mediaType: text/html
+  sha256: 3c9a98104d32d5bf9c20ce0b6973a0388c2b404dbe16537445dc29a174886d59
+  retrievedAt: 2026-12-01T20:36:58.870725+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

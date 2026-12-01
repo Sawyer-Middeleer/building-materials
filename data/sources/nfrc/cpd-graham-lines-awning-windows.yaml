@@ -1,0 +1,9 @@
+id: source.nfrc.cpd-graham-lines-awning-windows
+kind: source
+label: NFRC CPD Graham Architectural Products Product Lines — Awning Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: c027d9006eb9ec1f5c453309a4db349c8a31307a66e5f7229ddbfa5b6944c786
+  retrievedAt: 2026-12-01T20:39:03.517166+00:00
+  issuer: National Fenestration Rating Council

@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-graham-lines-single-and-double-hung-windows
+kind: source
+label: NFRC CPD Graham Architectural Products Product Lines — Single and Double Hung
+  Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 7ebc0934fde94370a30dbb8e579ff2af11cb28a9e8221a0d31ba9fad88f0bc56
+  retrievedAt: 2026-12-01T20:39:05.435034+00:00
+  issuer: National Fenestration Rating Council

@@ -1,0 +1,2468 @@
+{
+  "batch_id": "nfrc-ply-gem-pwg-m-4",
+  "spec_id": "nfrc-ply-gem-pwg-m-4-v1",
+  "target_design": "envelope.openings.window",
+  "generated_at": "2026-12-01T20:46:19.392310+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 200,
+    "silver_rows": 200,
+    "gold_mapped_rows": 200,
+    "quarantined_rows": 0,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 8,
+    "mapped": [
+      "Air Leakage",
+      "CPD #",
+      "SHGC",
+      "U-factor",
+      "VT"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "Condensation Resistance",
+      "Manufacturer Product Code",
+      "Product Description"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01074-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01074-00002",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01074-00003",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01074-00004",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01075-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01075-00002",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01076-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01076-00002",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01076-00003",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01076-00004",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01076-00005",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01076-00006",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01076-00007",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01076-00008",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01076-00009",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01076-00010",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01076-00011",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01076-00012",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01076-00013",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01076-00014",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01076-00015",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01076-00016",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01077-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01077-00002",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01077-00003",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01077-00004",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01077-00005",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01077-00006",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01077-00007",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01077-00008",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01078-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01078-00002",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01078-00003",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01078-00004",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01078-00005",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01078-00006",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01078-00007",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01078-00008",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01078-00009",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01078-00010",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01078-00011",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01078-00012",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01078-00013",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01078-00014",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01078-00015",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01078-00016",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01079-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01079-00002",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01079-00003",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01079-00004",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01079-00005",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01079-00006",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01079-00007",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01079-00008",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01080-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01080-00002",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01080-00003",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01080-00004",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01080-00005",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01080-00006",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01080-00007",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01080-00008",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01080-00009",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01080-00010",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01080-00011",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01080-00012",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01080-00013",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01080-00014",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01080-00015",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01080-00016",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01081-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01081-00002",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01081-00003",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01081-00004",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01081-00005",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01081-00006",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01081-00007",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01081-00008",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01082-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01082-00002",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01082-00003",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01082-00004",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01082-00005",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01082-00006",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01082-00007",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01082-00008",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01082-00009",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01082-00010",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01082-00011",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01082-00012",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01082-00013",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01082-00014",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01082-00015",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01082-00016",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01083-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01083-00002",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01083-00003",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01083-00004",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01083-00005",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01083-00006",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01083-00007",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01083-00008",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01084-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01084-00002",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01084-00003",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01084-00004",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01084-00005",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01084-00006",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01084-00007",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01084-00008",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01085-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.952697,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01085-00002",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.952697,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01085-00003",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.952697,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01085-00004",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.952697,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01085-00005",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.952697,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01085-00006",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.952697,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01085-00007",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.952697,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01085-00008",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.952697,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01085-00009",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.952697,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01085-00010",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.952697,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01085-00011",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.952697,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01085-00012",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.952697,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01085-00013",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.952697,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01085-00014",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.952697,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01085-00015",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.952697,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01085-00016",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.952697,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01086-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01086-00002",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01086-00003",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01086-00004",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01086-00005",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01086-00006",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01086-00007",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01086-00008",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01086-00009",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01086-00010",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01086-00011",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01086-00012",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01086-00013",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01086-00014",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01086-00015",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01086-00016",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01087-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01087-00002",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01087-00003",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01087-00004",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01087-00005",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01087-00006",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01087-00007",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01087-00008",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.782349,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01088-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01088-00002",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01088-00003",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01088-00004",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.839132,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.2718,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01089-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 3.009479,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.9463,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01089-00002",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 3.009479,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.9463,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01089-00003",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 3.009479,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.9463,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01089-00004",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 3.009479,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.9463,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01089-00005",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 3.009479,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.9463,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01089-00006",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 3.009479,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.9463,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01089-00007",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 3.009479,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.9463,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01089-00008",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 3.009479,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 4.9463,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      }
+    ],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "solarHeatGainCoefficient",
+        "scope": "whole-window",
+        "count": 1244,
+        "median": 0.25,
+        "q1": 0.19,
+        "q3": 0.4,
+        "iqr": 0.21,
+        "mad": 0.08,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "uFactor",
+        "scope": "whole-window",
+        "count": 1246,
+        "median": 1.760262,
+        "q1": 1.589914,
+        "q3": 1.987392,
+        "iqr": 0.397478,
+        "mad": 0.170348,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "visibleLightTransmittance",
+        "scope": "whole-window",
+        "count": 1244,
+        "median": 0.43,
+        "q1": 0.36,
+        "q3": 0.49,
+        "iqr": 0.13,
+        "mad": 0.06,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "NFRC CPD",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.nfrc.cpd-ply-gem-lines-awning-windows",
+    "denominator_source_ids": [
+      "source.nfrc.cpd-ply-gem-lines-awning-windows",
+      "source.nfrc.cpd-ply-gem-lines-casement-windows",
+      "source.nfrc.cpd-ply-gem-lines-picture-windows",
+      "source.nfrc.cpd-ply-gem-lines-sidelites",
+      "source.nfrc.cpd-ply-gem-lines-single-and-double-hung-windows",
+      "source.nfrc.cpd-ply-gem-lines-sliding-glass-doors",
+      "source.nfrc.cpd-ply-gem-lines-sliding-windows",
+      "source.nfrc.cpd-ply-gem-lines-swinging-exterior-doors",
+      "source.nfrc.cpd-ply-gem-lines-transoms"
+    ],
+    "total_brands": 761,
+    "target_brand": "Ply Gem Window Group",
+    "total_lines": 79,
+    "target_brand_lines": 79,
+    "target_brand_window_lines": 62,
+    "target_brand_door_lines": 17,
+    "target_brand_other_lines": 0,
+    "ingested_lines": 1,
+    "quarantined_lines": 0,
+    "total_certified_skus_in_scope": 18972,
+    "line_declared_products": {
+      "PWG-M-4": 18972
+    },
+    "coverage_notes": "Archived 1 in-scope window line(s) (18972 declared certified SKUs).",
+    "scope_filter": "realizesDesign == envelope.openings.window",
+    "silver_extracted_skus": 200,
+    "ingested_skus": 200,
+    "quarantined_skus": 0
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 10,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01094-00001",
+        "source_id": "source.nfrc.cpd-ply-gem-pwg-m-4-p8",
+        "source_row": 6,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01089-00008",
+        "source_id": "source.nfrc.cpd-ply-gem-pwg-m-4-p7",
+        "source_row": 12,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01080-00009",
+        "source_id": "source.nfrc.cpd-ply-gem-pwg-m-4-p3",
+        "source_row": 13,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01074-00001",
+        "source_id": "source.nfrc.cpd-ply-gem-pwg-m-4-p1",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01096-00014",
+        "source_id": "source.nfrc.cpd-ply-gem-pwg-m-4-p8",
+        "source_row": 25,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01090-00005",
+        "source_id": "source.nfrc.cpd-ply-gem-pwg-m-4-p7",
+        "source_row": 17,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01077-00008",
+        "source_id": "source.nfrc.cpd-ply-gem-pwg-m-4-p2",
+        "source_row": 5,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01076-00002",
+        "source_id": "source.nfrc.cpd-ply-gem-pwg-m-4-p1",
+        "source_row": 8,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01096-00008",
+        "source_id": "source.nfrc.cpd-ply-gem-pwg-m-4-p8",
+        "source_row": 19,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ply-gem.builder-1120-hs-pwg-m-4.pwg-m-4-01081-00003",
+        "source_id": "source.nfrc.cpd-ply-gem-pwg-m-4-p3",
+        "source_row": 23,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

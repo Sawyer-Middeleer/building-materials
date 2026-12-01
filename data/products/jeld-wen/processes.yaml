@@ -1,0 +1,27 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.nfrc.cpd-jeld-wen-jel-a-977-p1
+      locator: { table: gvResults, section: "General Information" }
+
+entities:
+  - id: process.fabrication.jeld-wen-window-assembly
+    kind: process
+    label: JELD-WEN United Versa Single Hung (JEL-A-977) vinyl window fabrication & glazing
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.jeld-wen
+        qualifiers: { role: window manufacturer }
+      - predicate: uses
+        target: material.upvc-frame
+        qualifiers: { role: extruded rigid uPVC frame and sash }
+      - predicate: uses
+        target: material.soda-lime-glass
+        qualifiers: { role: glazing substrate lites }
+      - predicate: uses
+        target: material.argon-fill
+        qualifiers: { role: argon insulating cavity gas }
+      - predicate: produces
+        target: product.jeld-wen.united-versa-sh-jel-a-977
+        qualifiers: { role: factory-glazed extruded uPVC single-hung window line }

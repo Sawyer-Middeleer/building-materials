@@ -1,0 +1,123 @@
+{
+  "batch_id": "nfrc-jeld-wen-jel-a-977",
+  "created_at": "2026-12-01T20:42:31.189679+00:00",
+  "adapter": "ingestion/adapters/nfrc_cpd.py",
+  "sources": [
+    {
+      "source_id": "source.nfrc.cpd-jeld-wen-jel-a-977-p1",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=JEL-A-977",
+      "media_type": "text/html",
+      "sha256": "31f03942f1d357c4b8a629bc4db5be3a91977000c7476f3c8a7457c9dd4b94fe",
+      "asset_path": ".materials/blobs/31f03942f1d357c4b8a629bc4db5be3a91977000c7476f3c8a7457c9dd4b94fe.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-jeld-wen-jel-a-977-p2",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=JEL-A-977",
+      "media_type": "text/html",
+      "sha256": "2246e7d3ba55794f86c01e03e1b56425c9ae6720ced6cade72425acc3e45b969",
+      "asset_path": ".materials/blobs/2246e7d3ba55794f86c01e03e1b56425c9ae6720ced6cade72425acc3e45b969.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-jeld-wen-jel-a-977-p3",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=JEL-A-977",
+      "media_type": "text/html",
+      "sha256": "affe0bcde32155c7f31521eee0d112098c01a212e0fc444fab1ffba806f71953",
+      "asset_path": ".materials/blobs/affe0bcde32155c7f31521eee0d112098c01a212e0fc444fab1ffba806f71953.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-jeld-wen-jel-a-977-p4",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=JEL-A-977",
+      "media_type": "text/html",
+      "sha256": "6a2f01697666a092d319176a9c36a025393d65c945d2681aead63e55a77bb040",
+      "asset_path": ".materials/blobs/6a2f01697666a092d319176a9c36a025393d65c945d2681aead63e55a77bb040.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-jeld-wen-jel-a-977-p5",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=JEL-A-977",
+      "media_type": "text/html",
+      "sha256": "24b4d8c23c7bbd66226e1e3dd7d08116e14fcbe54d815f462590fc6f492284d8",
+      "asset_path": ".materials/blobs/24b4d8c23c7bbd66226e1e3dd7d08116e14fcbe54d815f462590fc6f492284d8.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-jeld-wen-jel-a-977-p6",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=JEL-A-977",
+      "media_type": "text/html",
+      "sha256": "1f94aaf8489930a765e4ad358d0c6ef7a9091449d1e199462d60a3da5aee928a",
+      "asset_path": ".materials/blobs/1f94aaf8489930a765e4ad358d0c6ef7a9091449d1e199462d60a3da5aee928a.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-jeld-wen-jel-a-977-p7",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=JEL-A-977",
+      "media_type": "text/html",
+      "sha256": "1d72f39cd9928f92e4e7f8a2058f00e99e8fbc9ad040f25cb8064ba11d374634",
+      "asset_path": ".materials/blobs/1d72f39cd9928f92e4e7f8a2058f00e99e8fbc9ad040f25cb8064ba11d374634.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-jeld-wen-jel-a-977-p8",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=JEL-A-977",
+      "media_type": "text/html",
+      "sha256": "549161665019c9d8071aaa3f9ad879e70607da4dcf4c9a1712771520469de04c",
+      "asset_path": ".materials/blobs/549161665019c9d8071aaa3f9ad879e70607da4dcf4c9a1712771520469de04c.html",
+      "row_count": 25
+    }
+  ],
+  "columns": [
+    "CPD #",
+    "Manufacturer Product Code",
+    "U-factor",
+    "SHGC",
+    "VT",
+    "Condensation Resistance",
+    "Product Description",
+    "Air Leakage"
+  ],
+  "units": {
+    "U-factor": "Btu/(h·ft²·°F)",
+    "SHGC": "1",
+    "VT": "1",
+    "Condensation Resistance": "1",
+    "Air Leakage": "cfm/ft²"
+  },
+  "footnotes": [
+    "'-' indicates no NFRC certified value for that SKU",
+    "Air Leakage values prefixed with '<=' or '≤' denote NFRC 400 upper-bound test threshold",
+    "Key:",
+    "Click the colum headers to sort the data acording to the column header.",
+    "A dash “-” in a rating column (SHGC / VT) indicates that there are no NFRC certified values for that individual product."
+  ],
+  "denominator": {
+    "registry": "NFRC CPD",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.nfrc.cpd-jeld-wen-lines-awning-windows",
+    "denominator_source_ids": [
+      "source.nfrc.cpd-jeld-wen-lines-awning-windows",
+      "source.nfrc.cpd-jeld-wen-lines-casement-windows",
+      "source.nfrc.cpd-jeld-wen-lines-picture-windows",
+      "source.nfrc.cpd-jeld-wen-lines-single-and-double-hung-windows",
+      "source.nfrc.cpd-jeld-wen-lines-sliding-glass-doors",
+      "source.nfrc.cpd-jeld-wen-lines-sliding-windows",
+      "source.nfrc.cpd-jeld-wen-lines-swinging-exterior-doors"
+    ],
+    "total_brands": 761,
+    "target_brand": "JELD-WEN, inc.",
+    "total_lines": 88,
+    "target_brand_lines": 88,
+    "target_brand_window_lines": 70,
+    "target_brand_door_lines": 18,
+    "target_brand_other_lines": 0,
+    "ingested_lines": 1,
+    "quarantined_lines": 0,
+    "total_certified_skus_in_scope": 704,
+    "line_declared_products": {
+      "JEL-A-977": 704
+    },
+    "coverage_notes": "Archived 1 in-scope window line(s) (704 declared certified SKUs)."
+  }
+}

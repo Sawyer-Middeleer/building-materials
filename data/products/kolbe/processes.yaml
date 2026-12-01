@@ -1,0 +1,30 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.nfrc.cpd-kolbe-kkm-n-5-p1
+      locator: { table: gvResults, section: "General Information" }
+
+entities:
+  - id: process.fabrication.kolbe-heritage-dh-window-assembly
+    kind: process
+    label: Kolbe Heritage Traditional all-wood double-hung window fabrication & glazing
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.kolbe
+        qualifiers: { role: window manufacturer }
+      - predicate: uses
+        target: material.softwood-frame
+        qualifiers: { role: solid wood frame and sash }
+      - predicate: uses
+        target: material.soda-lime-glass
+        qualifiers: { role: glazing substrate lites }
+      - predicate: uses
+        target: material.air-fill
+        qualifiers: { role: air insulating cavity gas }
+      - predicate: uses
+        target: material.argon-fill
+        qualifiers: { role: argon insulating cavity gas }
+      - predicate: produces
+        target: product.kolbe.heritage-dh-kkm-n-5
+        qualifiers: { role: factory-glazed all-wood double-hung window line }

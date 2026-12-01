@@ -1,0 +1,10 @@
+id: source.manufacturers.graham.sr6800-datasheet
+kind: source
+label: Graham SR6800 Series Architectural Window Data Sheet
+source:
+  origin: https://www.grahamwindows.com/wp-content/uploads/SR6800_Data_0525.pdf
+  mediaType: application/pdf
+  sha256: dc6a781f3204fc2ea20686a84eb2b6f3b4fd8020e41fec6aa3c9d7faea82a8e2
+  retrievedAt: 2026-12-01T20:39:25.476248+00:00
+  issuer: Graham Architectural Products
+revision: 05/2025

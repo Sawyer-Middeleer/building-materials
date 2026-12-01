@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-milgard-lines-swinging-exterior-doors
+kind: source
+label: NFRC CPD Milgard Manufacturing, Inc. Product Lines — Swinging Exterior Doors
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 6230b9e81b999ad84681049ccb0ad0b4737c770cab894e1e254f2b23c1f1f905
+  retrievedAt: 2026-12-01T20:29:46.223321+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

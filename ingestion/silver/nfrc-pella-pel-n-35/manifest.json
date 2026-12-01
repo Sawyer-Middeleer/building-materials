@@ -1,0 +1,101 @@
+{
+  "batch_id": "nfrc-pella-pel-n-35",
+  "created_at": "2026-12-01T20:37:00.072700+00:00",
+  "adapter": "ingestion/adapters/nfrc_cpd.py",
+  "sources": [
+    {
+      "source_id": "source.nfrc.cpd-pella-pel-n-35-p1",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=PEL-N-35",
+      "media_type": "text/html",
+      "sha256": "9c1f88221cc12f021033b2bab8f4d912203ae6433f4c8877d6993ff5a4368e9e",
+      "asset_path": ".materials/blobs/9c1f88221cc12f021033b2bab8f4d912203ae6433f4c8877d6993ff5a4368e9e.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-pella-pel-n-35-p2",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=PEL-N-35",
+      "media_type": "text/html",
+      "sha256": "b64c247aefd739042d8d152277dd827eec4eb28fe62aaabc95309a4eedd65ade",
+      "asset_path": ".materials/blobs/b64c247aefd739042d8d152277dd827eec4eb28fe62aaabc95309a4eedd65ade.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-pella-pel-n-35-p3",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=PEL-N-35",
+      "media_type": "text/html",
+      "sha256": "2d5906e59da428a189b4881a34909063bc9f6747fe2d40dbee29a7d0b7dd74e0",
+      "asset_path": ".materials/blobs/2d5906e59da428a189b4881a34909063bc9f6747fe2d40dbee29a7d0b7dd74e0.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-pella-pel-n-35-p4",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=PEL-N-35",
+      "media_type": "text/html",
+      "sha256": "3c9a98104d32d5bf9c20ce0b6973a0388c2b404dbe16537445dc29a174886d59",
+      "asset_path": ".materials/blobs/3c9a98104d32d5bf9c20ce0b6973a0388c2b404dbe16537445dc29a174886d59.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-pella-pel-n-35-p5",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=PEL-N-35",
+      "media_type": "text/html",
+      "sha256": "72f6edffd0be56726ea1b90b292cb1b1114d6d850e41a635d0bb9738ad51e2ea",
+      "asset_path": ".materials/blobs/72f6edffd0be56726ea1b90b292cb1b1114d6d850e41a635d0bb9738ad51e2ea.html",
+      "row_count": 8
+    }
+  ],
+  "columns": [
+    "CPD #",
+    "Manufacturer Product Code",
+    "U-factor",
+    "SHGC",
+    "VT",
+    "Condensation Resistance",
+    "Product Description",
+    "Air Leakage"
+  ],
+  "units": {
+    "U-factor": "Btu/(h·ft²·°F)",
+    "SHGC": "1",
+    "VT": "1",
+    "Condensation Resistance": "1",
+    "Air Leakage": "cfm/ft²"
+  },
+  "footnotes": [
+    "'-' indicates no NFRC certified value for that SKU",
+    "Air Leakage values prefixed with '<=' or '≤' denote NFRC 400 upper-bound test threshold",
+    "Key:",
+    "Click the colum headers to sort the data acording to the column header.",
+    "A dash “-” in a rating column (SHGC / VT) indicates that there are no NFRC certified values for that individual product."
+  ],
+  "denominator": {
+    "registry": "NFRC CPD",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.nfrc.cpd-pella-lines-awning-windows",
+    "denominator_source_ids": [
+      "source.nfrc.cpd-pella-lines-awning-windows",
+      "source.nfrc.cpd-pella-lines-casement-windows",
+      "source.nfrc.cpd-pella-lines-picture-windows",
+      "source.nfrc.cpd-pella-lines-sidelites",
+      "source.nfrc.cpd-pella-lines-single-and-double-hung-windows",
+      "source.nfrc.cpd-pella-lines-sliding-glass-doors",
+      "source.nfrc.cpd-pella-lines-sliding-windows",
+      "source.nfrc.cpd-pella-lines-swinging-exterior-doors",
+      "source.nfrc.cpd-pella-lines-transoms"
+    ],
+    "total_brands": 761,
+    "target_brand": "Pella Corporation",
+    "total_lines": 98,
+    "target_brand_lines": 98,
+    "target_brand_window_lines": 70,
+    "target_brand_door_lines": 28,
+    "target_brand_other_lines": 0,
+    "ingested_lines": 1,
+    "quarantined_lines": 0,
+    "total_certified_skus_in_scope": 108,
+    "line_declared_products": {
+      "PEL-N-35": 108
+    },
+    "coverage_notes": "Archived 1 in-scope window line(s) (108 declared certified SKUs)."
+  }
+}

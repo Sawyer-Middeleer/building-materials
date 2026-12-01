@@ -1,0 +1,9 @@
+id: source.nfrc.cpd-oldcastle-lines-picture-windows
+kind: source
+label: NFRC CPD Oldcastle BuildingEnvelope Product Lines — Picture Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: b7cc216aa1cf4b2e45b28cc37363424c869f7ad6e06f1591c4ccd16eb2b46015
+  retrievedAt: 2026-12-01T20:37:52.246370+00:00
+  issuer: National Fenestration Rating Council

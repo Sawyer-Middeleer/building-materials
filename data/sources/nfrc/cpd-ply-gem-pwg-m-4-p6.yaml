@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-ply-gem-pwg-m-4-p6
+kind: source
+label: NFRC CPD Detail PWG-M-4 (Builder Series 1120 Horizontal Slider) Page 6
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=PWG-M-4
+  mediaType: text/html
+  sha256: 53b235b55a7d04feb25b901fca537d950565f347259113dc6e8772094c04ed7c
+  retrievedAt: 2026-12-01T20:42:47.431721+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

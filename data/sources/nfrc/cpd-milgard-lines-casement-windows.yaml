@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-milgard-lines-casement-windows
+kind: source
+label: NFRC CPD Milgard Manufacturing, Inc. Product Lines — Casement Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 96bfe5e3198bf15128577890fcdf598a0180546384326901f354b33c3bc7fa5a
+  retrievedAt: 2026-12-01T20:29:43.607543+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

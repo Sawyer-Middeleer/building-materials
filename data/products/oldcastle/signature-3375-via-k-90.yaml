@@ -1,0 +1,143 @@
+defaults:
+  basis: simulated
+  evidence:
+  - source: source.nfrc.cpd-oldcastle-via-k-90-p1
+    locator:
+      table: gvResults
+      section: General Information
+entities:
+- id: product.oldcastle.signature-3375-via-k-90
+  kind: productModel
+  label: Oldcastle Signature 3375 (VIA-K-90) Aluminum Outswing Casement Window
+  description: Oldcastle BuildingEnvelope Signature 3375 Outswing Casement (NFRC VIA-K-90,
+    operator CSSV) commercial thermally broken aluminum window series with 34 NFRC-certified
+    air- and argon-filled insulating glass configurations.
+  identifiers:
+  - namespace: masterformat
+    value: 08 51 13
+  - namespace: uniformat2
+    value: B2020
+  parameters:
+    operationType:
+      values:
+      - casement
+      evidence:
+      - source: source.nfrc.cpd-oldcastle-via-k-90-p1
+        locator:
+          section: General Information
+          anchor: ctl00_MainContent_lblOperator
+      - source: source.nfrc.cpd-code-listing
+        locator:
+          page: 1
+          section: PRODUCT TYPE CODES
+  links:
+  - predicate: manufacturedBy
+    target: actor.oldcastle
+    evidence:
+    - source: source.nfrc.cpd-oldcastle-lines-casement-windows
+      locator:
+        table: Product Lines
+        row: VIA-K-90
+  - predicate: realizesDesign
+    target: envelope.openings.window
+  properties:
+  - property: airInfiltration
+    scope: whole-window
+    state: unknown
+    conditions: Air leakage not certified or published in NFRC CPD VIA-K-90 records.
+  - property: structuralDesignPressure
+    scope: whole-window
+    state: unknown
+    conditions: AAMA/NAFS structural design pressure not published in NFRC CPD VIA-K-90
+      records.
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: No published product-specific EPD archived for Oldcastle Signature
+      3375 (VIA-K-90) in this NFRC CPD batch.
+  - property: installedCostPerArea
+    scope: whole-window
+    state: unknown
+    conditions: Project-quoted commercial architectural window; installed pricing
+      not published in NFRC CPD.
+  - property: serviceLife
+    scope: whole-window
+    state: unknown
+    conditions: Reference service life not declared in NFRC CPD VIA-K-90 records.
+  guide:
+    summary: Commercial thermally broken aluminum outswing casement window line (Oldcastle
+      BuildingEnvelope Signature 3375, NFRC VIA-K-90, operator CSSV) with 34 NFRC-certified
+      air- and argon-filled glazing configurations spanning whole-window U-factors
+      of 0.31–0.54 Btu/(h·ft²·°F), SHGC 0.12–0.43, and VT 0.14–0.46.
+    tradeoffs: Architectural aluminum framing delivers commercial durability and narrow
+      sightlines across diverse solar-control glazing packages (SHGC down to 0.12),
+      with higher whole-window thermal transmittance (U 0.31–0.54) than residential
+      fiberglass or vinyl casements.
+  variantDefaults:
+    defaults:
+      basis: simulated
+      scope: whole-window
+      method: NFRC 100 / 200
+      evidence:
+      - source: source.nfrc.cpd-oldcastle-via-k-90-p1
+        locator:
+          table: gvResults
+          section: General Information
+    links:
+    - predicate: realizesDesign
+      target: envelope.openings.window
+    - predicate: madeOf
+      target: material.soda-lime-glass
+      qualifiers:
+        role: glazing substrate
+  variantsTable:
+    csv: signature-3375-via-k-90-skus.csv
+    idTemplate: product.oldcastle.signature-3375-via-k-90.{sku_slug}
+    labelTemplate: Oldcastle Signature 3375 Outswing Casement ({nfrc_id})
+    identifiers:
+    - namespace: nfrc
+      value: '{nfrc_id}'
+    defaults:
+      basis: simulated
+      scope: whole-window
+      method: NFRC 100 / 200
+      evidence:
+      - source: '{source_id}'
+        locator:
+          table: gvResults
+          row: '{nfrc_id}'
+    links:
+    - predicate: madeOf
+      target: '{frame_material}'
+      qualifiers:
+        role: frame and sash
+    - predicate: madeOf
+      target: '{gas_fill_material}'
+      qualifiers:
+        role: insulating cavity gas
+    columns:
+      u_factor:
+        property: uFactor
+        unit: Btu/(h·ft²·°F)
+        basis: simulated
+        scope: whole-window
+        method: NFRC 100
+      shgc:
+        property: solarHeatGainCoefficient
+        unit: '1'
+        basis: simulated
+        scope: whole-window
+        method: NFRC 200
+      vt:
+        property: visibleLightTransmittance
+        unit: '1'
+        basis: simulated
+        scope: whole-window
+        method: NFRC 200
+      air_infiltration:
+        property: airInfiltration
+        unit: cfm/ft²
+        basis: measured
+        scope: whole-window
+        method: NFRC 400
+        conditions: '{air_conditions}'

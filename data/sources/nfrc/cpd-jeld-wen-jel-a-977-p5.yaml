@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-jeld-wen-jel-a-977-p5
+kind: source
+label: NFRC CPD Detail JEL-A-977 (United Versa Single Hung) Page 5
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=JEL-A-977
+  mediaType: text/html
+  sha256: 24b4d8c23c7bbd66226e1e3dd7d08116e14fcbe54d815f462590fc6f492284d8
+  retrievedAt: 2026-12-01T20:42:28.637569+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

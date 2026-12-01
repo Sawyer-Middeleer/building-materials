@@ -1,0 +1,441 @@
+# Machine-readable registry denominator & catalog coverage ledger (NOT compiled into SQLite).
+# Tracks known NFRC CPD registry scope vs. archived Bronze, extracted Silver, and verified Gold SKUs.
+
+schemaVersion: 1
+asOf: "2026-12-01"
+
+registries:
+  nfrc_cpd:
+    name: National Fenestration Rating Council Certified Products Directory (NFRC CPD)
+    targetDesign: envelope.openings.window
+    mfrDirectorySourceId: source.nfrc.cpd-mfr-directory
+    codeListingSourceId: source.nfrc.cpd-code-listing
+    totalBrandsInDirectory: 761
+    scopeFilter: "realizesDesign == envelope.openings.window"
+    notes: >
+      Directory count (761 active manufacturers) extracted from archived
+      source.nfrc.cpd-mfr-directory (SearchOption=M). Commercial curtain-wall/storefront
+      brands certified via NFRC CMA (Kawneer, YKK AP commercial aluminum) are tracked
+      explicitly under deferred-cma below.
+
+    summary:
+      baselineBrandsIngested: 3
+      wave1TargetBrands: 8
+      wave1VerifiedBrands: 8
+      deferredCmaBrands: 2
+      totalVerifiedBrands: 11
+      totalVerifiedNfrcDirectoryBrands: 10
+      wave1DenominatorTotalLines: 596
+      wave1DenominatorWindowLines: 440
+      wave1DenominatorDoorLines: 129
+      wave1DenominatorOtherLines: 27
+      wave1SilverExtractedSkus: 1162
+      wave1VerifiedWindowSkus: 1123
+      wave1QuarantinedSkus: 39
+      totalVerifiedWindowSkus: 1246
+      totalQuarantinedSkus: 64
+
+    brands:
+      # --- Pre-Wave-1 Baseline & Pilot (Verified in Gold) ---
+      - slug: andersen
+        name: Andersen Corporation
+        wave: baseline
+        status: verified
+        nfrcMfrId: "8"
+        nfrcLabel: "Andersen Corporation"
+        frameArchetypes:
+          - wood-fiber-thermoplastic-composite (Fibrex)
+          - vinyl-clad-wood
+        ingestedModels:
+          - product.andersen.100-series
+          - product.andersen.400-series
+        denominator:
+          sourceIds: []
+          totalLines: null
+          windowLines: null
+          doorLines: null
+          otherLines: null
+          ingestedLines: 2
+          quarantinedLines: 0
+          declaredSkusInIngestedLines: null
+          silverExtractedSkus: null
+          goldMappedSkus: 28
+          quarantinedSkus: 0
+        notes: "Pre-pipeline curated PDF datasheet ingestion (100 Series: 8 SKUs; 400 Series: 20 SKUs)."
+
+      - slug: winco
+        name: Winco Window Company
+        wave: baseline
+        status: verified
+        nfrcMfrId: null
+        nfrcLabel: null
+        frameArchetypes:
+          - thermally-broken-aluminum-commercial
+        ingestedModels:
+          - product.winco.4410s
+        denominator:
+          sourceIds: []
+          totalLines: null
+          windowLines: null
+          doorLines: null
+          otherLines: null
+          ingestedLines: 1
+          quarantinedLines: 0
+          declaredSkusInIngestedLines: null
+          silverExtractedSkus: null
+          goldMappedSkus: 2
+          quarantinedSkus: 0
+        notes: "Pre-pipeline curated PDF datasheet ingestion (4410S AW-65 commercial aluminum: 2 SKUs). Not listed in NFRC ByMfr CPD directory."
+
+      - slug: alpen
+        name: Alpen High Performance Products
+        wave: pilot
+        status: verified
+        nfrcMfrId: "1366"
+        nfrcLabel: "Alpen HPP, LLC dba Alpen High Performance Products"
+        frameArchetypes:
+          - foam-filled-pultruded-fiberglass
+        ingestedModels:
+          - product.alpen.zenith-alp-a-42
+        denominator:
+          sourceIds:
+            - source.nfrc.cpd-alpen-lines-awning-windows
+            - source.nfrc.cpd-alpen-lines-casement-windows
+            - source.nfrc.cpd-alpen-lines-picture-windows
+            - source.nfrc.cpd-alpen-lines-single-and-double-hung-windows
+            - source.nfrc.cpd-alpen-lines-sliding-glass-doors
+            - source.nfrc.cpd-alpen-lines-sliding-windows
+            - source.nfrc.cpd-alpen-lines-specialty-windows
+          totalLines: 27
+          windowLines: 23
+          doorLines: 4
+          otherLines: 0
+          ingestedLines: 1
+          quarantinedLines: 1
+          declaredSkusInIngestedLines: 93
+          silverExtractedSkus: 118
+          goldMappedSkus: 93
+          quarantinedSkus: 25
+        reportPath: ingestion/reports/nfrc-alpen-pilot-report.json
+        notes: "NFRC CPD pilot batch: ALP-A-42 (93/93 SKUs) + ALP-M-28 door sample (25 SKUs quarantined)."
+
+      # --- Wave 1 Verified Brands (8 Brands across Wood-Clad/Fiberglass, Vinyl, Commercial Aluminum) ---
+      - slug: pella
+        name: Pella Corporation
+        wave: wave-1
+        owner: brands-wood-fg
+        status: verified
+        nfrcMfrId: "411"
+        nfrcLabel: "Pella Corporation"
+        frameArchetypes:
+          - aluminum-clad-wood
+        ingestedModels:
+          - product.pella.cdh01-pel-n-35
+        denominator:
+          sourceIds:
+            - source.nfrc.cpd-pella-lines-awning-windows
+            - source.nfrc.cpd-pella-lines-casement-windows
+            - source.nfrc.cpd-pella-lines-picture-windows
+            - source.nfrc.cpd-pella-lines-sidelites
+            - source.nfrc.cpd-pella-lines-single-and-double-hung-windows
+            - source.nfrc.cpd-pella-lines-sliding-glass-doors
+            - source.nfrc.cpd-pella-lines-sliding-windows
+            - source.nfrc.cpd-pella-lines-swinging-exterior-doors
+            - source.nfrc.cpd-pella-lines-transoms
+          totalLines: 98
+          windowLines: 70
+          doorLines: 28
+          otherLines: 0
+          ingestedLines: 1
+          quarantinedLines: 0
+          declaredSkusInIngestedLines: 108
+          silverExtractedSkus: 108
+          goldMappedSkus: 108
+          quarantinedSkus: 0
+        reportPath: ingestion/reports/nfrc-pella-pel-n-35-report.json
+        notes: "PEL-N-35 CDH01 Clad Wood Double Hung (VSDH): 108/108 SKUs across 5 detail pages; aluminum-clad wood (material.softwood-frame + material.aluminum-6063-t6); 10/10 spot checks passed."
+
+      - slug: marvin
+        name: Marvin
+        wave: wave-1
+        owner: brands-wood-fg
+        status: verified
+        nfrcMfrId: "28"
+        nfrcLabel: "Marvin"
+        frameArchetypes:
+          - unfilled-pultruded-fiberglass
+        ingestedModels:
+          - product.marvin.essential-casement-mar-n-375
+        denominator:
+          sourceIds:
+            - source.nfrc.cpd-marvin-lines-awning-windows
+            - source.nfrc.cpd-marvin-lines-casement-windows
+            - source.nfrc.cpd-marvin-lines-picture-windows
+            - source.nfrc.cpd-marvin-lines-sidelites
+            - source.nfrc.cpd-marvin-lines-single-and-double-hung-windows
+            - source.nfrc.cpd-marvin-lines-skylights
+            - source.nfrc.cpd-marvin-lines-sliding-glass-doors
+            - source.nfrc.cpd-marvin-lines-sliding-windows
+            - source.nfrc.cpd-marvin-lines-swinging-exterior-doors
+          totalLines: 101
+          windowLines: 73
+          doorLines: 26
+          otherLines: 2
+          ingestedLines: 1
+          quarantinedLines: 0
+          declaredSkusInIngestedLines: 132
+          silverExtractedSkus: 132
+          goldMappedSkus: 132
+          quarantinedSkus: 0
+        reportPath: ingestion/reports/nfrc-marvin-mar-n-375-report.json
+        notes: "MAR-N-375 Essential Casement (CSSV): 132/132 SKUs across 6 detail pages; Ultrex unfilled pultruded fiberglass (material.fiberglass-pultruded-unfilled); 10/10 spot checks passed."
+
+      - slug: kolbe
+        name: Kolbe & Kolbe Millwork Co., Inc.
+        wave: wave-1
+        owner: brands-wood-fg
+        status: verified
+        nfrcMfrId: "87"
+        nfrcLabel: "Kolbe and Kolbe Millwork Co., Inc"
+        frameArchetypes:
+          - wood
+        ingestedModels:
+          - product.kolbe.heritage-dh-kkm-n-5
+        denominator:
+          sourceIds:
+            - source.nfrc.cpd-kolbe-lines-awning-windows
+            - source.nfrc.cpd-kolbe-lines-casement-windows
+            - source.nfrc.cpd-kolbe-lines-picture-windows
+            - source.nfrc.cpd-kolbe-lines-sidelites
+            - source.nfrc.cpd-kolbe-lines-single-and-double-hung-windows
+            - source.nfrc.cpd-kolbe-lines-sliding-glass-doors
+            - source.nfrc.cpd-kolbe-lines-sliding-windows
+            - source.nfrc.cpd-kolbe-lines-specialty-windows
+            - source.nfrc.cpd-kolbe-lines-swinging-exterior-doors
+          totalLines: 79
+          windowLines: 60
+          doorLines: 19
+          otherLines: 0
+          ingestedLines: 1
+          quarantinedLines: 0
+          declaredSkusInIngestedLines: 390
+          silverExtractedSkus: 200
+          goldMappedSkus: 200
+          quarantinedSkus: 0
+        reportPath: ingestion/reports/nfrc-kolbe-kkm-n-5-report.json
+        notes: "KKM-N-5 Heritage Traditional Double Hung (VSDH): 200/390 SKUs captured (8-page polite cap); all-wood (material.softwood-frame); 10/10 spot checks passed."
+
+      - slug: milgard
+        name: Milgard Manufacturing, Inc.
+        wave: wave-1
+        owner: brands-vinyl
+        status: verified
+        nfrcMfrId: "32"
+        nfrcLabel: "Milgard Manufacturing, Inc."
+        frameArchetypes:
+          - vinyl-upvc
+        ingestedModels:
+          - product.milgard.13500-casement-mil-a-319
+        denominator:
+          sourceIds:
+            - source.nfrc.cpd-milgard-lines-awning-windows
+            - source.nfrc.cpd-milgard-lines-casement-windows
+            - source.nfrc.cpd-milgard-lines-picture-windows
+            - source.nfrc.cpd-milgard-lines-single-and-double-hung-windows
+            - source.nfrc.cpd-milgard-lines-sliding-glass-doors
+            - source.nfrc.cpd-milgard-lines-sliding-windows
+            - source.nfrc.cpd-milgard-lines-swinging-exterior-doors
+          totalLines: 75
+          windowLines: 61
+          doorLines: 14
+          otherLines: 0
+          ingestedLines: 1
+          quarantinedLines: 0
+          declaredSkusInIngestedLines: 612
+          silverExtractedSkus: 200
+          goldMappedSkus: 200
+          quarantinedSkus: 0
+        reportPath: ingestion/reports/nfrc-milgard-mil-a-319-report.json
+        notes: "MIL-A-319 13500 Casement (CSSV): 200/612 SKUs captured (8-page polite cap); rigid uPVC vinyl (material.upvc-frame); 10/10 spot checks passed."
+
+      - slug: jeld-wen
+        name: JELD-WEN, Inc.
+        wave: wave-1
+        owner: brands-vinyl
+        status: verified
+        nfrcMfrId: "76"
+        nfrcLabel: "JELD-WEN, inc."
+        frameArchetypes:
+          - vinyl-upvc
+        ingestedModels:
+          - product.jeld-wen.united-versa-sh-jel-a-977
+        denominator:
+          sourceIds:
+            - source.nfrc.cpd-jeld-wen-lines-awning-windows
+            - source.nfrc.cpd-jeld-wen-lines-casement-windows
+            - source.nfrc.cpd-jeld-wen-lines-picture-windows
+            - source.nfrc.cpd-jeld-wen-lines-single-and-double-hung-windows
+            - source.nfrc.cpd-jeld-wen-lines-sliding-glass-doors
+            - source.nfrc.cpd-jeld-wen-lines-sliding-windows
+            - source.nfrc.cpd-jeld-wen-lines-swinging-exterior-doors
+          totalLines: 88
+          windowLines: 70
+          doorLines: 18
+          otherLines: 0
+          ingestedLines: 1
+          quarantinedLines: 0
+          declaredSkusInIngestedLines: 704
+          silverExtractedSkus: 200
+          goldMappedSkus: 200
+          quarantinedSkus: 0
+        reportPath: ingestion/reports/nfrc-jeld-wen-jel-a-977-report.json
+        notes: "JEL-A-977 United Versa Single Hung (VSSH): 200/704 SKUs captured (8-page polite cap); rigid uPVC vinyl (material.upvc-frame); 10/10 spot checks passed."
+
+      - slug: ply-gem
+        name: Ply Gem Window Group
+        wave: wave-1
+        owner: brands-vinyl
+        status: verified
+        nfrcMfrId: "1418"
+        nfrcLabel: "Ply Gem Window Group"
+        frameArchetypes:
+          - vinyl-upvc
+        ingestedModels:
+          - product.ply-gem.builder-1120-hs-pwg-m-4
+        denominator:
+          sourceIds:
+            - source.nfrc.cpd-ply-gem-lines-awning-windows
+            - source.nfrc.cpd-ply-gem-lines-casement-windows
+            - source.nfrc.cpd-ply-gem-lines-picture-windows
+            - source.nfrc.cpd-ply-gem-lines-sidelites
+            - source.nfrc.cpd-ply-gem-lines-single-and-double-hung-windows
+            - source.nfrc.cpd-ply-gem-lines-sliding-glass-doors
+            - source.nfrc.cpd-ply-gem-lines-sliding-windows
+            - source.nfrc.cpd-ply-gem-lines-swinging-exterior-doors
+            - source.nfrc.cpd-ply-gem-lines-transoms
+          totalLines: 79
+          windowLines: 62
+          doorLines: 17
+          otherLines: 0
+          ingestedLines: 1
+          quarantinedLines: 0
+          declaredSkusInIngestedLines: 18972
+          silverExtractedSkus: 200
+          goldMappedSkus: 200
+          quarantinedSkus: 0
+        reportPath: ingestion/reports/nfrc-ply-gem-pwg-m-4-report.json
+        notes: "PWG-M-4 Builder Series 1120 Horizontal Slider (HSOX): 200/18,972 SKUs captured (8-page polite cap, US ID 1418; Plygem Canada is separate ID 117); rigid uPVC vinyl (material.upvc-frame); 10/10 spot checks passed."
+
+      - slug: oldcastle
+        name: Oldcastle BuildingEnvelope
+        wave: wave-1
+        owner: brands-commercial
+        status: verified
+        nfrcMfrId: "523"
+        nfrcLabel: "Oldcastle BuildingEnvelope"
+        frameArchetypes:
+          - thermally-broken-aluminum-commercial
+        ingestedModels:
+          - product.oldcastle.signature-3375-via-k-90
+        denominator:
+          sourceIds:
+            - source.nfrc.cpd-oldcastle-lines-awning-windows
+            - source.nfrc.cpd-oldcastle-lines-casement-windows
+            - source.nfrc.cpd-oldcastle-lines-glazed-wall-systems
+            - source.nfrc.cpd-oldcastle-lines-picture-windows
+            - source.nfrc.cpd-oldcastle-lines-swinging-exterior-doors
+          totalLines: 55
+          windowLines: 25
+          doorLines: 5
+          otherLines: 25
+          ingestedLines: 1
+          quarantinedLines: 1
+          declaredSkusInIngestedLines: 34
+          silverExtractedSkus: 59
+          goldMappedSkus: 34
+          quarantinedSkus: 25
+        reportPath: ingestion/reports/nfrc-oldcastle-via-k-90-report.json
+        notes: "Substituted for Kawneer per NFRC ByMfr CPD scope. VIA-K-90 Signature 3375 Outswing Casement (CSSV, 34/34 SKUs Gold) + VIA-K-26 Reliance Curtain Wall (GWCW, 25/28 rows quarantined as design-scope-mismatch); 10/10 spot checks passed."
+
+      - slug: graham
+        name: Graham Architectural Products
+        wave: wave-1
+        owner: brands-commercial
+        status: verified
+        nfrcMfrId: "985"
+        nfrcLabel: "Graham Architectural Products"
+        frameArchetypes:
+          - thermally-broken-aluminum-commercial
+        ingestedModels:
+          - product.graham.sr6800-gap-a-104
+        denominator:
+          sourceIds:
+            - source.nfrc.cpd-graham-lines-awning-windows
+            - source.nfrc.cpd-graham-lines-casement-windows
+            - source.nfrc.cpd-graham-lines-picture-windows
+            - source.nfrc.cpd-graham-lines-single-and-double-hung-windows
+            - source.nfrc.cpd-graham-lines-sliding-glass-doors
+            - source.nfrc.cpd-graham-lines-swinging-exterior-doors
+          totalLines: 21
+          windowLines: 19
+          doorLines: 2
+          otherLines: 0
+          ingestedLines: 1
+          quarantinedLines: 1
+          declaredSkusInIngestedLines: 49
+          silverExtractedSkus: 63
+          goldMappedSkus: 49
+          quarantinedSkus: 14
+        reportPath: ingestion/reports/nfrc-graham-gap-a-104-report.json
+        notes: "Substituted for YKK AP commercial aluminum (CMA-only). GAP-A-104 SR6800 Outswing Casement (CSSV, 49/49 SKUs Gold, AW-PG85 / 85 psf DP & 3.375 in jamb depth from archived Graham datasheet PDF) + GAP-A-105 GT0900 Patio Door (DDSG, 14/14 rows quarantined as design-scope-mismatch); 10/10 spot checks passed."
+
+      # --- Deferred Commercial CMA / Non-ByMfr Brands ---
+      - slug: kawneer
+        name: Kawneer Company, Inc.
+        wave: deferred
+        owner: null
+        status: deferred-cma
+        nfrcMfrId: null
+        nfrcLabel: null
+        frameArchetypes:
+          - thermally-broken-aluminum-commercial
+        ingestedModels: []
+        denominator:
+          sourceIds: []
+          totalLines: null
+          windowLines: null
+          doorLines: null
+          otherLines: null
+          ingestedLines: 0
+          quarantinedLines: 0
+          declaredSkusInIngestedLines: null
+          silverExtractedSkus: 0
+          goldMappedSkus: 0
+          quarantinedSkus: 0
+        reportPath: null
+        notes: "Not listed in NFRC ByMfr CPD directory (761 archived / 759 live brands); certifies commercial systems via NFRC CMA / manufacturer datasheets. Deferred to a later CMA/PDF pass; Oldcastle BuildingEnvelope (#523) fills the Wave 1 NFRC CPD commercial slot."
+
+      - slug: ykk-ap
+        name: YKK AP America, Inc. (Commercial Aluminum)
+        wave: deferred
+        owner: null
+        status: deferred-cma
+        nfrcMfrId: "1050"
+        nfrcLabel: "YKK AP America, Inc."
+        frameArchetypes:
+          - thermally-broken-aluminum-commercial
+        ingestedModels: []
+        denominator:
+          sourceIds: []
+          totalLines: 13
+          windowLines: 13
+          doorLines: 0
+          otherLines: 0
+          ingestedLines: 0
+          quarantinedLines: 0
+          declaredSkusInIngestedLines: null
+          silverExtractedSkus: 0
+          goldMappedSkus: 0
+          quarantinedSkus: 0
+        reportPath: null
+        notes: "NFRC ByMfr CPD entry #1050 contains 13 residential vinyl window lines only (StyleView/Precedence/StyleGuard); commercial aluminum YOW/YCW lines certify via NFRC CMA. Deferred to a later CMA/PDF pass; Graham Architectural Products (#985) fills the 2nd Wave 1 NFRC CPD commercial aluminum slot."

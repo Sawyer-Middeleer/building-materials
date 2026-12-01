@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-kolbe-lines-picture-windows
+kind: source
+label: NFRC CPD Kolbe and Kolbe Millwork Co., Inc Product Lines — Picture Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 87d187539ec64054c21324fcd1f1a689082ce3ed6d4d7696d018b5d64fc16eda
+  retrievedAt: 2026-12-01T20:35:50.410658+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

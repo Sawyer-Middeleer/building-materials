@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-kolbe-lines-casement-windows
+kind: source
+label: NFRC CPD Kolbe and Kolbe Millwork Co., Inc Product Lines — Casement Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: d5fb27a851206447a5a361b9360bff783244bf9bae1c8e4458e82d9bf86c0e3a
+  retrievedAt: 2026-12-01T20:35:49.806088+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

@@ -1,0 +1,140 @@
+defaults:
+  basis: simulated
+  evidence:
+  - source: source.nfrc.cpd-ply-gem-pwg-m-4-p1
+    locator:
+      table: gvResults
+      section: General Information
+entities:
+- id: product.ply-gem.builder-1120-hs-pwg-m-4
+  kind: productModel
+  label: Ply Gem Builder Series 1120 Horizontal Slider Vinyl Window (PWG-M-4)
+  description: Ply Gem Window Group Builder Series 1120 residential horizontal sliding
+    vinyl window (NFRC CPD PWG-M-4, HSOX) with reinforced extruded uPVC frame and
+    sash (NFRC Vinyl w/ Reinforcement/Vinyl w/ Reinforcement) and clear or Low-E insulating
+    glazing options.
+  identifiers:
+  - namespace: masterformat
+    value: 08 53 13
+  - namespace: uniformat2
+    value: B2020
+  parameters:
+    operationType:
+      values:
+      - gliding
+      evidence:
+      - source: source.nfrc.cpd-ply-gem-pwg-m-4-p1
+        locator:
+          section: General Information
+          anchor: ctl00_MainContent_lblOperator
+      - source: source.nfrc.cpd-code-listing
+        locator:
+          page: 1
+          section: PRODUCT TYPE CODES
+  links:
+  - predicate: manufacturedBy
+    target: actor.ply-gem
+    evidence:
+    - source: source.nfrc.cpd-ply-gem-lines-sliding-windows
+      locator:
+        table: Product Lines
+        row: PWG-M-4
+  - predicate: realizesDesign
+    target: envelope.openings.window
+  properties:
+  - property: airInfiltration
+    scope: whole-window
+    state: unknown
+    conditions: NFRC 400 Air Leakage rating not published on NFRC CPD detail record
+      for PWG-M-4.
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: No product-specific EPD archived for Ply Gem Builder Series 1120 Horizontal
+      Slider (PWG-M-4) in this NFRC CPD ingestion batch.
+  - property: installedCostPerArea
+    scope: whole-window
+    state: unknown
+    conditions: Builder/dealer-quoted residential vinyl window; installed pricing
+      not published in NFRC CPD.
+  - property: serviceLife
+    scope: whole-window
+    state: unknown
+    conditions: Reference service life not declared in NFRC CPD.
+  guide:
+    summary: Builder-grade residential reinforced uPVC horizontal sliding window line
+      (Ply Gem Builder Series 1120, NFRC PWG-M-4 / HSOX) with 200 captured NFRC-certified
+      air-filled clear and Low-E glazing SKUs (of 18,972 declared) spanning whole-window
+      U-factors of 0.29–0.53 Btu/(h·ft²·°F).
+    tradeoffs: Low-cost horizontal gliding vinyl construction with internal frame/sash
+      reinforcement; captured air-filled baseline configurations span higher U-factors
+      (0.29–0.53) than argon-filled casement or triple-pane fiberglass systems, and
+      NFRC 400 air leakage is unpublished in the CPD detail record.
+  variantDefaults:
+    defaults:
+      basis: simulated
+      scope: whole-window
+      method: NFRC 100 / 200
+      evidence:
+      - source: source.nfrc.cpd-ply-gem-pwg-m-4-p1
+        locator:
+          table: gvResults
+          section: General Information
+    links:
+    - predicate: realizesDesign
+      target: envelope.openings.window
+    - predicate: madeOf
+      target: material.soda-lime-glass
+      qualifiers:
+        role: glazing substrate
+  variantsTable:
+    csv: builder-1120-hs-pwg-m-4-skus.csv
+    idTemplate: product.ply-gem.builder-1120-hs-pwg-m-4.{sku_slug}
+    labelTemplate: Ply Gem Builder Series 1120 Horizontal Slider ({nfrc_id})
+    identifiers:
+    - namespace: nfrc
+      value: '{nfrc_id}'
+    defaults:
+      basis: simulated
+      scope: whole-window
+      method: NFRC 100 / 200
+      evidence:
+      - source: '{source_id}'
+        locator:
+          table: gvResults
+          row: '{nfrc_id}'
+    links:
+    - predicate: madeOf
+      target: '{frame_material}'
+      qualifiers:
+        role: frame and sash
+    - predicate: madeOf
+      target: '{gas_fill_material}'
+      qualifiers:
+        role: insulating cavity gas
+    columns:
+      u_factor:
+        property: uFactor
+        unit: Btu/(h·ft²·°F)
+        basis: simulated
+        scope: whole-window
+        method: NFRC 100
+      shgc:
+        property: solarHeatGainCoefficient
+        unit: '1'
+        basis: simulated
+        scope: whole-window
+        method: NFRC 200
+      vt:
+        property: visibleLightTransmittance
+        unit: '1'
+        basis: simulated
+        scope: whole-window
+        method: NFRC 200
+      air_infiltration:
+        property: airInfiltration
+        unit: cfm/ft²
+        basis: measured
+        scope: whole-window
+        method: NFRC 400
+        conditions: '{air_conditions}'

@@ -1,0 +1,9 @@
+id: source.nfrc.cpd-oldcastle-lines-casement-windows
+kind: source
+label: NFRC CPD Oldcastle BuildingEnvelope Product Lines — Casement Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: c0c24a3760742b8eb4b4b3586cba5e5f5b9d9b3f4be55d3936d455ccdab2ec8d
+  retrievedAt: 2026-12-01T20:37:51.059918+00:00
+  issuer: National Fenestration Rating Council

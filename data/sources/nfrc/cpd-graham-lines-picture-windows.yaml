@@ -1,0 +1,9 @@
+id: source.nfrc.cpd-graham-lines-picture-windows
+kind: source
+label: NFRC CPD Graham Architectural Products Product Lines — Picture Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 7e95d33db70b033df015b289fdb2cc873388ea861106e9c349eb291c7a3e37fb
+  retrievedAt: 2026-12-01T20:39:04.817805+00:00
+  issuer: National Fenestration Rating Council

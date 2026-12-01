@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-pella-lines-awning-windows
+kind: source
+label: NFRC CPD Pella Corporation Product Lines — Awning Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 1f4aa6db03b0ffd8ea2c94d7d8de1380748d6ce4b180563e9d8818ae24e13c9f
+  retrievedAt: 2026-12-01T20:35:38.855008+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-marvin-lines-single-and-double-hung-windows
+kind: source
+label: NFRC CPD Marvin Product Lines — Single and Double Hung Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: c9e34be57a1acabdff670ad0d6905393e1ee8a4b35f3395a914e34235b54230d
+  retrievedAt: 2026-12-01T20:35:46.267284+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-milgard-lines-picture-windows
+kind: source
+label: NFRC CPD Milgard Manufacturing, Inc. Product Lines — Picture Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 279fc257180819b4c8c975b7df9c9095a0f70f366fd7ea86373cd25d1f5022e0
+  retrievedAt: 2026-12-01T20:29:44.135942+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

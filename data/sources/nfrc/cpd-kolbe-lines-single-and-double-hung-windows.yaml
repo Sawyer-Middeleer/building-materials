@@ -1,0 +1,11 @@
+id: source.nfrc.cpd-kolbe-lines-single-and-double-hung-windows
+kind: source
+label: NFRC CPD Kolbe and Kolbe Millwork Co., Inc Product Lines — Single and Double
+  Hung Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 009437f89656452a0297e19b79a20497612a920f2519eb222ac73a53433ea238
+  retrievedAt: 2026-12-01T20:35:51.577448+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

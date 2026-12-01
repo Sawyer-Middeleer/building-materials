@@ -188,3 +188,39 @@ entities:
       - predicate: produces
         target: material.fiberglass-pultruded
         qualifiers: { role: foam-filled pultruded fiberglass frame and sash }
+
+  - id: material.fiberglass-pultruded-unfilled
+    kind: material
+    label: Unfilled pultruded fiberglass window frame profile (NFRC FG/FR)
+    description: Pultruded glass-fiber reinforced polymer window frame and sash members without cavity foam fill (NFRC frame/sash codes FG and FR); proprietary thermoset resin chemistry varies by manufacturer and is not disclosed in NFRC CPD listings.
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.nfrc.cpd-code-listing
+          locator: { page: 4, section: "FRAME AND SASH CODES" }
+    links:
+      - predicate: hasComposition
+        target: chem.sio2
+        qualifiers: { role: continuous glass-fiber reinforcement }
+    guide:
+      summary: Pultruded glass-fiber composite profiles without cavity foam insulation (NFRC FG/FR), offering high flexural stiffness, low thermal expansion, and lower thermal conductivity than aluminum frames.
+
+  - id: process.fabrication.pultruded-fiberglass-unfilled
+    kind: process
+    label: Unfilled pultruded fiberglass profile fabrication (NFRC FG/FR)
+    stage: fabrication
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.nfrc.cpd-code-listing
+          locator: { page: 4, section: "FRAME AND SASH CODES" }
+    links:
+      - predicate: performedBy
+        target: actor.igu-fabricator
+        qualifiers: { role: fiberglass profile pultruder }
+      - predicate: uses
+        target: chem.sio2
+        qualifiers: { role: continuous glass-fiber roving feedstock }
+      - predicate: produces
+        target: material.fiberglass-pultruded-unfilled
+        qualifiers: { role: unfilled pultruded fiberglass frame and sash }

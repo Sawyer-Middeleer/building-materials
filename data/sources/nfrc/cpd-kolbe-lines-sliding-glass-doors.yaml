@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-kolbe-lines-sliding-glass-doors
+kind: source
+label: NFRC CPD Kolbe and Kolbe Millwork Co., Inc Product Lines — Sliding Glass Doors
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 8ccb88a42790a6fcb7e37e6ee04b486cf3c563c49e69191306b83416dae09b18
+  retrievedAt: 2026-12-01T20:35:52.152704+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

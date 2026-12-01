@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-jeld-wen-lines-awning-windows
+kind: source
+label: NFRC CPD JELD-WEN, inc. Product Lines — Awning Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 42dc063ba7eef4088ec5101213611c7992d1f01765035ddab2923e8a3af7955b
+  retrievedAt: 2026-12-01T20:30:06.852845+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

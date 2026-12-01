@@ -1,0 +1,187 @@
+defaults:
+  basis: simulated
+  evidence:
+  - source: source.nfrc.cpd-graham-gap-a-104-p1
+    locator:
+      table: gvResults
+      section: General Information
+entities:
+- id: product.graham.sr6800-gap-a-104
+  kind: productModel
+  label: Graham SR6800 (GAP-A-104) Aluminum Outswing Casement Window
+  description: Graham Architectural Products SR6800 Series Outswing Casement (NFRC
+    GAP-A-104, operator CSSV) commercial 3-3/8-inch thermally broken (thermal strut)
+    aluminum window achieving AW-PG85 structural performance across 49 NFRC-certified
+    glazing configurations (air, argon, and hybrid argon/VIG).
+  identifiers:
+  - namespace: masterformat
+    value: 08 51 13
+  - namespace: uniformat2
+    value: B2020
+  parameters:
+    operationType:
+      values:
+      - casement
+      evidence:
+      - source: source.nfrc.cpd-graham-gap-a-104-p1
+        locator:
+          section: General Information
+          anchor: ctl00_MainContent_lblOperator
+      - source: source.nfrc.cpd-code-listing
+        locator:
+          page: 1
+          section: PRODUCT TYPE CODES
+      - source: source.manufacturers.graham.sr6800-datasheet
+        locator:
+          page: 1
+          section: SR6800 SERIES DATA SHEET
+    jambDepth:
+      values:
+      - 3.375
+      unit: in
+      evidence:
+      - source: source.manufacturers.graham.sr6800-datasheet
+        locator:
+          page: 1
+          section: STANDARD FEATURES
+  links:
+  - predicate: manufacturedBy
+    target: actor.graham
+    evidence:
+    - source: source.nfrc.cpd-graham-lines-casement-windows
+      locator:
+        table: Product Lines
+        row: GAP-A-104
+  - predicate: realizesDesign
+    target: envelope.openings.window
+  - predicate: compatibleWith
+    target: envelope.openings
+    qualifiers:
+      interface: rough-opening
+      role: commercial-frame
+    evidence:
+    - source: source.manufacturers.graham.sr6800-datasheet
+      locator:
+        page: 1
+        section: STANDARD FEATURES
+  properties:
+  - property: structuralDesignPressure
+    scope: whole-window
+    basis: measured
+    quantity:
+      value: 85
+      unit: psf
+    method: AAMA 101
+    conditions: AW-PG85 Casement rating at 36 x 60 in AAMA test size (structural overload
+      127 psf)
+    evidence:
+    - source: source.manufacturers.graham.sr6800-datasheet
+      locator:
+        page: 1
+        table: SR6800 SERIES DATA SHEET
+        row: CASEMENT
+  - property: performanceClass
+    scope: whole-window
+    basis: measured
+    value: AW-PG85
+    method: AAMA 101
+    conditions: Tested at 36 x 60 in casement gateway test size
+    evidence:
+    - source: source.manufacturers.graham.sr6800-datasheet
+      locator:
+        page: 1
+        table: SR6800 SERIES DATA SHEET
+        row: CASEMENT
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: No published product-specific EPD archived for Graham SR6800 (GAP-A-104)
+      in this NFRC CPD batch.
+  - property: installedCostPerArea
+    scope: whole-window
+    state: unknown
+    conditions: Project-quoted commercial architectural window; installed pricing
+      not published in NFRC CPD or SR6800 data sheet.
+  - property: serviceLife
+    scope: whole-window
+    state: unknown
+    conditions: Reference service life not declared in NFRC CPD or Graham SR6800 data
+      sheet.
+  guide:
+    summary: Heavy architectural-grade (AW-PG85, 85 psf Design Pressure) 3-3/8-inch
+      thermally broken aluminum outswing casement window line (Graham SR6800, NFRC
+      GAP-A-104, operator CSSV) with 49 NFRC-certified glazing configurations spanning
+      U-factors of 0.26–0.41 Btu/(h·ft²·°F), SHGC 0.14–0.30, VT 0.27–0.51, and NFRC
+      400 Air Leakage <= 0.3 cfm/ft².
+    tradeoffs: Combines heavy commercial structural strength (AW-PG85 / 85 psf DP)
+      and historic beveled aluminum sightlines with thermal-strut framing and optional
+      hybrid VIG/argon glazing reaching U = 0.26, at higher framing cost and higher
+      thermal transmittance than residential fiberglass windows.
+  variantDefaults:
+    defaults:
+      basis: simulated
+      scope: whole-window
+      method: NFRC 100 / 200 / 400
+      evidence:
+      - source: source.nfrc.cpd-graham-gap-a-104-p1
+        locator:
+          table: gvResults
+          section: General Information
+    links:
+    - predicate: realizesDesign
+      target: envelope.openings.window
+    - predicate: madeOf
+      target: material.soda-lime-glass
+      qualifiers:
+        role: glazing substrate
+  variantsTable:
+    csv: sr6800-gap-a-104-skus.csv
+    idTemplate: product.graham.sr6800-gap-a-104.{sku_slug}
+    labelTemplate: Graham SR6800 Outswing Casement ({nfrc_id})
+    identifiers:
+    - namespace: nfrc
+      value: '{nfrc_id}'
+    defaults:
+      basis: simulated
+      scope: whole-window
+      method: NFRC 100 / 200 / 400
+      evidence:
+      - source: '{source_id}'
+        locator:
+          table: gvResults
+          row: '{nfrc_id}'
+    links:
+    - predicate: madeOf
+      target: '{frame_material}'
+      qualifiers:
+        role: frame and sash
+    - predicate: madeOf
+      target: '{gas_fill_material}'
+      qualifiers:
+        role: insulating cavity gas
+    columns:
+      u_factor:
+        property: uFactor
+        unit: Btu/(h·ft²·°F)
+        basis: simulated
+        scope: whole-window
+        method: NFRC 100
+      shgc:
+        property: solarHeatGainCoefficient
+        unit: '1'
+        basis: simulated
+        scope: whole-window
+        method: NFRC 200
+      vt:
+        property: visibleLightTransmittance
+        unit: '1'
+        basis: simulated
+        scope: whole-window
+        method: NFRC 200
+      air_infiltration:
+        property: airInfiltration
+        unit: cfm/ft²
+        basis: measured
+        scope: whole-window
+        method: NFRC 400
+        conditions: '{air_conditions}'

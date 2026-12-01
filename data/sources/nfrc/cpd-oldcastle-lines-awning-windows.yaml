@@ -1,0 +1,9 @@
+id: source.nfrc.cpd-oldcastle-lines-awning-windows
+kind: source
+label: NFRC CPD Oldcastle BuildingEnvelope Product Lines — Awning Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 21380bc11aaa31d90ed4aa8fe46ce7afab6acf24a48f8e0d15b6cbc3a3bc4aba
+  retrievedAt: 2026-12-01T20:37:50.462623+00:00
+  issuer: National Fenestration Rating Council

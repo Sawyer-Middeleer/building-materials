@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-marvin-lines-sliding-glass-doors
+kind: source
+label: NFRC CPD Marvin Product Lines — Sliding Glass Doors
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: cf43ee85386e14b051a19063c83ef9cca890168a9ba50d629334c69fbb7eb592
+  retrievedAt: 2026-12-01T20:35:47.446756+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

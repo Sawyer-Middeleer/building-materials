@@ -1,0 +1,11 @@
+id: source.nfrc.cpd-kolbe-lines-swinging-exterior-doors
+kind: source
+label: NFRC CPD Kolbe and Kolbe Millwork Co., Inc Product Lines — Swinging Exterior
+  Doors
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: ba18a69cf8d46a4293a36996371dfbd4d74fd7f4ebed8f7332a589f551fd901a
+  retrievedAt: 2026-12-01T20:35:53.928598+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-marvin-lines-sliding-windows
+kind: source
+label: NFRC CPD Marvin Product Lines — Sliding Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: a56b2abec947f464aff0e069fb4bbc3b9764f27b68aa96b676ea4c87b53dfe20
+  retrievedAt: 2026-12-01T20:35:48.021928+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

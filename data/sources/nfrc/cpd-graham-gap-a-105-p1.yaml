@@ -1,0 +1,9 @@
+id: source.nfrc.cpd-graham-gap-a-105-p1
+kind: source
+label: NFRC CPD Detail GAP-A-105 (GT0900 Patio Door) Page 1
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=GAP-A-105
+  mediaType: text/html
+  sha256: ef022579f064e621a928ebaa0bcb806f03f3ed779d67d2f57eb9fc4b33d07fb2
+  retrievedAt: 2026-12-01T20:39:08.742649+00:00
+  issuer: National Fenestration Rating Council

@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-marvin-lines-sidelites
+kind: source
+label: NFRC CPD Marvin Product Lines — Sidelites
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 27551fcbebefb65f8cf86be12389722d39faa76af7f1d71d731a652ac8c05887
+  retrievedAt: 2026-12-01T20:35:45.700963+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

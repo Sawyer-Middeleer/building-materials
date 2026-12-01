@@ -1,0 +1,134 @@
+defaults:
+  basis: simulated
+  evidence:
+  - source: source.nfrc.cpd-milgard-mil-a-319-p1
+    locator:
+      table: gvResults
+      section: General Information
+entities:
+- id: product.milgard.13500-casement-mil-a-319
+  kind: productModel
+  label: Milgard 13500 Casement Vinyl Window (MIL-A-319)
+  description: Milgard Manufacturing 13500 Casement residential vinyl window series
+    (NFRC CPD MIL-A-319, CSSV) with rigid uPVC frame and sash (NFRC Vinyl/Vinyl) and
+    air- or argon-filled Low-E insulating glazing options.
+  identifiers:
+  - namespace: masterformat
+    value: 08 53 13
+  - namespace: uniformat2
+    value: B2020
+  parameters:
+    operationType:
+      values:
+      - casement
+      evidence:
+      - source: source.nfrc.cpd-milgard-mil-a-319-p1
+        locator:
+          section: General Information
+          anchor: ctl00_MainContent_lblOperator
+      - source: source.nfrc.cpd-code-listing
+        locator:
+          page: 1
+          section: PRODUCT TYPE CODES
+  links:
+  - predicate: manufacturedBy
+    target: actor.milgard
+    evidence:
+    - source: source.nfrc.cpd-milgard-lines-casement-windows
+      locator:
+        table: Product Lines
+        row: MIL-A-319
+  - predicate: realizesDesign
+    target: envelope.openings.window
+  properties:
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: No product-specific EPD archived for Milgard 13500 Casement (MIL-A-319)
+      in this NFRC CPD ingestion batch.
+  - property: installedCostPerArea
+    scope: whole-window
+    state: unknown
+    conditions: Dealer-quoted residential vinyl window; installed pricing not published
+      in NFRC CPD.
+  - property: serviceLife
+    scope: whole-window
+    state: unknown
+    conditions: Reference service life not declared in NFRC CPD.
+  guide:
+    summary: Residential extruded uPVC casement window line (Milgard 13500 Casement,
+      NFRC MIL-A-319 / CSSV) with 200 captured NFRC-certified Low-E air- and argon-filled
+      glazing SKUs (of 612 declared) achieving whole-window U-factors of 0.23–0.40
+      Btu/(h·ft²·°F) and NFRC 400 air leakage <= 0.3 cfm/ft².
+    tradeoffs: Cost-effective multi-chamber uPVC casement frame with tight compression
+      weathersealing and Low-E argon performance down to U = 0.23; lower structural
+      stiffness and higher thermal expansion than pultruded fiberglass or thermally
+      broken aluminum.
+  variantDefaults:
+    defaults:
+      basis: simulated
+      scope: whole-window
+      method: NFRC 100 / 200 / 400
+      evidence:
+      - source: source.nfrc.cpd-milgard-mil-a-319-p1
+        locator:
+          table: gvResults
+          section: General Information
+    links:
+    - predicate: realizesDesign
+      target: envelope.openings.window
+    - predicate: madeOf
+      target: material.soda-lime-glass
+      qualifiers:
+        role: glazing substrate
+  variantsTable:
+    csv: 13500-casement-mil-a-319-skus.csv
+    idTemplate: product.milgard.13500-casement-mil-a-319.{sku_slug}
+    labelTemplate: Milgard 13500 Casement ({nfrc_id})
+    identifiers:
+    - namespace: nfrc
+      value: '{nfrc_id}'
+    defaults:
+      basis: simulated
+      scope: whole-window
+      method: NFRC 100 / 200 / 400
+      evidence:
+      - source: '{source_id}'
+        locator:
+          table: gvResults
+          row: '{nfrc_id}'
+    links:
+    - predicate: madeOf
+      target: '{frame_material}'
+      qualifiers:
+        role: frame and sash
+    - predicate: madeOf
+      target: '{gas_fill_material}'
+      qualifiers:
+        role: insulating cavity gas
+    columns:
+      u_factor:
+        property: uFactor
+        unit: Btu/(h·ft²·°F)
+        basis: simulated
+        scope: whole-window
+        method: NFRC 100
+      shgc:
+        property: solarHeatGainCoefficient
+        unit: '1'
+        basis: simulated
+        scope: whole-window
+        method: NFRC 200
+      vt:
+        property: visibleLightTransmittance
+        unit: '1'
+        basis: simulated
+        scope: whole-window
+        method: NFRC 200
+      air_infiltration:
+        property: airInfiltration
+        unit: cfm/ft²
+        basis: measured
+        scope: whole-window
+        method: NFRC 400
+        conditions: '{air_conditions}'

@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-ply-gem-lines-casement-windows
+kind: source
+label: NFRC CPD Ply Gem Window Group Product Lines — Casement Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: dc1cc0c426e92d3b6cd56156d70541ebd6fa686029667b176d36855152713a8c
+  retrievedAt: 2026-12-01T20:31:49.142262+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

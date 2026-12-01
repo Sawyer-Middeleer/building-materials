@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-milgard-lines-sliding-glass-doors
+kind: source
+label: NFRC CPD Milgard Manufacturing, Inc. Product Lines — Sliding Glass Doors
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: bcb4e2bd18c2fefa4e1b1ef151f813045edb356186e9e5cbc55337fe2b38ebe0
+  retrievedAt: 2026-12-01T20:29:45.190960+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

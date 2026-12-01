@@ -1,0 +1,9 @@
+id: source.nfrc.cpd-graham-lines-swinging-exterior-doors
+kind: source
+label: NFRC CPD Graham Architectural Products Product Lines — Swinging Exterior Doors
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: e3b3e29e44ec623865dfbdd05d05080fb4824673832ca6b9607be3a1fa42114c
+  retrievedAt: 2026-12-01T20:39:06.658589+00:00
+  issuer: National Fenestration Rating Council

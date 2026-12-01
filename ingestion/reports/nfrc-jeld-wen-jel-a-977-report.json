@@ -1,0 +1,211 @@
+{
+  "batch_id": "nfrc-jeld-wen-jel-a-977",
+  "spec_id": "nfrc-jeld-wen-jel-a-977-v1",
+  "target_design": "envelope.openings.window",
+  "generated_at": "2026-12-01T20:46:12.260985+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 200,
+    "silver_rows": 200,
+    "gold_mapped_rows": 200,
+    "quarantined_rows": 0,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 8,
+    "mapped": [
+      "Air Leakage",
+      "CPD #",
+      "SHGC",
+      "U-factor",
+      "VT"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "Condensation Resistance",
+      "Manufacturer Product Code",
+      "Product Description"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "airInfiltration",
+        "scope": "whole-window",
+        "count": 854,
+        "median": 1.524,
+        "q1": 1.524,
+        "q3": 1.524,
+        "iqr": 0.0,
+        "mad": 0.0,
+        "iqr_skipped_zero": true,
+        "mad_zero": true
+      },
+      {
+        "property": "solarHeatGainCoefficient",
+        "scope": "whole-window",
+        "count": 1244,
+        "median": 0.25,
+        "q1": 0.19,
+        "q3": 0.4,
+        "iqr": 0.21,
+        "mad": 0.08,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "uFactor",
+        "scope": "whole-window",
+        "count": 1246,
+        "median": 1.760262,
+        "q1": 1.589914,
+        "q3": 1.987392,
+        "iqr": 0.397478,
+        "mad": 0.170348,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "visibleLightTransmittance",
+        "scope": "whole-window",
+        "count": 1244,
+        "median": 0.43,
+        "q1": 0.36,
+        "q3": 0.49,
+        "iqr": 0.13,
+        "mad": 0.06,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {
+      "airInfiltration": 200
+    }
+  },
+  "denominator_coverage": {
+    "registry": "NFRC CPD",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.nfrc.cpd-jeld-wen-lines-awning-windows",
+    "denominator_source_ids": [
+      "source.nfrc.cpd-jeld-wen-lines-awning-windows",
+      "source.nfrc.cpd-jeld-wen-lines-casement-windows",
+      "source.nfrc.cpd-jeld-wen-lines-picture-windows",
+      "source.nfrc.cpd-jeld-wen-lines-single-and-double-hung-windows",
+      "source.nfrc.cpd-jeld-wen-lines-sliding-glass-doors",
+      "source.nfrc.cpd-jeld-wen-lines-sliding-windows",
+      "source.nfrc.cpd-jeld-wen-lines-swinging-exterior-doors"
+    ],
+    "total_brands": 761,
+    "target_brand": "JELD-WEN, inc.",
+    "total_lines": 88,
+    "target_brand_lines": 88,
+    "target_brand_window_lines": 70,
+    "target_brand_door_lines": 18,
+    "target_brand_other_lines": 0,
+    "ingested_lines": 1,
+    "quarantined_lines": 0,
+    "total_certified_skus_in_scope": 704,
+    "line_declared_products": {
+      "JEL-A-977": 704
+    },
+    "coverage_notes": "Archived 1 in-scope window line(s) (704 declared certified SKUs).",
+    "scope_filter": "realizesDesign == envelope.openings.window",
+    "silver_extracted_skus": 200,
+    "ingested_skus": 200,
+    "quarantined_skus": 0
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 10,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.jeld-wen.united-versa-sh-jel-a-977.jel-a-977-00604-00001",
+        "source_id": "source.nfrc.cpd-jeld-wen-jel-a-977-p8",
+        "source_row": 12,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.jeld-wen.united-versa-sh-jel-a-977.jel-a-977-00599-00001",
+        "source_id": "source.nfrc.cpd-jeld-wen-jel-a-977-p7",
+        "source_row": 25,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.jeld-wen.united-versa-sh-jel-a-977.jel-a-977-00570-00001",
+        "source_id": "source.nfrc.cpd-jeld-wen-jel-a-977-p6",
+        "source_row": 6,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.jeld-wen.united-versa-sh-jel-a-977.jel-a-977-00473-00001",
+        "source_id": "source.nfrc.cpd-jeld-wen-jel-a-977-p1",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.jeld-wen.united-versa-sh-jel-a-977.jel-a-977-00608-00002",
+        "source_id": "source.nfrc.cpd-jeld-wen-jel-a-977-p8",
+        "source_row": 25,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.jeld-wen.united-versa-sh-jel-a-977.jel-a-977-00591-00002",
+        "source_id": "source.nfrc.cpd-jeld-wen-jel-a-977-p7",
+        "source_row": 16,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.jeld-wen.united-versa-sh-jel-a-977.jel-a-977-00494-00001",
+        "source_id": "source.nfrc.cpd-jeld-wen-jel-a-977-p2",
+        "source_row": 5,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.jeld-wen.united-versa-sh-jel-a-977.jel-a-977-00477-00002",
+        "source_id": "source.nfrc.cpd-jeld-wen-jel-a-977-p1",
+        "source_row": 8,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.jeld-wen.united-versa-sh-jel-a-977.jel-a-977-00606-00002",
+        "source_id": "source.nfrc.cpd-jeld-wen-jel-a-977-p8",
+        "source_row": 19,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.jeld-wen.united-versa-sh-jel-a-977.jel-a-977-00528-00001",
+        "source_id": "source.nfrc.cpd-jeld-wen-jel-a-977-p3",
+        "source_row": 22,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

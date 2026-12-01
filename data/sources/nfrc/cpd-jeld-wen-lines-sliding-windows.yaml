@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-jeld-wen-lines-sliding-windows
+kind: source
+label: NFRC CPD JELD-WEN, inc. Product Lines — Sliding Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 269db10ed4b7d8870f6b5d575929931c0f18e42fe3e650cd403d46e5ab94f77d
+  retrievedAt: 2026-12-01T20:30:09.913652+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

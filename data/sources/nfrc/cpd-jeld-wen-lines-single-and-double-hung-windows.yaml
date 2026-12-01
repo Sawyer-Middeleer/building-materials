@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-jeld-wen-lines-single-and-double-hung-windows
+kind: source
+label: NFRC CPD JELD-WEN, inc. Product Lines — Single and Double Hung Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 6f2ec36486964725ef9413fd84d5f3bf9547ce85a81f7b8e9b31d1115592bd61
+  retrievedAt: 2026-12-01T20:30:08.638877+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

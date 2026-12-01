@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-ply-gem-lines-picture-windows
+kind: source
+label: NFRC CPD Ply Gem Window Group Product Lines — Picture Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 9451a8cfbf1ba4d47c34d257c2e3c14c1f52a501f1f67618ecbd5e8af8105f2c
+  retrievedAt: 2026-12-01T20:31:49.780416+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

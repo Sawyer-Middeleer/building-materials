@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-milgard-lines-awning-windows
+kind: source
+label: NFRC CPD Milgard Manufacturing, Inc. Product Lines — Awning Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: e43a46c2f4fbf49d362ff95ae2faf6bc75d6f1218807f7f6755ae2920006d6f3
+  retrievedAt: 2026-12-01T20:29:43.028107+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

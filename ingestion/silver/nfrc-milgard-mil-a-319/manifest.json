@@ -1,0 +1,123 @@
+{
+  "batch_id": "nfrc-milgard-mil-a-319",
+  "created_at": "2026-12-01T20:42:03.349876+00:00",
+  "adapter": "ingestion/adapters/nfrc_cpd.py",
+  "sources": [
+    {
+      "source_id": "source.nfrc.cpd-milgard-mil-a-319-p1",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=MIL-A-319",
+      "media_type": "text/html",
+      "sha256": "51e7b2694bdc5c4f649121549895489049e121082496b6c8971d0aff990dfc91",
+      "asset_path": ".materials/blobs/51e7b2694bdc5c4f649121549895489049e121082496b6c8971d0aff990dfc91.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-milgard-mil-a-319-p2",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=MIL-A-319",
+      "media_type": "text/html",
+      "sha256": "18b2f2344935428597081d6a75791a7d6f85a1dc5978feacf9f63a600298318a",
+      "asset_path": ".materials/blobs/18b2f2344935428597081d6a75791a7d6f85a1dc5978feacf9f63a600298318a.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-milgard-mil-a-319-p3",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=MIL-A-319",
+      "media_type": "text/html",
+      "sha256": "0a7c85906c16d0c3fe7d99d2b1d7fd64618253a44f9ed32f01aba23cd41b05c2",
+      "asset_path": ".materials/blobs/0a7c85906c16d0c3fe7d99d2b1d7fd64618253a44f9ed32f01aba23cd41b05c2.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-milgard-mil-a-319-p4",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=MIL-A-319",
+      "media_type": "text/html",
+      "sha256": "4bfe506316faa230f92dba99132aed58a925c0122a799375d2b28621974d4fc2",
+      "asset_path": ".materials/blobs/4bfe506316faa230f92dba99132aed58a925c0122a799375d2b28621974d4fc2.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-milgard-mil-a-319-p5",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=MIL-A-319",
+      "media_type": "text/html",
+      "sha256": "e36bb731d626c7f02fe40731c6a63dfac9cf510766b6f9b68e8d506b141c9fc1",
+      "asset_path": ".materials/blobs/e36bb731d626c7f02fe40731c6a63dfac9cf510766b6f9b68e8d506b141c9fc1.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-milgard-mil-a-319-p6",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=MIL-A-319",
+      "media_type": "text/html",
+      "sha256": "5164c43121e8d6617dc376002f9a216909c01a134631469b54755fdebef995f6",
+      "asset_path": ".materials/blobs/5164c43121e8d6617dc376002f9a216909c01a134631469b54755fdebef995f6.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-milgard-mil-a-319-p7",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=MIL-A-319",
+      "media_type": "text/html",
+      "sha256": "0a5bbcefce8f70a2062440fe67b0aae039f22ea4ae5fd3483fa9b97abd904366",
+      "asset_path": ".materials/blobs/0a5bbcefce8f70a2062440fe67b0aae039f22ea4ae5fd3483fa9b97abd904366.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-milgard-mil-a-319-p8",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=MIL-A-319",
+      "media_type": "text/html",
+      "sha256": "6bcb9121daa7551b16f1c9328e5cef82e4ca16081c6cba0fb5d5be84b9a9408b",
+      "asset_path": ".materials/blobs/6bcb9121daa7551b16f1c9328e5cef82e4ca16081c6cba0fb5d5be84b9a9408b.html",
+      "row_count": 25
+    }
+  ],
+  "columns": [
+    "CPD #",
+    "Manufacturer Product Code",
+    "U-factor",
+    "SHGC",
+    "VT",
+    "Condensation Resistance",
+    "Product Description",
+    "Air Leakage"
+  ],
+  "units": {
+    "U-factor": "Btu/(h·ft²·°F)",
+    "SHGC": "1",
+    "VT": "1",
+    "Condensation Resistance": "1",
+    "Air Leakage": "cfm/ft²"
+  },
+  "footnotes": [
+    "'-' indicates no NFRC certified value for that SKU",
+    "Air Leakage values prefixed with '<=' or '≤' denote NFRC 400 upper-bound test threshold",
+    "Key:",
+    "Click the colum headers to sort the data acording to the column header.",
+    "A dash “-” in a rating column (SHGC / VT) indicates that there are no NFRC certified values for that individual product."
+  ],
+  "denominator": {
+    "registry": "NFRC CPD",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.nfrc.cpd-milgard-lines-awning-windows",
+    "denominator_source_ids": [
+      "source.nfrc.cpd-milgard-lines-awning-windows",
+      "source.nfrc.cpd-milgard-lines-casement-windows",
+      "source.nfrc.cpd-milgard-lines-picture-windows",
+      "source.nfrc.cpd-milgard-lines-single-and-double-hung-windows",
+      "source.nfrc.cpd-milgard-lines-sliding-glass-doors",
+      "source.nfrc.cpd-milgard-lines-sliding-windows",
+      "source.nfrc.cpd-milgard-lines-swinging-exterior-doors"
+    ],
+    "total_brands": 761,
+    "target_brand": "Milgard Manufacturing, Inc.",
+    "total_lines": 75,
+    "target_brand_lines": 75,
+    "target_brand_window_lines": 61,
+    "target_brand_door_lines": 14,
+    "target_brand_other_lines": 0,
+    "ingested_lines": 1,
+    "quarantined_lines": 0,
+    "total_certified_skus_in_scope": 612,
+    "line_declared_products": {
+      "MIL-A-319": 612
+    },
+    "coverage_notes": "Archived 1 in-scope window line(s) (612 declared certified SKUs)."
+  }
+}

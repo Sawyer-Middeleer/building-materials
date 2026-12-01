@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-kolbe-kkm-n-5-p7
+kind: source
+label: NFRC CPD Detail KKM-N-5 (Heritage Traditional Double Hung) Page 7
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=KKM-N-5
+  mediaType: text/html
+  sha256: 7ba13ddb3a404950a29675f451544bbd222f0a856d7747ce0f5ca871823a791c
+  retrievedAt: 2026-12-01T20:37:35.898971+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

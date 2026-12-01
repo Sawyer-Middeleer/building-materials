@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-marvin-lines-casement-windows
+kind: source
+label: NFRC CPD Marvin Product Lines — Casement Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 19de9d18099ca273ffbafe7ca178e1b92673995358283a7ee070a5ced1a6d7f6
+  retrievedAt: 2026-12-01T20:35:44.516650+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

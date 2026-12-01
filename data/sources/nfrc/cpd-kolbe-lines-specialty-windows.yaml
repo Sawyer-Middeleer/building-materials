@@ -1,0 +1,10 @@
+id: source.nfrc.cpd-kolbe-lines-specialty-windows
+kind: source
+label: NFRC CPD Kolbe and Kolbe Millwork Co., Inc Product Lines — Specialty Windows
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_productline.aspx
+  mediaType: text/html
+  sha256: 838b92b0a787e2f3d6f8751b68949f321b61be53bd7ab0b221d53b9e74488e6a
+  retrievedAt: 2026-12-01T20:35:53.363385+00:00
+  issuer: National Fenestration Rating Council
+revision: 2026-12-01

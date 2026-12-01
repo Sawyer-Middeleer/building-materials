@@ -1,0 +1,333 @@
+{
+  "batch_id": "nfrc-marvin-mar-n-375",
+  "spec_id": "nfrc-marvin-mar-n-375-v1",
+  "target_design": "envelope.openings.window",
+  "generated_at": "2026-12-01T20:47:37.393819+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 132,
+    "silver_rows": 132,
+    "gold_mapped_rows": 132,
+    "quarantined_rows": 0,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 8,
+    "mapped": [
+      "Air Leakage",
+      "CPD #",
+      "SHGC",
+      "U-factor",
+      "VT"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "Condensation Resistance",
+      "Manufacturer Product Code",
+      "Product Description"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [
+      {
+        "variant_id": "product.marvin.essential-casement-mar-n-375.mar-n-375-00431-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.612001,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 3.3725,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.marvin.essential-casement-mar-n-375.mar-n-375-00441-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.612001,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 3.3725,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.marvin.essential-casement-mar-n-375.mar-n-375-00451-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.612001,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 3.3725,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.marvin.essential-casement-mar-n-375.mar-n-375-00451-00002",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.612001,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 3.3725,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.marvin.essential-casement-mar-n-375.mar-n-375-00451-00003",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.612001,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 3.3725,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.marvin.essential-casement-mar-n-375.mar-n-375-00455-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.668784,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 3.5973,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.marvin.essential-casement-mar-n-375.mar-n-375-00455-00002",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.668784,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 3.5973,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.marvin.essential-casement-mar-n-375.mar-n-375-00455-00003",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.668784,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 3.5973,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.marvin.essential-casement-mar-n-375.mar-n-375-00469-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.612001,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 3.3725,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.marvin.essential-casement-mar-n-375.mar-n-375-00479-00001",
+        "property": "uFactor",
+        "scope": "whole-window",
+        "si_value": 2.612001,
+        "si_unit": "W/(m²·K)",
+        "median": 1.760262,
+        "modified_z": 3.3725,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      }
+    ],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "solarHeatGainCoefficient",
+        "scope": "whole-window",
+        "count": 1244,
+        "median": 0.25,
+        "q1": 0.19,
+        "q3": 0.4,
+        "iqr": 0.21,
+        "mad": 0.08,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "uFactor",
+        "scope": "whole-window",
+        "count": 1246,
+        "median": 1.760262,
+        "q1": 1.589914,
+        "q3": 1.987392,
+        "iqr": 0.397478,
+        "mad": 0.170348,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "visibleLightTransmittance",
+        "scope": "whole-window",
+        "count": 1244,
+        "median": 0.43,
+        "q1": 0.36,
+        "q3": 0.49,
+        "iqr": 0.13,
+        "mad": 0.06,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "NFRC CPD",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.nfrc.cpd-marvin-lines-awning-windows",
+    "denominator_source_ids": [
+      "source.nfrc.cpd-marvin-lines-awning-windows",
+      "source.nfrc.cpd-marvin-lines-casement-windows",
+      "source.nfrc.cpd-marvin-lines-picture-windows",
+      "source.nfrc.cpd-marvin-lines-sidelites",
+      "source.nfrc.cpd-marvin-lines-single-and-double-hung-windows",
+      "source.nfrc.cpd-marvin-lines-skylights",
+      "source.nfrc.cpd-marvin-lines-sliding-glass-doors",
+      "source.nfrc.cpd-marvin-lines-sliding-windows",
+      "source.nfrc.cpd-marvin-lines-swinging-exterior-doors"
+    ],
+    "total_brands": 761,
+    "target_brand": "Marvin",
+    "total_lines": 101,
+    "target_brand_lines": 101,
+    "target_brand_window_lines": 73,
+    "target_brand_door_lines": 26,
+    "target_brand_other_lines": 2,
+    "ingested_lines": 1,
+    "quarantined_lines": 0,
+    "total_certified_skus_in_scope": 132,
+    "line_declared_products": {
+      "MAR-N-375": 132
+    },
+    "coverage_notes": "Archived 1 in-scope window line(s) (132 declared certified SKUs).",
+    "scope_filter": "realizesDesign == envelope.openings.window",
+    "silver_extracted_skus": 132,
+    "ingested_skus": 132,
+    "quarantined_skus": 0
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 10,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.marvin.essential-casement-mar-n-375.mar-n-375-00430-00001",
+        "source_id": "source.nfrc.cpd-marvin-mar-n-375-p1",
+        "source_row": 17,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.marvin.essential-casement-mar-n-375.mar-n-375-00455-00003",
+        "source_id": "source.nfrc.cpd-marvin-mar-n-375-p3",
+        "source_row": 19,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.marvin.essential-casement-mar-n-375.mar-n-375-00425-00002",
+        "source_id": "source.nfrc.cpd-marvin-mar-n-375-p1",
+        "source_row": 8,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.marvin.essential-casement-mar-n-375.mar-n-375-00421-00001",
+        "source_id": "source.nfrc.cpd-marvin-mar-n-375-p1",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.marvin.essential-casement-mar-n-375.mar-n-375-00488-00002",
+        "source_id": "source.nfrc.cpd-marvin-mar-n-375-p6",
+        "source_row": 7,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.marvin.essential-casement-mar-n-375.mar-n-375-00463-00002",
+        "source_id": "source.nfrc.cpd-marvin-mar-n-375-p4",
+        "source_row": 11,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.marvin.essential-casement-mar-n-375.mar-n-375-00430-00002",
+        "source_id": "source.nfrc.cpd-marvin-mar-n-375-p1",
+        "source_row": 18,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.marvin.essential-casement-mar-n-375.mar-n-375-00424-00001",
+        "source_id": "source.nfrc.cpd-marvin-mar-n-375-p1",
+        "source_row": 5,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.marvin.essential-casement-mar-n-375.mar-n-375-00471-00001",
+        "source_id": "source.nfrc.cpd-marvin-mar-n-375-p4",
+        "source_row": 24,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.marvin.essential-casement-mar-n-375.mar-n-375-00443-00001",
+        "source_id": "source.nfrc.cpd-marvin-mar-n-375-p2",
+        "source_row": 14,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+id: source.nfrc.cpd-oldcastle-via-k-90-p2
+kind: source
+label: NFRC CPD Detail VIA-K-90 (Signature 3375 Outswing Casement) Page 2
+source:
+  origin: https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=VIA-K-90
+  mediaType: text/html
+  sha256: 537630a49d700b798d60e7a902b512a78f28c467a6e573e6841a2fadcc081fee
+  retrievedAt: 2026-12-01T20:37:54.136958+00:00
+  issuer: National Fenestration Rating Council

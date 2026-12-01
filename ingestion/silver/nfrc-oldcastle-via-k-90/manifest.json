@@ -1,0 +1,82 @@
+{
+  "batch_id": "nfrc-oldcastle-via-k-90",
+  "created_at": "2026-12-01T20:38:01.883723+00:00",
+  "adapter": "ingestion/adapters/nfrc_cpd.py",
+  "sources": [
+    {
+      "source_id": "source.nfrc.cpd-oldcastle-via-k-90-p1",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=VIA-K-90",
+      "media_type": "text/html",
+      "sha256": "e9b8f6a42cc8a92c38f478625a481fbc58f024c51427980fead01939ea1a2ee9",
+      "asset_path": ".materials/blobs/e9b8f6a42cc8a92c38f478625a481fbc58f024c51427980fead01939ea1a2ee9.html",
+      "row_count": 25
+    },
+    {
+      "source_id": "source.nfrc.cpd-oldcastle-via-k-90-p2",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=VIA-K-90",
+      "media_type": "text/html",
+      "sha256": "537630a49d700b798d60e7a902b512a78f28c467a6e573e6841a2fadcc081fee",
+      "asset_path": ".materials/blobs/537630a49d700b798d60e7a902b512a78f28c467a6e573e6841a2fadcc081fee.html",
+      "row_count": 9
+    },
+    {
+      "source_id": "source.nfrc.cpd-oldcastle-via-k-26-p1",
+      "origin": "https://search.nfrc.org/search/cpd/cpd_search_detail.aspx?cpdnum=VIA-K-26",
+      "media_type": "text/html",
+      "sha256": "f070d8cac79c7e02cd23fa0cde44eea91ccb7b9787c9813cd63869bf61842e48",
+      "asset_path": ".materials/blobs/f070d8cac79c7e02cd23fa0cde44eea91ccb7b9787c9813cd63869bf61842e48.html",
+      "row_count": 25
+    }
+  ],
+  "columns": [
+    "CPD #",
+    "Manufacturer Product Code",
+    "U-factor",
+    "SHGC",
+    "VT",
+    "Condensation Resistance",
+    "Product Description",
+    "Air Leakage"
+  ],
+  "units": {
+    "U-factor": "Btu/(h·ft²·°F)",
+    "SHGC": "1",
+    "VT": "1",
+    "Condensation Resistance": "1",
+    "Air Leakage": "cfm/ft²"
+  },
+  "footnotes": [
+    "'-' indicates no NFRC certified value for that SKU",
+    "Air Leakage values prefixed with '<=' or '≤' denote NFRC 400 upper-bound test threshold",
+    "Key:",
+    "Click the colum headers to sort the data acording to the column header.",
+    "A dash “-” in a rating column (SHGC / VT) indicates that there are no NFRC certified values for that individual product."
+  ],
+  "denominator": {
+    "registry": "NFRC CPD",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.nfrc.cpd-oldcastle-lines-awning-windows",
+    "denominator_source_ids": [
+      "source.nfrc.cpd-oldcastle-lines-awning-windows",
+      "source.nfrc.cpd-oldcastle-lines-casement-windows",
+      "source.nfrc.cpd-oldcastle-lines-glazed-wall-systems",
+      "source.nfrc.cpd-oldcastle-lines-picture-windows",
+      "source.nfrc.cpd-oldcastle-lines-swinging-exterior-doors"
+    ],
+    "total_brands": 761,
+    "target_brand": "Oldcastle BuildingEnvelope",
+    "total_lines": 55,
+    "target_brand_lines": 55,
+    "target_brand_window_lines": 25,
+    "target_brand_door_lines": 5,
+    "target_brand_other_lines": 25,
+    "ingested_lines": 1,
+    "quarantined_lines": 1,
+    "total_certified_skus_in_scope": 34,
+    "line_declared_products": {
+      "VIA-K-90": 34,
+      "VIA-K-26": 28
+    },
+    "coverage_notes": "Archived 1 in-scope window line(s) (34 declared certified SKUs) plus 1 out-of-scope line capture(s) for quarantine verification."
+  }
+}
