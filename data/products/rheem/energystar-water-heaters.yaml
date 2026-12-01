@@ -1,0 +1,209 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.energystar.water-heater-full-2026-12-01
+    locator:
+      table: pbpq-swnu
+      section: Rheem
+entities:
+- id: product.rheem.energystar-water-heaters
+  kind: productModel
+  label: Rheem ENERGY STAR Residential Water Heaters (Hybrid Heat Pump, Condensing
+    Gas Tankless & Gas Storage)
+  description: 214 ENERGY STAR certified Rheem residential domestic water heaters
+    (140 Hybrid/Electric Heat Pump, 56 Condensing Gas Tankless, 18 High-Efficiency
+    Gas Storage) rated per DOE 10 CFR 430 Subpart B Appendix E; 22 non-residential/solar
+    units (17 Residential-duty Commercial, 5 Solar) isolated in Quarantine.
+  identifiers:
+  - namespace: masterformat
+    value: 22 34 00
+  - namespace: uniformat2
+    value: D2020
+  parameters:
+    equipmentConfiguration:
+      values:
+      - Hybrid/Electric Heat Pump
+      - Gas Tankless
+      - Gas Storage
+      evidence:
+      - source: source.energystar.water-heater-full-2026-12-01
+        locator:
+          table: pbpq-swnu
+          column: type
+          section: Rheem
+    fuelType:
+      values:
+      - Electric
+      - Natural Gas
+      - Propane
+      - Natural Gas, Propane
+      evidence:
+      - source: source.energystar.water-heater-full-2026-12-01
+        locator:
+          table: pbpq-swnu
+          column: fuel
+          section: Rheem
+    drawPattern:
+      values:
+      - High-Usage
+      - Medium-Usage
+      - Low-Usage
+      evidence:
+      - source: source.energystar.water-heater-full-2026-12-01
+        locator:
+          table: pbpq-swnu
+          column: draw_pattern
+          section: Rheem
+    refrigerantType:
+      values:
+      - R-134a
+      - R-1234YF
+      evidence:
+      - source: source.energystar.water-heater-full-2026-12-01
+        locator:
+          table: pbpq-swnu
+          column: refrigerant_type
+          section: Rheem
+    ventType:
+      values:
+      - Direct Vent
+      - Power Direct Vent
+      - Unvented Electric
+      evidence:
+      - source: source.energystar.water-heater-full-2026-12-01
+        locator:
+          table: pbpq-swnu
+          column: vent_type
+          section: Rheem
+  links:
+  - predicate: manufacturedBy
+    target: actor.rheem
+    evidence:
+    - source: source.energystar.water-heater-full-2026-12-01
+      locator:
+        table: pbpq-swnu
+        column: brand_name
+        section: Rheem
+  - predicate: realizesDesign
+    target: mep.plumbing.water-heater
+  - predicate: compatibleWith
+    target: mep.plumbing
+    qualifiers:
+      interface: potable-water-piping
+      role: cold-inlet-hot-outlet-and-tp-relief
+  - predicate: compatibleWith
+    target: mep
+    qualifiers:
+      interface: electrical-branch-circuit
+      role: dedicated-line-voltage-power-and-controls
+  - predicate: compatibleWith
+    target: mep.plumbing
+    qualifiers:
+      interface: condensate-drain
+      role: evaporator-or-condensing-flue-condensate-drain
+  - predicate: compatibleWith
+    target: mep
+    qualifiers:
+      interface: fuel-gas-piping
+      role: regulated-natural-gas-or-propane-supply
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: flue-venting
+      role: sidewall-direct-vent-penetration
+  properties:
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: Embodied carbon (GWP A1-A3) is not published in the ENERGY STAR Certified
+      Water Heaters federal directory.
+  - property: serviceLife
+    scope: whole-unit
+    state: unknown
+    conditions: Reference service life is not published in the ENERGY STAR Certified
+      Water Heaters federal directory.
+  - property: installedCostPerArea
+    scope: whole-unit
+    state: unknown
+    conditions: Installed equipment cost is not published in the ENERGY STAR Certified
+      Water Heaters federal directory.
+  guide:
+    summary: 214 ENERGY STAR certified Rheem residential domestic water heaters spanning
+      ProTerra 120V/240V hybrid heat pump tanks (UEF 2.80-4.07), condensing gas tankless
+      units (UEF 0.96, up to 199,000 Btu/h), and condensing gas storage tanks (UEF
+      0.88-0.90).
+    tradeoffs: Broad residential portfolio covering plug-in 120V and 240V HPWHs (including
+      8 low-GWP R-1234yf SKUs) alongside zero-storage tankless gas units; 17 residential-duty
+      commercial and 5 solar backup models are cleanly quarantined out of residential
+      scope.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.energystar.water-heater-full-2026-12-01
+        locator:
+          table: pbpq-swnu
+          section: Rheem
+    links:
+    - predicate: realizesDesign
+      target: mep.plumbing.water-heater
+  variantsTable:
+    csv: energystar-water-heaters-skus.csv
+    idTemplate: product.rheem.energystar-water-heaters.es-{sku_slug}
+    labelTemplate: '{display_name} [ENERGY STAR PD {pd_id}]'
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.energystar.water-heater-full-2026-12-01
+        locator:
+          table: pbpq-swnu
+          row: '{pd_id}'
+    links:
+    - predicate: madeOf
+      target: '{tank_material}'
+      qualifiers:
+        role: '{tank_role}'
+    - predicate: madeOf
+      target: '{hx_material}'
+      qualifiers:
+        role: '{hx_role}'
+    - predicate: madeOf
+      target: '{refrigerant_material_id}'
+      qualifiers:
+        role: '{refrigerant_role}'
+    columns:
+      uef:
+        property: uniformEnergyFactor
+        unit: '1'
+        basis: measured
+        scope: whole-unit
+        method: 10 CFR 430 Subpart B Appendix E
+        conditions: '{uef_conditions}'
+      fhr_gph:
+        property: firstHourRating
+        unit: gal/h
+        basis: measured
+        scope: whole-unit
+        method: 10 CFR 430 Subpart B Appendix E
+        conditions: '{fhr_conditions}'
+      storage_vol_gal:
+        property: storageVolume
+        unit: gal
+        basis: measured
+        scope: whole-unit
+        method: 10 CFR 430 Subpart B Appendix E
+        conditions: '{storage_conditions}'
+      gas_input_btu_h:
+        property: heatingCapacity
+        unit: Btu/h
+        basis: manufacturer-declared
+        scope: burner-input
+        method: 10 CFR 430 Subpart B Appendix E
+        conditions: '{heating_input_conditions}'
+      electric_input_kw:
+        property: heatingCapacity
+        unit: kW
+        basis: manufacturer-declared
+        scope: electric-input
+        method: 10 CFR 430 Subpart B Appendix E
+        conditions: '{heating_input_conditions}'

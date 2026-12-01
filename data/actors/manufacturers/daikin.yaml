@@ -1,0 +1,8 @@
+id: actor.daikin
+kind: actor
+label: Daikin
+guide:
+  summary: Global HVAC manufacturer producing variable-speed inverter split-system and mini/multi-split air-source heat pumps utilizing pure R-32 and legacy R-410A refrigerants.
+  firm:
+    segment: Residential and commercial inverter heat pump systems
+    website: https://www.daikincomfort.com

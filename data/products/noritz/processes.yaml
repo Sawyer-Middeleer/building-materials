@@ -1,0 +1,30 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.energystar.water-heater-full-2026-12-01
+      locator: { table: "pbpq-swnu", section: "Noritz" }
+
+entities:
+  - id: process.fabrication.noritz-water-heaters
+    kind: process
+    label: Noritz condensing gas tankless and hybrid heat pump water heater factory assembly
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.noritz
+        qualifiers: { role: domestic water heater OEM }
+      - predicate: uses
+        target: material.galvanized-sheet-steel
+        qualifiers: { role: outer steel jacket and tankless cabinet chassis }
+      - predicate: uses
+        target: material.stainless-steel-304
+        qualifiers: { role: condensing stainless steel tankless heat exchanger }
+      - predicate: uses
+        target: material.copper-acr-tubing
+        qualifiers: { role: HPWH copper refrigerant condenser coil }
+      - predicate: uses
+        target: material.refrigerant-r134a
+        qualifiers: { role: factory-charged HPWH refrigerant working fluid }
+      - predicate: produces
+        target: product.noritz.energystar-water-heaters
+        qualifiers: { role: ENERGY STAR certified Noritz residential domestic water heaters }

@@ -1,0 +1,8 @@
+id: actor.carrier
+kind: actor
+label: Carrier Corporation
+guide:
+  summary: North American HVAC manufacturer producing residential and commercial condensing gas furnaces, heat pumps, and unitary air-conditioning systems.
+  firm:
+    segment: Residential and commercial HVAC equipment
+    website: https://www.carrier.com

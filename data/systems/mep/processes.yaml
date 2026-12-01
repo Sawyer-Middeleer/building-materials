@@ -1,0 +1,190 @@
+entities:
+  # --- Upstream MEP Metal & Refrigerant Material Processes ---
+  - id: process.fabrication.copper-acr-tube-drawing
+    kind: process
+    label: Seamless ACR copper refrigeration tube extrusion, drawing & nitrogen purging
+    stage: fabrication
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.agencies.nih.pubchem-copper
+          locator: { section: "PropertyTable.Properties", anchor: "CID 23978" }
+    links:
+      - predicate: performedBy
+        target: actor.mep-metal-mills
+        qualifiers: { role: copper tube mill }
+      - predicate: uses
+        target: chem.cu
+        qualifiers: { role: deoxidized high-purity copper billet }
+      - predicate: produces
+        target: material.copper-acr-tubing
+        qualifiers: { role: ASTM B280 seamless ACR copper tubing }
+
+  - id: process.fabrication.aluminum-fin-rolling
+    kind: process
+    label: Aluminum foil cold rolling & hydrophilic heat-exchanger fin coating
+    stage: fabrication
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.energystar.heat-pumps-schema-2026-12-01
+          locator: { section: "metadata", anchor: "83eb-xbyy" }
+    links:
+      - predicate: performedBy
+        target: actor.mep-metal-mills
+        qualifiers: { role: aluminum rolling mill }
+      - predicate: uses
+        target: chem.al
+        qualifiers: { role: AA 1100/3003 aluminum ingot }
+      - predicate: produces
+        target: material.aluminum-fin-stock
+        qualifiers: { role: hydrophilic aluminum heat-exchanger fin coil }
+
+  - id: process.fabrication.galvanized-hvac-sheet-coating
+    kind: process
+    label: Continuous hot-dip galvanizing of HVAC cabinet & duct sheet steel (ASTM A653)
+    stage: fabrication
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.energystar.furnaces-schema-2026-12-01
+          locator: { section: "metadata", anchor: "i97v-e8au" }
+    links:
+      - predicate: performedBy
+        target: actor.mep-metal-mills
+        qualifiers: { role: galvanized flat-rolled steel mill }
+      - predicate: uses
+        target: chem.fe
+        qualifiers: { role: cold-rolled carbon steel strip }
+      - predicate: uses
+        target: chem.zn
+        qualifiers: { role: molten zinc galvanizing bath }
+      - predicate: produces
+        target: material.galvanized-sheet-steel
+        qualifiers: { role: G60/G90 galvanized HVAC sheet steel }
+
+  - id: process.fabrication.fluorocarbon-refrigerant-blending
+    kind: process
+    label: Fluorochemical synthesis, purification & ASHRAE 34 refrigerant blending
+    stage: fabrication
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.energystar.heat-pumps-schema-2026-12-01
+          locator: { column: "refrigerant_with_gwp", anchor: "83eb-xbyy" }
+    links:
+      - predicate: performedBy
+        target: actor.fluorochemical-producer
+        qualifiers: { role: ASHRAE 34 refrigerant producer }
+      - predicate: uses
+        target: chem.r32
+        qualifiers: { role: HFC-32 difluoromethane feedstock }
+      - predicate: uses
+        target: chem.r125
+        qualifiers: { role: HFC-125 pentafluoroethane feedstock }
+      - predicate: uses
+        target: chem.r1234yf
+        qualifiers: { role: HFO-1234yf low-GWP olefin feedstock }
+      - predicate: uses
+        target: chem.r134a
+        qualifiers: { role: HFC-134a feedstock }
+      - predicate: produces
+        target: material.refrigerant-r454b
+        qualifiers: { role: AHRI 700 certified R-454B blend }
+      - predicate: produces
+        target: material.refrigerant-r32
+        qualifiers: { role: AHRI 700 certified R-32 working fluid }
+      - predicate: produces
+        target: material.refrigerant-r410a
+        qualifiers: { role: AHRI 700 certified R-410A blend }
+      - predicate: produces
+        target: material.refrigerant-r134a
+        qualifiers: { role: AHRI 700 certified R-134a working fluid }
+
+  - id: process.fabrication.co2-refrigerant-purification
+    kind: process
+    label: Industrial CO2 capture, moisture drying & refrigeration-grade R-744 bottling
+    stage: fabrication
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.agencies.nih.pubchem-co2
+          locator: { section: "PropertyTable.Properties", anchor: "CID 280" }
+    links:
+      - predicate: performedBy
+        target: actor.fluorochemical-producer
+        qualifiers: { role: industrial refrigerant gas purifier }
+      - predicate: uses
+        target: chem.co2
+        qualifiers: { role: high-purity carbon dioxide gas }
+      - predicate: produces
+        target: material.refrigerant-r744
+        qualifiers: { role: refrigeration-grade R-744 CO2 }
+
+  # --- MEP Equipment Assembly & Field Installation Processes ---
+  - id: process.fabrication.mep-hvac-unit-assembly
+    kind: process
+    label: Unitary heat pump, furnace & water heater coil/cabinet fabrication and factory testing
+    stage: fabrication
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.energystar.heat-pumps-schema-2026-12-01
+          locator: { section: "metadata", anchor: "83eb-xbyy" }
+    links:
+      - predicate: performedBy
+        target: actor.hvac-oem-assembly
+        qualifiers: { role: unitary HVAC and water-heating OEM plant }
+      - predicate: uses
+        target: material.copper-acr-tubing
+        qualifiers: { role: heat-exchanger coil tubing }
+      - predicate: uses
+        target: material.aluminum-fin-stock
+        qualifiers: { role: fin-and-tube coil fin stock }
+      - predicate: uses
+        target: material.galvanized-sheet-steel
+        qualifiers: { role: stamped equipment cabinet and jacket }
+      - predicate: uses
+        target: material.stainless-steel-304
+        qualifiers: { role: condensing heat exchanger and tank liner }
+      - predicate: produces
+        target: mep.hvac.heat-pump.coil
+        qualifiers: { role: factory-brazed fin-and-tube coil }
+      - predicate: produces
+        target: mep.hvac.heat-pump.cabinet
+        qualifiers: { role: powder-coated outdoor heat pump cabinet }
+      - predicate: produces
+        target: mep.hvac.furnace.heat-exchanger
+        qualifiers: { role: pressure-tested condensing heat exchanger }
+      - predicate: produces
+        target: mep.hvac.furnace.cabinet
+        qualifiers: { role: insulated furnace casing }
+      - predicate: produces
+        target: mep.plumbing.water-heater.tank
+        qualifiers: { role: foam-insulated domestic hot water vessel }
+      - predicate: produces
+        target: mep.plumbing.water-heater.heat-exchanger
+        qualifiers: { role: copper water-heater heat exchanger }
+
+  - id: process.installation.mep-equipment-commissioning
+    kind: process
+    label: Field mechanical & plumbing rough-in, brazing, venting, evacuation & commissioning
+    stage: installation
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.energystar.heat-pumps-schema-2026-12-01
+          locator: { section: "metadata", anchor: "83eb-xbyy" }
+    links:
+      - predicate: performedBy
+        target: actor.mep-contractor
+        qualifiers: { role: licensed HVAC and plumbing installer }
+      - predicate: uses
+        target: mep.hvac.heat-pump
+        qualifiers: { role: installed and commissioned air-source heat pump }
+      - predicate: uses
+        target: mep.hvac.furnace
+        qualifiers: { role: installed and vented warm-air furnace }
+      - predicate: uses
+        target: mep.plumbing.water-heater
+        qualifiers: { role: plumbed and commissioned domestic water heater }

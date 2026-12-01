@@ -1,0 +1,126 @@
+propertyGuides:
+  seer2:
+    title: Seasonal Energy Efficiency Ratio 2 (SEER2)
+    summary: Seasonal cooling energy efficiency of an air-source heat pump or central air conditioner tested under updated DOE external static pressure conditions (10 CFR 430 Subpart B Appendix M1 / AHRI 210/240).
+    betterDirection: Higher delivers more seasonal cooling per unit of electrical energy consumed.
+    typicalRange: 14.3-15.2 Btu/(W·h) [4.19-4.45 W/W] federal baseline; 15.2-18.0 [4.45-5.28] ENERGY STAR; 18.0-26.0+ [5.28-7.62+] variable-speed inverter systems.
+    whyItMatters: SEER2 replaces legacy SEER with higher field-representative external static pressures (0.5 in. w.g. ducted), giving a realistic measure of seasonal cooling electricity use.
+    ucumUnit: "1"
+    externalRefs:
+      standard: 10 CFR 430 Subpart B Appendix M1 / AHRI 210/240
+    bands:
+      - { label: code-minimum,          max: 4.45,            meaning: "Federal baseline seasonal cooling efficiency (<15.2 SEER2; <4.45 W/W)." }
+      - { label: high-efficiency,       min: 4.45, max: 5.28, meaning: "ENERGY STAR high-efficiency tier (15.2-18.0 SEER2; 4.45-5.28 W/W)." }
+      - { label: ultra-high-efficiency, min: 5.28,            meaning: "Variable-speed / Most Efficient tier (>=18.0 SEER2; >=5.28 W/W)." }
+
+  eer2:
+    title: Energy Efficiency Ratio 2 (EER2)
+    summary: Steady-state full-load cooling efficiency at 95 °F outdoor / 80 °F indoor conditions under DOE Appendix M1 static pressure (10 CFR 430 / AHRI 210/240).
+    betterDirection: Higher lowers peak afternoon electrical demand and cooling costs in hot climates.
+    typicalRange: 9.8-11.7 Btu/(W·h) [2.87-3.43 W/W] standard; 11.7-13.0 [3.43-3.81] ENERGY STAR peak-cooling; 13.0-16.0+ [3.81-4.69+] high-EER2.
+    whyItMatters: Unlike seasonal SEER2, EER2 captures peak-heat efficiency when electric grids and hot-dry/hot-humid cooling loads peak.
+    ucumUnit: "1"
+    externalRefs:
+      standard: 10 CFR 430 Subpart B Appendix M1 / AHRI 210/240
+    bands:
+      - { label: standard,        max: 3.43,            meaning: "Baseline full-load peak cooling efficiency (<11.7 EER2; <3.43 W/W)." }
+      - { label: high-efficiency, min: 3.43, max: 3.81, meaning: "ENERGY STAR peak-cooling tier (11.7-13.0 EER2; 3.43-3.81 W/W)." }
+      - { label: premium,         min: 3.81,            meaning: "Premium hot-climate full-load cooling efficiency (>=13.0 EER2; >=3.81 W/W)." }
+
+  hspf2:
+    title: Heating Seasonal Performance Factor 2 (HSPF2)
+    summary: Seasonal heating efficiency of an air-source heat pump over a representative DOE Region IV heating season under Appendix M1 static pressure (10 CFR 430 / AHRI 210/240).
+    betterDirection: Higher delivers more winter space heating per kWh of electricity and reduces backup resistance heat reliance.
+    typicalRange: 7.5-7.8 Btu/(W·h) [2.20-2.29 W/W] federal baseline; 7.8-9.0 [2.29-2.64] ENERGY STAR; 9.0-13.0+ [2.64-3.81+] cold-climate inverter heat pumps.
+    whyItMatters: Governs winter electricity cost and heat-pump decarbonization performance across mixed and cold climate zones.
+    ucumUnit: "1"
+    externalRefs:
+      standard: 10 CFR 430 Subpart B Appendix M1 / AHRI 210/240
+    bands:
+      - { label: code-minimum,         max: 2.29,            meaning: "Federal baseline seasonal heating efficiency (<7.8 HSPF2; <2.29 W/W)." }
+      - { label: high-efficiency,      min: 2.29, max: 2.64, meaning: "ENERGY STAR heating tier (7.8-9.0 HSPF2; 2.29-2.64 W/W)." }
+      - { label: cold-climate-premium, min: 2.64,            meaning: "Cold-climate variable-speed heating tier (>=9.0 HSPF2; >=2.64 W/W)." }
+
+  cop:
+    title: Coefficient of Performance (COP)
+    summary: Dimensionless ratio of thermal heating or cooling output to electrical power input at a specified outdoor rating temperature (e.g., 5 °F or 47 °F; AHRI 210/240).
+    betterDirection: Higher delivers more heat output per unit of electricity; COP >= 1.75 at 5 °F is the ENERGY STAR cold-climate benchmark.
+    typicalRange: 1.75-2.50 at 5 °F (cold-climate heat pumps); 3.0-4.5+ at 47 °F.
+    whyItMatters: Low-ambient COP (especially at 5 °F) distinguishes true cold-climate heat pumps from mild-climate units that fall back to COP = 1.0 electric resistance strips.
+    ucumUnit: "1"
+    externalRefs:
+      standard: AHRI 210/240 / 10 CFR 430 Subpart B Appendix M1
+      ifcPset: Pset_HeatPumpTypeCommon.CoefficientOfPerformance
+    bands:
+      - { label: baseline,             max: 1.75,            meaning: "Below ENERGY STAR cold-climate 5 °F COP threshold (<1.75)." }
+      - { label: cold-climate-capable, min: 1.75, max: 2.50, meaning: "Meets ENERGY STAR cold-climate 5 °F performance benchmark (1.75-2.50)." }
+      - { label: high-cop,             min: 2.50,            meaning: "High vapor-compression thermal efficiency (>=2.50)." }
+
+  afue:
+    title: Annual Fuel Utilization Efficiency (AFUE)
+    summary: Ratio of annual useful heat delivered to the conditioned space to total annual fossil fuel chemical energy input for a residential furnace or boiler (10 CFR 430 Appendix N / ASHRAE 103).
+    betterDirection: Higher wastes less combustion heat up the flue; condensing furnaces (>=90% AFUE) recover latent heat from exhaust water vapor.
+    typicalRange: 80-81% (0.80-0.81) non-condensing; 90-96% (0.90-0.96) condensing; 97-99% (0.97-0.99) modulating condensing ENERGY STAR Most Efficient.
+    whyItMatters: Directly determines fuel consumption and requires PVC/polypropylene Category IV condensate-draining venting above 90% AFUE.
+    ucumUnit: "1"
+    externalRefs:
+      standard: 10 CFR 430 Subpart B Appendix N / ASHRAE 103
+      ifcPset: Pset_BoilerTypeCommon.ThermalEfficiency
+    bands:
+      - { label: non-condensing,             max: 0.90,            meaning: "Non-condensing combustion furnace (<90% AFUE; metal Type B flue)." }
+      - { label: condensing-high-efficiency, min: 0.90, max: 0.96, meaning: "Condensing secondary heat exchanger (90-96% AFUE; sealed PVC/PP vent)." }
+      - { label: ultra-condensing,           min: 0.96,            meaning: "Ultra-high-efficiency modulating condensing tier (>=96% AFUE; ENERGY STAR Northern/Most Efficient)." }
+
+  uniformEnergyFactor:
+    title: Uniform Energy Factor (UEF)
+    summary: Federal overall energy efficiency metric for residential domestic water heaters under DOE 24-hour simulated-use draw-pattern testing (10 CFR 430 Subpart B Appendix E).
+    betterDirection: Higher delivers more hot water energy per unit of fuel or electricity consumed.
+    typicalRange: 0.60-0.70 (standard gas storage), 0.90-0.99 (condensing gas tankless/storage), 3.30-4.20+ (heat pump water heaters).
+    whyItMatters: Provides a uniform basis to compare tankless gas, storage gas, and heat pump water heaters within the same DOE draw pattern.
+    ucumUnit: "1"
+    externalRefs:
+      standard: 10 CFR 430 Subpart B Appendix E
+    bands:
+      - { label: standard-combustion,        max: 0.90,            meaning: "Standard non-condensing fuel or resistance water heater (<0.90 UEF)." }
+      - { label: condensing-high-efficiency, min: 0.90, max: 2.00, meaning: "Condensing gas tankless or high-efficiency storage water heater (0.90-2.00 UEF)." }
+      - { label: heat-pump-high-efficiency,  min: 2.00, max: 3.30, meaning: "Electric heat pump water heater (2.00-3.30 UEF)." }
+      - { label: ultra-high-efficiency-hpwh, min: 3.30,            meaning: "ENERGY STAR v5.0 high-efficiency heat pump water heater (>=3.30 UEF)." }
+
+  coolingCapacity:
+    title: Rated Cooling Capacity
+    summary: Net sensible plus latent cooling output at DOE/AHRI standard rating conditions (95 °F outdoor, 80 °F DB / 67 °F WB indoor; AHRI 210/240).
+    betterDirection: Must match calculated Manual J / ASHRAE cooling load—oversizing causes short-cycling and poor dehumidification.
+    typicalRange: 9,000-60,000 Btu/h (2.6-17.6 kW; 0.75-5 tons) residential unitary and mini-split heat pumps.
+    ucumUnit: W
+    externalRefs:
+      standard: 10 CFR 430 Subpart B Appendix M1 / AHRI 210/240
+      ifcPset: Pset_UnitaryControlElementTypeCommon.NominalCoolingCapacity
+
+  heatingCapacity:
+    title: Rated Heating Capacity
+    summary: Thermal heating output or rated fuel/electric input capacity at specified rating conditions (e.g., 47 °F / 17 °F / 5 °F heat pump output, furnace output, or water heater burner/element input; 10 CFR 430).
+    betterDirection: Must match design winter heat loss or peak domestic hot water load; inspect scope for rating temperature (47 °F vs. 5 °F) or input vs. output basis.
+    typicalRange: 12,000-60,000 Btu/h (3.5-17.6 kW) residential heat pumps; 40,000-120,000 Btu/h furnaces; 100,000-199,000 Btu/h tankless gas water heaters.
+    ucumUnit: W
+    externalRefs:
+      standard: 10 CFR 430 / AHRI 210/240 / ASHRAE 103
+      ifcPset: Pset_BoilerTypeCommon.NominalCapacity
+
+  firstHourRating:
+    title: First Hour Rating (FHR)
+    summary: Maximum volume of hot water a storage water heater can supply in one hour starting with a fully heated tank (10 CFR 430 Subpart B Appendix E).
+    betterDirection: Higher supports larger peak morning/evening simultaneous fixture draws without cold-water runout.
+    typicalRange: 50-95 gal/h (189-360 L/h) residential 40-80 gal storage and heat pump water heaters.
+    ucumUnit: L/h
+    externalRefs:
+      standard: 10 CFR 430 Subpart B Appendix E
+
+  storageVolume:
+    title: Rated Tank Storage Volume
+    summary: Measured internal water storage capacity of a tank-type domestic water heater (10 CFR 430 Subpart B Appendix E).
+    betterDirection: Sized to household peak draw and available space; larger heat pump tanks allow slower compressor recovery and load-shifting.
+    typicalRange: 40-80 gal (151-303 L) residential storage / HPWH; <=2 gal (<8 L) tankless.
+    ucumUnit: L
+    externalRefs:
+      standard: 10 CFR 430 Subpart B Appendix E
+      ifcPset: Pset_TankTypeCommon.NominalCapacity

@@ -1,0 +1,205 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.energystar.water-heater-full-2026-12-01
+    locator:
+      table: pbpq-swnu
+      section: Noritz
+entities:
+- id: product.noritz.energystar-water-heaters
+  kind: productModel
+  label: Noritz ENERGY STAR Residential Water Heaters (Condensing Gas Tankless & Hybrid
+    Heat Pump)
+  description: 26 ENERGY STAR certified Noritz residential domestic water heaters
+    (17 Condensing Gas Tankless EZ/NRCR/NCC models and 9 Hybrid/Electric Heat Pump
+    NHP models) rated per DOE 10 CFR 430 Subpart B Appendix E, including 19 verified
+    GTIN/UPC identifiers.
+  identifiers:
+  - namespace: masterformat
+    value: 22 34 00
+  - namespace: uniformat2
+    value: D2020
+  parameters:
+    equipmentConfiguration:
+      values:
+      - Gas Tankless
+      - Hybrid/Electric Heat Pump
+      evidence:
+      - source: source.energystar.water-heater-full-2026-12-01
+        locator:
+          table: pbpq-swnu
+          column: type
+          section: Noritz
+    fuelType:
+      values:
+      - Natural Gas, Propane
+      - Electric
+      evidence:
+      - source: source.energystar.water-heater-full-2026-12-01
+        locator:
+          table: pbpq-swnu
+          column: fuel
+          section: Noritz
+    drawPattern:
+      values:
+      - High-Usage
+      - Medium-Usage
+      evidence:
+      - source: source.energystar.water-heater-full-2026-12-01
+        locator:
+          table: pbpq-swnu
+          column: draw_pattern
+          section: Noritz
+    refrigerantType:
+      values:
+      - R-134a
+      evidence:
+      - source: source.energystar.water-heater-full-2026-12-01
+        locator:
+          table: pbpq-swnu
+          column: refrigerant_type
+          section: Noritz
+    ventType:
+      values:
+      - Power Direct Vent
+      - Direct Vent
+      - Unvented Electric
+      evidence:
+      - source: source.energystar.water-heater-full-2026-12-01
+        locator:
+          table: pbpq-swnu
+          column: vent_type
+          section: Noritz
+  links:
+  - predicate: manufacturedBy
+    target: actor.noritz
+    evidence:
+    - source: source.energystar.water-heater-full-2026-12-01
+      locator:
+        table: pbpq-swnu
+        column: brand_name
+        section: Noritz
+  - predicate: realizesDesign
+    target: mep.plumbing.water-heater
+  - predicate: compatibleWith
+    target: mep.plumbing
+    qualifiers:
+      interface: potable-water-piping
+      role: cold-inlet-hot-outlet-and-tp-relief
+  - predicate: compatibleWith
+    target: mep
+    qualifiers:
+      interface: electrical-branch-circuit
+      role: dedicated-line-voltage-power-and-controls
+  - predicate: compatibleWith
+    target: mep.plumbing
+    qualifiers:
+      interface: condensate-drain
+      role: condensing-flue-or-evaporator-condensate-drain
+  - predicate: compatibleWith
+    target: mep
+    qualifiers:
+      interface: fuel-gas-piping
+      role: regulated-natural-gas-or-propane-supply
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: flue-venting
+      role: sidewall-power-direct-vent-penetration
+  properties:
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: Embodied carbon (GWP A1-A3) is not published in the ENERGY STAR Certified
+      Water Heaters federal directory.
+  - property: serviceLife
+    scope: whole-unit
+    state: unknown
+    conditions: Reference service life is not published in the ENERGY STAR Certified
+      Water Heaters federal directory.
+  - property: installedCostPerArea
+    scope: whole-unit
+    state: unknown
+    conditions: Installed equipment cost is not published in the ENERGY STAR Certified
+      Water Heaters federal directory.
+  guide:
+    summary: 26 ENERGY STAR certified Noritz residential water heaters spanning high-efficiency
+      condensing gas tankless units (EZ/NRCR/NCC, UEF 0.95-0.98, 160,000-199,000 Btu/h)
+      and NHP hybrid heat pump water heaters (UEF 3.34-4.24, 45-109 gal measured storage).
+    tradeoffs: Ultra-high-efficiency condensing tankless models (up to 0.98 UEF) omit
+      First Hour Rating and omit or report <=1 gal internal storage volume per DOE
+      instantaneous test procedure; NHP-80-240 reaches 4.24 UEF.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.energystar.water-heater-full-2026-12-01
+        locator:
+          table: pbpq-swnu
+          section: Noritz
+    links:
+    - predicate: realizesDesign
+      target: mep.plumbing.water-heater
+  variantsTable:
+    csv: energystar-water-heaters-skus.csv
+    idTemplate: product.noritz.energystar-water-heaters.es-{sku_slug}
+    labelTemplate: '{display_name} [ENERGY STAR PD {pd_id}]'
+    identifiers:
+    - namespace: gtin
+      value: '{upc_gtin}'
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.energystar.water-heater-full-2026-12-01
+        locator:
+          table: pbpq-swnu
+          row: '{pd_id}'
+    links:
+    - predicate: madeOf
+      target: '{tank_material}'
+      qualifiers:
+        role: '{tank_role}'
+    - predicate: madeOf
+      target: '{hx_material}'
+      qualifiers:
+        role: '{hx_role}'
+    - predicate: madeOf
+      target: '{refrigerant_material_id}'
+      qualifiers:
+        role: '{refrigerant_role}'
+    columns:
+      uef:
+        property: uniformEnergyFactor
+        unit: '1'
+        basis: measured
+        scope: whole-unit
+        method: 10 CFR 430 Subpart B Appendix E
+        conditions: '{uef_conditions}'
+      fhr_gph:
+        property: firstHourRating
+        unit: gal/h
+        basis: measured
+        scope: whole-unit
+        method: 10 CFR 430 Subpart B Appendix E
+        conditions: '{fhr_conditions}'
+      storage_vol_gal:
+        property: storageVolume
+        unit: gal
+        basis: measured
+        scope: whole-unit
+        method: 10 CFR 430 Subpart B Appendix E
+        conditions: '{storage_conditions}'
+      gas_input_btu_h:
+        property: heatingCapacity
+        unit: Btu/h
+        basis: manufacturer-declared
+        scope: burner-input
+        method: 10 CFR 430 Subpart B Appendix E
+        conditions: '{heating_input_conditions}'
+      electric_input_kw:
+        property: heatingCapacity
+        unit: kW
+        basis: manufacturer-declared
+        scope: electric-input
+        method: 10 CFR 430 Subpart B Appendix E
+        conditions: '{heating_input_conditions}'

@@ -1,0 +1,298 @@
+schemaVersion: 1
+specId: energystar-heat-pump-daikin-v1
+targetDesign: mep.hvac.heat-pump
+
+productModel:
+  id: product.daikin.inverter-split-heat-pump
+  label: "Daikin R-32 & R-410A Split and Mini-Split Heat Pumps (ENERGY STAR Certified)"
+  description: "150 ENERGY STAR certified Daikin inverter-driven split-system (DH7VSA, DZ6VS, DZ7TC, DH6VSA) and mini/multi-split (OTERRA, SkyAir) air-source heat pump combinations across pure R-32 (103 SKUs) and legacy R-410A (47 SKUs) rated per DOE 10 CFR 430 Subpart B Appendix M1 / AHRI 210/240."
+  manufacturedBy: actor.daikin
+  masterformat: "23 81 26"
+  uniformat2: D3030
+  variantIdTemplate: "product.daikin.inverter-split-heat-pump.pd-{sku_slug}"
+  variantLabelTemplate: "{display_name} [AHRI {ahri_ref}]"
+  csvFile: inverter-split-heat-pump-skus.csv
+  parameters:
+    equipmentConfiguration:
+      values: ["HP - Mini or Multi Split", "HP - Split System"]
+      evidence:
+        - source: source.energystar.heat-pump-daikin-2026-12-01
+          locator: { table: "ENERGY STAR Certified Heat Pumps (83eb-xbyy)", column: "product_type", section: "Daikin R-32 & R-410A Slice" }
+    compressorStaging:
+      values: ["Continuously variable", "Two-stage"]
+      evidence:
+        - source: source.energystar.heat-pump-daikin-2026-12-01
+          locator: { table: "ENERGY STAR Certified Heat Pumps (83eb-xbyy)", column: "compressor_staging", section: "Daikin R-32 & R-410A Slice" }
+    refrigerantType:
+      values: ["R-32", "R-410A"]
+      evidence:
+        - source: source.energystar.heat-pump-daikin-2026-12-01
+          locator: { table: "ENERGY STAR Certified Heat Pumps (83eb-xbyy)", column: "refrigerant_type", section: "Daikin R-32 & R-410A Slice" }
+  links:
+    - predicate: manufacturedBy
+      target: actor.daikin
+      evidence:
+        - source: source.energystar.heat-pump-daikin-2026-12-01
+          locator: { table: "ENERGY STAR Certified Heat Pumps (83eb-xbyy)", column: "outdoor_unit_brand_name", section: "Daikin R-32 & R-410A Slice" }
+    - predicate: realizesDesign
+      target: mep.hvac.heat-pump
+    - predicate: compatibleWith
+      target: envelope.walls.wrb
+      qualifiers: { interface: refrigerant-line-set, role: exterior-wall-refrigerant-line-set-penetration }
+    - predicate: compatibleWith
+      target: mep.hvac.furnace
+      qualifiers: { interface: ductwork-supply-return, role: ducted-air-handler-or-dual-fuel-furnace-plenum }
+    - predicate: compatibleWith
+      target: mep
+      qualifiers: { interface: electrical-branch-circuit, role: dedicated-208-240v-branch-circuit-and-control-wiring }
+    - predicate: compatibleWith
+      target: mep.plumbing
+      qualifiers: { interface: condensate-drain, role: indoor-evaporator-condensate-drain-receptor }
+  properties:
+    - property: gwp
+      scope: A1-A3
+      state: unknown
+      conditions: "Embodied carbon (GWP A1-A3) is not published in the ENERGY STAR Certified Heat Pumps directory."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life is not published in the ENERGY STAR Certified Heat Pumps directory."
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Installed HVAC equipment cost is not published in the ENERGY STAR Certified Heat Pumps directory."
+  guide:
+    summary: "150 ENERGY STAR certified Daikin split-system and mini-split heat pumps spanning 9,000-54,500 Btu/h cooling capacity, SEER2 15.2-21.0, HSPF2 8.1-10.2, and 5 °F COP 1.80-2.32 across single-component R-32 (103 SKUs) and legacy R-410A (47 SKUs)."
+    tradeoffs: "Daikin's R-32 platform (DH7VSA, DH6VSA, OTERRA) uses a single-component A2L working fluid with zero temperature glide and ~68% lower GWP than legacy R-410A (DZ6VS, DZ7TC), simplifying field recovery and recharge."
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+        - source: source.energystar.heat-pump-daikin-2026-12-01
+          locator: { table: "ENERGY STAR Certified Heat Pumps (83eb-xbyy)", section: "Daikin R-32 & R-410A Slice" }
+    links:
+      - predicate: realizesDesign
+        target: mep.hvac.heat-pump
+      - predicate: madeOf
+        target: material.copper-acr-tubing
+        qualifiers: { role: fin-and-tube heat exchanger coil tubing }
+      - predicate: madeOf
+        target: material.aluminum-fin-stock
+        qualifiers: { role: hydrophilic aluminum heat exchanger coil fins }
+      - predicate: madeOf
+        target: material.galvanized-sheet-steel
+        qualifiers: { role: weatherized powder-coated galvanized steel outdoor cabinet }
+
+variantLinks:
+  - predicate: madeOf
+    target: "{refrigerant_material_id}"
+    qualifiers: { role: "{refrigerant_role}" }
+
+derivedColumns:
+  sku_slug:
+    fromContext: pd_id_slug
+  display_name:
+    fromContext: display_name
+  refrigerant_material_id:
+    fromContext: refrigerant_material_id
+  refrigerant_role:
+    fromContext: refrigerant_role
+  cooling_conditions:
+    fromContext: cooling_conditions
+  heating_47f_conditions:
+    fromContext: heating_47f_conditions
+  heating_5f_conditions:
+    fromContext: heating_5f_conditions
+  cop_5f_conditions:
+    fromContext: cop_5f_conditions
+
+sourceRef:
+  sourceId: source.energystar.heat-pump-daikin-2026-12-01
+  locatorTemplate:
+    table: "ENERGY STAR Certified Heat Pumps (83eb-xbyy)"
+    row: "{pd_id}"
+
+columns:
+  pd_id:
+    disposition: mapped
+    target: locator
+    csvColumn: pd_id
+    transforms: [strip]
+  ahri_reference_number:
+    disposition: mapped
+    target: label
+    csvColumn: ahri_ref
+    transforms: [strip]
+  seer2_btu_wh:
+    disposition: mapped
+    target: property
+    property: seer2
+    csvColumn: seer2
+    unit: "Btu/(W·h)"
+    scope: cooling-seasonal
+    basis: measured
+    method: "10 CFR 430 Appendix M1 / AHRI 210/240"
+    conditions: "{cooling_conditions}"
+    transforms: [strip, parse_float]
+  eer2_btu_wh:
+    disposition: mapped
+    target: property
+    property: eer2
+    csvColumn: eer2
+    unit: "Btu/(W·h)"
+    scope: cooling-full-load
+    basis: measured
+    method: "10 CFR 430 Appendix M1 / AHRI 210/240"
+    conditions: "{cooling_conditions}"
+    transforms: [strip, parse_float]
+  hspf2_btu_wh:
+    disposition: mapped
+    target: property
+    property: hspf2
+    csvColumn: hspf2
+    unit: "Btu/(W·h)"
+    scope: heating-seasonal
+    basis: measured
+    method: "10 CFR 430 Appendix M1 / AHRI 210/240"
+    conditions: "{heating_47f_conditions}"
+    transforms: [strip, parse_float]
+  cop_at_5_f:
+    disposition: mapped
+    target: property
+    property: cop
+    csvColumn: cop_5f
+    unit: "1"
+    scope: heating-5f
+    basis: measured
+    method: "10 CFR 430 Appendix M1 / AHRI 210/240"
+    conditions: "{cop_5f_conditions}"
+    transforms: [strip, parse_float]
+  cooling_capacity_btu_h:
+    disposition: mapped
+    target: property
+    property: coolingCapacity
+    csvColumn: cooling_cap
+    unit: "Btu/h"
+    scope: cooling-full-load
+    basis: measured
+    method: "10 CFR 430 Appendix M1 / AHRI 210/240"
+    conditions: "{cooling_conditions}"
+    transforms: [strip, parse_float]
+  heating_capacity_at_47_f_btu_h:
+    disposition: mapped
+    target: property
+    property: heatingCapacity
+    csvColumn: heating_cap_47f
+    unit: "Btu/h"
+    scope: heating-47f
+    basis: measured
+    method: "10 CFR 430 Appendix M1 / AHRI 210/240"
+    conditions: "{heating_47f_conditions}"
+    transforms: [strip, parse_float]
+  heating_capacity_at_5_f_btu_h:
+    disposition: mapped
+    target: property
+    property: heatingCapacity
+    csvColumn: heating_cap_5f
+    unit: "Btu/h"
+    scope: heating-5f
+    basis: measured
+    method: "10 CFR 430 Appendix M1 / AHRI 210/240"
+    conditions: "{heating_5f_conditions}"
+    transforms: [strip, parse_float]
+  manufacturer_type:
+    disposition: unmapped_residual
+    reason: "Federal ENERGY STAR OEM/private-label classification retained verbatim in Silver."
+  energy_star_partner:
+    disposition: unmapped_residual
+    reason: "ENERGY STAR Partner legal name; modeled at productModel level via manufacturedBy link to actor.daikin."
+  series_name:
+    disposition: unmapped_residual
+    reason: "Manufacturer marketing series grouping (DH7VSA, DZ6VS, DZ7TC, OTERRA, SkyAir, DH6VSA) retained verbatim in Silver."
+  outdoor_unit_brand_name:
+    disposition: unmapped_residual
+    reason: "Modeled at productModel level via manufacturedBy link and incorporated into variant display_name."
+  model_number:
+    disposition: unmapped_residual
+    reason: "Outdoor unit model number incorporated into variant label via context.display_name and cooling_conditions."
+  indoor_unit_brand_name:
+    disposition: unmapped_residual
+    reason: "Matched indoor unit brand name retained verbatim in Silver."
+  indoor_unit_model_number:
+    disposition: unmapped_residual
+    reason: "Matched indoor unit model number incorporated into variant label via context.display_name and cooling_conditions."
+  furnace_model_number:
+    disposition: unmapped_residual
+    reason: "Matched dual-fuel furnace model number retained verbatim in Silver."
+  installation_capabilities:
+    disposition: unmapped_residual
+    reason: "Field ducted/ductless installation capability metadata retained verbatim in Silver."
+  product_type:
+    disposition: unmapped_residual
+    reason: "Modeled as verified productModel.parameters.equipmentConfiguration and enforced via quarantineRules.contextPredicates."
+  cold_climate:
+    disposition: unmapped_residual
+    reason: "ENERGY STAR Cold Climate qualification flag recorded in heating_47f_conditions, heating_5f_conditions, and cop_5f_conditions."
+  meets_peak_cooling_requirements:
+    disposition: unmapped_residual
+    reason: "ENERGY STAR peak-cooling program tier badge retained verbatim in Silver."
+  heating_capacity_at_17_f_btu_h:
+    disposition: unmapped_residual
+    reason: "Intermediate 17 °F heating capacity point retained verbatim in Silver; 47 °F full-load and 5 °F cold-climate heating capacities are mapped to heatingCapacity."
+  controls_verification_procedure_cvp_test:
+    disposition: unmapped_residual
+    reason: "DOE/ENERGY STAR CVP controls test flag retained verbatim in Silver."
+  compressor_staging:
+    disposition: unmapped_residual
+    reason: "Modeled as verified productModel.parameters.compressorStaging and recorded in heating_47f_conditions."
+  refrigerant_type:
+    disposition: unmapped_residual
+    reason: "Modeled as verified productModel.parameters.refrigerantType and mapped per variant to material.refrigerant-r32 or material.refrigerant-r410a via variantLinks."
+  refrigerant_with_gwp:
+    disposition: unmapped_residual
+    reason: "Combined refrigerant designation and GWP label recorded in variant madeOf qualifiers.role."
+  connected_capability:
+    disposition: unmapped_residual
+    reason: "Demand-response / smart-thermostat connectivity flag retained verbatim in Silver."
+  markets:
+    disposition: unmapped_residual
+    reason: "North American market availability (United States / Canada) retained verbatim in Silver."
+  meets_most_efficient_criteria:
+    disposition: unmapped_residual
+    reason: "ENERGY STAR Most Efficient program recognition badge retained verbatim in Silver."
+  date_available_on_market:
+    disposition: ignored
+    reason: "Commercial market-availability timestamp; administrative registry metadata rather than a physical performance attribute."
+  date_certified:
+    disposition: ignored
+    reason: "ENERGY STAR certification timestamp; administrative registry metadata."
+  energy_star_model_identifier:
+    disposition: ignored
+    reason: "ENERGY STAR portal display identifier redundant with pd_id and model_number."
+
+quarantineRules:
+  contextPredicates:
+    configuration_class_not_in: ["split-system", "mini-multi-split"]
+    refrigerant_material_id_not_in: ["material.refrigerant-r32", "material.refrigerant-r410a"]
+  requiredMetrics:
+    - seer2_btu_wh
+    - eer2_btu_wh
+    - hspf2_btu_wh
+    - cop_at_5_f
+    - cooling_capacity_btu_h
+    - heating_capacity_at_47_f_btu_h
+    - heating_capacity_at_5_f_btu_h
+  sentinelToUnknownColumns: []
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  seer2: { hardMin: 8.0, hardMax: 50.0, softMin: 13.0, softMax: 38.0, unit: "Btu/(W·h)" }
+  eer2: { hardMin: 5.0, hardMax: 30.0, softMin: 8.5, softMax: 23.0, unit: "Btu/(W·h)" }
+  hspf2: { hardMin: 4.0, hardMax: 20.0, softMin: 6.5, softMax: 15.0, unit: "Btu/(W·h)" }
+  cop: { hardMin: 0.5, hardMax: 8.0, softMin: 1.0, softMax: 4.5, unit: "1" }
+  coolingCapacity: { hardMin: 3000.0, hardMax: 120000.0, softMin: 5000.0, softMax: 65000.0, unit: "Btu/h" }
+  heatingCapacity: { hardMin: 2000.0, hardMax: 120000.0, softMin: 4000.0, softMax: 72000.0, unit: "Btu/h" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

@@ -1,0 +1,12 @@
+id: source.energystar.water-heaters-schema-2026-12-01
+kind: source
+label: ENERGY STAR Certified Water Heaters Socrata Dataset Schema & Program Metadata
+  (pbpq-swnu)
+source:
+  origin: https://data.energystar.gov/api/views/pbpq-swnu.json
+  mediaType: application/json
+  sha256: 3cee08f3bde4454b61c4bf2bbbfc6859c90a72adace8cecd31ced81aa619c20f
+  retrievedAt: 2026-12-01T22:27:33.675858+00:00
+  issuer: U.S. Environmental Protection Agency / U.S. Department of Energy (ENERGY
+    STAR)
+revision: 2026-12-01

@@ -1,0 +1,10 @@
+id: source.agencies.nih.pubchem-co2
+kind: source
+label: PubChem Compound Summary for Carbon Dioxide / R-744 (CAS 124-38-9)
+source:
+  origin: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/124-38-9/property/MolecularFormula,MolecularWeight,IUPACName,Title/JSON
+  mediaType: application/json
+  sha256: a611c0d7f6f9d34025e1d567be954e24f3cc3f510a7329aea21c651453904c10
+  retrievedAt: 2026-12-01T22:27:17.522699+00:00
+  issuer: National Center for Biotechnology Information (NIH)
+revision: 2026-12-01

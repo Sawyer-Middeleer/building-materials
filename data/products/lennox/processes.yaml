@@ -1,0 +1,24 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.energystar.furnace-full-2026-12-01
+      locator: { table: "ENERGY STAR Certified Furnaces (i97v-e8au)", section: "Lennox" }
+
+entities:
+  - id: process.fabrication.lennox-condensing-gas-furnaces
+    kind: process
+    label: Lennox condensing gas furnace heat-exchanger forming, cabinet stamping & factory combustion testing
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.lennox
+        qualifiers: { role: condensing gas furnace OEM }
+      - predicate: uses
+        target: material.stainless-steel-304
+        qualifiers: { role: condensing stainless steel primary and secondary heat-exchanger }
+      - predicate: uses
+        target: material.galvanized-sheet-steel
+        qualifiers: { role: stamped insulated galvanized steel furnace cabinet }
+      - predicate: produces
+        target: product.lennox.condensing-gas-furnaces
+        qualifiers: { role: ENERGY STAR certified Lennox condensing gas furnaces }

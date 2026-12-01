@@ -1,0 +1,1684 @@
+{
+  "batch_id": "energystar-heat-pump-mitsubishi-electric-2026-12-01",
+  "spec_id": "energystar-heat-pump-mitsubishi-electric-v1",
+  "target_design": "mep.hvac.heat-pump",
+  "generated_at": "2026-12-01T22:52:43.023533+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 150,
+    "silver_rows": 150,
+    "gold_mapped_rows": 150,
+    "quarantined_rows": 0,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 30,
+    "mapped": [
+      "ahri_reference_number",
+      "cooling_capacity_btu_h",
+      "cop_at_5_f",
+      "eer2_btu_wh",
+      "heating_capacity_at_47_f_btu_h",
+      "heating_capacity_at_5_f_btu_h",
+      "hspf2_btu_wh",
+      "pd_id",
+      "seer2_btu_wh"
+    ],
+    "ignored": [
+      {
+        "column": "date_available_on_market",
+        "reason": "Commercial market-availability timestamp; administrative registry metadata rather than a physical performance attribute."
+      },
+      {
+        "column": "date_certified",
+        "reason": "ENERGY STAR certification timestamp; administrative registry metadata."
+      },
+      {
+        "column": "energy_star_model_identifier",
+        "reason": "ENERGY STAR portal display identifier redundant with pd_id and model_number."
+      }
+    ],
+    "unmapped_residual": [
+      "cold_climate",
+      "compressor_staging",
+      "connected_capability",
+      "controls_verification_procedure_cvp_test",
+      "energy_star_partner",
+      "heating_capacity_at_17_f_btu_h",
+      "indoor_unit_brand_name",
+      "indoor_unit_model_number",
+      "manufacturer_type",
+      "markets",
+      "meets_most_efficient_criteria",
+      "meets_peak_cooling_requirements",
+      "model_number",
+      "outdoor_unit_brand_name",
+      "product_type",
+      "refrigerant_type",
+      "refrigerant_with_gwp",
+      "series_name"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2449943",
+        "property": "coolingCapacity",
+        "scope": "cooling-full-load",
+        "si_value": 17584.2642,
+        "si_unit": "W",
+        "median": 9202.431598,
+        "modified_z": 2.3242,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2667606",
+        "property": "coolingCapacity",
+        "scope": "cooling-full-load",
+        "si_value": 17584.2642,
+        "si_unit": "W",
+        "median": 9202.431598,
+        "modified_z": 2.3242,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2740116",
+        "property": "coolingCapacity",
+        "scope": "cooling-full-load",
+        "si_value": 17584.2642,
+        "si_unit": "W",
+        "median": 9202.431598,
+        "modified_z": 2.3242,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3361085",
+        "property": "coolingCapacity",
+        "scope": "cooling-full-load",
+        "si_value": 17584.2642,
+        "si_unit": "W",
+        "median": 9202.431598,
+        "modified_z": 2.3242,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3361089",
+        "property": "coolingCapacity",
+        "scope": "cooling-full-load",
+        "si_value": 17584.2642,
+        "si_unit": "W",
+        "median": 9202.431598,
+        "modified_z": 2.3242,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507900",
+        "property": "cop",
+        "scope": "heating-5f",
+        "si_value": 2.46,
+        "si_unit": "1",
+        "median": 2.0,
+        "modified_z": 3.1027,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507901",
+        "property": "cop",
+        "scope": "heating-5f",
+        "si_value": 2.46,
+        "si_unit": "1",
+        "median": 2.0,
+        "modified_z": 3.1027,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2473777",
+        "property": "eer2",
+        "scope": "cooling-full-load",
+        "si_value": 4.513294,
+        "si_unit": "1",
+        "median": 3.282396,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2473779",
+        "property": "eer2",
+        "scope": "cooling-full-load",
+        "si_value": 4.513294,
+        "si_unit": "1",
+        "median": 3.282396,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507894",
+        "property": "eer2",
+        "scope": "cooling-full-load",
+        "si_value": 4.703791,
+        "si_unit": "1",
+        "median": 3.282396,
+        "modified_z": 4.6733,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507896",
+        "property": "eer2",
+        "scope": "cooling-full-load",
+        "si_value": 4.703791,
+        "si_unit": "1",
+        "median": 3.282396,
+        "modified_z": 4.6733,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507900",
+        "property": "eer2",
+        "scope": "cooling-full-load",
+        "si_value": 5.583004,
+        "si_unit": "1",
+        "median": 3.282396,
+        "modified_z": 7.564,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507901",
+        "property": "eer2",
+        "scope": "cooling-full-load",
+        "si_value": 5.583004,
+        "si_unit": "1",
+        "median": 3.282396,
+        "modified_z": 7.564,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2667603",
+        "property": "eer2",
+        "scope": "cooling-full-load",
+        "si_value": 4.396066,
+        "si_unit": "1",
+        "median": 3.282396,
+        "modified_z": 3.6616,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2667604",
+        "property": "eer2",
+        "scope": "cooling-full-load",
+        "si_value": 4.396066,
+        "si_unit": "1",
+        "median": 3.282396,
+        "modified_z": 3.6616,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3436357",
+        "property": "eer2",
+        "scope": "cooling-full-load",
+        "si_value": 4.513294,
+        "si_unit": "1",
+        "median": 3.282396,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3629928",
+        "property": "eer2",
+        "scope": "cooling-full-load",
+        "si_value": 6.286374,
+        "si_unit": "1",
+        "median": 3.282396,
+        "modified_z": 9.8766,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3629929",
+        "property": "eer2",
+        "scope": "cooling-full-load",
+        "si_value": 5.377854,
+        "si_unit": "1",
+        "median": 3.282396,
+        "modified_z": 6.8895,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3629930",
+        "property": "eer2",
+        "scope": "cooling-full-load",
+        "si_value": 4.513294,
+        "si_unit": "1",
+        "median": 3.282396,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3629931",
+        "property": "eer2",
+        "scope": "cooling-full-load",
+        "si_value": 4.308145,
+        "si_unit": "1",
+        "median": 3.282396,
+        "modified_z": 3.3725,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3630248",
+        "property": "eer2",
+        "scope": "cooling-full-load",
+        "si_value": 4.718444,
+        "si_unit": "1",
+        "median": 3.282396,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3630250",
+        "property": "eer2",
+        "scope": "cooling-full-load",
+        "si_value": 4.249531,
+        "si_unit": "1",
+        "median": 3.282396,
+        "modified_z": 3.1798,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2409954",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.223782,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 7.7568,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2409958",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.930711,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 4.3843,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2409989",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.930711,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 4.3843,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2409993",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.842789,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 3.3725,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2410007",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.930711,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 4.3843,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2449942",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.077246,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2449943",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.857443,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 3.5411,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2450097",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.0919,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 6.2392,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2473642",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.13586,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 6.745,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2473672",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.018632,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 5.396,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2473773",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.223782,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 7.7568,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2473777",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.194475,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 7.4195,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507893",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.901404,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507894",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.194475,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 7.4195,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507895",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.253089,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 8.094,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507896",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.930711,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 4.3843,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507897",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.047939,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 5.7333,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507898",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.018632,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 5.396,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507899",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.13586,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 6.745,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507900",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.194475,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 7.4195,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507901",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.487546,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 10.792,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507903",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.047939,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 5.7333,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2635348",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.930711,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 4.3843,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2635356",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.930711,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 4.3843,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2635359",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.930711,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 4.3843,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2635595",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.930711,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 4.3843,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2649691",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.370317,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 9.443,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2649693",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.253089,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 8.094,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2667603",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.223782,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 7.7568,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2667604",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.516853,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 11.1293,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2667605",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.047939,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 5.7333,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2667606",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.077246,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2740117",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.974671,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 4.8901,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2740212",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.930711,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 4.3843,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2740350",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.872096,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 3.7098,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2740351",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.209128,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 7.5882,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2740352",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.960018,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3361021",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.930711,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 4.3843,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3361082",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.930711,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 4.3843,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3361087",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.901404,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3436357",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.989325,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 5.0588,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3436358",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.930711,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 4.3843,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3436359",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.047939,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 5.7333,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3436360",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.960018,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3542798",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.077246,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3542799",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.370317,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 9.443,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3629911",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.930711,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 4.3843,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3629928",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.809924,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 14.5018,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3629929",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.897845,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 15.5136,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3629930",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.634081,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 12.4783,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3629931",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.223782,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 7.7568,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3629932",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 3.253089,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 8.094,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3630248",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.872096,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 3.7098,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3630257",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.960018,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3630261",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.901404,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 4.047,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3630262",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.842789,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": 3.3725,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2473642",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 7.502619,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 4.3583,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2473777",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 8.323218,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 5.8111,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2473779",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 8.323218,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 5.8111,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507894",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 8.733518,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 6.5375,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507895",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 7.707769,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507896",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 8.733518,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 6.5375,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507900",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 9.436888,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 7.7827,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507901",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 9.436888,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 7.7827,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2507903",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 7.707769,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 4.7215,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2649691",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 6.740635,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 3.0093,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2667603",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 6.740635,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 3.0093,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2667604",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 6.740635,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 3.0093,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2667605",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 6.740635,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 3.0093,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3436357",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 8.323218,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 5.8111,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3436358",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 7.502619,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 4.3583,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3629928",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 10.257487,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 9.2355,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3629929",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 9.700652,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 8.2497,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3629930",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 8.762825,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 6.5894,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3629931",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 7.590541,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 4.514,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3629932",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 7.473312,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 4.3064,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3630248",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 6.68202,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 2.9055,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3630257",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 6.975091,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 3.4244,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3630261",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 6.799249,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 3.1131,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3630262",
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "si_value": 6.828556,
+        "si_unit": "1",
+        "median": 5.040822,
+        "modified_z": 3.165,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      }
+    ],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "coolingCapacity",
+        "scope": "cooling-full-load",
+        "count": 444,
+        "median": 9202.431598,
+        "q1": 6740.63461,
+        "q3": 10550.55852,
+        "iqr": 3809.92391,
+        "mad": 2432.489881,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "cop",
+        "scope": "heating-5f",
+        "count": 444,
+        "median": 2.0,
+        "q1": 1.9,
+        "q3": 2.1,
+        "iqr": 0.2,
+        "mad": 0.1,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "eer2",
+        "scope": "cooling-full-load",
+        "count": 444,
+        "median": 3.282396,
+        "q1": 3.077246,
+        "q3": 3.516853,
+        "iqr": 0.439607,
+        "mad": 0.20515,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "heatingCapacity",
+        "scope": "heating-47f",
+        "count": 444,
+        "median": 9554.116882,
+        "q1": 6799.248824,
+        "q3": 12015.91387,
+        "iqr": 5216.665046,
+        "mad": 2754.868058,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "heatingCapacity",
+        "scope": "heating-5f",
+        "count": 444,
+        "median": 7326.77675,
+        "q1": 4982.20819,
+        "q3": 9759.266631,
+        "iqr": 4777.058441,
+        "mad": 2344.56856,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "count": 444,
+        "median": 2.549718,
+        "q1": 2.520411,
+        "q3": 2.644967,
+        "iqr": 0.124556,
+        "mad": 0.058614,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "count": 444,
+        "median": 5.040822,
+        "q1": 4.835673,
+        "q3": 5.56835,
+        "iqr": 0.732677,
+        "mad": 0.380992,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "ENERGY STAR Certified Heat Pumps (data.energystar.gov / 83eb-xbyy)",
+    "governing_standard": "10 CFR 430 Subpart B Appendix M1 / AHRI 210/240",
+    "as_of": "2026-12-01",
+    "bronze_source_ids": [
+      "source.energystar.heat-pump-mitsubishi-electric-2026-12-01"
+    ],
+    "bronze_total_rows": 150,
+    "bronze_distinct_brands": 1,
+    "bronze_by_type": {
+      "HP - Mini or Multi Split": 150
+    },
+    "target_brands": [
+      "Mitsubishi Electric"
+    ],
+    "extracted_rows": 150,
+    "extracted_by_type": {
+      "HP - Mini or Multi Split": 150
+    },
+    "total_certified_skus_in_scope": 150,
+    "extracted_by_refrigerant": {
+      "R-410A": 112,
+      "R-454B": 38
+    },
+    "scope_filter": "realizesDesign == mep.hvac.heat-pump",
+    "silver_extracted_skus": 150,
+    "ingested_skus": 150,
+    "quarantined_skus": 0
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 10,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2544190",
+        "source_id": "source.energystar.heat-pump-mitsubishi-electric-2026-12-01",
+        "source_row": 42,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3629928",
+        "source_id": "source.energystar.heat-pump-mitsubishi-electric-2026-12-01",
+        "source_row": 113,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2740352",
+        "source_id": "source.energystar.heat-pump-mitsubishi-electric-2026-12-01",
+        "source_row": 71,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2409954",
+        "source_id": "source.energystar.heat-pump-mitsubishi-electric-2026-12-01",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3630280",
+        "source_id": "source.energystar.heat-pump-mitsubishi-electric-2026-12-01",
+        "source_row": 150,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2473779",
+        "source_id": "source.energystar.heat-pump-mitsubishi-electric-2026-12-01",
+        "source_row": 30,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2409994",
+        "source_id": "source.energystar.heat-pump-mitsubishi-electric-2026-12-01",
+        "source_row": 8,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-3361007",
+        "source_id": "source.energystar.heat-pump-mitsubishi-electric-2026-12-01",
+        "source_row": 74,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2740225",
+        "source_id": "source.energystar.heat-pump-mitsubishi-electric-2026-12-01",
+        "source_row": 65,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.mitsubishi-electric.cold-climate-mini-split.pd-2740117",
+        "source_id": "source.energystar.heat-pump-mitsubishi-electric-2026-12-01",
+        "source_row": 60,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

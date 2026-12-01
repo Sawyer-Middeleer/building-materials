@@ -1,0 +1,77 @@
+defaults:
+  basis: specification
+  evidence:
+    - source: source.energystar.heat-pumps-schema-2026-12-01
+      locator: { section: "metadata", anchor: "83eb-xbyy" }
+
+entities:
+  - id: mep.hvac.heat-pump
+    kind: referenceDesign
+    label: Air-source heat pump system (split, mini-split & packaged)
+    identifiers:
+      - { namespace: uniformat2, value: D3030 }
+      - { namespace: masterformat, value: "23 81 26" }
+      - { namespace: ifc, value: IfcUnitaryEquipment }
+    expectedProfile:
+      properties:
+        - seer2
+        - eer2
+        - hspf2
+        - cop
+        - coolingCapacity
+        - heatingCapacity
+        - gwp
+        - serviceLife
+        - installedCostPerArea
+      parameters:
+        - equipmentConfiguration
+        - compressorStaging
+        - refrigerantType
+      interfaces:
+        - refrigerant-line-set
+        - ductwork-supply-return
+        - electrical-branch-circuit
+        - condensate-drain
+      materialRoles:
+        - refrigerant
+        - coil
+        - cabinet
+    links:
+      - predicate: hasPart
+        target: mep.hvac.heat-pump.coil
+        qualifiers: { role: fin-and-tube-heat-exchanger, sequence: 1 }
+      - predicate: hasPart
+        target: mep.hvac.heat-pump.cabinet
+        qualifiers: { role: outdoor-unit-cabinet, sequence: 2 }
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: refrigerant-line-set, role: exterior-wall-line-set-penetration }
+      - predicate: compatibleWith
+        target: mep.hvac.furnace
+        qualifiers: { interface: ductwork-supply-return, role: dual-fuel-cased-coil-plenum }
+    guide:
+      summary: Electrically driven vapor-compression air-source heat pump providing reversible space cooling and heating across split, mini/multi-split, and single-package configurations rated per 10 CFR 430 Appendix M1 / AHRI 210/240.
+      howItWorks: Transfers thermal energy between outdoor ambient air and conditioned indoor air using a compressor, reversing valve, metering device, and fin-and-tube coils charged with A2L (R-454B, R-32) or legacy R-410A refrigerant.
+
+  - id: mep.hvac.heat-pump.coil
+    kind: referenceDesign
+    label: Heat pump fin-and-tube heat exchanger coil
+    links:
+      - predicate: madeOf
+        target: material.copper-acr-tubing
+        qualifiers: { role: refrigerant-carrying heat exchanger coil tubing }
+      - predicate: madeOf
+        target: material.aluminum-fin-stock
+        qualifiers: { role: air-side louvered heat exchanger fins }
+    guide:
+      summary: Evaporator and condenser heat-exchanger coils mechanically expanding copper ACR tubing into hydrophilic aluminum fins for refrigerant-to-air heat transfer.
+
+  - id: mep.hvac.heat-pump.cabinet
+    kind: referenceDesign
+    label: Weatherized HVAC equipment cabinet enclosure
+    links:
+      - predicate: madeOf
+        target: material.galvanized-sheet-steel
+        qualifiers: { role: powder-coated galvanized steel equipment cabinet }
+    guide:
+      summary: Louvered galvanized sheet-steel housing protecting the compressor, condenser fan, control board, and outdoor coil against wind, hail, and UV exposure.

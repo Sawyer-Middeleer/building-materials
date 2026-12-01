@@ -1,0 +1,11 @@
+id: source.energystar.furnace-full-2026-12-01
+kind: source
+label: ENERGY STAR Certified Furnaces (Full Federal Directory)
+source:
+  origin: https://data.energystar.gov/resource/i97v-e8au.json?%24limit=5000&%24offset=0&%24order=pd_id+ASC
+  mediaType: application/json
+  sha256: 150133fe4698c0739122f1a43976afc166636edc22aa75bdb8fbd7b998c7ba9f
+  retrievedAt: 2026-12-01T22:39:52.883869+00:00
+  issuer: U.S. Environmental Protection Agency / U.S. Department of Energy (ENERGY
+    STAR)
+revision: 2026-12-01

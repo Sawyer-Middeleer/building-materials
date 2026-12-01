@@ -69,3 +69,18 @@ entities:
         molarMass: 83.798 g/mol
         category: Noble gas
         role: Low-conductivity IGU cavity gas
+
+  - id: chem.cu
+    kind: chemicalEntity
+    label: Copper (Cu)
+    identifiers:
+      - namespace: cas
+        value: "7440-50-8"
+    guide:
+      summary: High-thermal-conductivity ductile transition metal used for ACR refrigerant tubing, fin-and-tube heat exchanger coils, motor windings, and domestic potable water piping.
+      chemistry:
+        formula: Cu
+        atomicNumber: 29
+        molarMass: 63.55 g/mol
+        category: Transition metal
+        role: Heat-exchanger tubing, refrigerant line sets & electrical windings

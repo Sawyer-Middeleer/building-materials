@@ -1,0 +1,12 @@
+id: source.energystar.heat-pump-mitsubishi-electric-2026-12-01
+kind: source
+label: ENERGY STAR Certified Heat Pumps — Mitsubishi Electric (Cold-Climate Mini/Multi-Split
+  Slice)
+source:
+  origin: https://data.energystar.gov/resource/83eb-xbyy.json?%24limit=150&%24offset=0&%24order=pd_id+ASC&%24where=outdoor_unit_brand_name%3D%27Mitsubishi+Electric%27+AND+%28cold_climate%3D%27Yes%27%29
+  mediaType: application/json
+  sha256: 6878dc372897fe24386feaca6e952cf86e4507f669d74ded7508b26a225f0210
+  retrievedAt: 2026-12-01T22:41:33.365736+00:00
+  issuer: U.S. Environmental Protection Agency / U.S. Department of Energy (ENERGY
+    STAR)
+revision: 2026-12-01

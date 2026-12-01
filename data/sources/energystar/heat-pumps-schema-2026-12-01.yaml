@@ -1,0 +1,12 @@
+id: source.energystar.heat-pumps-schema-2026-12-01
+kind: source
+label: ENERGY STAR Certified Heat Pumps Socrata Dataset Schema & Program Metadata
+  (83eb-xbyy)
+source:
+  origin: https://data.energystar.gov/api/views/83eb-xbyy.json
+  mediaType: application/json
+  sha256: a2b27c735c14a85bf4cee7117ed8c1479f2be6a5b9b395ee8aac71191111d4ee
+  retrievedAt: 2026-12-01T22:27:30.583018+00:00
+  issuer: U.S. Environmental Protection Agency / U.S. Department of Energy (ENERGY
+    STAR)
+revision: 2026-12-01

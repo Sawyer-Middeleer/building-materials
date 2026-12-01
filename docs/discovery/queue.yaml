@@ -251,3 +251,52 @@ divisions:
           sources: [source.nrmca.ready-mix-concrete-epd]
         - name: 15-mil Polyolefin Under-Slab Vapor Barrier (Stego Wrap)
           sources: [source.stego.stego-wrap-15mil-tds]
+
+  mep_hvac_plumbing:
+    - id: mep.hvac.heat-pump
+      status: ingested
+      openepdCategory: MechanicalEquipment
+      openepdPath: "Mechanical >> HVAC >> HeatPumps"
+      declaredUnit: "1.0 unit"
+      uniformat2: D3030
+      masterformat: "23 81 26"
+      expectedProfile:
+        properties: [seer2, eer2, hspf2, cop, coolingCapacity, heatingCapacity, gwp, serviceLife, installedCostPerArea]
+        parameters: [equipmentConfiguration, compressorStaging, refrigerantType]
+        interfaces: [refrigerant-line-set, ductwork-supply-return, electrical-branch-circuit, condensate-drain]
+        materialRoles: [refrigerant, coil, cabinet]
+      archetypes:
+        - name: Variable-Speed Cold-Climate Split & Mini-Split Air-Source Heat Pumps (Mitsubishi Electric, Trane, Daikin — R-454B / R-32 / R-410A)
+          sources: [source.energystar.heat-pumps-schema-2026-12-01, source.energystar.heat-pump-mitsubishi-electric-2026-12-01, source.energystar.heat-pump-trane-2026-12-01, source.energystar.heat-pump-daikin-2026-12-01]
+
+    - id: mep.hvac.furnace
+      status: ingested
+      openepdCategory: MechanicalEquipment
+      openepdPath: "Mechanical >> HVAC >> Furnaces"
+      declaredUnit: "1.0 unit"
+      uniformat2: D3020
+      masterformat: "23 54 16"
+      expectedProfile:
+        properties: [afue, heatingCapacity, gwp, serviceLife, installedCostPerArea]
+        parameters: [fuelType, ventType]
+        interfaces: [ductwork-supply-return, fuel-gas-piping, flue-venting, electrical-branch-circuit, condensate-drain]
+        materialRoles: [heat-exchanger, cabinet]
+      archetypes:
+        - name: Condensing High-Efficiency Gas Warm-Air Furnaces (Carrier, Lennox, York — 90-99% AFUE, 10 CFR 430 Appendix N)
+          sources: [source.energystar.furnaces-schema-2026-12-01, source.energystar.furnace-full-2026-12-01]
+
+    - id: mep.plumbing.water-heater
+      status: ingested
+      openepdCategory: MechanicalEquipment
+      openepdPath: "Plumbing >> WaterHeaters"
+      declaredUnit: "1.0 unit"
+      uniformat2: D2020
+      masterformat: "22 34 00"
+      expectedProfile:
+        properties: [uniformEnergyFactor, firstHourRating, storageVolume, heatingCapacity, gwp, serviceLife, installedCostPerArea]
+        parameters: [equipmentConfiguration, fuelType, drawPattern]
+        interfaces: [potable-water-piping, electrical-branch-circuit, condensate-drain]
+        materialRoles: [tank, heat-exchanger]
+      archetypes:
+        - name: Integrated Hybrid Heat Pump Water Heaters (R-134a / R-744) & Condensing Gas Tankless/Storage Water Heaters (Rheem, A. O. Smith, Noritz)
+          sources: [source.energystar.water-heaters-schema-2026-12-01, source.energystar.water-heater-full-2026-12-01]

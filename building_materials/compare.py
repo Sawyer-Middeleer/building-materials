@@ -84,23 +84,33 @@ def _parent_model_id(store: MaterialStore, node_id: str) -> str | None:
 
 def _collect_compatibility(store: MaterialStore, node_id: str, parts_walk: dict) -> dict:
     model_id = _parent_model_id(store, node_id)
-    compat_subjects = [node_id] + ([model_id] if model_id else [])
-    ph = ",".join("?" * len(compat_subjects))
-    compat_rows = store.conn.execute(
-        f"SELECT * FROM statements WHERE subject_id IN ({ph}) AND predicate = 'compatibleWith' ORDER BY id",
-        compat_subjects,
-    ).fetchall()
+    compat_subjects = list(dict.fromkeys([node_id] + ([model_id] if model_id else [])))
+    compat_by_id: dict[str, object] = {}
+    for start in range(0, len(compat_subjects), 500):
+        chunk = compat_subjects[start : start + 500]
+        ph = ",".join("?" * len(chunk))
+        for row in store.conn.execute(
+            f"SELECT * FROM statements WHERE subject_id IN ({ph}) AND predicate = 'compatibleWith' ORDER BY id",
+            chunk,
+        ):
+            compat_by_id[row["id"]] = row
+    compat_rows = [compat_by_id[k] for k in sorted(compat_by_id)]
 
     mat_ids = [n["id"] for n in parts_walk["nodes"] if n["kind"] == "material"]
     incompat_ids = list(dict.fromkeys([*compat_subjects, *mat_ids]))
-    ph2 = ",".join("?" * len(incompat_ids))
-    incompat_rows = store.conn.execute(
-        f"""SELECT * FROM statements
-            WHERE predicate = 'incompatibleWith'
-              AND (subject_id IN ({ph2}) OR target_id IN ({ph2}))
-            ORDER BY id""",
-        [*incompat_ids, *incompat_ids],
-    ).fetchall()
+    incompat_by_id: dict[str, object] = {}
+    for start in range(0, len(incompat_ids), 250):
+        chunk = incompat_ids[start : start + 250]
+        ph2 = ",".join("?" * len(chunk))
+        for row in store.conn.execute(
+            f"""SELECT * FROM statements
+                WHERE predicate = 'incompatibleWith'
+                  AND (subject_id IN ({ph2}) OR target_id IN ({ph2}))
+                ORDER BY id""",
+            [*chunk, *chunk],
+        ):
+            incompat_by_id[row["id"]] = row
+    incompat_rows = [incompat_by_id[k] for k in sorted(incompat_by_id)]
     return {
         "compatibleWith": store._hydrate_statements(compat_rows),
         "incompatibleWith": store._hydrate_statements(incompat_rows),

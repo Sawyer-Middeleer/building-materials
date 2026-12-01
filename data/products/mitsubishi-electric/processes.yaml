@@ -1,0 +1,33 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.energystar.heat-pump-mitsubishi-electric-2026-12-01
+      locator: { table: "ENERGY STAR Certified Heat Pumps (83eb-xbyy)", section: "Mitsubishi Electric Cold-Climate Slice" }
+
+entities:
+  - id: process.fabrication.mitsubishi-electric-cold-climate-mini-split
+    kind: process
+    label: Mitsubishi Electric cold-climate inverter mini-split and multi-split heat pump assembly, coil brazing, and refrigerant charging
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.mitsubishi-electric
+        qualifiers: { role: cold-climate mini-split and multi-split heat pump OEM }
+      - predicate: uses
+        target: material.copper-acr-tubing
+        qualifiers: { role: fin-and-tube heat exchanger coil tubing }
+      - predicate: uses
+        target: material.aluminum-fin-stock
+        qualifiers: { role: hydrophilic aluminum heat exchanger coil fins }
+      - predicate: uses
+        target: material.galvanized-sheet-steel
+        qualifiers: { role: weatherized powder-coated galvanized steel outdoor cabinet }
+      - predicate: uses
+        target: material.refrigerant-r454b
+        qualifiers: { role: factory A2L R-454B refrigerant charge }
+      - predicate: uses
+        target: material.refrigerant-r410a
+        qualifiers: { role: factory legacy R-410A refrigerant charge }
+      - predicate: produces
+        target: product.mitsubishi-electric.cold-climate-mini-split
+        qualifiers: { role: factory-tested ENERGY STAR certified cold-climate mini/multi-split heat pump units }

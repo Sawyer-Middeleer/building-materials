@@ -197,6 +197,55 @@ entities:
       - { namespace: masterformat, value: "21 00 00" }
       - { namespace: nrm1, value: "5" }
       - { namespace: ifc, value: IfcDistributionElement }
+    links:
+      - predicate: hasPart
+        target: mep.plumbing
+        qualifiers: { role: taxonomy-division, sequence: 1 }
+        evidence:
+          - source: source.energystar.water-heaters-schema-2026-12-01
+            locator: { section: "metadata", anchor: "pbpq-swnu" }
+      - predicate: hasPart
+        target: mep.hvac
+        qualifiers: { role: taxonomy-division, sequence: 2 }
+        evidence:
+          - source: source.energystar.heat-pumps-schema-2026-12-01
+            locator: { section: "metadata", anchor: "83eb-xbyy" }
+
+  - id: mep.plumbing
+    kind: referenceDesign
+    label: Plumbing & Domestic Hot Water Systems
+    identifiers:
+      - { namespace: uniformat2, value: D20 }
+      - { namespace: masterformat, value: "22 00 00" }
+      - { namespace: ifc, value: IfcDistributionSystem }
+    links:
+      - predicate: hasPart
+        target: mep.plumbing.water-heater
+        qualifiers: { role: domestic-hot-water-generation, sequence: 1 }
+        evidence:
+          - source: source.energystar.water-heaters-schema-2026-12-01
+            locator: { section: "metadata", anchor: "pbpq-swnu" }
+
+  - id: mep.hvac
+    kind: referenceDesign
+    label: Heating, Ventilating & Air Conditioning (HVAC)
+    identifiers:
+      - { namespace: uniformat2, value: D30 }
+      - { namespace: masterformat, value: "23 00 00" }
+      - { namespace: ifc, value: IfcDistributionSystem }
+    links:
+      - predicate: hasPart
+        target: mep.hvac.heat-pump
+        qualifiers: { role: space-conditioning-heat-pump, sequence: 1 }
+        evidence:
+          - source: source.energystar.heat-pumps-schema-2026-12-01
+            locator: { section: "metadata", anchor: "83eb-xbyy" }
+      - predicate: hasPart
+        target: mep.hvac.furnace
+        qualifiers: { role: warm-air-space-heating-furnace, sequence: 2 }
+        evidence:
+          - source: source.energystar.furnaces-schema-2026-12-01
+            locator: { section: "metadata", anchor: "i97v-e8au" }
 
   - id: siteworks
     kind: referenceDesign

@@ -15,6 +15,12 @@ from .model import COMPOSITION, TRACE_FORWARD, TRACE_REVERSE, USED_BY
 from .sources import asset_path
 
 FTS_TOKEN_RE = re.compile(r"[A-Za-z0-9_]+")
+SQL_IN_BATCH_SIZE = 500
+
+
+def _iter_chunks(items: list, size: int = SQL_IN_BATCH_SIZE):
+    for start in range(0, len(items), size):
+        yield items[start : start + size]
 
 
 def _sanitize_fts_query(raw: str) -> str | None:
@@ -63,35 +69,37 @@ class MaterialStore:
     def _hydrate_nodes(self, rows: list[sqlite3.Row], *, include_guide: bool = False) -> list[dict]:
         if not rows:
             return []
-        ids = [r["id"] for r in rows]
-        ph = ",".join("?" * len(ids))
+        ids = list(dict.fromkeys(r["id"] for r in rows))
 
         sources_map: dict[str, dict] = {}
-        for sr in self.conn.execute(f"SELECT * FROM sources WHERE node_id IN ({ph})", ids):
-            src: dict = {"origin": sr["origin"], "mediaType": sr["media_type"]}
-            for col, key in (
-                ("issuer", "issuer"),
-                ("issued_on", "issuedOn"),
-                ("retrieved_at", "retrievedAt"),
-                ("retrieved_on", "retrievedOn"),
-                ("valid_until", "validUntil"),
-                ("sha256", "sha256"),
-            ):
-                if sr[col] is not None:
-                    src[key] = sr[col]
-            sources_map[sr["node_id"]] = src
-
         idents_map: dict[str, list[dict]] = defaultdict(list)
-        for ir in self.conn.execute(
-            f"SELECT node_id, namespace, value FROM node_identifiers WHERE node_id IN ({ph}) ORDER BY namespace, value",
-            ids,
-        ):
-            idents_map[ir["node_id"]].append({"namespace": ir["namespace"], "value": ir["value"]})
-
         guides_map: dict[str, dict] = {}
-        if include_guide:
-            for gr in self.conn.execute(f"SELECT * FROM node_guides WHERE node_id IN ({ph})", ids):
-                guides_map[gr["node_id"]] = self._row_to_node_guide(gr)
+
+        for chunk in _iter_chunks(ids):
+            ph = ",".join("?" * len(chunk))
+            for sr in self.conn.execute(f"SELECT * FROM sources WHERE node_id IN ({ph})", chunk):
+                src: dict = {"origin": sr["origin"], "mediaType": sr["media_type"]}
+                for col, key in (
+                    ("issuer", "issuer"),
+                    ("issued_on", "issuedOn"),
+                    ("retrieved_at", "retrievedAt"),
+                    ("retrieved_on", "retrievedOn"),
+                    ("valid_until", "validUntil"),
+                    ("sha256", "sha256"),
+                ):
+                    if sr[col] is not None:
+                        src[key] = sr[col]
+                sources_map[sr["node_id"]] = src
+
+            for ir in self.conn.execute(
+                f"SELECT node_id, namespace, value FROM node_identifiers WHERE node_id IN ({ph}) ORDER BY namespace, value",
+                chunk,
+            ):
+                idents_map[ir["node_id"]].append({"namespace": ir["namespace"], "value": ir["value"]})
+
+            if include_guide:
+                for gr in self.conn.execute(f"SELECT * FROM node_guides WHERE node_id IN ({ph})", chunk):
+                    guides_map[gr["node_id"]] = self._row_to_node_guide(gr)
 
         result = []
         for r in rows:
@@ -150,32 +158,34 @@ class MaterialStore:
     def _hydrate_statements(self, rows: list[sqlite3.Row]) -> list[dict]:
         if not rows:
             return []
-        ids = [r["id"] for r in rows]
-        ph = ",".join("?" * len(ids))
+        ids = list(dict.fromkeys(r["id"] for r in rows))
 
         cites_map: dict[str, list[dict]] = defaultdict(list)
-        for cr in self.conn.execute(f"SELECT * FROM citations WHERE statement_id IN ({ph})", ids):
-            loc: dict = {}
-            for col, key in (
-                ("page", "page"),
-                ("section", "section"),
-                ("table_name", "table"),
-                ("row_name", "row"),
-                ("column_name", "column"),
-                ("figure", "figure"),
-                ("anchor", "anchor"),
-                ("quote", "quote"),
-            ):
-                if cr[col] is not None:
-                    loc[key] = cr[col]
-            cites_map[cr["statement_id"]].append({"source": cr["source_id"], "locator": loc})
-
         derivs_map: dict[str, list[str]] = defaultdict(list)
-        for dr in self.conn.execute(
-            f"SELECT statement_id, derived_from FROM statement_derivations WHERE statement_id IN ({ph})",
-            ids,
-        ):
-            derivs_map[dr["statement_id"]].append(dr["derived_from"])
+
+        for chunk in _iter_chunks(ids):
+            ph = ",".join("?" * len(chunk))
+            for cr in self.conn.execute(f"SELECT * FROM citations WHERE statement_id IN ({ph})", chunk):
+                loc: dict = {}
+                for col, key in (
+                    ("page", "page"),
+                    ("section", "section"),
+                    ("table_name", "table"),
+                    ("row_name", "row"),
+                    ("column_name", "column"),
+                    ("figure", "figure"),
+                    ("anchor", "anchor"),
+                    ("quote", "quote"),
+                ):
+                    if cr[col] is not None:
+                        loc[key] = cr[col]
+                cites_map[cr["statement_id"]].append({"source": cr["source_id"], "locator": loc})
+
+            for dr in self.conn.execute(
+                f"SELECT statement_id, derived_from FROM statement_derivations WHERE statement_id IN ({ph})",
+                chunk,
+            ):
+                derivs_map[dr["statement_id"]].append(dr["derived_from"])
 
         result = []
         for r in rows:
@@ -405,16 +415,26 @@ class MaterialStore:
         if not ids:
             return []
         ordered = sorted(ids)
-        ph = ",".join("?" * len(ordered))
-        rows = self.conn.execute(f"SELECT * FROM nodes WHERE id IN ({ph}) ORDER BY id", ordered).fetchall()
+        rows: list[sqlite3.Row] = []
+        for chunk in _iter_chunks(ordered):
+            ph = ",".join("?" * len(chunk))
+            rows.extend(
+                self.conn.execute(f"SELECT * FROM nodes WHERE id IN ({ph}) ORDER BY id", chunk).fetchall()
+            )
+        rows.sort(key=lambda r: r["id"])
         return self._hydrate_nodes(rows)
 
     def _all_statements_by_id(self, ids: set[str]) -> list[dict]:
         if not ids:
             return []
         ordered = sorted(ids)
-        ph = ",".join("?" * len(ordered))
-        rows = self.conn.execute(f"SELECT * FROM statements WHERE id IN ({ph}) ORDER BY id", ordered).fetchall()
+        rows: list[sqlite3.Row] = []
+        for chunk in _iter_chunks(ordered):
+            ph = ",".join("?" * len(chunk))
+            rows.extend(
+                self.conn.execute(f"SELECT * FROM statements WHERE id IN ({ph}) ORDER BY id", chunk).fetchall()
+            )
+        rows.sort(key=lambda r: r["id"])
         return self._hydrate_statements(rows)
 
     def walk(self, node_id: str, *, trace: bool) -> dict:

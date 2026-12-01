@@ -1,0 +1,70 @@
+entities:
+  - id: chem.r32
+    kind: chemicalEntity
+    label: Difluoromethane (HFC-32 / R-32)
+    identifiers:
+      - namespace: cas
+        value: "75-10-5"
+    guide:
+      summary: Single-component mildly flammable (ASHRAE A2L) hydrofluorocarbon refrigerant with GWP100 = 675; used pure as R-32 and as the primary component of R-454B (68.9 wt%) and legacy R-410A (50 wt%).
+      chemistry:
+        formula: CH2F2
+        molarMass: 52.023 g/mol
+        category: Hydrofluorocarbon (HFC) refrigerant
+        role: Primary A2L heat-pump working fluid & blend base
+
+  - id: chem.r125
+    kind: chemicalEntity
+    label: Pentafluoroethane (HFC-125 / R-125)
+    identifiers:
+      - namespace: cas
+        value: "354-33-6"
+    guide:
+      summary: Non-flammable high-GWP hydrofluorocarbon (50 wt% of legacy R-410A) being phased down under the U.S. AIM Act in favor of lower-GWP A2L refrigerants (R-454B, R-32).
+      chemistry:
+        formula: C2HF5
+        molarMass: 120.02 g/mol
+        category: Hydrofluorocarbon (HFC) refrigerant
+        role: Legacy R-410A flame-suppressing blend component
+
+  - id: chem.r1234yf
+    kind: chemicalEntity
+    label: 2,3,3,3-Tetrafluoropropene (HFO-1234yf / R-1234yf)
+    identifiers:
+      - namespace: cas
+        value: "754-12-1"
+    guide:
+      summary: Ultra-low-GWP (GWP100 < 1) unsaturated hydrofluoroolefin (ASHRAE A2L) blended at 31.1 wt% with R-32 to form R-454B and used in next-generation heat pump water heaters.
+      chemistry:
+        formula: C3H2F4
+        molarMass: 114.04 g/mol
+        category: Hydrofluoroolefin (HFO) refrigerant
+        role: Low-GWP R-454B & HPWH working fluid component
+
+  - id: chem.r134a
+    kind: chemicalEntity
+    label: 1,1,1,2-Tetrafluoroethane (HFC-134a / R-134a)
+    identifiers:
+      - namespace: cas
+        value: "811-97-2"
+    guide:
+      summary: Non-flammable (ASHRAE A1) hydrofluorocarbon refrigerant (GWP100 = 1430) widely used in residential integrated hybrid heat pump water heaters for high-temperature domestic hot water delivery.
+      chemistry:
+        formula: C2H2F4
+        molarMass: 102.03 g/mol
+        category: Hydrofluorocarbon (HFC) refrigerant
+        role: Heat pump water heater working fluid
+
+  - id: chem.co2
+    kind: chemicalEntity
+    label: Carbon Dioxide (CO2 / R-744)
+    identifiers:
+      - namespace: cas
+        value: "124-38-9"
+    guide:
+      summary: Non-flammable, non-toxic (ASHRAE A1) natural transcritical refrigerant with reference GWP100 = 1 used in high-efficiency cold-climate split heat pump water heaters.
+      chemistry:
+        formula: CO2
+        molarMass: 44.009 g/mol
+        category: Natural inorganic refrigerant
+        role: Ultra-low-GWP transcritical HPWH working fluid

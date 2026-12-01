@@ -1,0 +1,178 @@
+{
+  "batch_id": "energystar-furnace-lennox-2026-12-01",
+  "spec_id": "energystar-furnace-lennox-v1",
+  "target_design": "mep.hvac.furnace",
+  "generated_at": "2026-12-01T22:49:41.769749+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 77,
+    "silver_rows": 77,
+    "gold_mapped_rows": 77,
+    "quarantined_rows": 0,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 13,
+    "mapped": [
+      "efficiency_afue",
+      "pd_id"
+    ],
+    "ignored": [
+      {
+        "column": "energy_star_model_identifier",
+        "reason": "Internal EPA/DOE Socrata composite database key; pd_id is the stable public ENERGY STAR record locator."
+      }
+    ],
+    "unmapped_residual": [
+      "brand_name",
+      "can_integrate_hot_water_heating",
+      "date_available_on_market",
+      "date_qualified",
+      "energy_star_partner",
+      "fuel_type",
+      "furnace_is_energy_star_certified_in",
+      "markets",
+      "model_name",
+      "model_number"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "afue",
+        "scope": "whole-assembly",
+        "count": 288,
+        "median": 0.96,
+        "q1": 0.95,
+        "q3": 0.97,
+        "iqr": 0.02,
+        "mad": 0.01,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "ENERGY STAR Certified Furnaces (data.energystar.gov / i97v-e8au)",
+    "governing_standard": "10 CFR 430 Subpart B Appendix N / ASHRAE 103",
+    "as_of": "2026-12-01",
+    "bronze_source_ids": [
+      "source.energystar.furnace-full-2026-12-01"
+    ],
+    "bronze_total_rows": 3880,
+    "bronze_distinct_brands": 79,
+    "bronze_by_type": {
+      "Natural Gas,Propane Gas": 3602,
+      "Natural Gas": 235,
+      "Oil": 43
+    },
+    "target_brands": [
+      "Lennox"
+    ],
+    "extracted_rows": 77,
+    "extracted_by_type": {
+      "Natural Gas,Propane Gas": 73,
+      "Natural Gas": 4
+    },
+    "total_certified_skus_in_scope": 77,
+    "scope_filter": "realizesDesign == mep.hvac.furnace",
+    "silver_extracted_skus": 77,
+    "ingested_skus": 77,
+    "quarantined_skus": 0
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 10,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.lennox.condensing-gas-furnaces.es-4618498",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 496,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.lennox.condensing-gas-furnaces.es-4612997",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 386,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.lennox.condensing-gas-furnaces.es-4612999",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 388,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.lennox.condensing-gas-furnaces.es-4517817",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 4,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.lennox.condensing-gas-furnaces.es-4701365",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3252,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.lennox.condensing-gas-furnaces.es-4528658",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 113,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.lennox.condensing-gas-furnaces.es-4517821",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 8,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.lennox.condensing-gas-furnaces.es-4613015",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 404,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.lennox.condensing-gas-furnaces.es-4613011",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 400,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.lennox.condensing-gas-furnaces.es-4613008",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 397,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

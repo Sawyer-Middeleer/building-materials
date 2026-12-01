@@ -1,0 +1,33 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.energystar.heat-pump-daikin-2026-12-01
+      locator: { table: "ENERGY STAR Certified Heat Pumps (83eb-xbyy)", section: "Daikin R-32 & R-410A Slice" }
+
+entities:
+  - id: process.fabrication.daikin-inverter-split-heat-pump
+    kind: process
+    label: Daikin R-32 and R-410A inverter split-system and mini-split heat pump assembly, coil brazing, and refrigerant charging
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.daikin
+        qualifiers: { role: inverter split-system and mini-split heat pump OEM }
+      - predicate: uses
+        target: material.copper-acr-tubing
+        qualifiers: { role: fin-and-tube heat exchanger coil tubing }
+      - predicate: uses
+        target: material.aluminum-fin-stock
+        qualifiers: { role: hydrophilic aluminum heat exchanger coil fins }
+      - predicate: uses
+        target: material.galvanized-sheet-steel
+        qualifiers: { role: weatherized powder-coated galvanized steel outdoor cabinet }
+      - predicate: uses
+        target: material.refrigerant-r32
+        qualifiers: { role: factory pure A2L R-32 refrigerant charge }
+      - predicate: uses
+        target: material.refrigerant-r410a
+        qualifiers: { role: factory legacy R-410A refrigerant charge }
+      - predicate: produces
+        target: product.daikin.inverter-split-heat-pump
+        qualifiers: { role: factory-tested ENERGY STAR certified R-32 and R-410A split/mini-split heat pump units }

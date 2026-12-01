@@ -1217,3 +1217,251 @@ registries:
         e2eTestsPassed: 4
         e2eTestsTotal: 4
 
+  energystar_mep_wave4:
+    name: U.S. EPA / DOE ENERGY STAR Certified HVAC & Water Heating Open Data (Socrata REST API)
+    adapter: ingestion/adapters/doe_ccms.py
+    asOf: "2026-12-01"
+    notes: >
+      Live unauthenticated federal probe (2026-12-01): DOE CCMS direct web download endpoints
+      (www.regulations.doe.gov/certification-data/) returned HTTP 403 Forbidden (WAF-gated) and
+      are strictly not bypassed. U.S. EPA / DOE ENERGY STAR Open Data (data.energystar.gov
+      Socrata SODA REST API) provides full unauthenticated JSON/CSV access to DOE 10 CFR 430
+      certified residential HVAC & domestic water heating directories with daily updates,
+      AHRI reference numbers, SEER2/EER2/HSPF2/COP, AFUE, UEF/FHR/storage volume, and
+      refrigerant chemistry (R-454B, R-32, R-410A, R-134a, R-744).
+    channels:
+      - key: heat-pump
+        datasetId: 83eb-xbyy
+        name: ENERGY STAR Certified Heat Pumps
+        targetDesign: mep.hvac.heat-pump
+        governingStandard: "10 CFR 430 Subpart B Appendix M1 / AHRI 210/240"
+        schemaSourceId: source.energystar.heat-pumps-schema-2026-12-01
+        endpoint: https://data.energystar.gov/resource/83eb-xbyy.json
+        totalCertifiedRows: 284747
+        distinctBrands: 285
+        byProductType:
+          "HP - Split System": 265853
+          "HP - Mini or Multi Split": 18049
+          "HP - Single Package": 845
+        byRefrigerant:
+          R-454B: 229217
+          R-410A: 49743
+          R-32: 5787
+        topTier1Oems:
+          Carrier: 10846
+          Lennox: 9223
+          Trane: 8897
+          Rheem: 1628
+          Daikin: 877
+          Mitsubishi Electric: 718
+          Goodman: 686
+          Bosch: 550
+          Fujitsu: 433
+        status: verified
+        verifiedCounts:
+          models: 3
+          silverExtractedRows: 450
+          goldMappedSkus: 444
+          quarantinedRows: 6
+          spotChecksPassed: 30
+        batches:
+          - batchId: energystar-heat-pump-mitsubishi-electric
+            modelId: product.mitsubishi-electric.cold-climate-mini-split
+            actor: actor.mitsubishi-electric
+            sourceId: source.energystar.heat-pump-mitsubishi-electric-2026-12-01
+            brandTotalInRegistry: 718
+            silverExtractedRows: 150
+            goldMappedSkus: 150
+            quarantinedRows: 0
+            spotChecksPassed: 10
+            reportPath: ingestion/reports/energystar-heat-pump-mitsubishi-electric-report.json
+          - batchId: energystar-heat-pump-trane
+            modelId: product.trane.r454b-split-heat-pump
+            actor: actor.trane
+            sourceId: source.energystar.heat-pump-trane-2026-12-01
+            brandTotalInRegistry: 8897
+            silverExtractedRows: 150
+            goldMappedSkus: 144
+            quarantinedRows: 6
+            quarantineDetail: "6 R-454B HP - Single Package units isolated as design-scope-mismatch"
+            spotChecksPassed: 10
+            reportPath: ingestion/reports/energystar-heat-pump-trane-report.json
+          - batchId: energystar-heat-pump-daikin
+            modelId: product.daikin.inverter-split-heat-pump
+            actor: actor.daikin
+            sourceId: source.energystar.heat-pump-daikin-2026-12-01
+            brandTotalInRegistry: 877
+            silverExtractedRows: 150
+            goldMappedSkus: 150
+            quarantinedRows: 0
+            spotChecksPassed: 10
+            reportPath: ingestion/reports/energystar-heat-pump-daikin-report.json
+
+      - key: furnace
+        datasetId: i97v-e8au
+        name: ENERGY STAR Certified Furnaces
+        targetDesign: mep.hvac.furnace
+        governingStandard: "10 CFR 430 Subpart B Appendix N / ASHRAE 103"
+        schemaSourceId: source.energystar.furnaces-schema-2026-12-01
+        fullExportSourceId: source.energystar.furnace-full-2026-12-01
+        endpoint: https://data.energystar.gov/resource/i97v-e8au.json
+        fullExportBytes: 2019363
+        totalCertifiedRows: 3880
+        distinctBrands: 79
+        byFuelType:
+          "Natural Gas,Propane Gas": 3602
+          "Natural Gas": 235
+          Oil: 43
+        topTier1Oems:
+          Carrier: 149
+          Bryant: 139
+          Lennox: 77
+          York: 62
+          Goodman: 54
+          Daikin: 53
+          Amana: 51
+          Rheem: 49
+          Trane: 41
+        status: verified
+        verifiedCounts:
+          models: 3
+          silverExtractedRows: 331
+          goldMappedSkus: 288
+          quarantinedRows: 43
+          spotChecksPassed: 30
+        batches:
+          - batchId: energystar-furnace-carrier
+            modelId: product.carrier.condensing-gas-furnaces
+            actor: actor.carrier
+            brandTotalInRegistry: 149
+            silverExtractedRows: 149
+            goldMappedSkus: 149
+            quarantinedRows: 0
+            spotChecksPassed: 10
+            reportPath: ingestion/reports/energystar-furnace-carrier-report.json
+          - batchId: energystar-furnace-lennox
+            modelId: product.lennox.condensing-gas-furnaces
+            actor: actor.lennox
+            brandTotalInRegistry: 77
+            silverExtractedRows: 77
+            goldMappedSkus: 77
+            quarantinedRows: 0
+            spotChecksPassed: 10
+            reportPath: ingestion/reports/energystar-furnace-lennox-report.json
+          - batchId: energystar-furnace-york
+            modelId: product.york.condensing-gas-furnaces
+            actor: actor.york
+            brandTotalInRegistry: 62
+            silverExtractedRows: 105
+            goldMappedSkus: 62
+            quarantinedRows: 43
+            quarantineDetail: "43 Oil-fuel furnace rows isolated as design-scope-mismatch"
+            spotChecksPassed: 10
+            reportPath: ingestion/reports/energystar-furnace-york-report.json
+
+      - key: water-heater
+        datasetId: pbpq-swnu
+        name: ENERGY STAR Certified Water Heaters
+        targetDesign: mep.plumbing.water-heater
+        governingStandard: "10 CFR 430 Subpart B Appendix E"
+        schemaSourceId: source.energystar.water-heaters-schema-2026-12-01
+        fullExportSourceId: source.energystar.water-heater-full-2026-12-01
+        endpoint: https://data.energystar.gov/resource/pbpq-swnu.json
+        fullExportBytes: 1514371
+        totalCertifiedRows: 1378
+        distinctBrands: 73
+        byEquipmentType:
+          "Hybrid/Electric Heat Pump": 715
+          "Gas Tankless": 464
+          "Gas Storage": 73
+          "Gas-fired Storage Residential-duty Commercial": 71
+          "Solar with Electric Backup": 30
+          "Solar with Gas Backup": 25
+        byRefrigerant:
+          R-134a: 545
+          "R-744 (CO2)": 99
+          R-1234YF: 38
+          R-513A: 31
+          R-32: 2
+        topTier1Oems:
+          Rheem: 236
+          "A. O. Smith": 144
+          Ruud: 95
+          State: 81
+          Lochinvar: 65
+          Midea: 49
+          Noritz: 26
+          Rinnai: 25
+          Bradford White: 19
+          Navien: 13
+        status: verified
+        verifiedCounts:
+          models: 3
+          silverExtractedRows: 406
+          goldMappedSkus: 378
+          quarantinedRows: 28
+          spotChecksPassed: 30
+        batches:
+          - batchId: energystar-water-heater-rheem
+            modelId: product.rheem.energystar-water-heaters
+            actor: actor.rheem
+            brandTotalInRegistry: 236
+            silverExtractedRows: 236
+            goldMappedSkus: 214
+            quarantinedRows: 22
+            quarantineDetail: "17 Residential-duty Commercial + 5 Solar rows isolated as design-scope-mismatch"
+            spotChecksPassed: 10
+            reportPath: ingestion/reports/energystar-water-heater-rheem-report.json
+          - batchId: energystar-water-heater-ao-smith
+            modelId: product.ao-smith.energystar-water-heaters
+            actor: actor.ao-smith
+            brandTotalInRegistry: 144
+            silverExtractedRows: 144
+            goldMappedSkus: 138
+            quarantinedRows: 6
+            quarantineDetail: "6 Residential-duty Commercial rows isolated as design-scope-mismatch"
+            spotChecksPassed: 10
+            reportPath: ingestion/reports/energystar-water-heater-ao-smith-report.json
+          - batchId: energystar-water-heater-noritz
+            modelId: product.noritz.energystar-water-heaters
+            actor: actor.noritz
+            brandTotalInRegistry: 26
+            silverExtractedRows: 26
+            goldMappedSkus: 26
+            quarantinedRows: 0
+            spotChecksPassed: 10
+            reportPath: ingestion/reports/energystar-water-heater-noritz-report.json
+
+    summary:
+      wave4TargetSystems: 3
+      wave4VerifiedSystems: 3
+      wave4TargetBrands: 9
+      wave4VerifiedBrands: 9
+      wave4VerifiedModels: 9
+      wave4SilverExtractedRows: 1187
+      wave4VerifiedGoldSkus: 1110
+      wave4QuarantinedRows: 77
+      wave4DeduplicatedRows: 0
+      wave4SpotChecksPassed: 90
+      wave4SpotChecksRequested: 90
+      fullCorpusPostWave4:
+        fingerprint: "02a80a4af7db99e0555e0a95816bf5f96dba78739287946891adce9c07cb18d2"
+        nodes: 3563
+        statements: 33392
+        citations: 33414
+        productModels: 77
+        productVariants: 2701
+        referenceDesigns: 49
+        materials: 55
+        chemicalEntities: 59
+        processes: 105
+        actors: 77
+        sources: 436
+        guideNodes: 282
+        guideProperties: 45
+        auditErrors: 0
+        valueChainGaps: 0
+        evidenceGaps: 0
+        e2eTestsPassed: 4
+        e2eTestsTotal: 4
+

@@ -1,0 +1,8 @@
+{
+  "batch_id": "energystar-heat-pump-trane-2026-12-01",
+  "quarantined_count": 6,
+  "by_reason": {
+    "design-scope-mismatch": 6
+  },
+  "deduplicated_count": 0
+}

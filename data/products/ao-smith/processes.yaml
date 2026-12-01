@@ -1,0 +1,33 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.energystar.water-heater-full-2026-12-01
+      locator: { table: "pbpq-swnu", section: "A. O. Smith" }
+
+entities:
+  - id: process.fabrication.ao-smith-water-heaters
+    kind: process
+    label: A. O. Smith domestic heat pump, condensing gas tankless, and gas storage water heater factory assembly
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.ao-smith
+        qualifiers: { role: domestic water heater OEM }
+      - predicate: uses
+        target: material.galvanized-sheet-steel
+        qualifiers: { role: "outer steel jacket, tank shell, and tankless chassis" }
+      - predicate: uses
+        target: material.stainless-steel-304
+        qualifiers: { role: condensing stainless steel heat exchanger }
+      - predicate: uses
+        target: material.copper-acr-tubing
+        qualifiers: { role: HPWH copper refrigerant condenser coil }
+      - predicate: uses
+        target: material.refrigerant-r134a
+        qualifiers: { role: factory-charged integrated HPWH refrigerant working fluid }
+      - predicate: uses
+        target: material.refrigerant-r744
+        qualifiers: { role: factory-charged split-system HPWH CO2 refrigerant }
+      - predicate: produces
+        target: product.ao-smith.energystar-water-heaters
+        qualifiers: { role: ENERGY STAR certified A. O. Smith residential domestic water heaters }

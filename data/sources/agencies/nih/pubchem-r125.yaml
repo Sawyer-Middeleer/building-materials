@@ -1,0 +1,10 @@
+id: source.agencies.nih.pubchem-r125
+kind: source
+label: PubChem Compound Summary for Pentafluoroethane / R-125 (CAS 354-33-6)
+source:
+  origin: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/354-33-6/property/MolecularFormula,MolecularWeight,IUPACName,Title/JSON
+  mediaType: application/json
+  sha256: 751f2f3426debcfa8f699835f44a53270eeeca79bacaaf91a91069632d13b824
+  retrievedAt: 2026-12-01T22:27:13.047807+00:00
+  issuer: National Center for Biotechnology Information (NIH)
+revision: 2026-12-01

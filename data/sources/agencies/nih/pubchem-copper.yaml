@@ -1,0 +1,10 @@
+id: source.agencies.nih.pubchem-copper
+kind: source
+label: PubChem Compound Summary for Copper (CAS 7440-50-8)
+source:
+  origin: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/7440-50-8/property/MolecularFormula,MolecularWeight,IUPACName,Title/JSON
+  mediaType: application/json
+  sha256: a7950ea50a69a10198fc7580b04277445bdf7823e52fe433fe57b6bb23a41ee5
+  retrievedAt: 2026-12-01T22:26:46.479576+00:00
+  issuer: National Center for Biotechnology Information (NIH)
+revision: 2026-12-01

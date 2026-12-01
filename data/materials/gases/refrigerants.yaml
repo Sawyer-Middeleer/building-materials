@@ -1,0 +1,108 @@
+entities:
+  - id: material.refrigerant-r454b
+    kind: material
+    label: R-454B low-GWP A2L refrigerant blend (68.9% R-32 / 31.1% R-1234yf)
+    scale: micro
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.energystar.heat-pumps-schema-2026-12-01
+          locator: { column: "refrigerant_with_gwp", anchor: "83eb-xbyy" }
+    links:
+      - predicate: hasComposition
+        target: chem.r32
+        qualifiers: { role: primary HFC-32 working fluid component (68.9 wt%) }
+        evidence:
+          - source: source.agencies.nih.pubchem-r32
+            locator: { section: "PropertyTable.Properties", anchor: "CID 6345" }
+      - predicate: hasComposition
+        target: chem.r1234yf
+        qualifiers: { role: low-GWP HFO-1234yf blend component (31.1 wt%) }
+        evidence:
+          - source: source.agencies.nih.pubchem-r1234yf
+            locator: { section: "PropertyTable.Properties", anchor: "CID 2776731" }
+    guide:
+      summary: Dominant AIM-Act-compliant ASHRAE A2L zeotropic refrigerant (GWP100 ~466–470; ~78% lower GWP than R-410A) used across >80% of current ENERGY STAR residential air-source heat pumps.
+      tradeoffs: Substantially lowers direct refrigerant-leak climate impact compared to R-410A while preserving similar operating pressures, but requires A2L leak-mitigation controls per UL 60335-2-40.
+
+  - id: material.refrigerant-r32
+    kind: material
+    label: R-32 single-component A2L refrigerant (Difluoromethane)
+    scale: micro
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.energystar.heat-pumps-schema-2026-12-01
+          locator: { column: "refrigerant_with_gwp", anchor: "83eb-xbyy" }
+    links:
+      - predicate: hasComposition
+        target: chem.r32
+        qualifiers: { role: pure difluoromethane working fluid (100 wt%) }
+        evidence:
+          - source: source.agencies.nih.pubchem-r32
+            locator: { section: "PropertyTable.Properties", anchor: "CID 6345" }
+    guide:
+      summary: Pure single-component ASHRAE A2L refrigerant (GWP100 = 675) with zero temperature glide, high volumetric cooling capacity, and straightforward field recovery/recharging.
+
+  - id: material.refrigerant-r410a
+    kind: material
+    label: R-410A legacy A1 HFC refrigerant blend (50% R-32 / 50% R-125)
+    scale: micro
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.energystar.heat-pumps-schema-2026-12-01
+          locator: { column: "refrigerant_type", anchor: "83eb-xbyy" }
+    links:
+      - predicate: hasComposition
+        target: chem.r32
+        qualifiers: { role: HFC-32 blend component (50 wt%) }
+        evidence:
+          - source: source.agencies.nih.pubchem-r32
+            locator: { section: "PropertyTable.Properties", anchor: "CID 6345" }
+      - predicate: hasComposition
+        target: chem.r125
+        qualifiers: { role: HFC-125 flame-suppressing component (50 wt%) }
+        evidence:
+          - source: source.agencies.nih.pubchem-r125
+            locator: { section: "PropertyTable.Properties", anchor: "CID 9633" }
+    guide:
+      summary: Legacy non-flammable (ASHRAE A1) near-azeotropic HFC blend (GWP100 = 2088) used in pre-2025 residential heat pumps; phased out for new U.S. residential equipment under EPA AIM Act Technology Transitions rules.
+
+  - id: material.refrigerant-r134a
+    kind: material
+    label: R-134a A1 HFC refrigerant (1,1,1,2-Tetrafluoroethane)
+    scale: micro
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.energystar.water-heaters-schema-2026-12-01
+          locator: { column: "refrigerant_with_gwp", anchor: "pbpq-swnu" }
+    links:
+      - predicate: hasComposition
+        target: chem.r134a
+        qualifiers: { role: pure HFC-134a working fluid (100 wt%) }
+        evidence:
+          - source: source.agencies.nih.pubchem-r134a
+            locator: { section: "PropertyTable.Properties", anchor: "CID 13129" }
+    guide:
+      summary: Non-flammable medium-pressure HFC refrigerant (GWP100 = 1430) widely charged in factory-sealed residential integrated heat pump water heaters.
+
+  - id: material.refrigerant-r744
+    kind: material
+    label: R-744 natural CO2 refrigerant (Carbon Dioxide)
+    scale: micro
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.energystar.water-heaters-schema-2026-12-01
+          locator: { column: "refrigerant_type", anchor: "pbpq-swnu" }
+    links:
+      - predicate: hasComposition
+        target: chem.co2
+        qualifiers: { role: pure natural CO2 working fluid (100 wt%) }
+        evidence:
+          - source: source.agencies.nih.pubchem-co2
+            locator: { section: "PropertyTable.Properties", anchor: "CID 280" }
+    guide:
+      summary: Ultra-low-GWP (GWP100 = 1), non-flammable ASHRAE A1 natural refrigerant enabling high-temperature transcritical heat pump water heating down to sub-zero ambient temperatures.

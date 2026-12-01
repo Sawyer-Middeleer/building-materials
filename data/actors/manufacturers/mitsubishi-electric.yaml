@@ -1,0 +1,8 @@
+id: actor.mitsubishi-electric
+kind: actor
+label: Mitsubishi Electric
+guide:
+  summary: HVAC manufacturer producing inverter-driven cold-climate mini-split and multi-split air-source heat pump systems (M-Series, P-Series, and Smart Multi) charged with R-454B and R-410A refrigerants.
+  firm:
+    segment: Cold-climate mini-split and multi-split heat pump systems
+    website: https://www.mitsubishicomfort.com

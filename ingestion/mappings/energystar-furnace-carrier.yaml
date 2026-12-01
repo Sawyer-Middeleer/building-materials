@@ -1,0 +1,158 @@
+schemaVersion: 1
+specId: energystar-furnace-carrier-v1
+targetDesign: mep.hvac.furnace
+
+productModel:
+  id: product.carrier.condensing-gas-furnaces
+  label: "Carrier Condensing Gas Furnaces (ENERGY STAR Certified)"
+  description: "Carrier Corporation residential condensing natural gas and propane-convertible warm-air furnaces certified under EPA/DOE ENERGY STAR (10 CFR 430 Subpart B Appendix N / ASHRAE 103; 149 certified models spanning 95.0% to 98.5% AFUE)."
+  manufacturedBy: actor.carrier
+  masterformat: "23 54 16"
+  uniformat2: D3020
+  variantIdTemplate: "product.carrier.condensing-gas-furnaces.es-{sku_slug}"
+  variantLabelTemplate: "{display_name} [ENERGY STAR {pd_id}]"
+  csvFile: condensing-gas-furnaces-skus.csv
+  parameters:
+    fuelType:
+      values: ["Natural Gas", "Propane Gas"]
+      evidence:
+        - source: source.energystar.furnace-full-2026-12-01
+          locator: { table: "ENERGY STAR Certified Furnaces (i97v-e8au)", column: "fuel_type", section: "Carrier" }
+  links:
+    - predicate: manufacturedBy
+      target: actor.carrier
+      evidence:
+        - source: source.energystar.furnace-full-2026-12-01
+          locator: { table: "ENERGY STAR Certified Furnaces (i97v-e8au)", column: "brand_name", section: "Carrier" }
+    - predicate: realizesDesign
+      target: mep.hvac.furnace
+    - predicate: compatibleWith
+      target: mep.hvac.heat-pump
+      qualifiers: { interface: ductwork-supply-return, role: dual-fuel-hybrid-air-handler }
+    - predicate: compatibleWith
+      target: mep.plumbing
+      qualifiers: { interface: fuel-gas-piping, role: natural-gas-and-propane-manifold-supply }
+    - predicate: compatibleWith
+      target: envelope.walls.wrb
+      qualifiers: { interface: flue-venting, role: sidewall-sealed-combustion-vent-penetration }
+    - predicate: compatibleWith
+      target: mep
+      qualifiers: { interface: electrical-branch-circuit, role: dedicated-120v-power-and-24v-thermostat-control }
+    - predicate: compatibleWith
+      target: mep.plumbing
+      qualifiers: { interface: condensate-drain, role: condensing-acidic-flue-condensate-discharge }
+  properties:
+    - property: heatingCapacity
+      scope: whole-assembly
+      state: unknown
+      conditions: "Rated Btu/h heating output capacity is not published in the EPA/DOE ENERGY STAR Certified Furnaces directory (i97v-e8au); requires supplemental Carrier product specification sheets."
+    - property: gwp
+      scope: A1-A3
+      state: unknown
+      conditions: "Embodied carbon (GWP A1-A3) is not published in the EPA/DOE ENERGY STAR Certified Furnaces directory (i97v-e8au)."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life is not published in the EPA/DOE ENERGY STAR Certified Furnaces directory (i97v-e8au)."
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Installed furnace cost per conditioned area is not published in the EPA/DOE ENERGY STAR Certified Furnaces directory (i97v-e8au)."
+  guide:
+    summary: "149 EPA/DOE ENERGY STAR certified Carrier condensing gas furnaces (141 Natural Gas/Propane convertible, 8 Natural Gas) spanning 95.0% to 98.5% AFUE (48 nationwide 'All' tier and 101 'U.S. South Only' tier)."
+    tradeoffs: "High seasonal combustion efficiency (up to 98.5% AFUE) with broad dual-fuel heat-pump compatibility; requires Category IV sealed PVC/PP flue venting and acidic condensate drainage."
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+        - source: source.energystar.furnace-full-2026-12-01
+          locator: { table: "ENERGY STAR Certified Furnaces (i97v-e8au)", section: "Carrier" }
+    links:
+      - predicate: realizesDesign
+        target: mep.hvac.furnace
+      - predicate: madeOf
+        target: material.stainless-steel-304
+        qualifiers: { role: condensing stainless steel heat-exchanger }
+      - predicate: madeOf
+        target: material.galvanized-sheet-steel
+        qualifiers: { role: insulated galvanized steel furnace cabinet }
+
+derivedColumns:
+  sku_slug:
+    fromContext: pd_id_slug
+  display_name:
+    fromContext: display_name
+  afue_conditions:
+    fromContext: afue_conditions
+
+sourceRef:
+  sourceId: source.energystar.furnace-full-2026-12-01
+  locatorTemplate:
+    table: "ENERGY STAR Certified Furnaces (i97v-e8au)"
+    row: "{pd_id}"
+
+columns:
+  pd_id:
+    disposition: mapped
+    target: locator
+    csvColumn: pd_id
+    transforms: [strip]
+  energy_star_partner:
+    disposition: unmapped_residual
+    reason: "ENERGY STAR partner legal entity ('Carrier Corporation') normalized to productModel.manufacturedBy (actor.carrier)."
+  brand_name:
+    disposition: unmapped_residual
+    reason: "Brand label incorporated into variant label via context.display_name."
+  model_name:
+    disposition: unmapped_residual
+    reason: "Series/family name ('CARRIER', 'MARATHERM') retained verbatim in Silver."
+  model_number:
+    disposition: unmapped_residual
+    reason: "Manufacturer model number (including ENERGY STAR wildcard notation) incorporated into variant label via context.display_name and retained verbatim in Silver."
+  fuel_type:
+    disposition: unmapped_residual
+    reason: "Modeled as verified productModel.parameters.fuelType, enforced via quarantineRules.contextPredicates (fuel_class_not_in), and cited in AFUE conditions."
+  furnace_is_energy_star_certified_in:
+    disposition: unmapped_residual
+    reason: "ENERGY STAR U.S. regional certification tier ('All' vs. 'U.S. South Only') retained verbatim in Silver and cited in AFUE conditions."
+  efficiency_afue:
+    disposition: mapped
+    target: property
+    property: afue
+    csvColumn: afue
+    unit: "%"
+    scope: whole-assembly
+    basis: measured
+    method: "10 CFR 430 Subpart B Appendix N / ASHRAE 103"
+    conditions: "{afue_conditions}"
+    transforms: [strip, parse_float]
+  date_available_on_market:
+    disposition: unmapped_residual
+    reason: "Commercial market availability date retained verbatim in Silver; not a physical performance metric."
+  date_qualified:
+    disposition: unmapped_residual
+    reason: "ENERGY STAR qualification timestamp retained verbatim in Silver; not a physical performance metric."
+  markets:
+    disposition: unmapped_residual
+    reason: "Geographic market availability ('United States, Canada' / 'United States') retained verbatim in Silver."
+  energy_star_model_identifier:
+    disposition: ignored
+    reason: "Internal EPA/DOE Socrata composite database key; pd_id is the stable public ENERGY STAR record locator."
+  can_integrate_hot_water_heating:
+    disposition: unmapped_residual
+    reason: "Optional hydronic DHW integration capability flag ('No' across all Carrier rows) retained verbatim in Silver; no separate propertyGuide."
+
+quarantineRules:
+  contextPredicates:
+    fuel_class_not_in: ["natural-gas-propane", "natural-gas"]
+    brand_slug_not_in: ["carrier"]
+  requiredMetrics: ["efficiency_afue"]
+  sentinelToUnknownColumns: []
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  afue: { hardMin: 0.50, hardMax: 1.0, softMin: 0.78, softMax: 0.995, unit: "1" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

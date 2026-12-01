@@ -1,0 +1,11 @@
+id: source.energystar.water-heater-full-2026-12-01
+kind: source
+label: ENERGY STAR Certified Water Heaters (Full Federal Directory)
+source:
+  origin: https://data.energystar.gov/resource/pbpq-swnu.json?%24limit=5000&%24offset=0&%24order=pd_id+ASC
+  mediaType: application/json
+  sha256: 410201eec9083b08bc92904820045ad010a0c9d020157b3d681afbbbd40d3790
+  retrievedAt: 2026-12-01T22:39:48.711281+00:00
+  issuer: U.S. Environmental Protection Agency / U.S. Department of Energy (ENERGY
+    STAR)
+revision: 2026-12-01

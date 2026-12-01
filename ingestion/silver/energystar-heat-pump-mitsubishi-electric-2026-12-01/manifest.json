@@ -1,0 +1,87 @@
+{
+  "batch_id": "energystar-heat-pump-mitsubishi-electric-2026-12-01",
+  "created_at": "2026-12-01T22:41:42.322764+00:00",
+  "adapter": "ingestion/adapters/doe_ccms.py",
+  "sources": [
+    {
+      "source_id": "source.energystar.heat-pump-mitsubishi-electric-2026-12-01",
+      "origin": "https://data.energystar.gov/resource/83eb-xbyy.json?%24limit=150&%24offset=0&%24order=pd_id+ASC&%24where=outdoor_unit_brand_name%3D%27Mitsubishi+Electric%27+AND+%28cold_climate%3D%27Yes%27%29",
+      "media_type": "application/json",
+      "sha256": "6878dc372897fe24386feaca6e952cf86e4507f669d74ded7508b26a225f0210",
+      "asset_path": ".materials/blobs/6878dc372897fe24386feaca6e952cf86e4507f669d74ded7508b26a225f0210.json",
+      "row_count": 150
+    }
+  ],
+  "columns": [
+    "pd_id",
+    "manufacturer_type",
+    "energy_star_partner",
+    "series_name",
+    "outdoor_unit_brand_name",
+    "model_number",
+    "indoor_unit_brand_name",
+    "product_type",
+    "cold_climate",
+    "meets_peak_cooling_requirements",
+    "seer2_btu_wh",
+    "eer2_btu_wh",
+    "hspf2_btu_wh",
+    "cooling_capacity_btu_h",
+    "heating_capacity_at_47_f_btu_h",
+    "heating_capacity_at_17_f_btu_h",
+    "heating_capacity_at_5_f_btu_h",
+    "cop_at_5_f",
+    "controls_verification_procedure_cvp_test",
+    "compressor_staging",
+    "refrigerant_type",
+    "refrigerant_with_gwp",
+    "connected_capability",
+    "date_available_on_market",
+    "date_certified",
+    "markets",
+    "energy_star_model_identifier",
+    "ahri_reference_number",
+    "meets_most_efficient_criteria",
+    "indoor_unit_model_number"
+  ],
+  "units": {
+    "seer2_btu_wh": "Btu/(W·h)",
+    "eer2_btu_wh": "Btu/(W·h)",
+    "hspf2_btu_wh": "Btu/(W·h)",
+    "cooling_capacity_btu_h": "Btu/h",
+    "heating_capacity_at_47_f_btu_h": "Btu/h",
+    "heating_capacity_at_17_f_btu_h": "Btu/h",
+    "heating_capacity_at_5_f_btu_h": "Btu/h",
+    "cop_at_5_f": "1"
+  },
+  "footnotes": [
+    "SEER2, EER2, and HSPF2 reported in Btu/(W·h) per DOE 10 CFR 430 Subpart B Appendix M1 / AHRI 210/240.",
+    "Cooling and heating capacities reported in Btu/h; COP at 5 °F is dimensionless (W/W).",
+    "Blank or omitted JSON keys represent uncertified or non-applicable rating points (e.g., non-cold-climate units omit 5 °F fields)."
+  ],
+  "denominator": {
+    "registry": "ENERGY STAR Certified Heat Pumps (data.energystar.gov / 83eb-xbyy)",
+    "governing_standard": "10 CFR 430 Subpart B Appendix M1 / AHRI 210/240",
+    "as_of": "2026-12-01",
+    "bronze_source_ids": [
+      "source.energystar.heat-pump-mitsubishi-electric-2026-12-01"
+    ],
+    "bronze_total_rows": 150,
+    "bronze_distinct_brands": 1,
+    "bronze_by_type": {
+      "HP - Mini or Multi Split": 150
+    },
+    "target_brands": [
+      "Mitsubishi Electric"
+    ],
+    "extracted_rows": 150,
+    "extracted_by_type": {
+      "HP - Mini or Multi Split": 150
+    },
+    "total_certified_skus_in_scope": 150,
+    "extracted_by_refrigerant": {
+      "R-410A": 112,
+      "R-454B": 38
+    }
+  }
+}

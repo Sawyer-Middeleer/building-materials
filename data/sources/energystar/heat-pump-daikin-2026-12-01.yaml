@@ -1,0 +1,12 @@
+id: source.energystar.heat-pump-daikin-2026-12-01
+kind: source
+label: ENERGY STAR Certified Heat Pumps — Daikin (R-32 & R-410A Split & Mini-Split
+  Slice)
+source:
+  origin: https://data.energystar.gov/resource/83eb-xbyy.json?%24limit=150&%24offset=150&%24order=pd_id+ASC&%24where=outdoor_unit_brand_name%3D%27Daikin%27
+  mediaType: application/json
+  sha256: 32708f1e73194b7b0c4713fe776a38030221a52b2a29587615dfa9c4c449cdcd
+  retrievedAt: 2026-12-01T22:41:34.900127+00:00
+  issuer: U.S. Environmental Protection Agency / U.S. Department of Energy (ENERGY
+    STAR)
+revision: 2026-12-01

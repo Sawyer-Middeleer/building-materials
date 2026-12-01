@@ -1,0 +1,31 @@
+parameterGuides:
+  equipmentConfiguration:
+    title: Equipment Configuration / Packaging
+    shape: enum
+    role: interface
+    summary: Physical packaging and distribution form factor (e.g., Split System, Mini or Multi Split, Single Package, Hybrid/Electric Heat Pump, Gas Tankless, Gas Storage).
+  fuelType:
+    title: Primary Fuel / Energy Source
+    shape: enum
+    role: performance
+    summary: Primary energy supply powering the heating or cooling cycle (e.g., Electric, Natural Gas, Propane Gas, Oil).
+  refrigerantType:
+    title: ASHRAE 34 Refrigerant Designation
+    shape: enum
+    role: performance
+    summary: Working fluid charged in vapor-compression heat pumps and heat pump water heaters governing GWP and A1/A2L safety class (e.g., R-454B, R-32, R-410A, R-134a, R-744).
+  compressorStaging:
+    title: Compressor Capacity Staging
+    shape: enum
+    role: performance
+    summary: Capacity modulation control architecture of a vapor-compression heat pump (e.g., Single-stage, Two-stage, Continuously variable).
+  ventType:
+    title: Combustion Flue / Intake Venting Type
+    shape: enum
+    role: interface
+    summary: Exhaust and combustion-air venting configuration governing building-envelope penetration and flue piping material (e.g., Direct Vent, Power Direct Vent, Power Vent, Atmospheric, Unvented Electric).
+  drawPattern:
+    title: DOE Domestic Hot Water Draw Pattern
+    shape: enum
+    role: performance
+    summary: DOE 10 CFR 430 Appendix E 24-hour simulated-use hot water draw bin (Very Small, Low-Usage, Medium-Usage, High-Usage) governing UEF rating comparability.

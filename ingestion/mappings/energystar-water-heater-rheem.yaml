@@ -1,0 +1,400 @@
+schemaVersion: 1
+specId: energystar-water-heater-rheem-v1
+targetDesign: mep.plumbing.water-heater
+
+productModel:
+  id: product.rheem.energystar-water-heaters
+  label: "Rheem ENERGY STAR Residential Water Heaters (Hybrid Heat Pump, Condensing Gas Tankless & Gas Storage)"
+  description: "214 ENERGY STAR certified Rheem residential domestic water heaters (140 Hybrid/Electric Heat Pump, 56 Condensing Gas Tankless, 18 High-Efficiency Gas Storage) rated per DOE 10 CFR 430 Subpart B Appendix E; 22 non-residential/solar units (17 Residential-duty Commercial, 5 Solar) isolated in Quarantine."
+  manufacturedBy: actor.rheem
+  masterformat: "22 34 00"
+  uniformat2: D2020
+  variantIdTemplate: "product.rheem.energystar-water-heaters.es-{sku_slug}"
+  variantLabelTemplate: "{display_name} [ENERGY STAR PD {pd_id}]"
+  csvFile: energystar-water-heaters-skus.csv
+  parameters:
+    equipmentConfiguration:
+      values: ["Hybrid/Electric Heat Pump", "Gas Tankless", "Gas Storage"]
+      evidence:
+        - source: source.energystar.water-heater-full-2026-12-01
+          locator: { table: "pbpq-swnu", column: "type", section: "Rheem" }
+    fuelType:
+      values: ["Electric", "Natural Gas", "Propane", "Natural Gas, Propane"]
+      evidence:
+        - source: source.energystar.water-heater-full-2026-12-01
+          locator: { table: "pbpq-swnu", column: "fuel", section: "Rheem" }
+    drawPattern:
+      values: ["High-Usage", "Medium-Usage", "Low-Usage"]
+      evidence:
+        - source: source.energystar.water-heater-full-2026-12-01
+          locator: { table: "pbpq-swnu", column: "draw_pattern", section: "Rheem" }
+    refrigerantType:
+      values: ["R-134a", "R-1234YF"]
+      evidence:
+        - source: source.energystar.water-heater-full-2026-12-01
+          locator: { table: "pbpq-swnu", column: "refrigerant_type", section: "Rheem" }
+    ventType:
+      values: ["Direct Vent", "Power Direct Vent", "Unvented Electric"]
+      evidence:
+        - source: source.energystar.water-heater-full-2026-12-01
+          locator: { table: "pbpq-swnu", column: "vent_type", section: "Rheem" }
+  links:
+    - predicate: manufacturedBy
+      target: actor.rheem
+      evidence:
+        - source: source.energystar.water-heater-full-2026-12-01
+          locator: { table: "pbpq-swnu", column: "brand_name", section: "Rheem" }
+    - predicate: realizesDesign
+      target: mep.plumbing.water-heater
+    - predicate: compatibleWith
+      target: mep.plumbing
+      qualifiers: { interface: potable-water-piping, role: cold-inlet-hot-outlet-and-tp-relief }
+    - predicate: compatibleWith
+      target: mep
+      qualifiers: { interface: electrical-branch-circuit, role: dedicated-line-voltage-power-and-controls }
+    - predicate: compatibleWith
+      target: mep.plumbing
+      qualifiers: { interface: condensate-drain, role: evaporator-or-condensing-flue-condensate-drain }
+    - predicate: compatibleWith
+      target: mep
+      qualifiers: { interface: fuel-gas-piping, role: regulated-natural-gas-or-propane-supply }
+    - predicate: compatibleWith
+      target: envelope.walls.wrb
+      qualifiers: { interface: flue-venting, role: sidewall-direct-vent-penetration }
+  properties:
+    - property: gwp
+      scope: A1-A3
+      state: unknown
+      conditions: "Embodied carbon (GWP A1-A3) is not published in the ENERGY STAR Certified Water Heaters federal directory."
+    - property: serviceLife
+      scope: whole-unit
+      state: unknown
+      conditions: "Reference service life is not published in the ENERGY STAR Certified Water Heaters federal directory."
+    - property: installedCostPerArea
+      scope: whole-unit
+      state: unknown
+      conditions: "Installed equipment cost is not published in the ENERGY STAR Certified Water Heaters federal directory."
+  guide:
+    summary: "214 ENERGY STAR certified Rheem residential domestic water heaters spanning ProTerra 120V/240V hybrid heat pump tanks (UEF 2.80-4.07), condensing gas tankless units (UEF 0.96, up to 199,000 Btu/h), and condensing gas storage tanks (UEF 0.88-0.90)."
+    tradeoffs: "Broad residential portfolio covering plug-in 120V and 240V HPWHs (including 8 low-GWP R-1234yf SKUs) alongside zero-storage tankless gas units; 17 residential-duty commercial and 5 solar backup models are cleanly quarantined out of residential scope."
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+        - source: source.energystar.water-heater-full-2026-12-01
+          locator: { table: "pbpq-swnu", section: "Rheem" }
+    links:
+      - predicate: realizesDesign
+        target: mep.plumbing.water-heater
+
+variantLinks:
+  - predicate: madeOf
+    target: "{tank_material}"
+    qualifiers: { role: "{tank_role}" }
+  - predicate: madeOf
+    target: "{hx_material}"
+    qualifiers: { role: "{hx_role}" }
+  - predicate: madeOf
+    target: "{refrigerant_material_id}"
+    qualifiers: { role: "{refrigerant_role}" }
+
+derivedColumns:
+  sku_slug:
+    fromContext: pd_id_slug
+  display_name:
+    fromContext: display_name
+  uef_conditions:
+    fromContext: uef_conditions
+  fhr_conditions:
+    fromContext: fhr_conditions
+  storage_conditions:
+    fromContext: storage_conditions
+  heating_input_conditions:
+    fromContext: heating_input_conditions
+  tank_material:
+    fromContext: equipment_class
+    valueMap:
+      hpwh: material.galvanized-sheet-steel
+      gas-storage: material.galvanized-sheet-steel
+      gas-tankless: material.galvanized-sheet-steel
+  tank_role:
+    fromContext: equipment_class
+    valueMap:
+      hpwh: "insulated steel tank and outer jacket"
+      gas-storage: "insulated steel storage tank and outer jacket"
+      gas-tankless: "powder-coated steel tankless cabinet chassis"
+  hx_material:
+    fromContext: equipment_class
+    valueMap:
+      hpwh: material.copper-acr-tubing
+      gas-storage: material.stainless-steel-304
+      gas-tankless: material.stainless-steel-304
+  hx_role:
+    fromContext: equipment_class
+    valueMap:
+      hpwh: "wrap-around copper condenser heat-exchanger coil"
+      gas-storage: "condensing stainless steel flue heat-exchanger"
+      gas-tankless: "condensing stainless steel water heat-exchanger"
+  refrigerant_material_id:
+    fromContext: refrigerant_material_id
+  refrigerant_role:
+    fromContext: refrigerant_role
+
+sourceRef:
+  sourceId: source.energystar.water-heater-full-2026-12-01
+  locatorTemplate:
+    table: "pbpq-swnu"
+    row: "{pd_id}"
+
+columns:
+  "pd_id":
+    disposition: mapped
+    target: locator
+    csvColumn: pd_id
+    transforms: [strip]
+  "uniform_energy_factor_uef":
+    disposition: mapped
+    target: property
+    property: uniformEnergyFactor
+    csvColumn: uef
+    unit: "1"
+    scope: whole-unit
+    basis: measured
+    method: "10 CFR 430 Subpart B Appendix E"
+    conditions: "{uef_conditions}"
+    transforms: [strip, parse_float]
+  "first_hour_rating_gallons":
+    disposition: mapped
+    target: property
+    property: firstHourRating
+    csvColumn: fhr_gph
+    unit: "gal/h"
+    scope: whole-unit
+    basis: measured
+    method: "10 CFR 430 Subpart B Appendix E"
+    conditions: "{fhr_conditions}"
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  "storage_volume_gallons":
+    disposition: mapped
+    target: property
+    property: storageVolume
+    csvColumn: storage_vol_gal
+    unit: "gal"
+    scope: whole-unit
+    basis: measured
+    method: "10 CFR 430 Subpart B Appendix E"
+    conditions: "{storage_conditions}"
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  "input_rate_for_gas_thousand_btu_per_hour":
+    disposition: mapped
+    target: property
+    property: heatingCapacity
+    csvColumn: gas_input_btu_h
+    unit: "Btu/h"
+    scope: burner-input
+    basis: manufacturer-declared
+    method: "10 CFR 430 Subpart B Appendix E"
+    conditions: "{heating_input_conditions}"
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  "electric_input_kw":
+    disposition: mapped
+    target: property
+    property: heatingCapacity
+    csvColumn: electric_input_kw
+    unit: "kW"
+    scope: electric-input
+    basis: manufacturer-declared
+    method: "10 CFR 430 Subpart B Appendix E"
+    conditions: "{heating_input_conditions}"
+    transforms: [strip, sentinel_to_unknown, parse_float]
+
+  "energy_star_partner":
+    disposition: ignored
+    reason: "ENERGY STAR administrative partner name; manufacturer modeled via manufacturedBy link to actor.rheem."
+  "date_available_on_market":
+    disposition: ignored
+    reason: "Market launch timestamp metadata; not a physical building-science property."
+  "date_certified":
+    disposition: ignored
+    reason: "ENERGY STAR certification date metadata; not a physical building-science property."
+  "markets":
+    disposition: ignored
+    reason: "Sales region metadata (United States / Canada); retained in Silver context."
+  "energy_star_model_identifier":
+    disposition: ignored
+    reason: "Internal EPA/DOE Socrata composite record identifier; pd_id serves as canonical row locator."
+
+  "brand_name":
+    disposition: unmapped_residual
+    reason: "Brand incorporated into variant label via context.display_name and manufacturedBy actor.rheem."
+  "model_name":
+    disposition: unmapped_residual
+    reason: "Series/model name retained in Silver context and fallback display_name."
+  "model_number":
+    disposition: unmapped_residual
+    reason: "Model SKU number incorporated into variant label via context.display_name."
+  "additional_model_information":
+    disposition: unmapped_residual
+    reason: "Alternate model aliases retained verbatim in Silver."
+  "type":
+    disposition: unmapped_residual
+    reason: "Used by quarantineRules.contextPredicates to isolate residential HPWH, gas tankless, and gas storage units from commercial and solar water heaters, and modeled in parameters.equipmentConfiguration."
+  "fuel":
+    disposition: unmapped_residual
+    reason: "Modeled in productModel.parameters.fuelType and cited in statement conditions."
+  "draw_pattern":
+    disposition: unmapped_residual
+    reason: "Modeled in productModel.parameters.drawPattern and cited in UEF/FHR conditions."
+  "heat_pump_type":
+    disposition: unmapped_residual
+    reason: "HPWH voltage/packaging sub-classification (120V vs. 240V integrated) retained verbatim in Silver."
+  "refrigerant_type":
+    disposition: unmapped_residual
+    reason: "Modeled in productModel.parameters.refrigerantType and mapped to material.refrigerant-* links via derivedColumns."
+  "refrigerant_with_gwp":
+    disposition: unmapped_residual
+    reason: "Refrigerant label with GWP100 annotation preserved in Silver and cited in madeOf refrigerant role."
+  "vent_type":
+    disposition: unmapped_residual
+    reason: "Modeled in productModel.parameters.ventType and retained verbatim in Silver."
+  "input_volts_for_hpwh":
+    disposition: unmapped_residual
+    reason: "Supply voltage (120V/240V) is outside m.p.water-heater expectedProfile; retained in Silver."
+  "max_amps":
+    disposition: unmapped_residual
+    reason: "Maximum circuit ampacity is outside expectedProfile; retained in Silver."
+  "recovery_efficiency":
+    disposition: unmapped_residual
+    reason: "DOE recovery efficiency (%) is outside expectedProfile; retained in Silver without schema bloat."
+  "electric_usage_kwh_yr":
+    disposition: unmapped_residual
+    reason: "Estimated annual electricity consumption (kWh/yr) is a derived operating estimate retained in Silver."
+  "lower_compressor_cut_off_temp_for_hpwh_f":
+    disposition: unmapped_residual
+    reason: "HPWH low-ambient compressor cutoff temperature retained in Silver."
+  "upper_compressor_cut_off_temp_for_hpwh_f":
+    disposition: unmapped_residual
+    reason: "HPWH high-ambient compressor cutoff temperature retained in Silver."
+  "maximum_gallons_per_minute":
+    disposition: unmapped_residual
+    reason: "Tankless peak flow rate (gpm) has no separate propertyGuide; retained verbatim in Silver."
+  "minimum_gallons_per_minute":
+    disposition: unmapped_residual
+    reason: "Tankless minimum activation flow rate (gpm) retained verbatim in Silver."
+  "therms_year_for_natural_gas":
+    disposition: unmapped_residual
+    reason: "Estimated annual natural gas consumption (therms/yr) retained in Silver."
+  "gallons_year_for_propane":
+    disposition: unmapped_residual
+    reason: "Estimated annual propane consumption (gal/yr) retained in Silver."
+  "sound_pressure_level":
+    disposition: unmapped_residual
+    reason: "Acoustic sound pressure level (dB) is outside water-heater expectedProfile; retained in Silver."
+  "tank_height_inches":
+    disposition: unmapped_residual
+    reason: "Physical tank height dimension retained verbatim in Silver."
+  "tank_diameter_inches":
+    disposition: unmapped_residual
+    reason: "Physical tank diameter dimension retained verbatim in Silver."
+  "water_heater_depth_inches":
+    disposition: unmapped_residual
+    reason: "Tankless chassis depth dimension retained verbatim in Silver."
+  "water_heater_height_inches":
+    disposition: unmapped_residual
+    reason: "Tankless chassis height dimension retained verbatim in Silver."
+  "water_heater_width_inches":
+    disposition: unmapped_residual
+    reason: "Tankless chassis width dimension retained verbatim in Silver."
+  "height_to_vent_inches":
+    disposition: unmapped_residual
+    reason: "Vent connection height dimension retained verbatim in Silver."
+  "vent_size_inches":
+    disposition: unmapped_residual
+    reason: "Primary flue vent pipe diameter retained verbatim in Silver."
+  "vent_size_2_inches":
+    disposition: unmapped_residual
+    reason: "Secondary/alternate flue vent pipe diameter retained verbatim in Silver."
+  "upc":
+    disposition: unmapped_residual
+    reason: "UPC/GTIN field is empty across all Rheem rows in ENERGY STAR pbpq-swnu; retained in Silver."
+  "connected_capable":
+    disposition: unmapped_residual
+    reason: "Smart-grid connectivity flag retained in Silver."
+  "time_of_use_schedule":
+    disposition: unmapped_residual
+    reason: "Utility TOU scheduling feature flag retained in Silver."
+  "connects_using":
+    disposition: unmapped_residual
+    reason: "Demand-response communication interface (CTA-2045/Wi-Fi) retained in Silver."
+  "dr_protocol":
+    disposition: unmapped_residual
+    reason: "Demand-response protocol specification retained in Silver."
+  "communication_hardware_architecture":
+    disposition: unmapped_residual
+    reason: "Demand-response hardware architecture metadata retained in Silver."
+  "load_up_functionality":
+    disposition: unmapped_residual
+    reason: "Grid load-shifting thermal storage feature flag retained in Silver."
+  "optional_operational_mode_functionality":
+    disposition: unmapped_residual
+    reason: "Optional demand-response mode metadata retained in Silver."
+  "broadband_connection_needed_for_demand_response":
+    disposition: unmapped_residual
+    reason: "Broadband dependency flag for demand response retained in Silver."
+  "primary_communication_module_device_brand_name_and_model_number":
+    disposition: unmapped_residual
+    reason: "External communication module hardware identifier retained in Silver."
+  "solar_system_type":
+    disposition: unmapped_residual
+    reason: "Solar thermal system field populated only on quarantined Solar water heater rows."
+  "solar_collector_type":
+    disposition: unmapped_residual
+    reason: "Solar collector type populated only on quarantined Solar water heater rows."
+  "solar_collector_panel_area_sq_feet":
+    disposition: unmapped_residual
+    reason: "Solar collector area populated only on quarantined Solar water heater rows."
+  "solar_uniform_energy_factor_suef":
+    disposition: unmapped_residual
+    reason: "Solar UEF (SUEF) populated only on quarantined Solar water heater rows."
+  "og_300_number":
+    disposition: unmapped_residual
+    reason: "SRCC OG-300 certification number populated only on quarantined Solar water heater rows."
+  "freeze_tolerance_limit_f":
+    disposition: unmapped_residual
+    reason: "Solar freeze tolerance limit populated only on quarantined Solar water heater rows."
+  "solar_tank_volume_gallons":
+    disposition: unmapped_residual
+    reason: "Solar storage volume populated only on quarantined Solar water heater rows."
+  "solar_type_of_backup":
+    disposition: unmapped_residual
+    reason: "Solar backup type populated only on quarantined Solar water heater rows."
+  "solar_auxiliary_tank_volume_gallons":
+    disposition: unmapped_residual
+    reason: "Solar auxiliary tank volume populated only on quarantined Solar water heater rows."
+  "solar_auxiliary_tank_input_kw":
+    disposition: unmapped_residual
+    reason: "Solar auxiliary electric backup input populated only on quarantined Solar water heater rows."
+  "solar_auxiliary_tank_input_thousand_btu_per_hour":
+    disposition: unmapped_residual
+    reason: "Solar auxiliary gas backup input populated only on quarantined Solar water heater rows."
+
+quarantineRules:
+  contextPredicates:
+    equipment_class_not_in: ["hpwh", "gas-tankless", "gas-storage"]
+  requiredMetrics: ["uniform_energy_factor_uef"]
+  sentinelToUnknownColumns:
+    - "first_hour_rating_gallons"
+    - "storage_volume_gallons"
+    - "input_rate_for_gas_thousand_btu_per_hour"
+    - "electric_input_kw"
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  uniformEnergyFactor: { hardMin: 0.40, hardMax: 6.00, softMin: 0.55, softMax: 5.00, unit: "1" }
+  firstHourRating: { hardMin: 30.0, hardMax: 1000.0, softMin: 110.0, softMax: 500.0, unit: "L/h" }
+  storageVolume: { hardMin: 0.0, hardMax: 600.0, softMin: 0.0, softMax: 455.0, unit: "L" }
+  heatingCapacity: { hardMin: 500.0, hardMax: 150000.0, softMin: 800.0, softMax: 75000.0, unit: "W" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

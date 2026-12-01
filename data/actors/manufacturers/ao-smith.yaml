@@ -1,0 +1,8 @@
+id: actor.ao-smith
+kind: actor
+label: A. O. Smith Corporation
+guide:
+  summary: North American residential and commercial water heating manufacturer producing Voltex hybrid electric heat pump water heaters (including R-134a and R-744 CO2 split systems), condensing gas tankless units, and high-efficiency gas storage tanks.
+  firm:
+    segment: Residential and commercial water heating equipment
+    website: https://www.hotwater.com

@@ -1,0 +1,10 @@
+id: source.agencies.nih.pubchem-r1234yf
+kind: source
+label: PubChem Compound Summary for 2,3,3,3-Tetrafluoropropene / R-1234yf (CAS 754-12-1)
+source:
+  origin: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/754-12-1/property/MolecularFormula,MolecularWeight,IUPACName,Title/JSON
+  mediaType: application/json
+  sha256: c320ac96b0174a3a5e08048ebb41f47fecc43f664e9873bc9b3cafc643ac8e61
+  retrievedAt: 2026-12-01T22:27:14.538433+00:00
+  issuer: National Center for Biotechnology Information (NIH)
+revision: 2026-12-01

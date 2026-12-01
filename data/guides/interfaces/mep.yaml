@@ -1,0 +1,45 @@
+interfaceGuides:
+  refrigerant-line-set:
+    title: Refrigerant Line-Set Interface
+    summary: Insulated liquid and vapor ACR copper refrigerant tubing (brazed or flared) linking an outdoor heat pump condenser to an indoor air handler or mini-split head through a weather-sealed exterior wall penetration.
+    typicalMates:
+      - mep.hvac.heat-pump
+      - envelope.walls.wrb
+  ductwork-supply-return:
+    title: Supply & Return Ductwork Plenum Interface
+    summary: Sheet-metal or insulated flexible air-distribution supply and return plenums mating with central air handlers, cased coils, and warm-air furnaces.
+    typicalMates:
+      - mep.hvac.heat-pump
+      - mep.hvac.furnace
+  electrical-branch-circuit:
+    title: Electrical Power & Low-Voltage Control Interface
+    summary: Dedicated line-voltage (120V or 208/240V) disconnect/breaker circuit and low-voltage (24V or communicating bus) thermostat/demand-response control wiring.
+    typicalMates:
+      - mep.hvac.heat-pump
+      - mep.hvac.furnace
+      - mep.plumbing.water-heater
+  condensate-drain:
+    title: Condensate Drain & Neutralizer Interface
+    summary: Gravity or pumped PVC/CPVC condensate piping draining evaporator coil moisture or acidic condensing combustion condensate to an approved receptor.
+    typicalMates:
+      - mep.hvac.heat-pump
+      - mep.hvac.furnace
+      - mep.plumbing.water-heater
+  fuel-gas-piping:
+    title: Fuel Gas Supply Manifold Interface
+    summary: Regulated natural gas or propane piping (black iron or CSST) with manual shutoff valve, sediment trap, and flexible appliance connector.
+    typicalMates:
+      - mep.hvac.furnace
+      - mep.plumbing.water-heater
+  flue-venting:
+    title: Combustion Flue & Intake Venting Interface
+    summary: Sealed combustion air intake and flue exhaust piping (Category IV PVC/CPVC/polypropylene or Type B metal) routed through an exterior wall or roof termination.
+    typicalMates:
+      - mep.hvac.furnace
+      - mep.plumbing.water-heater
+      - envelope.walls.wrb
+  potable-water-piping:
+    title: Potable Cold/Hot Water & T&P Relief Interface
+    summary: Cold-water inlet, hot-water distribution outlet (copper, PEX, or CPVC with dielectric unions), thermal expansion tank, and temperature-and-pressure (T&P) relief discharge line.
+    typicalMates:
+      - mep.plumbing.water-heater

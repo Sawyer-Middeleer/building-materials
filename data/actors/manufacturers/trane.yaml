@@ -1,0 +1,8 @@
+id: actor.trane
+kind: actor
+label: Trane
+guide:
+  summary: North American HVAC equipment manufacturer producing residential and commercial unitary split-system and packaged air-source heat pumps transitioning to low-GWP R-454B refrigerant.
+  firm:
+    segment: Residential and commercial HVAC heat pump systems
+    website: https://www.trane.com

@@ -1,0 +1,24 @@
+entities:
+  - id: actor.mep-metal-mills
+    kind: actor
+    label: HVAC Copper Tubing, Aluminum Fin & Galvanized Steel Mills
+    guide:
+      summary: Primary metal mills drawing seamless ACR copper tubing, rolling hydrophilic aluminum fin stock, and hot-dip galvanizing HVAC cabinet steel coil.
+
+  - id: actor.fluorochemical-producer
+    kind: actor
+    label: Refrigerant Chemical Producers & Blenders
+    guide:
+      summary: Specialty chemical manufacturers synthesizing and blending ASHRAE 34 certified HFC, HFO, and natural CO2 refrigerants for factory HVAC equipment charging.
+
+  - id: actor.hvac-oem-assembly
+    kind: actor
+    label: Unitary HVAC & Water Heating Equipment Manufacturers
+    guide:
+      summary: Original equipment manufacturers fabricating heat exchangers, sheet-metal cabinets, refrigerant circuits, and insulated water-heater vessels.
+
+  - id: actor.mep-contractor
+    kind: actor
+    label: Licensed Mechanical & Plumbing Contractors
+    guide:
+      summary: Field HVAC and plumbing trade technicians brazing line sets, connecting ductwork/venting/gas/water piping, evacuating circuits, and commissioning MEP equipment.

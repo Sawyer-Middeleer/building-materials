@@ -1,0 +1,186 @@
+{
+  "batch_id": "energystar-furnace-york-2026-12-01",
+  "spec_id": "energystar-furnace-york-v1",
+  "target_design": "mep.hvac.furnace",
+  "generated_at": "2026-12-01T22:49:51.370049+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 105,
+    "silver_rows": 105,
+    "gold_mapped_rows": 62,
+    "quarantined_rows": 43,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 13,
+    "mapped": [
+      "efficiency_afue",
+      "pd_id"
+    ],
+    "ignored": [
+      {
+        "column": "energy_star_model_identifier",
+        "reason": "Internal EPA/DOE Socrata composite database key; pd_id is the stable public ENERGY STAR record locator."
+      }
+    ],
+    "unmapped_residual": [
+      "brand_name",
+      "can_integrate_hot_water_heating",
+      "date_available_on_market",
+      "date_qualified",
+      "energy_star_partner",
+      "fuel_type",
+      "furnace_is_energy_star_certified_in",
+      "markets",
+      "model_name",
+      "model_number"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "afue",
+        "scope": "whole-assembly",
+        "count": 288,
+        "median": 0.96,
+        "q1": 0.95,
+        "q3": 0.97,
+        "iqr": 0.02,
+        "mad": 0.01,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "ENERGY STAR Certified Furnaces (data.energystar.gov / i97v-e8au)",
+    "governing_standard": "10 CFR 430 Subpart B Appendix N / ASHRAE 103",
+    "as_of": "2026-12-01",
+    "bronze_source_ids": [
+      "source.energystar.furnace-full-2026-12-01"
+    ],
+    "bronze_total_rows": 3880,
+    "bronze_distinct_brands": 79,
+    "bronze_by_type": {
+      "Natural Gas,Propane Gas": 3602,
+      "Natural Gas": 235,
+      "Oil": 43
+    },
+    "target_brands": [
+      "Airco",
+      "Airtemp",
+      "CONFORTO",
+      "ECOPLUS",
+      "Olsen",
+      "Spirit",
+      "Thermo Pride",
+      "York"
+    ],
+    "extracted_rows": 105,
+    "extracted_by_type": {
+      "Natural Gas,Propane Gas": 60,
+      "Oil": 43,
+      "Natural Gas": 2
+    },
+    "total_certified_skus_in_scope": 105,
+    "scope_filter": "realizesDesign == mep.hvac.furnace",
+    "silver_extracted_skus": 105,
+    "ingested_skus": 62,
+    "quarantined_skus": 43
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 10,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.york.condensing-gas-furnaces.es-4707410",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3384,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.york.condensing-gas-furnaces.es-4726533",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3844,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.york.condensing-gas-furnaces.es-4710572",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3542,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.york.condensing-gas-furnaces.es-4726558",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3869,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.york.condensing-gas-furnaces.es-4710700",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3670,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.york.condensing-gas-furnaces.es-4707466",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3440,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.york.condensing-gas-furnaces.es-4707424",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3398,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.york.condensing-gas-furnaces.es-4710735",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3705,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.york.condensing-gas-furnaces.es-4707536",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3510,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.york.condensing-gas-furnaces.es-4707522",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3496,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

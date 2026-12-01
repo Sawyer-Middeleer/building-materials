@@ -1,0 +1,10 @@
+id: source.agencies.nih.pubchem-r134a
+kind: source
+label: PubChem Compound Summary for 1,1,1,2-Tetrafluoroethane / R-134a (CAS 811-97-2)
+source:
+  origin: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/811-97-2/property/MolecularFormula,MolecularWeight,IUPACName,Title/JSON
+  mediaType: application/json
+  sha256: b7c09c671aea67a76b62e37736a986fe8958c39d4477ff3de067073ce0735fe5
+  retrievedAt: 2026-12-01T22:27:16.021923+00:00
+  issuer: National Center for Biotechnology Information (NIH)
+revision: 2026-12-01

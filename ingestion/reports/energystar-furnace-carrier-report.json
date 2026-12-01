@@ -1,0 +1,178 @@
+{
+  "batch_id": "energystar-furnace-carrier-2026-12-01",
+  "spec_id": "energystar-furnace-carrier-v1",
+  "target_design": "mep.hvac.furnace",
+  "generated_at": "2026-12-01T22:49:32.243393+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 149,
+    "silver_rows": 149,
+    "gold_mapped_rows": 149,
+    "quarantined_rows": 0,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 13,
+    "mapped": [
+      "efficiency_afue",
+      "pd_id"
+    ],
+    "ignored": [
+      {
+        "column": "energy_star_model_identifier",
+        "reason": "Internal EPA/DOE Socrata composite database key; pd_id is the stable public ENERGY STAR record locator."
+      }
+    ],
+    "unmapped_residual": [
+      "brand_name",
+      "can_integrate_hot_water_heating",
+      "date_available_on_market",
+      "date_qualified",
+      "energy_star_partner",
+      "fuel_type",
+      "furnace_is_energy_star_certified_in",
+      "markets",
+      "model_name",
+      "model_number"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "afue",
+        "scope": "whole-assembly",
+        "count": 288,
+        "median": 0.96,
+        "q1": 0.95,
+        "q3": 0.97,
+        "iqr": 0.02,
+        "mad": 0.01,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "ENERGY STAR Certified Furnaces (data.energystar.gov / i97v-e8au)",
+    "governing_standard": "10 CFR 430 Subpart B Appendix N / ASHRAE 103",
+    "as_of": "2026-12-01",
+    "bronze_source_ids": [
+      "source.energystar.furnace-full-2026-12-01"
+    ],
+    "bronze_total_rows": 3880,
+    "bronze_distinct_brands": 79,
+    "bronze_by_type": {
+      "Natural Gas,Propane Gas": 3602,
+      "Natural Gas": 235,
+      "Oil": 43
+    },
+    "target_brands": [
+      "Carrier"
+    ],
+    "extracted_rows": 149,
+    "extracted_by_type": {
+      "Natural Gas,Propane Gas": 141,
+      "Natural Gas": 8
+    },
+    "total_certified_skus_in_scope": 149,
+    "scope_filter": "realizesDesign == mep.hvac.furnace",
+    "silver_extracted_skus": 149,
+    "ingested_skus": 149,
+    "quarantined_skus": 0
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 10,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.carrier.condensing-gas-furnaces.es-4673768",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 786,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.carrier.condensing-gas-furnaces.es-4680731",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 1874,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.carrier.condensing-gas-furnaces.es-4681606",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 2748,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.carrier.condensing-gas-furnaces.es-4673675",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 693,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.carrier.condensing-gas-furnaces.es-4719624",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3764,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.carrier.condensing-gas-furnaces.es-4674185",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 1203,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.carrier.condensing-gas-furnaces.es-4674049",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 1067,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.carrier.condensing-gas-furnaces.es-4677685",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 1795,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.carrier.condensing-gas-furnaces.es-4677583",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 1693,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.carrier.condensing-gas-furnaces.es-4677509",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 1619,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

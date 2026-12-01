@@ -1,0 +1,58 @@
+entities:
+  - id: material.copper-acr-tubing
+    kind: material
+    label: ACR seamless copper refrigeration & heat-exchanger tubing (ASTM B280)
+    scale: micro
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.agencies.nih.pubchem-copper
+          locator: { section: "PropertyTable.Properties", anchor: "CID 23978" }
+    links:
+      - predicate: hasComposition
+        target: chem.cu
+        qualifiers: { role: high-conductivity seamless copper tubing alloy }
+      - predicate: incompatibleWith
+        target: material.galvanized-sheet-steel
+        conditions: "Direct contact in wet condensate or potable water piping induces galvanic corrosion of zinc-coated steel; isolate with dielectric unions or non-conductive pipe clamps."
+        evidence:
+          - source: source.energystar.water-heaters-schema-2026-12-01
+            locator: { section: "metadata", anchor: "pbpq-swnu" }
+    guide:
+      summary: Cleaned and capped deoxidized seamless copper tubing (UNS C12200) used for heat-pump evaporator/condenser coils, brazed refrigerant line sets, and hydronic/potable water heat exchangers.
+      tradeoffs: Exceptional thermal conductivity (~390 W/(m·K)) and field brazability, but requires dielectric isolation from galvanized steel and higher material cost than aluminum microchannel coils.
+
+  - id: material.aluminum-fin-stock
+    kind: material
+    label: Hydrophilic aluminum heat-exchanger fin stock (AA 1100 / 3003)
+    scale: micro
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.energystar.heat-pumps-schema-2026-12-01
+          locator: { section: "metadata", anchor: "83eb-xbyy" }
+    links:
+      - predicate: hasComposition
+        target: chem.al
+        qualifiers: { role: stamped louver-fin aluminum foil matrix }
+    guide:
+      summary: Thin-gauge rolled aluminum fin stock mechanically expanded onto copper coil tubes (or brazed into all-aluminum microchannel coils) to maximize air-side convective heat transfer.
+
+  - id: material.galvanized-sheet-steel
+    kind: material
+    label: Galvanized HVAC cabinet & duct sheet steel (ASTM A653 G60/G90)
+    scale: micro
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.energystar.furnaces-schema-2026-12-01
+          locator: { section: "metadata", anchor: "i97v-e8au" }
+    links:
+      - predicate: hasComposition
+        target: chem.fe
+        qualifiers: { role: cold-rolled carbon steel sheet substrate }
+      - predicate: hasComposition
+        target: chem.zn
+        qualifiers: { role: hot-dip galvanized zinc corrosion barrier }
+    guide:
+      summary: Hot-dip zinc-coated sheet steel (typically powder-coated for outdoor heat-pump enclosures) forming HVAC equipment cabinets, air-handler casings, furnace jackets, and supply/return ductwork plenums.

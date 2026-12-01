@@ -1,0 +1,10 @@
+id: source.agencies.nih.pubchem-r32
+kind: source
+label: PubChem Compound Summary for Difluoromethane / R-32 (CAS 75-10-5)
+source:
+  origin: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/75-10-5/property/MolecularFormula,MolecularWeight,IUPACName,Title/JSON
+  mediaType: application/json
+  sha256: 48967ac4f83842947efdc2693f7f321e7ae0393c8c88775ab3cd576af57e6714
+  retrievedAt: 2026-12-01T22:27:11.528536+00:00
+  issuer: National Center for Biotechnology Information (NIH)
+revision: 2026-12-01

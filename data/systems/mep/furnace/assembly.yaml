@@ -1,0 +1,69 @@
+defaults:
+  basis: specification
+  evidence:
+    - source: source.energystar.furnaces-schema-2026-12-01
+      locator: { section: "metadata", anchor: "i97v-e8au" }
+
+entities:
+  - id: mep.hvac.furnace
+    kind: referenceDesign
+    label: Fuel-fired warm-air furnace (condensing & non-condensing)
+    identifiers:
+      - { namespace: uniformat2, value: D3020 }
+      - { namespace: masterformat, value: "23 54 16" }
+      - { namespace: ifc, value: IfcSpaceHeater }
+    expectedProfile:
+      properties:
+        - afue
+        - heatingCapacity
+        - gwp
+        - serviceLife
+        - installedCostPerArea
+      parameters:
+        - fuelType
+        - ventType
+      interfaces:
+        - ductwork-supply-return
+        - fuel-gas-piping
+        - flue-venting
+        - electrical-branch-circuit
+        - condensate-drain
+      materialRoles:
+        - heat-exchanger
+        - cabinet
+    links:
+      - predicate: hasPart
+        target: mep.hvac.furnace.heat-exchanger
+        qualifiers: { role: primary-and-secondary-heat-exchanger, sequence: 1 }
+      - predicate: hasPart
+        target: mep.hvac.furnace.cabinet
+        qualifiers: { role: insulated-furnace-cabinet, sequence: 2 }
+      - predicate: compatibleWith
+        target: mep.hvac.heat-pump
+        qualifiers: { interface: ductwork-supply-return, role: dual-fuel-hybrid-air-handler }
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: flue-venting, role: sidewall-sealed-combustion-vent-penetration }
+    guide:
+      summary: Forced-air combustion space-heating furnace burning natural gas, propane, or fuel oil across isolated heat exchangers rated for Annual Fuel Utilization Efficiency (AFUE) per 10 CFR 430 Appendix N / ASHRAE 103.
+      howItWorks: Ignites fuel inside a sealed burner box, pulls combustion gases through primary and condensing secondary stainless heat exchangers via an induced-draft blower, and delivers warmed supply air across an ECM circulating blower.
+
+  - id: mep.hvac.furnace.heat-exchanger
+    kind: referenceDesign
+    label: Condensing stainless steel furnace heat exchanger
+    links:
+      - predicate: madeOf
+        target: material.stainless-steel-304
+        qualifiers: { role: corrosion-resistant condensing heat exchanger }
+    guide:
+      summary: Sealed tubular primary and condensing secondary stainless-steel heat exchangers separating flue combustion products and acidic condensate from conditioned supply air.
+
+  - id: mep.hvac.furnace.cabinet
+    kind: referenceDesign
+    label: Insulated steel furnace cabinet
+    links:
+      - predicate: madeOf
+        target: material.galvanized-sheet-steel
+        qualifiers: { role: foil-insulated galvanized steel cabinet }
+    guide:
+      summary: Air-tight galvanized sheet-steel furnace casing enclosing the burner compartment, heat exchanger, control board, and circulating blower assembly.

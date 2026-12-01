@@ -1,0 +1,133 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.energystar.furnace-full-2026-12-01
+    locator:
+      table: ENERGY STAR Certified Furnaces (i97v-e8au)
+      section: Carrier
+entities:
+- id: product.carrier.condensing-gas-furnaces
+  kind: productModel
+  label: Carrier Condensing Gas Furnaces (ENERGY STAR Certified)
+  description: Carrier Corporation residential condensing natural gas and propane-convertible
+    warm-air furnaces certified under EPA/DOE ENERGY STAR (10 CFR 430 Subpart B Appendix
+    N / ASHRAE 103; 149 certified models spanning 95.0% to 98.5% AFUE).
+  identifiers:
+  - namespace: masterformat
+    value: 23 54 16
+  - namespace: uniformat2
+    value: D3020
+  parameters:
+    fuelType:
+      values:
+      - Natural Gas
+      - Propane Gas
+      evidence:
+      - source: source.energystar.furnace-full-2026-12-01
+        locator:
+          table: ENERGY STAR Certified Furnaces (i97v-e8au)
+          column: fuel_type
+          section: Carrier
+  links:
+  - predicate: manufacturedBy
+    target: actor.carrier
+    evidence:
+    - source: source.energystar.furnace-full-2026-12-01
+      locator:
+        table: ENERGY STAR Certified Furnaces (i97v-e8au)
+        column: brand_name
+        section: Carrier
+  - predicate: realizesDesign
+    target: mep.hvac.furnace
+  - predicate: compatibleWith
+    target: mep.hvac.heat-pump
+    qualifiers:
+      interface: ductwork-supply-return
+      role: dual-fuel-hybrid-air-handler
+  - predicate: compatibleWith
+    target: mep.plumbing
+    qualifiers:
+      interface: fuel-gas-piping
+      role: natural-gas-and-propane-manifold-supply
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: flue-venting
+      role: sidewall-sealed-combustion-vent-penetration
+  - predicate: compatibleWith
+    target: mep
+    qualifiers:
+      interface: electrical-branch-circuit
+      role: dedicated-120v-power-and-24v-thermostat-control
+  - predicate: compatibleWith
+    target: mep.plumbing
+    qualifiers:
+      interface: condensate-drain
+      role: condensing-acidic-flue-condensate-discharge
+  properties:
+  - property: heatingCapacity
+    scope: whole-assembly
+    state: unknown
+    conditions: Rated Btu/h heating output capacity is not published in the EPA/DOE
+      ENERGY STAR Certified Furnaces directory (i97v-e8au); requires supplemental
+      Carrier product specification sheets.
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: Embodied carbon (GWP A1-A3) is not published in the EPA/DOE ENERGY
+      STAR Certified Furnaces directory (i97v-e8au).
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not published in the EPA/DOE ENERGY STAR
+      Certified Furnaces directory (i97v-e8au).
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed furnace cost per conditioned area is not published in the
+      EPA/DOE ENERGY STAR Certified Furnaces directory (i97v-e8au).
+  guide:
+    summary: 149 EPA/DOE ENERGY STAR certified Carrier condensing gas furnaces (141
+      Natural Gas/Propane convertible, 8 Natural Gas) spanning 95.0% to 98.5% AFUE
+      (48 nationwide 'All' tier and 101 'U.S. South Only' tier).
+    tradeoffs: High seasonal combustion efficiency (up to 98.5% AFUE) with broad dual-fuel
+      heat-pump compatibility; requires Category IV sealed PVC/PP flue venting and
+      acidic condensate drainage.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.energystar.furnace-full-2026-12-01
+        locator:
+          table: ENERGY STAR Certified Furnaces (i97v-e8au)
+          section: Carrier
+    links:
+    - predicate: realizesDesign
+      target: mep.hvac.furnace
+    - predicate: madeOf
+      target: material.stainless-steel-304
+      qualifiers:
+        role: condensing stainless steel heat-exchanger
+    - predicate: madeOf
+      target: material.galvanized-sheet-steel
+      qualifiers:
+        role: insulated galvanized steel furnace cabinet
+  variantsTable:
+    csv: condensing-gas-furnaces-skus.csv
+    idTemplate: product.carrier.condensing-gas-furnaces.es-{sku_slug}
+    labelTemplate: '{display_name} [ENERGY STAR {pd_id}]'
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.energystar.furnace-full-2026-12-01
+        locator:
+          table: ENERGY STAR Certified Furnaces (i97v-e8au)
+          row: '{pd_id}'
+    columns:
+      afue:
+        property: afue
+        unit: '%'
+        basis: measured
+        scope: whole-assembly
+        method: 10 CFR 430 Subpart B Appendix N / ASHRAE 103
+        conditions: '{afue_conditions}'

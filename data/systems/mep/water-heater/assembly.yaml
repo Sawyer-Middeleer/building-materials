@@ -1,0 +1,70 @@
+defaults:
+  basis: specification
+  evidence:
+    - source: source.energystar.water-heaters-schema-2026-12-01
+      locator: { section: "metadata", anchor: "pbpq-swnu" }
+
+entities:
+  - id: mep.plumbing.water-heater
+    kind: referenceDesign
+    label: Domestic hot water heater (heat pump, gas tankless & gas storage)
+    identifiers:
+      - { namespace: uniformat2, value: D2020 }
+      - { namespace: masterformat, value: "22 34 00" }
+      - { namespace: ifc, value: IfcBoiler }
+    expectedProfile:
+      properties:
+        - uniformEnergyFactor
+        - firstHourRating
+        - storageVolume
+        - heatingCapacity
+        - gwp
+        - serviceLife
+        - installedCostPerArea
+      parameters:
+        - equipmentConfiguration
+        - fuelType
+        - drawPattern
+      interfaces:
+        - potable-water-piping
+        - electrical-branch-circuit
+        - condensate-drain
+      materialRoles:
+        - tank
+        - heat-exchanger
+    links:
+      - predicate: hasPart
+        target: mep.plumbing.water-heater.tank
+        qualifiers: { role: pressure-vessel-tank-and-jacket, sequence: 1 }
+      - predicate: hasPart
+        target: mep.plumbing.water-heater.heat-exchanger
+        qualifiers: { role: coil-or-burner-heat-exchanger, sequence: 2 }
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: flue-venting, role: sidewall-power-direct-vent-penetration }
+    guide:
+      summary: Residential and light-commercial domestic hot water generator spanning integrated hybrid heat pump water heaters (HPWH), condensing gas tankless units, and high-efficiency storage tanks rated for UEF per 10 CFR 430 Appendix E.
+      howItWorks: Heats potable domestic water either via a top-mounted vapor-compression heat pump module wrapped around an insulated steel tank (UEF 3.3-4.2) or via a modulating condensing gas burner and copper/stainless heat exchanger (UEF 0.90-0.99).
+
+  - id: mep.plumbing.water-heater.tank
+    kind: referenceDesign
+    label: Insulated steel domestic hot water tank & jacket
+    links:
+      - predicate: madeOf
+        target: material.galvanized-sheet-steel
+        qualifiers: { role: outer steel jacket and pressure-vessel tank shell }
+      - predicate: madeOf
+        target: material.stainless-steel-304
+        qualifiers: { role: corrosion-resistant stainless steel tank or flue liner }
+    guide:
+      summary: Pressurized steel domestic hot water storage vessel (or tankless chassis) encased in rigid closed-cell polyurethane foam insulation and a painted sheet-steel outer jacket.
+
+  - id: mep.plumbing.water-heater.heat-exchanger
+    kind: referenceDesign
+    label: Domestic water heater copper heat exchanger / condenser coil
+    links:
+      - predicate: madeOf
+        target: material.copper-acr-tubing
+        qualifiers: { role: copper water heat exchanger or wrap-around refrigerant condenser coil }
+    guide:
+      summary: High-conductivity copper coil transferring heat from hot refrigerant discharge gas (HPWH) or condensing burner flue gases (tankless) directly into potable domestic water.

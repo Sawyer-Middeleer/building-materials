@@ -1,0 +1,11 @@
+id: source.energystar.furnaces-schema-2026-12-01
+kind: source
+label: ENERGY STAR Certified Furnaces Socrata Dataset Schema & Program Metadata (i97v-e8au)
+source:
+  origin: https://data.energystar.gov/api/views/i97v-e8au.json
+  mediaType: application/json
+  sha256: a5425b65ec2b09250dbac8c3e791ea2180d822ade391bfcb9ba64f77d4a66c9c
+  retrievedAt: 2026-12-01T22:27:32.112568+00:00
+  issuer: U.S. Environmental Protection Agency / U.S. Department of Energy (ENERGY
+    STAR)
+revision: 2026-12-01
