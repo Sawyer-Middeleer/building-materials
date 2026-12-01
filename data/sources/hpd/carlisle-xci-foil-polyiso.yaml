@@ -1,0 +1,11 @@
+id: source.hpd.carlisle-xci-foil-polyiso
+kind: source
+label: 'HPD v2.3 #3786220484608: XCI Foil and XCI Foil Class A Plus by Carlisle Construction
+  Materials'
+source:
+  origin: https://hpdrepository.hpd-collaborative.org/repository/HPDs/1370_XCI_Foil_and_XCI_Foil_Class_A_Plus.pdf
+  mediaType: application/pdf
+  sha256: 85e7292ee09d11ba1b31fd279970613cd09c2433a3c8eb156a24bdbdaedcaec8
+  retrievedAt: 2026-12-01T22:00:51.521135+00:00
+  issuer: Carlisle Construction Materials
+revision: 2024-12-13

@@ -1,0 +1,216 @@
+{
+  "batch_id": "crrc-roofing-ib-roof",
+  "spec_id": "crrc-roofing-ib-roof-v1",
+  "target_design": "envelope.roofing.membrane",
+  "generated_at": "2026-12-01T22:08:58.627648+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 20,
+    "silver_rows": 20,
+    "gold_mapped_rows": 12,
+    "quarantined_rows": 8,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 21,
+    "mapped": [
+      "CRRC Product ID",
+      "Initial SRI"
+    ],
+    "ignored": [
+      {
+        "column": "Contact Name",
+        "reason": "Directory administrative contact person; not a technical product attribute."
+      },
+      {
+        "column": "Contact Phone",
+        "reason": "Directory administrative phone number; not a technical product attribute."
+      },
+      {
+        "column": "Website",
+        "reason": "Manufacturer website URL recorded on actor.ib-roof guide.firm.website."
+      }
+    ],
+    "unmapped_residual": [
+      "3 Year SRI",
+      "3 Year Solar Reflectance",
+      "3 Year Thermal Emittance",
+      "Additional brand and model names",
+      "Brand",
+      "Color",
+      "Color Family",
+      "Initial Solar Reflectance",
+      "Initial Thermal Emittance",
+      "Manufacturer",
+      "Model",
+      "Primary Product Type",
+      "Product Class",
+      "Product Market",
+      "Secondary Product Type",
+      "Slope"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "solarReflectanceIndex",
+        "scope": "surface-initial",
+        "count": 133,
+        "median": 90.0,
+        "q1": 54.0,
+        "q3": 98.0,
+        "iqr": 44.0,
+        "mad": 18.0,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "CRRC Rated Roof Products Directory",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+    "directory_total_products": 3258,
+    "directory_total_manufacturers": 183,
+    "directory_total_brands": 706,
+    "directory_by_primary_product_type": {
+      "Metal": 1533,
+      "Coating": 750,
+      "Single-Ply": 301,
+      "Tile": 272,
+      "Asphalt Shingle": 171,
+      "Asphaltic Membrane": 115,
+      "Polymer / Composite": 55,
+      "Liquid-Applied Roof Covering": 51,
+      "Stone/Rock": 7,
+      "Wood": 3
+    },
+    "directory_single_ply_total": 301,
+    "directory_single_ply_by_secondary_type": {
+      "PVC": 120,
+      "TPO": 95,
+      "KEE": 35,
+      "EPDM": 30,
+      "KEE-PVC Sheets": 20,
+      "Hypalon": 1
+    },
+    "target_manufacturer": "IB Roof Systems",
+    "target_brands": [
+      "IB Roof Systems",
+      "IB TPO FB",
+      "IB TPO SM"
+    ],
+    "manufacturer_total_products": 20,
+    "manufacturer_by_primary_product_type": {
+      "Single-Ply": 12,
+      "Coating": 8
+    },
+    "manufacturer_single_ply_products": 12,
+    "manufacturer_single_ply_by_secondary_type": {
+      "PVC": 8,
+      "TPO": 4
+    },
+    "manufacturer_non_single_ply_products": 8,
+    "total_certified_skus_in_scope": 12,
+    "coverage_notes": "Extracted 100% (20/20) of CRRC rows for 'IB Roof Systems': 12 Single-Ply membranes + 8 non-Single-Ply roof products retained in Silver for deterministic design-scope-mismatch quarantine.",
+    "scope_filter": "realizesDesign == envelope.roofing.membrane",
+    "silver_extracted_skus": 20,
+    "ingested_skus": 12,
+    "quarantined_skus": 8
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 10,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.ib-roof.single-ply-membranes.0640-0010",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 1993,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ib-roof.single-ply-membranes.0640-0017",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 3102,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ib-roof.single-ply-membranes.0640-0021",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 3134,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ib-roof.single-ply-membranes.0640-0001",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 1261,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ib-roof.single-ply-membranes.0640-0004",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 1259,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ib-roof.single-ply-membranes.0640-0003",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 1260,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ib-roof.single-ply-membranes.0640-0018",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 3137,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ib-roof.single-ply-membranes.0640-0005",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 1258,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ib-roof.single-ply-membranes.0640-0020",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 3135,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ib-roof.single-ply-membranes.0640-0019",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 3136,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

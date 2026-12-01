@@ -1,0 +1,10 @@
+id: source.agencies.nih.pubchem-vtms
+kind: source
+label: PubChem Compound Summary for CID 76004, Vinyltrimethoxysilane (VTMS, CAS 2768-02-7)
+source:
+  origin: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/2768-02-7/property/MolecularFormula,MolecularWeight,IUPACName,Title/JSON
+  mediaType: application/json
+  sha256: bbc3432a67005a18ba7f8fad7fedef7e7a814dc4b75c26acc6eb165387d99506
+  retrievedAt: 2026-12-01T22:04:14.162256+00:00
+  issuer: National Center for Biotechnology Information (NIH)
+revision: 2026-12-01

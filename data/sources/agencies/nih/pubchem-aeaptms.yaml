@@ -1,0 +1,11 @@
+id: source.agencies.nih.pubchem-aeaptms
+kind: source
+label: PubChem Compound Summary for CID 15659, (Trimethoxysilylpropyl)ethylenediamine
+  (AEAPTMS, CAS 1760-24-3)
+source:
+  origin: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/1760-24-3/property/MolecularFormula,MolecularWeight,IUPACName,Title/JSON
+  mediaType: application/json
+  sha256: 060cbeabc181b4dc66bbd6810d1598a51246131614b541ecb40d74d899e65cb0
+  retrievedAt: 2026-12-01T22:04:13.408378+00:00
+  issuer: National Center for Biotechnology Information (NIH)
+revision: 2026-12-01

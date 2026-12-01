@@ -1,0 +1,11 @@
+id: source.hpd.repository-denominator-2026-12-01
+kind: source
+label: HPD Collaborative Public Repository Live Index & CSI Division Denominators
+  (2026-12-01)
+source:
+  origin: https://hpdrepository.hpd-collaborative.org/_api/search/query?querytext=%27%2A%27&querytemplate=%27%7Bsearchboxquery%7D+FileType%3Apdf%27&querytemplatepropertiesurl=%27querygroup%3A%2F%2Fwebroot%2FPages%2FResults.aspx%3Fgroupname%3DDefault%27&properties=%27ListId%3Ab880853f-ad19-42d5-83a5-e4a3004ec784%2CListItemId%3A33%27&rowlimit=5&startrow=0&trimduplicates=false&refiners=%27CSIDivision%28deephits%3D100000%2Csort%3Dname%2Fascending%2Cfilter%3D1000%2F0%2F%2A%29%2CCSISection%28deephits%3D100000%2Csort%3Dname%2Fascending%2Cfilter%3D10000%2F0%2F%2A%29%2CHPDVersion%28deephits%3D100000%2Csort%3Dname%2Fdescending%2Cfilter%3D25%2F0%2F%2A%29%2CPublicationStatus%28deephits%3D100000%29%27
+  mediaType: application/json
+  sha256: 72b5a446af22478cd62297e8e767387c866acb2058962f8d078aa71012a8e1d2
+  retrievedAt: 2026-12-01T22:00:49.013929+00:00
+  issuer: Health Product Declaration Collaborative (HPDC)
+revision: 2026-12-01

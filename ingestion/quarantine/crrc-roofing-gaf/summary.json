@@ -1,0 +1,8 @@
+{
+  "batch_id": "crrc-roofing-gaf",
+  "quarantined_count": 59,
+  "by_reason": {
+    "design-scope-mismatch": 59
+  },
+  "deduplicated_count": 0
+}

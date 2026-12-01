@@ -1,0 +1,10 @@
+id: source.crrc.rated-roof-products-directory-2026-12-01
+kind: source
+label: CRRC Rated Roof Products Directory (Full Daily CSV Export)
+source:
+  origin: https://portal.coolroofs.org/directory/roof/download
+  mediaType: text/csv
+  sha256: 08cadb5802a3b058bf71671d132123d93fa4ef633c4b860f308e97c76bac37d8
+  retrievedAt: 2026-12-01T21:53:05.509579+00:00
+  issuer: Cool Roof Rating Council (CRRC)
+revision: 2026-12-01

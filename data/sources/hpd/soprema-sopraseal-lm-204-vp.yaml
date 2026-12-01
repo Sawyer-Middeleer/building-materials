@@ -1,0 +1,10 @@
+id: source.hpd.soprema-sopraseal-lm-204-vp
+kind: source
+label: 'HPD v3.0 #802086810624: SOPRASEAL LM 204 VP by SOPREMA'
+source:
+  origin: https://hpdrepository.hpd-collaborative.org/repository/HPDs/124_SOPRASEAL_LM_204_VP.pdf
+  mediaType: application/pdf
+  sha256: 39b045dcf1780aefc9e9e818b8723399204c8610715ae8e163b013e45378d475
+  retrievedAt: 2026-12-01T22:00:57.139245+00:00
+  issuer: SOPREMA
+revision: 2026-06-16

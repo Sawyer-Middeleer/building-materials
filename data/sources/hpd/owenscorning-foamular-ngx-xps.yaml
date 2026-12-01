@@ -1,0 +1,11 @@
+id: source.hpd.owenscorning-foamular-ngx-xps
+kind: source
+label: 'HPD v3.0 #684182508544: FOAMULAR® NGX® INSUL-DRAIN® Extruded Polystyrene (XPS)
+  Rigid Foam Insulation by Owens Corning'
+source:
+  origin: https://hpdrepository.hpd-collaborative.org/repository/HPDs/446_FOAMULAR_NGX_INSUL_DRAIN_Extruded_Polystyrene_XPS_Rigid_Foam_Insulation.pdf
+  mediaType: application/pdf
+  sha256: 22a45939a44ec2f60391a3dbb9cd509a917c4d9bd44d4c246c9e9f0956b21d7e
+  retrievedAt: 2026-12-01T22:00:52.370739+00:00
+  issuer: Owens Corning
+revision: 2025-12-08

@@ -1,0 +1,215 @@
+{
+  "batch_id": "hpd-envelope-chemistry",
+  "created_at": "2026-12-01T22:02:49.679993+00:00",
+  "adapter": "ingestion/adapters/hpd_repo.py",
+  "sources": [
+    {
+      "source_id": "source.hpd.gaf-everguard-tpo",
+      "origin": "https://hpdrepository.hpd-collaborative.org/repository/HPDs/112_EverGuard_TPO_50_80_mil.pdf",
+      "media_type": "application/pdf",
+      "sha256": "f18c2228a5e05940a07e084ca64316a6778458f23d9c48c6a1ff9a818068db5f",
+      "asset_path": ".materials/blobs/f18c2228a5e05940a07e084ca64316a6778458f23d9c48c6a1ff9a818068db5f.pdf",
+      "row_count": 10
+    },
+    {
+      "source_id": "source.hpd.insuwrap-pvc-1500-wmruv",
+      "origin": "https://hpdrepository.hpd-collaborative.org/repository/HPDs/1537_Insuwrap_PVC_1500_WMR_UV.pdf",
+      "media_type": "application/pdf",
+      "sha256": "4840d376bc423fd0a31d8a2853ed1f9b3f540c3afae0126f9de4fe50e21dcd6c",
+      "asset_path": ".materials/blobs/4840d376bc423fd0a31d8a2853ed1f9b3f540c3afae0126f9de4fe50e21dcd6c.pdf",
+      "row_count": 5
+    },
+    {
+      "source_id": "source.hpd.carlisle-xci-foil-polyiso",
+      "origin": "https://hpdrepository.hpd-collaborative.org/repository/HPDs/1370_XCI_Foil_and_XCI_Foil_Class_A_Plus.pdf",
+      "media_type": "application/pdf",
+      "sha256": "85e7292ee09d11ba1b31fd279970613cd09c2433a3c8eb156a24bdbdaedcaec8",
+      "asset_path": ".materials/blobs/85e7292ee09d11ba1b31fd279970613cd09c2433a3c8eb156a24bdbdaedcaec8.pdf",
+      "row_count": 3
+    },
+    {
+      "source_id": "source.hpd.owenscorning-foamular-ngx-xps",
+      "origin": "https://hpdrepository.hpd-collaborative.org/repository/HPDs/446_FOAMULAR_NGX_INSUL_DRAIN_Extruded_Polystyrene_XPS_Rigid_Foam_Insulation.pdf",
+      "media_type": "application/pdf",
+      "sha256": "22a45939a44ec2f60391a3dbb9cd509a917c4d9bd44d4c246c9e9f0956b21d7e",
+      "asset_path": ".materials/blobs/22a45939a44ec2f60391a3dbb9cd509a917c4d9bd44d4c246c9e9f0956b21d7e.pdf",
+      "row_count": 10
+    },
+    {
+      "source_id": "source.hpd.rockwool-cavityrock",
+      "origin": "https://hpdrepository.hpd-collaborative.org/repository/HPDs/941_ROCKWOOL_Cavityrock_Stone_Wool_Insulation_Exterior_Products_unfaced_.pdf",
+      "media_type": "application/pdf",
+      "sha256": "985cae317b2cfc570c438b2c68a22be362905aec6b01e213021bc02f6ec72d5b",
+      "asset_path": ".materials/blobs/985cae317b2cfc570c438b2c68a22be362905aec6b01e213021bc02f6ec72d5b.pdf",
+      "row_count": 5
+    },
+    {
+      "source_id": "source.hpd.certainteed-unfaced-fiberglass",
+      "origin": "https://hpdrepository.hpd-collaborative.org/repository/HPDs/41_Unfaced_Fiberglass_Batt_Wrap_and_Blanket_Insulation_Acrylic_Binder.pdf",
+      "media_type": "application/pdf",
+      "sha256": "2ab5e0cb79bf35ce989ea7777ed924954bbc965efa23c5bfc931a5492b2ce5cf",
+      "asset_path": ".materials/blobs/2ab5e0cb79bf35ce989ea7777ed924954bbc965efa23c5bfc931a5492b2ce5cf.pdf",
+      "row_count": 16
+    },
+    {
+      "source_id": "source.hpd.certainteed-type-x-gypsum",
+      "origin": "https://hpdrepository.hpd-collaborative.org/repository/HPDs/41_CertainTeed_Type_X_Gypsum_Board.pdf",
+      "media_type": "application/pdf",
+      "sha256": "6b641f8aa71351f0abdad1b35122833416c40392bb4aeec8f48f9fce443ad58a",
+      "asset_path": ".materials/blobs/6b641f8aa71351f0abdad1b35122833416c40392bb4aeec8f48f9fce443ad58a.pdf",
+      "row_count": 17
+    },
+    {
+      "source_id": "source.hpd.certainteed-glasroc-sheathing",
+      "origin": "https://hpdrepository.hpd-collaborative.org/repository/HPDs/41_CertainTeed_GlasRoc_Sheathing.pdf",
+      "media_type": "application/pdf",
+      "sha256": "11fc47463a21f657080253aca973f268cfa70f4a34dfa7d3608ac77481084e6e",
+      "asset_path": ".materials/blobs/11fc47463a21f657080253aca973f268cfa70f4a34dfa7d3608ac77481084e6e.pdf",
+      "row_count": 10
+    },
+    {
+      "source_id": "source.hpd.benjaminmoore-ecospec-w373",
+      "origin": "https://hpdrepository.hpd-collaborative.org/repository/HPDs/298_ECO_SPEC_WB_INTERIOR_FLAT_W373_.pdf",
+      "media_type": "application/pdf",
+      "sha256": "58596fb5898860f793b98a841e6dbbae7a3bbbf0c77f9b22e180f2d27a126181",
+      "asset_path": ".materials/blobs/58596fb5898860f793b98a841e6dbbae7a3bbbf0c77f9b22e180f2d27a126181.pdf",
+      "row_count": 3
+    },
+    {
+      "source_id": "source.hpd.soprema-sopraseal-lm-204-vp",
+      "origin": "https://hpdrepository.hpd-collaborative.org/repository/HPDs/124_SOPRASEAL_LM_204_VP.pdf",
+      "media_type": "application/pdf",
+      "sha256": "39b045dcf1780aefc9e9e818b8723399204c8610715ae8e163b013e45378d475",
+      "asset_path": ".materials/blobs/39b045dcf1780aefc9e9e818b8723399204c8610715ae8e163b013e45378d475.pdf",
+      "row_count": 14
+    },
+    {
+      "source_id": "source.hpd.polyamerica-husky-15mil-vapor-barrier",
+      "origin": "https://hpdrepository.hpd-collaborative.org/repository/HPDs/394_Husky_Yellow_Guard_15_mil_Vapor_Barrier.pdf",
+      "media_type": "application/pdf",
+      "sha256": "67a71ef19a6a6c6bcaf88407e1295c5b9803089cc3c5d7a5769228f1b20082aa",
+      "asset_path": ".materials/blobs/67a71ef19a6a6c6bcaf88407e1295c5b9803089cc3c5d7a5769228f1b20082aa.pdf",
+      "row_count": 2
+    },
+    {
+      "source_id": "source.hpd.cimentquebec-element-portland-cement",
+      "origin": "https://hpdrepository.hpd-collaborative.org/repository/HPDs/916_ELEMENT_Portland_Cement.pdf",
+      "media_type": "application/pdf",
+      "sha256": "fc2609a32ba03aeb0744d572fcc0f8e9fea78cd785d426c065d3f4d4706a8290",
+      "asset_path": ".materials/blobs/fc2609a32ba03aeb0744d572fcc0f8e9fea78cd785d426c065d3f4d4706a8290.pdf",
+      "row_count": 1
+    }
+  ],
+  "columns": [
+    "hpd_id",
+    "manufacturer",
+    "product_name",
+    "csi_section",
+    "product_type",
+    "hpd_version",
+    "inventory_format",
+    "threshold_level",
+    "published_date",
+    "expiry_date",
+    "material_group",
+    "material_pct",
+    "substance_name",
+    "cas_rn",
+    "pct_range",
+    "pct_min",
+    "pct_max",
+    "greenscreen_benchmark",
+    "recycled_content",
+    "nano",
+    "substance_role",
+    "hazard_types",
+    "hazard_summary",
+    "substance_notes",
+    "pdf_page"
+  ],
+  "units": {
+    "material_pct": "%",
+    "pct_range": "%",
+    "pct_min": "%",
+    "pct_max": "%"
+  },
+  "footnotes": [
+    "All HPD substance names, CAS RNs, mass-% ranges, GreenScreen benchmarks, and roles are extracted verbatim from archived Bronze HPD PDFs.",
+    "HPDC SharePoint PDFs containing a duplicate embedded 'HTTP/1.0 200 OK' preamble ahead of '%PDF-1.4' had only that spurious transport preamble unwrapped before Bronze import-source archiving.",
+    "Substances disclosed as 'Undisclosed', 'Not Registered', or 'Unknown' are preserved verbatim in Silver and routed to Quarantine rather than fabricating CAS RNs."
+  ],
+  "denominator": {
+    "registry": "HPD Collaborative Public Repository",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.hpd.repository-denominator-2026-12-01",
+    "target_scope": "Wave 1-2 Building Envelope & Interior Materials (CSI Div 03, 06, 07, 09)",
+    "registry_total_hpds": 19082,
+    "published_hpds": 16951,
+    "archived_hpd_documents": 12,
+    "silver_ingredient_rows": 96,
+    "valid_cas_rows": 73,
+    "undisclosed_or_non_cas_rows": 23,
+    "csi_division_denominators": {
+      "00 Procurement and Contracting Requirements": 2,
+      "01 General Requirements": 7,
+      "02 Existing Conditions": 6,
+      "03 Concrete": 997,
+      "04 Masonry": 343,
+      "04: Masonry and Stone": 2,
+      "05 Metals": 146,
+      "06 Wood, Plastics, and Composites": 539,
+      "06410": 1,
+      "07 Therm": 1,
+      "07 Thermal and Moisture Protection": 2302,
+      "08 Openings": 723,
+      "09 Finishes": 6701,
+      "10 Specialties": 465,
+      "11 Equipment": 4,
+      "12 Furnishings": 4606,
+      "13 Special Construction": 5,
+      "14 Conveying Equipment": 42,
+      "22 Plumbing": 62,
+      "23 Heating Ventilating and Air Conditioning": 3,
+      "23 Heating, Ventilating, and Air Conditioning (HVAC)": 100,
+      "26 Electrical": 45,
+      "27 Communications": 179,
+      "28 Electronic Safety and Security": 24,
+      "31 Earthwork": 46,
+      "32 Exterior Improvements": 1616,
+      "33 Utilities": 40,
+      "34 Transportation": 1,
+      "40 Process Integration": 1,
+      "41 Material Processing and Handling Equipment": 2,
+      "45 Industry-Specific Manufacturing Equipment": 26,
+      "Equipment": 1,
+      "N/A": 11,
+      "n/a": 33
+    },
+    "csi_sections_in_batch": [
+      "03 30 00 Cast-in-Place Concrete",
+      "06 16 00 Sheathing",
+      "07 13 00 Sheet Waterproofing",
+      "07 21 00 Thermal Insulation",
+      "07 21 13 Board Insulation",
+      "07 21 13.13 Foam Board Insulation",
+      "07 26 16 Below-Grade Vapor Retarders",
+      "07 27 26 Fluid-Applied Membrane Air Barriers",
+      "07 54 00 Thermoplastic Membrane Roofing",
+      "09 29 00 Gypsum Board",
+      "09 90 00 Painting and Coating"
+    ],
+    "manufacturers_in_batch": [
+      "Benjamin Moore & Co.",
+      "Carlisle Construction Materials",
+      "Ciment Quebec",
+      "GAF",
+      "Owens Corning",
+      "Poly-America, L.P.",
+      "ROCKWOOL Inc.",
+      "SOPREMA",
+      "Saint Gobain",
+      "Waterproofing & Wrapping Products Co. Ltd (Insuwrap)"
+    ],
+    "coverage_notes": "Extracted 96 verbatim HPD substance rows (73 valid CAS RN, 23 undisclosed/non-CAS) from 12 archived Bronze HPD PDFs."
+  }
+}

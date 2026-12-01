@@ -1,0 +1,186 @@
+schemaVersion: 1
+specId: crrc-roofing-gaf-v1
+targetDesign: envelope.roofing.membrane
+
+productModel:
+  id: product.gaf.everguard-single-ply
+  label: "GAF EverGuard Single-Ply Roofing Membranes (CRRC Rated)"
+  description: "GAF EverGuard and EverGuard Extreme CRRC-rated commercial low-slope single-ply roofing membranes across TPO, PVC, and PVC KEE sheets (30 rated Single-Ply SKUs with measured Initial SRI per ANSI/CRRC S100 / ASTM E1980; 59 GAF steep-slope shingles, coatings, metal, and asphaltic membranes isolated in Quarantine)."
+  manufacturedBy: actor.gaf
+  masterformat: "07 54 00"
+  uniformat2: B3010
+  variantIdTemplate: "product.gaf.everguard-single-ply.{sku_slug}"
+  variantLabelTemplate: "{display_name} [CRRC {crrc_id}]"
+  csvFile: everguard-single-ply-skus.csv
+  parameters:
+    finishColor:
+      values: ["Blue", "Bright White", "Brown", "Gray", "Green", "Red", "Red, Brown", "Tan", "Yellow", "Yellow, Tan"]
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", column: "Color", section: "GAF Single-Ply" }
+  links:
+    - predicate: manufacturedBy
+      target: actor.gaf
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", column: "Manufacturer", section: "GAF" }
+    - predicate: realizesDesign
+      target: envelope.roofing.membrane
+    - predicate: compatibleWith
+      target: envelope.walls.wrb
+      qualifiers: { interface: drainage-plane, role: parapet-roof-to-wall-waterproofing }
+    - predicate: compatibleWith
+      target: envelope.walls.continuous-insulation
+      qualifiers: { interface: thermal-envelope-continuity, role: low-slope-roof-insulation-substrate }
+  properties:
+    - property: arealMass
+      scope: whole-assembly
+      state: unknown
+      conditions: "Areal mass is not published in the CRRC Rated Roof Products Directory."
+    - property: gwp
+      scope: A1-A3
+      state: unknown
+      conditions: "Embodied carbon (GWP A1–A3) is not published in the CRRC Rated Roof Products Directory."
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Installed commercial roofing pricing is not published in the CRRC Rated Roof Products Directory."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life is not published in the CRRC Rated Roof Products Directory."
+  guide:
+    summary: "30 CRRC-rated GAF EverGuard and EverGuard Extreme single-ply membranes spanning TPO (17) and PVC/PVC-KEE (13) across architectural color palettes (Initial SRI 28 to 110)."
+    tradeoffs: "Broad color-matched TPO and high-albedo PVC/KEE line (up to Initial SRI 110); 17 newer color SKUs carry interim CRRC Rapid Ratings ('*') retained verbatim in Silver pending 3-year outdoor weathering."
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", section: "GAF Single-Ply" }
+    links:
+      - predicate: realizesDesign
+        target: envelope.roofing.membrane
+
+variantLinks:
+  - predicate: madeOf
+    target: "{membrane_material}"
+    qualifiers: { role: "{membrane_role}" }
+
+derivedColumns:
+  sku_slug:
+    fromContext: crrc_id_slug
+  display_name:
+    fromContext: display_name
+  initial_sri_conditions:
+    fromContext: initial_sri_conditions
+  membrane_material:
+    fromContext: polymer_family
+    valueMap:
+      tpo: material.tpo-roofing-membrane
+      epdm: material.epdm-roofing-membrane
+      pvc: material.pvc-roofing-membrane
+      pvc-kee: material.pvc-roofing-membrane
+  membrane_role:
+    fromContext: polymer_family
+    valueMap:
+      tpo: "reinforced TPO single-ply roofing membrane"
+      epdm: "vulcanized EPDM single-ply roofing membrane"
+      pvc: "plasticized PVC single-ply roofing membrane"
+      pvc-kee: "KEE-plasticized PVC single-ply roofing membrane"
+
+sourceRef:
+  sourceId: source.crrc.rated-roof-products-directory-2026-12-01
+  locatorTemplate:
+    table: "CRRC Rated Roof Products Directory"
+    row: "{crrc_id}"
+
+columns:
+  "CRRC Product ID":
+    disposition: mapped
+    target: locator
+    csvColumn: crrc_id
+    transforms: [strip]
+  "Manufacturer":
+    disposition: unmapped_residual
+    reason: "Modeled at productModel level via manufacturedBy link to actor.gaf."
+  "Brand":
+    disposition: unmapped_residual
+    reason: "Brand label incorporated into variant label via context.display_name."
+  "Model":
+    disposition: unmapped_residual
+    reason: "Model label incorporated into variant label via context.display_name."
+  "Additional brand and model names":
+    disposition: unmapped_residual
+    reason: "Alternate marketing aliases retained verbatim in Silver."
+  "Primary Product Type":
+    disposition: unmapped_residual
+    reason: "Used by quarantineRules.contextPredicates to isolate Single-Ply membranes from Asphalt Shingles, Coatings, Metal, Liquid-Applied, and Asphaltic Membranes."
+  "Secondary Product Type":
+    disposition: unmapped_residual
+    reason: "Used via derivedColumns to map each SKU to material.tpo-roofing-membrane or material.pvc-roofing-membrane."
+  "Color":
+    disposition: unmapped_residual
+    reason: "Modeled as verified productModel.parameters.finishColor and recorded in SRI conditions."
+  "Product Market":
+    disposition: unmapped_residual
+    reason: "CRRC market channel metadata retained verbatim in Silver."
+  "Product Class":
+    disposition: unmapped_residual
+    reason: "CRRC product class metadata retained verbatim in Silver."
+  "Color Family":
+    disposition: unmapped_residual
+    reason: "CRRC color family grouping retained verbatim in Silver."
+  "Initial Solar Reflectance":
+    disposition: unmapped_residual
+    reason: "Initial solar reflectance (ASTM C1549) has no separate propertyGuide; preserved verbatim in Silver and cited in Initial SRI conditions."
+  "3 Year Solar Reflectance":
+    disposition: unmapped_residual
+    reason: "Contains CRRC Rapid Rating ('*') interim simulated values; preserved verbatim in Silver."
+  "Initial Thermal Emittance":
+    disposition: unmapped_residual
+    reason: "Roof radiative thermal emittance (ASTM C1371) differs from glazing correctedEmissivity; preserved verbatim in Silver and cited in Initial SRI conditions."
+  "3 Year Thermal Emittance":
+    disposition: unmapped_residual
+    reason: "Contains CRRC Rapid Rating ('*') interim simulated values; preserved verbatim in Silver."
+  "Initial SRI":
+    disposition: mapped
+    target: property
+    property: solarReflectanceIndex
+    csvColumn: sri_initial
+    unit: "1"
+    scope: surface-initial
+    basis: measured
+    method: "ANSI/CRRC S100 / ASTM E1980"
+    conditions: "{initial_sri_conditions}"
+    transforms: [strip, parse_float]
+  "3 Year SRI":
+    disposition: unmapped_residual
+    reason: "Contains 17 CRRC Rapid Rating ('*') interim laboratory-aged simulated values alongside 3-year outdoor measured values; retained verbatim in Silver to avoid conflating simulated and measured ratings."
+  "Slope":
+    disposition: unmapped_residual
+    reason: "CRRC slope applicability retained verbatim in Silver and cited in Initial SRI conditions."
+  "Contact Name":
+    disposition: ignored
+    reason: "Directory administrative contact person; not a technical product attribute."
+  "Contact Phone":
+    disposition: ignored
+    reason: "Directory administrative phone number; not a technical product attribute."
+  "Website":
+    disposition: ignored
+    reason: "Manufacturer website URL recorded on actor.gaf guide.firm.website."
+
+quarantineRules:
+  contextPredicates:
+    primary_product_type_not_in: ["Single-Ply"]
+    polymer_family_not_in: ["tpo", "epdm", "pvc", "pvc-kee"]
+  requiredMetrics: ["Initial SRI"]
+  sentinelToUnknownColumns: []
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD", "Pending"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  solarReflectanceIndex: { hardMin: -30.0, hardMax: 130.0, softMin: -10.0, softMax: 115.0, unit: "1" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

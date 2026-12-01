@@ -1,0 +1,11 @@
+id: source.agencies.nih.pubchem-dphp
+kind: source
+label: PubChem Compound Summary for CID 92344, Bis(2-propylheptyl)phthalate (DPHP,
+  CAS 53306-54-0)
+source:
+  origin: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/53306-54-0/property/MolecularFormula,MolecularWeight,IUPACName,Title/JSON
+  mediaType: application/json
+  sha256: 472fb373621e2d875b3695b61211bdaab8621e2e878b130c58a9da3a6698a3c8
+  retrievedAt: 2026-12-01T22:04:08.126027+00:00
+  issuer: National Center for Biotechnology Information (NIH)
+revision: 2026-12-01

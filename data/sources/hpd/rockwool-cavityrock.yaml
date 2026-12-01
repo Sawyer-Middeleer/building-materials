@@ -1,0 +1,11 @@
+id: source.hpd.rockwool-cavityrock
+kind: source
+label: 'HPD v2.3 #218005801984: ROCKWOOL Cavityrock®: Stone Wool Insulation, Exterior
+  Products (unfaced) by ROCKWOOL Inc.'
+source:
+  origin: https://hpdrepository.hpd-collaborative.org/repository/HPDs/941_ROCKWOOL_Cavityrock_Stone_Wool_Insulation_Exterior_Products_unfaced_.pdf
+  mediaType: application/pdf
+  sha256: 985cae317b2cfc570c438b2c68a22be362905aec6b01e213021bc02f6ec72d5b
+  retrievedAt: 2026-12-01T22:00:53.230224+00:00
+  issuer: ROCKWOOL Inc.
+revision: 2025-05-13

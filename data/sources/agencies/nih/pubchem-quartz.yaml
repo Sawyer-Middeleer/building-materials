@@ -1,0 +1,10 @@
+id: source.agencies.nih.pubchem-quartz
+kind: source
+label: PubChem Compound Summary for CID 24261, Crystalline Silica / Quartz (CAS 14808-60-7)
+source:
+  origin: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/14808-60-7/property/MolecularFormula,MolecularWeight,IUPACName,Title/JSON
+  mediaType: application/json
+  sha256: 89ab39de30f27f77a0f5609239a865aee220b10fbf7ff2da5cf64098d76dc27d
+  retrievedAt: 2026-12-01T22:04:11.147337+00:00
+  issuer: National Center for Biotechnology Information (NIH)
+revision: 2026-12-01

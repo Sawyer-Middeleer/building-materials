@@ -1,0 +1,101 @@
+{
+  "batch_id": "crrc-roofing-duro-last",
+  "created_at": "2026-12-01T21:56:58.158687+00:00",
+  "adapter": "ingestion/adapters/crrc_roofing.py",
+  "sources": [
+    {
+      "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+      "origin": "https://portal.coolroofs.org/directory/roof/download",
+      "media_type": "text/csv",
+      "sha256": "08cadb5802a3b058bf71671d132123d93fa4ef633c4b860f308e97c76bac37d8",
+      "asset_path": ".materials/blobs/08cadb5802a3b058bf71671d132123d93fa4ef633c4b860f308e97c76bac37d8.csv",
+      "row_count": 27
+    }
+  ],
+  "columns": [
+    "CRRC Product ID",
+    "Manufacturer",
+    "Brand",
+    "Model",
+    "Additional brand and model names",
+    "Primary Product Type",
+    "Secondary Product Type",
+    "Color",
+    "Product Market",
+    "Product Class",
+    "Color Family",
+    "Initial Solar Reflectance",
+    "3 Year Solar Reflectance",
+    "Initial Thermal Emittance",
+    "3 Year Thermal Emittance",
+    "Initial SRI",
+    "3 Year SRI",
+    "Slope",
+    "Contact Name",
+    "Contact Phone",
+    "Website"
+  ],
+  "units": {
+    "Initial Solar Reflectance": "1",
+    "3 Year Solar Reflectance": "1",
+    "Initial Thermal Emittance": "1",
+    "3 Year Thermal Emittance": "1",
+    "Initial SRI": "1",
+    "3 Year SRI": "1"
+  },
+  "footnotes": [
+    "This export of the CRRC Rated Products Directory is generated once per day, so may differ slightly from the online version. For the most current version of the Directory, please see coolroofs.org/directory/",
+    "*CRRC Rapid Ratings: These are interim laboratory-aged values that simulate weathered values. These values will be replaced with the measured three-year aged values upon completion of the weathering process. SRI values calculated using Rapid Ratings may change once the aged rating replaces the interim rating."
+  ],
+  "denominator": {
+    "registry": "CRRC Rated Roof Products Directory",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+    "directory_total_products": 3258,
+    "directory_total_manufacturers": 183,
+    "directory_total_brands": 706,
+    "directory_by_primary_product_type": {
+      "Metal": 1533,
+      "Coating": 750,
+      "Single-Ply": 301,
+      "Tile": 272,
+      "Asphalt Shingle": 171,
+      "Asphaltic Membrane": 115,
+      "Polymer / Composite": 55,
+      "Liquid-Applied Roof Covering": 51,
+      "Stone/Rock": 7,
+      "Wood": 3
+    },
+    "directory_single_ply_total": 301,
+    "directory_single_ply_by_secondary_type": {
+      "PVC": 120,
+      "TPO": 95,
+      "KEE": 35,
+      "EPDM": 30,
+      "KEE-PVC Sheets": 20,
+      "Hypalon": 1
+    },
+    "target_manufacturer": "Amrize Building Envelope LLC d/b/a Duro-Last",
+    "target_brands": [
+      "DURO-SHIELD™",
+      "Duro-Fleece Plus",
+      "Duro-Last",
+      "Duro-TECH /Duro-Tech Fleece",
+      "Duro-Tuff",
+      "Duro-Tuff/Duro-Fleece"
+    ],
+    "manufacturer_total_products": 27,
+    "manufacturer_by_primary_product_type": {
+      "Single-Ply": 26,
+      "Coating": 1
+    },
+    "manufacturer_single_ply_products": 26,
+    "manufacturer_single_ply_by_secondary_type": {
+      "PVC": 22,
+      "TPO": 4
+    },
+    "manufacturer_non_single_ply_products": 1,
+    "total_certified_skus_in_scope": 26,
+    "coverage_notes": "Extracted 100% (27/27) of CRRC rows for 'Amrize Building Envelope LLC d/b/a Duro-Last': 26 Single-Ply membranes + 1 non-Single-Ply roof products retained in Silver for deterministic design-scope-mismatch quarantine."
+  }
+}

@@ -155,3 +155,150 @@ entities:
         formula: "-(CH2-CH2)x-(CH2-CH(CH3))y-(diene)z-"
         category: Thermoset synthetic elastomer
         role: Single-ply roofing membrane & weather-seal elastomer
+
+  - id: chem.ep-copolymer
+    kind: chemicalEntity
+    label: Ethylene-propylene thermoplastic polyolefin copolymer
+    identifiers:
+      - namespace: cas
+        value: "9010-79-1"
+    guide:
+      summary: Heat-weldable ethylene-propylene copolymer forming the primary polymer matrix (60–75% by mass) of reinforced TPO single-ply roofing membranes.
+      chemistry:
+        formula: "-(C2H4)m-(C3H6)n-"
+        category: Thermoplastic polyolefin copolymer
+        role: Primary TPO roofing polymer matrix
+
+  - id: chem.pet
+    kind: chemicalEntity
+    label: Polyethylene terephthalate (PET) polyester fiber
+    identifiers:
+      - namespace: cas
+        value: "25038-59-9"
+    guide:
+      summary: High-tenacity woven or weft-inserted polyester scrim embedded inside single-ply TPO and PVC roofing membranes for dimensional stability, puncture resistance, and wind-uplift strength.
+      chemistry:
+        formula: "(C10H8O4)n"
+        category: Thermoplastic polyester
+        role: Single-ply roofing scrim reinforcement
+
+  - id: chem.dphp
+    kind: chemicalEntity
+    label: Dipropylheptyl phthalate (DPHP) plasticizer
+    identifiers:
+      - namespace: cas
+        value: "53306-54-0"
+    guide:
+      summary: High-molecular-weight C10 phthalate ester plasticizer imparting low-volatility flexibility and weatherability to extruded PVC single-ply roofing membranes (20–40% by mass).
+      chemistry:
+        formula: "C28H46O4"
+        molarMass: "446.7 g/mol"
+        category: High-molecular-weight ester plasticizer
+        role: Flexible PVC membrane plasticizer
+
+  - id: chem.pir-foam
+    kind: chemicalEntity
+    label: Polyisocyanurate (PIR) thermoset foam polymer
+    identifiers:
+      - namespace: cas
+        value: "9063-78-9"
+    guide:
+      summary: Trimerized isocyanurate-ring thermoset rigid foam matrix (70–80% by mass) providing high thermal resistance and char-forming fire performance in polyiso insulation boards.
+      chemistry:
+        formula: "[-C3N3O3-(R)-]n"
+        category: Thermoset polyisocyanurate polymer
+        role: Closed-cell rigid insulation foam matrix
+
+  - id: chem.pentane
+    kind: chemicalEntity
+    label: n-Pentane (C5H12) hydrocarbon blowing agent
+    identifiers:
+      - namespace: cas
+        value: "109-66-0"
+    guide:
+      summary: Zero-ODP, ultra-low-GWP aliphatic hydrocarbon blowing agent trapped within closed polyisocyanurate foam cells (0–10% by mass) to achieve high R-value per inch.
+      chemistry:
+        formula: "C5H12"
+        molarMass: "72.15 g/mol"
+        category: Aliphatic hydrocarbon
+        role: Low-GWP rigid foam blowing agent
+
+  - id: chem.poly-fr-sbs
+    kind: chemicalEntity
+    label: Brominated styrene-butadiene polymeric flame retardant (Polymeric FR)
+    identifiers:
+      - namespace: cas
+        value: "1195978-93-8"
+    guide:
+      summary: High-molecular-weight brominated styrene-butadiene copolymer (0.5–1.5% by mass) replacing legacy HBCD in extruded polystyrene (XPS) foam boards to meet ASTM E84 flame-spread limits with low bioaccumulation.
+      chemistry:
+        formula: "-(C8H8)x-(C4H6Br2)y-"
+        category: Polymeric brominated flame retardant
+        role: HBCD-free XPS flame retardant
+
+  - id: chem.pf-resin
+    kind: chemicalEntity
+    label: Phenol-formaldehyde thermoset binder resin
+    identifiers:
+      - namespace: cas
+        value: "9003-35-4"
+    guide:
+      summary: Cross-linked phenolic thermoset resin cured at low dosage (0–5% by mass) to bond volcanic stone wool mineral fibers into rigid boards and semi-rigid batts.
+      chemistry:
+        formula: "[-C6H3(OH)-CH2-]n"
+        category: Phenolic thermoset polymer
+        role: Mineral wool fiber binder
+
+  - id: chem.pmhs
+    kind: chemicalEntity
+    label: Poly(methylhydrosiloxane) (PMHS) hydrophobic silicone
+    identifiers:
+      - namespace: cas
+        value: "63148-57-2"
+    guide:
+      summary: Reactive methyl-hydrogen silicone polymer added at 0.20–0.35% by mass to exterior gypsum sheathing cores to impart bulk liquid-water repellency while keeping the core vapor-open.
+      chemistry:
+        formula: "-[SiH(CH3)-O-]n"
+        category: Organosiloxane polymer
+        role: Hydrophobic gypsum core water-repellent additive
+
+  - id: chem.mma-ba-copolymer
+    kind: chemicalEntity
+    label: Methyl methacrylate / butyl acrylate copolymer (100% acrylic latex)
+    identifiers:
+      - namespace: cas
+        value: "25852-37-3"
+    guide:
+      summary: Zero-VOC waterborne acrylic copolymer dispersion (20–25% by mass) coalescing into a scrub-resistant, low-odor interior architectural paint film.
+      chemistry:
+        formula: "-(C5H8O2)x-(C7H12O2)y-"
+        category: Waterborne acrylic copolymer
+        role: Architectural latex paint binder
+
+  - id: chem.aeaptms
+    kind: chemicalEntity
+    label: Aminoethyl-aminopropyl-trimethoxysilane (AEAPTMS)
+    identifiers:
+      - namespace: cas
+        value: "1760-24-3"
+    guide:
+      summary: Bifunctional aminosilane coupling agent (0.5–1.0% by mass) promoting primerless wet-substrate adhesion of fluid-applied STPE flashing membranes to wood, concrete, masonry, and metal.
+      chemistry:
+        formula: "C8H22N2O3Si"
+        molarMass: "222.36 g/mol"
+        category: Organosilane coupling agent
+        role: STPE flashing adhesion promoter
+
+  - id: chem.vtms
+    kind: chemicalEntity
+    label: Vinyltrimethoxysilane (VTMS) moisture scavenger
+    identifiers:
+      - namespace: cas
+        value: "2768-02-7"
+    guide:
+      summary: Reactive alkoxysilane moisture scavenger (0.1–1.0% by mass) stabilizing single-component STPE liquid-applied membranes in storage and cross-linking during ambient moisture cure.
+      chemistry:
+        formula: "C5H12O3Si"
+        molarMass: "148.23 g/mol"
+        category: Alkoxysilane cross-linker
+        role: STPE moisture scavenger & shelf stabilizer

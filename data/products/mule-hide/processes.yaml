@@ -1,0 +1,27 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.crrc.rated-roof-products-directory-2026-12-01
+      locator: { table: "CRRC Rated Roof Products Directory", section: "Mule-Hide Single-Ply" }
+
+entities:
+  - id: process.fabrication.mule-hide-single-ply
+    kind: process
+    label: Mule-Hide TPO, EPDM, and PVC/KEE single-ply roofing membrane manufacturing
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.mule-hide
+        qualifiers: { role: commercial single-ply roofing membrane manufacturer }
+      - predicate: uses
+        target: material.tpo-roofing-membrane
+        qualifiers: { role: reinforced TPO single-ply roofing sheet }
+      - predicate: uses
+        target: material.epdm-roofing-membrane
+        qualifiers: { role: vulcanized EPDM single-ply roofing sheet }
+      - predicate: uses
+        target: material.pvc-roofing-membrane
+        qualifiers: { role: plasticized PVC and PVC-KEE single-ply roofing sheet }
+      - predicate: produces
+        target: product.mule-hide.single-ply-membranes
+        qualifiers: { role: finished CRRC-rated single-ply roofing membrane rolls }

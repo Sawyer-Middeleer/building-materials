@@ -1,0 +1,10 @@
+id: source.agencies.nih.pubchem-magnesium-hydroxide
+kind: source
+label: PubChem Compound Summary for CID 73981, Magnesium Hydroxide (CAS 1309-42-8)
+source:
+  origin: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/1309-42-8/property/MolecularFormula,MolecularWeight,IUPACName,Title/JSON
+  mediaType: application/json
+  sha256: 17a32ab53df616a94610c383ac7532c9e6e110dff3acec75875b3f6eb6a7091c
+  retrievedAt: 2026-12-01T22:04:08.880703+00:00
+  issuer: National Center for Biotechnology Information (NIH)
+revision: 2026-12-01

@@ -966,3 +966,254 @@ registries:
             spotChecksPassed: 3
             reportPath: ingestion/reports/epd-concrete-cemex-report.json
         notes: "Verified Holcim ECOPact ready-mix concrete C20/25–C30/37 (ÖKOBAUDAT, 12 Gold) and CEMEX Vertua low-carbon ready-mix (Environdec, 3 Gold + 2 quarantined)."
+
+  crrc_roofing_wave3:
+    name: Cool Roof Rating Council (CRRC) Rated Roof Products Directory
+    targetDesign: envelope.roofing.membrane
+    adapter: ingestion/adapters/crrc_roofing.py
+    asOf: "2026-12-01"
+    directorySourceId: source.crrc.rated-roof-products-directory-2026-12-01
+    endpoint: https://portal.coolroofs.org/directory/roof/download
+    scopeFilter: "realizesDesign == envelope.roofing.membrane (Primary Product Type == Single-Ply)"
+    notes: >
+      Full daily CRRC Rated Roof Products Directory CSV (1.02 MiB, <= 32 MiB asset cap) archived
+      immutably as source.crrc.rated-roof-products-directory-2026-12-01. Covers 3,258 rated roof
+      products across 183 manufacturers and 706 brands (301 Single-Ply across 31 manufacturers).
+      Wave 3 Track A ingested 100% of CRRC rows for 6 Tier-1 North American single-ply brands
+      spanning TPO, PVC/PVC-KEE, and EPDM, isolating all 161 non-Single-Ply products (Coatings,
+      Asphaltic Membranes, Metal Roof Panels, Asphalt Shingles, Liquid-Applied Roof Coverings)
+      via deterministic design-scope-mismatch Quarantine.
+
+    denominator:
+      totalRatedProducts: 3258
+      totalManufacturers: 183
+      totalBrands: 706
+      byPrimaryProductType:
+        Metal: 1533
+        Coating: 750
+        Single-Ply: 301
+        Tile: 272
+        Asphalt Shingle: 171
+        Asphaltic Membrane: 115
+        Polymer / Composite: 55
+        Liquid-Applied Roof Covering: 51
+        Stone/Rock: 7
+        Wood: 3
+      singlePlyTotal: 301
+      singlePlyManufacturers: 31
+      singlePlyBySecondaryType:
+        PVC: 120
+        TPO: 95
+        KEE: 35
+        EPDM: 30
+        KEE-PVC Sheets: 20
+        Hypalon: 1
+
+    summary:
+      wave3TargetBrands: 6
+      wave3VerifiedBrands: 6
+      wave3VerifiedModels: 6
+      wave3BronzeRows: 294
+      wave3SilverExtractedRows: 294
+      wave3VerifiedGoldSkus: 133
+      wave3VerifiedGoldByPolymer:
+        pvcAndPvcKee: 74
+        tpo: 46
+        epdm: 13
+      wave3SinglePlySharePct: 44.19
+      wave3QuarantinedRows: 161
+      wave3QuarantinedByProductType:
+        Coating: 80
+        Asphaltic Membrane: 38
+        Metal: 26
+        Asphalt Shingle: 16
+        Liquid-Applied Roof Covering: 1
+      wave3DeduplicatedRows: 0
+      wave3SpotChecksPassed: 60
+      wave3SpotChecksRequested: 60
+      roofingDesignTotalModels: 10
+      roofingDesignTotalVariants: 155
+      roofingDesignCatalogGaps: 0
+
+    brands:
+      - slug: elevate
+        name: Elevate (Amrize Building Envelope LLC)
+        wave: wave-3
+        status: verified
+        crrcManufacturer: "Amrize Building Envelope LLC"
+        modelId: product.elevate.single-ply-membranes
+        actor: actor.elevate
+        polymers: [TPO, PVC, KEE-PVC, KEE, EPDM]
+        sriScopesMapped: [surface-initial, surface-aged-3yr]
+        denominator:
+          manufacturerTotalProducts: 106
+          singlePlyProducts: 35
+          nonSinglePlyProducts: 71
+          silverExtractedRows: 106
+          goldMappedSkus: 35
+          quarantinedRows: 71
+          spotChecksPassed: 10
+        reportPath: ingestion/reports/crrc-roofing-elevate-report.json
+        notes: "Elevate & GenFlex single-ply lines (15 TPO, 17 PVC/KEE, 3 EPDM; 0 Rapid Ratings — both Initial and measured 3-year weathered SRI mapped); 71 Metal/Coating/Asphaltic Membrane rows quarantined as design-scope-mismatch."
+
+      - slug: gaf
+        name: GAF
+        wave: wave-3
+        status: verified
+        crrcManufacturer: "GAF"
+        modelId: product.gaf.everguard-single-ply
+        actor: actor.gaf
+        polymers: [TPO, PVC, KEE-PVC, KEE]
+        sriScopesMapped: [surface-initial]
+        denominator:
+          manufacturerTotalProducts: 89
+          singlePlyProducts: 30
+          nonSinglePlyProducts: 59
+          silverExtractedRows: 89
+          goldMappedSkus: 30
+          quarantinedRows: 59
+          spotChecksPassed: 10
+        reportPath: ingestion/reports/crrc-roofing-gaf-report.json
+        notes: "EverGuard & EverGuard Extreme single-ply lines (17 TPO, 13 PVC/KEE; 17 interim '*' Rapid Ratings retained verbatim in Silver); 59 Coatings, Asphalt Shingles, Metal, Asphaltic Membranes, and Liquid-Applied rows quarantined."
+
+      - slug: duro-last
+        name: Duro-Last
+        wave: wave-3
+        status: verified
+        crrcManufacturer: "Amrize Building Envelope LLC d/b/a Duro-Last"
+        modelId: product.duro-last.single-ply-membranes
+        actor: actor.duro-last
+        polymers: [PVC, TPO]
+        sriScopesMapped: [surface-initial]
+        denominator:
+          manufacturerTotalProducts: 27
+          singlePlyProducts: 26
+          nonSinglePlyProducts: 1
+          silverExtractedRows: 27
+          goldMappedSkus: 26
+          quarantinedRows: 1
+          spotChecksPassed: 10
+        reportPath: ingestion/reports/crrc-roofing-duro-last-report.json
+        notes: "Prefabricated Duro-Last/Duro-Tuff/Duro-Fleece PVC (22) & Duro-Tech TPO (4) reaching Initial SRI 111; 1 Coating row quarantined."
+
+      - slug: versico
+        name: Versico Roofing Systems
+        wave: wave-3
+        status: verified
+        crrcManufacturer: "Versico Incorporated"
+        modelId: product.versico.single-ply-membranes
+        actor: actor.versico
+        polymers: [EPDM, PVC, KEE, TPO]
+        sriScopesMapped: [surface-initial]
+        denominator:
+          manufacturerTotalProducts: 22
+          singlePlyProducts: 19
+          nonSinglePlyProducts: 3
+          silverExtractedRows: 22
+          goldMappedSkus: 19
+          quarantinedRows: 3
+          spotChecksPassed: 10
+        reportPath: ingestion/reports/crrc-roofing-versico-report.json
+        notes: "VersiGard/VersiFleece EPDM (8), VersiFlex PVC/KEE HP (8), and VersiWeld TPO (3); 3 X-Tenda Coat rows quarantined."
+
+      - slug: mule-hide
+        name: Mule-Hide Products Co., Inc.
+        wave: wave-3
+        status: verified
+        crrcManufacturer: "Mule-Hide Products Co., Inc."
+        modelId: product.mule-hide.single-ply-membranes
+        actor: actor.mule-hide
+        polymers: [PVC, KEE, TPO, EPDM]
+        sriScopesMapped: [surface-initial, surface-aged-3yr]
+        denominator:
+          manufacturerTotalProducts: 30
+          singlePlyProducts: 11
+          nonSinglePlyProducts: 19
+          silverExtractedRows: 30
+          goldMappedSkus: 11
+          quarantinedRows: 19
+          spotChecksPassed: 10
+        reportPath: ingestion/reports/crrc-roofing-mule-hide-report.json
+        notes: "Mule-Hide PVC/KEE HP (6), TPO-C (3), and EPDM (2; 0 Rapid Ratings — both Initial and measured 3-year weathered SRI mapped); 19 Asphaltic Membrane & Coating rows quarantined."
+
+      - slug: ib-roof
+        name: IB Roof Systems
+        wave: wave-3
+        status: verified
+        crrcManufacturer: "IB Roof Systems"
+        modelId: product.ib-roof.single-ply-membranes
+        actor: actor.ib-roof
+        polymers: [PVC, TPO]
+        sriScopesMapped: [surface-initial]
+        denominator:
+          manufacturerTotalProducts: 20
+          singlePlyProducts: 12
+          nonSinglePlyProducts: 8
+          silverExtractedRows: 20
+          goldMappedSkus: 12
+          quarantinedRows: 8
+          spotChecksPassed: 10
+        reportPath: ingestion/reports/crrc-roofing-ib-roof-report.json
+        notes: "IB PVC/ChemGuard (8) & IB TPO (4); 8 Coating rows quarantined."
+
+  hpd_chemistry_wave3:
+    name: HPD Collaborative Public Repository & PubChem PUG REST (L3 Material/CAS Chemistry)
+    layer: L3-material-cas-chemistry-enrichment
+    adapter: ingestion/adapters/hpd_repo.py
+    asOf: "2026-12-01"
+    denominatorSourceId: source.hpd.repository-denominator-2026-12-01
+    endpoint: https://hpdrepository.hpd-collaborative.org/
+    reportPath: ingestion/reports/hpd-envelope-chemistry-report.json
+    notes: >
+      Live unauthenticated HPD Collaborative Public Repository denominator captured as
+      source.hpd.repository-denominator-2026-12-01 (19,082 indexed HPDs; 16,951 Published).
+      Wave 3 Track B archived 12 flagship primary HPD v2.2/v2.3/v3.0 PDFs across CSI Divisions
+      03, 06, 07, and 09 plus PubChem PUG REST CAS references, extracted 96 verbatim substance
+      rows (73 CAS-verified across 56 unique valid CAS RNs; 23 Undisclosed/Not Registered rows
+      honestly isolated in Quarantine), minted 16 new unique-CAS chemicalEntity nodes and
+      material.pvc-roofing-membrane (with primary HPD/PubChem composition and bitumen
+      incompatibility), and enriched 11 existing envelope/interior materials with zero atomic gaps.
+
+    denominator:
+      registryTotalHpds: 19082
+      publishedHpds: 16951
+      byVersion:
+        hpd_v3_0: 5949
+        hpd_v2_3: 6620
+        hpd_v2_2: 1740
+      keyCsiDivisions:
+        div03_concrete: 997
+        div04_masonry: 345
+        div05_metals: 146
+        div06_wood_plastics_composites: 539
+        div07_thermal_moisture_protection: 2302
+        div08_openings: 723
+        div09_finishes: 6701
+
+    summary:
+      archivedHpdDocuments: 12
+      archivedHpdBronzeSources: 13
+      archivedPubchemBronzeSources: 10
+      silverIngredientRows: 96
+      casVerifiedRows: 73
+      uniqueValidCasInSilver: 56
+      quarantinedUndisclosedRows: 23
+      hop3PdfPageCasChecksPassed: 73
+      hop3PdfPageCasChecksTotal: 73
+      newChemicalEntitiesMinted: 16
+      totalGoldChemicalEntities: 53
+      newMaterialsMinted: 1
+      existingMaterialsEnriched: 11
+      totalGoldMaterials: 47
+      atomicMaterialAndChemicalGaps: 0
+      fullCorpusPostWave3:
+        nodes: 2376
+        statements: 19293
+        citations: 19315
+        productModels: 68
+        productVariants: 1591
+        sources: 422
+        auditErrors: 0
+        e2eTestsPassed: 4
+        e2eTestsTotal: 4
+

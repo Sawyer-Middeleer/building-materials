@@ -1,0 +1,196 @@
+schemaVersion: 1
+specId: crrc-roofing-mule-hide-v1
+targetDesign: envelope.roofing.membrane
+
+productModel:
+  id: product.mule-hide.single-ply-membranes
+  label: "Mule-Hide Single-Ply Roofing Membranes (CRRC Rated)"
+  description: "Mule-Hide Products Co., Inc. CRRC-rated commercial low-slope single-ply roofing membranes across TPO-C, vulcanized EPDM, PVC, and PVC KEE HP (11 rated Single-Ply SKUs with measured Initial and 3-year weathered SRI per ANSI/CRRC S100 / ASTM E1980)."
+  manufacturedBy: actor.mule-hide
+  masterformat: "07 54 00"
+  uniformat2: B3010
+  variantIdTemplate: "product.mule-hide.single-ply-membranes.{sku_slug}"
+  variantLabelTemplate: "{display_name} [CRRC {crrc_id}]"
+  csvFile: single-ply-membranes-skus.csv
+  parameters:
+    finishColor:
+      values: ["Black", "Bright White", "Gray", "Tan"]
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", column: "Color", section: "Mule-Hide Single-Ply" }
+  links:
+    - predicate: manufacturedBy
+      target: actor.mule-hide
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", column: "Manufacturer", section: "Mule-Hide Products Co., Inc." }
+    - predicate: realizesDesign
+      target: envelope.roofing.membrane
+    - predicate: compatibleWith
+      target: envelope.walls.wrb
+      qualifiers: { interface: drainage-plane, role: parapet-roof-to-wall-waterproofing }
+    - predicate: compatibleWith
+      target: envelope.walls.continuous-insulation
+      qualifiers: { interface: thermal-envelope-continuity, role: low-slope-roof-insulation-substrate }
+  properties:
+    - property: arealMass
+      scope: whole-assembly
+      state: unknown
+      conditions: "Areal mass is not published in the CRRC Rated Roof Products Directory."
+    - property: gwp
+      scope: A1-A3
+      state: unknown
+      conditions: "Embodied carbon (GWP A1–A3) is not published in the CRRC Rated Roof Products Directory."
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Installed commercial roofing pricing is not published in the CRRC Rated Roof Products Directory."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life is not published in the CRRC Rated Roof Products Directory."
+  guide:
+    summary: "11 CRRC-rated Mule-Hide single-ply membranes spanning PVC/PVC KEE HP (6), TPO-C (3), and EPDM (2) with 100% measured Initial SRI (7 to 110) and 3-year outdoor weathered SRI (2 to 88)."
+    tradeoffs: "Complete 3-year outdoor aged SRI dataset across all three single-ply polymer chemistries; 19 non-single-ply Mule-Hide asphaltic membranes and roof coatings are cleanly isolated in Quarantine."
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", section: "Mule-Hide Single-Ply" }
+    links:
+      - predicate: realizesDesign
+        target: envelope.roofing.membrane
+
+variantLinks:
+  - predicate: madeOf
+    target: "{membrane_material}"
+    qualifiers: { role: "{membrane_role}" }
+
+derivedColumns:
+  sku_slug:
+    fromContext: crrc_id_slug
+  display_name:
+    fromContext: display_name
+  initial_sri_conditions:
+    fromContext: initial_sri_conditions
+  aged_sri_conditions:
+    fromContext: aged_sri_conditions
+  membrane_material:
+    fromContext: polymer_family
+    valueMap:
+      tpo: material.tpo-roofing-membrane
+      epdm: material.epdm-roofing-membrane
+      pvc: material.pvc-roofing-membrane
+      pvc-kee: material.pvc-roofing-membrane
+  membrane_role:
+    fromContext: polymer_family
+    valueMap:
+      tpo: "reinforced TPO single-ply roofing membrane"
+      epdm: "vulcanized EPDM single-ply roofing membrane"
+      pvc: "plasticized PVC single-ply roofing membrane"
+      pvc-kee: "KEE-plasticized PVC single-ply roofing membrane"
+
+sourceRef:
+  sourceId: source.crrc.rated-roof-products-directory-2026-12-01
+  locatorTemplate:
+    table: "CRRC Rated Roof Products Directory"
+    row: "{crrc_id}"
+
+columns:
+  "CRRC Product ID":
+    disposition: mapped
+    target: locator
+    csvColumn: crrc_id
+    transforms: [strip]
+  "Manufacturer":
+    disposition: unmapped_residual
+    reason: "Modeled at productModel level via manufacturedBy link to actor.mule-hide."
+  "Brand":
+    disposition: unmapped_residual
+    reason: "Brand label incorporated into variant label via context.display_name."
+  "Model":
+    disposition: unmapped_residual
+    reason: "Model label incorporated into variant label via context.display_name."
+  "Additional brand and model names":
+    disposition: unmapped_residual
+    reason: "Alternate marketing aliases retained verbatim in Silver."
+  "Primary Product Type":
+    disposition: unmapped_residual
+    reason: "Used by quarantineRules.contextPredicates to isolate Single-Ply membranes from Asphaltic Membrane and Coating products."
+  "Secondary Product Type":
+    disposition: unmapped_residual
+    reason: "Used via derivedColumns to map each SKU to material.tpo-roofing-membrane, material.epdm-roofing-membrane, or material.pvc-roofing-membrane."
+  "Color":
+    disposition: unmapped_residual
+    reason: "Modeled as verified productModel.parameters.finishColor and recorded in SRI conditions."
+  "Product Market":
+    disposition: unmapped_residual
+    reason: "CRRC market channel metadata retained verbatim in Silver."
+  "Product Class":
+    disposition: unmapped_residual
+    reason: "CRRC product class metadata retained verbatim in Silver."
+  "Color Family":
+    disposition: unmapped_residual
+    reason: "CRRC color family grouping retained verbatim in Silver."
+  "Initial Solar Reflectance":
+    disposition: unmapped_residual
+    reason: "Initial solar reflectance (ASTM C1549) has no separate propertyGuide; preserved verbatim in Silver and cited in Initial SRI conditions."
+  "3 Year Solar Reflectance":
+    disposition: unmapped_residual
+    reason: "3-year aged solar reflectance preserved verbatim in Silver and cited in 3-year aged SRI conditions."
+  "Initial Thermal Emittance":
+    disposition: unmapped_residual
+    reason: "Roof radiative thermal emittance (ASTM C1371) differs from glazing correctedEmissivity; preserved verbatim in Silver and cited in Initial SRI conditions."
+  "3 Year Thermal Emittance":
+    disposition: unmapped_residual
+    reason: "3-year aged thermal emittance preserved verbatim in Silver and cited in 3-year aged SRI conditions."
+  "Initial SRI":
+    disposition: mapped
+    target: property
+    property: solarReflectanceIndex
+    csvColumn: sri_initial
+    unit: "1"
+    scope: surface-initial
+    basis: measured
+    method: "ANSI/CRRC S100 / ASTM E1980"
+    conditions: "{initial_sri_conditions}"
+    transforms: [strip, parse_float]
+  "3 Year SRI":
+    disposition: mapped
+    target: property
+    property: solarReflectanceIndex
+    csvColumn: sri_aged_3yr
+    unit: "1"
+    scope: surface-aged-3yr
+    basis: measured
+    method: "ANSI/CRRC S100 / ASTM E1980"
+    conditions: "{aged_sri_conditions}"
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  "Slope":
+    disposition: unmapped_residual
+    reason: "CRRC slope applicability retained verbatim in Silver and cited in Initial SRI conditions."
+  "Contact Name":
+    disposition: ignored
+    reason: "Directory administrative contact person; not a technical product attribute."
+  "Contact Phone":
+    disposition: ignored
+    reason: "Directory administrative phone number; not a technical product attribute."
+  "Website":
+    disposition: ignored
+    reason: "Manufacturer website URL recorded on actor.mule-hide guide.firm.website."
+
+quarantineRules:
+  contextPredicates:
+    primary_product_type_not_in: ["Single-Ply"]
+    polymer_family_not_in: ["tpo", "epdm", "pvc", "pvc-kee"]
+  requiredMetrics: ["Initial SRI"]
+  sentinelToUnknownColumns: ["3 Year SRI"]
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD", "Pending"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  solarReflectanceIndex: { hardMin: -30.0, hardMax: 130.0, softMin: -10.0, softMax: 115.0, unit: "1" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

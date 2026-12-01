@@ -1,0 +1,10 @@
+id: source.agencies.nih.pubchem-water
+kind: source
+label: PubChem Compound Summary for CID 962, Water (CAS 7732-18-5)
+source:
+  origin: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/7732-18-5/property/MolecularFormula,MolecularWeight,IUPACName,Title/JSON
+  mediaType: application/json
+  sha256: c6acb96f6862431b7a75609b7e5e9d9cf04346bfbfb4286f7e8659f9471062f5
+  retrievedAt: 2026-12-01T22:04:12.648640+00:00
+  issuer: National Center for Biotechnology Information (NIH)
+revision: 2026-12-01

@@ -1,0 +1,123 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.crrc.rated-roof-products-directory-2026-12-01
+    locator:
+      table: CRRC Rated Roof Products Directory
+      section: Mule-Hide Single-Ply
+entities:
+- id: product.mule-hide.single-ply-membranes
+  kind: productModel
+  label: Mule-Hide Single-Ply Roofing Membranes (CRRC Rated)
+  description: Mule-Hide Products Co., Inc. CRRC-rated commercial low-slope single-ply
+    roofing membranes across TPO-C, vulcanized EPDM, PVC, and PVC KEE HP (11 rated
+    Single-Ply SKUs with measured Initial and 3-year weathered SRI per ANSI/CRRC S100
+    / ASTM E1980).
+  identifiers:
+  - namespace: masterformat
+    value: 07 54 00
+  - namespace: uniformat2
+    value: B3010
+  parameters:
+    finishColor:
+      values:
+      - Black
+      - Bright White
+      - Gray
+      - Tan
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          column: Color
+          section: Mule-Hide Single-Ply
+  links:
+  - predicate: manufacturedBy
+    target: actor.mule-hide
+    evidence:
+    - source: source.crrc.rated-roof-products-directory-2026-12-01
+      locator:
+        table: CRRC Rated Roof Products Directory
+        column: Manufacturer
+        section: Mule-Hide Products Co., Inc.
+  - predicate: realizesDesign
+    target: envelope.roofing.membrane
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: parapet-roof-to-wall-waterproofing
+  - predicate: compatibleWith
+    target: envelope.walls.continuous-insulation
+    qualifiers:
+      interface: thermal-envelope-continuity
+      role: low-slope-roof-insulation-substrate
+  properties:
+  - property: arealMass
+    scope: whole-assembly
+    state: unknown
+    conditions: Areal mass is not published in the CRRC Rated Roof Products Directory.
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: Embodied carbon (GWP A1–A3) is not published in the CRRC Rated Roof
+      Products Directory.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed commercial roofing pricing is not published in the CRRC
+      Rated Roof Products Directory.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not published in the CRRC Rated Roof Products
+      Directory.
+  guide:
+    summary: 11 CRRC-rated Mule-Hide single-ply membranes spanning PVC/PVC KEE HP
+      (6), TPO-C (3), and EPDM (2) with 100% measured Initial SRI (7 to 110) and 3-year
+      outdoor weathered SRI (2 to 88).
+    tradeoffs: Complete 3-year outdoor aged SRI dataset across all three single-ply
+      polymer chemistries; 19 non-single-ply Mule-Hide asphaltic membranes and roof
+      coatings are cleanly isolated in Quarantine.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          section: Mule-Hide Single-Ply
+    links:
+    - predicate: realizesDesign
+      target: envelope.roofing.membrane
+  variantsTable:
+    csv: single-ply-membranes-skus.csv
+    idTemplate: product.mule-hide.single-ply-membranes.{sku_slug}
+    labelTemplate: '{display_name} [CRRC {crrc_id}]'
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          row: '{crrc_id}'
+    links:
+    - predicate: madeOf
+      target: '{membrane_material}'
+      qualifiers:
+        role: '{membrane_role}'
+    columns:
+      sri_initial:
+        property: solarReflectanceIndex
+        unit: '1'
+        basis: measured
+        scope: surface-initial
+        method: ANSI/CRRC S100 / ASTM E1980
+        conditions: '{initial_sri_conditions}'
+      sri_aged_3yr:
+        property: solarReflectanceIndex
+        unit: '1'
+        basis: measured
+        scope: surface-aged-3yr
+        method: ANSI/CRRC S100 / ASTM E1980
+        conditions: '{aged_sri_conditions}'

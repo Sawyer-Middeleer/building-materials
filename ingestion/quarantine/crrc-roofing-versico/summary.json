@@ -1,0 +1,8 @@
+{
+  "batch_id": "crrc-roofing-versico",
+  "quarantined_count": 3,
+  "by_reason": {
+    "design-scope-mismatch": 3
+  },
+  "deduplicated_count": 0
+}

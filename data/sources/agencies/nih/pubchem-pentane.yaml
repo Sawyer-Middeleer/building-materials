@@ -1,0 +1,10 @@
+id: source.agencies.nih.pubchem-pentane
+kind: source
+label: PubChem Compound Summary for CID 8003, Pentane (CAS 109-66-0)
+source:
+  origin: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/109-66-0/property/MolecularFormula,MolecularWeight,IUPACName,Title/JSON
+  mediaType: application/json
+  sha256: 80957e2a17ae8bff3c0bdb787f4948d1cfad8528442da4e75c3b6966b8c1f85f
+  retrievedAt: 2026-12-01T22:04:09.644686+00:00
+  issuer: National Center for Biotechnology Information (NIH)
+revision: 2026-12-01

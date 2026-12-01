@@ -1,0 +1,24 @@
+defaults:
+  basis: manufacturer-declared
+  evidence:
+    - source: source.crrc.rated-roof-products-directory-2026-12-01
+      locator: { table: "CRRC Rated Roof Products Directory", section: "Duro-Last Single-Ply" }
+
+entities:
+  - id: process.fabrication.duro-last-single-ply
+    kind: process
+    label: Duro-Last custom-prefabricated PVC and TPO single-ply roofing membrane manufacturing
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.duro-last
+        qualifiers: { role: commercial single-ply roofing membrane manufacturer }
+      - predicate: uses
+        target: material.pvc-roofing-membrane
+        qualifiers: { role: plasticized PVC single-ply roofing sheet }
+      - predicate: uses
+        target: material.tpo-roofing-membrane
+        qualifiers: { role: reinforced TPO single-ply roofing sheet }
+      - predicate: produces
+        target: product.duro-last.single-ply-membranes
+        qualifiers: { role: finished CRRC-rated prefabricated single-ply roofing membranes }

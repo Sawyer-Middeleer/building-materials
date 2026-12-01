@@ -1,0 +1,10 @@
+id: source.hpd.gaf-everguard-tpo
+kind: source
+label: 'HPD v2.2 #21072: EverGuard TPO 50-80 mil by GAF'
+source:
+  origin: https://hpdrepository.hpd-collaborative.org/repository/HPDs/112_EverGuard_TPO_50_80_mil.pdf
+  mediaType: application/pdf
+  sha256: f18c2228a5e05940a07e084ca64316a6778458f23d9c48c6a1ff9a818068db5f
+  retrievedAt: 2026-12-01T22:00:49.898719+00:00
+  issuer: GAF
+revision: 2020-07-20

@@ -1,0 +1,122 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.crrc.rated-roof-products-directory-2026-12-01
+    locator:
+      table: CRRC Rated Roof Products Directory
+      section: Duro-Last Single-Ply
+entities:
+- id: product.duro-last.single-ply-membranes
+  kind: productModel
+  label: Duro-Last Single-Ply Roofing Membranes (CRRC Rated)
+  description: Duro-Last (Amrize Building Envelope LLC d/b/a Duro-Last) CRRC-rated
+    prefabricated commercial single-ply roofing membranes across Duro-Last PVC, Duro-Tuff
+    PVC, Duro-Fleece PVC, and Duro-Tech TPO (26 rated Single-Ply SKUs with measured
+    Initial SRI per ANSI/CRRC S100 / ASTM E1980).
+  identifiers:
+  - namespace: masterformat
+    value: 07 54 19
+  - namespace: uniformat2
+    value: B3010
+  parameters:
+    finishColor:
+      values:
+      - Blue
+      - Bright White
+      - Brown
+      - Gray
+      - Gray, Black
+      - Green
+      - Multicolor
+      - Multicolor, Brown
+      - Red
+      - Red, Brown
+      - Tan
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          column: Color
+          section: Duro-Last Single-Ply
+  links:
+  - predicate: manufacturedBy
+    target: actor.duro-last
+    evidence:
+    - source: source.crrc.rated-roof-products-directory-2026-12-01
+      locator:
+        table: CRRC Rated Roof Products Directory
+        column: Manufacturer
+        section: Amrize Building Envelope LLC d/b/a Duro-Last
+  - predicate: realizesDesign
+    target: envelope.roofing.membrane
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: parapet-roof-to-wall-waterproofing
+  - predicate: compatibleWith
+    target: envelope.walls.continuous-insulation
+    qualifiers:
+      interface: thermal-envelope-continuity
+      role: low-slope-roof-insulation-substrate
+  properties:
+  - property: arealMass
+    scope: whole-assembly
+    state: unknown
+    conditions: Areal mass is not published in the CRRC Rated Roof Products Directory.
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: Embodied carbon (GWP A1–A3) is not published in the CRRC Rated Roof
+      Products Directory.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed commercial roofing pricing is not published in the CRRC
+      Rated Roof Products Directory.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not published in the CRRC Rated Roof Products
+      Directory.
+  guide:
+    summary: 26 CRRC-rated Duro-Last single-ply membranes led by prefabricated PVC/Duro-Tuff/Duro-Fleece
+      sheets (22) and Duro-Tech TPO (4), spanning Initial SRI 4 to 111.
+    tradeoffs: Factory-prefabricated PVC membranes reduce field seaming and reach
+      Initial SRI 111 in bright white; 4 newer Duro-Tuff architectural color SKUs
+      carry interim CRRC Rapid Ratings ('*') retained verbatim in Silver.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          section: Duro-Last Single-Ply
+    links:
+    - predicate: realizesDesign
+      target: envelope.roofing.membrane
+  variantsTable:
+    csv: single-ply-membranes-skus.csv
+    idTemplate: product.duro-last.single-ply-membranes.{sku_slug}
+    labelTemplate: '{display_name} [CRRC {crrc_id}]'
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          row: '{crrc_id}'
+    links:
+    - predicate: madeOf
+      target: '{membrane_material}'
+      qualifiers:
+        role: '{membrane_role}'
+    columns:
+      sri_initial:
+        property: solarReflectanceIndex
+        unit: '1'
+        basis: measured
+        scope: surface-initial
+        method: ANSI/CRRC S100 / ASTM E1980
+        conditions: '{initial_sri_conditions}'

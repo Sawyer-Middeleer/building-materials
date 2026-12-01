@@ -1,0 +1,10 @@
+id: source.hpd.benjaminmoore-ecospec-w373
+kind: source
+label: 'HPD v3.0 #79197760: ECO SPEC WB INTERIOR FLAT (W373) by Benjamin Moore & Co.'
+source:
+  origin: https://hpdrepository.hpd-collaborative.org/repository/HPDs/298_ECO_SPEC_WB_INTERIOR_FLAT_W373_.pdf
+  mediaType: application/pdf
+  sha256: 58596fb5898860f793b98a841e6dbbae7a3bbbf0c77f9b22e180f2d27a126181
+  retrievedAt: 2026-12-01T22:00:56.382673+00:00
+  issuer: Benjamin Moore & Co.
+revision: 2026-08-10

@@ -1,0 +1,8 @@
+{
+  "batch_id": "crrc-roofing-ib-roof",
+  "quarantined_count": 8,
+  "by_reason": {
+    "design-scope-mismatch": 8
+  },
+  "deduplicated_count": 0
+}

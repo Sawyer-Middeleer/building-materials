@@ -1,0 +1,10 @@
+id: source.agencies.nih.pubchem-graphite
+kind: source
+label: PubChem Compound Summary for CID 5462310, Carbon / Graphite (CAS 7782-42-5)
+source:
+  origin: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/7782-42-5/property/MolecularFormula,MolecularWeight,IUPACName,Title/JSON
+  mediaType: application/json
+  sha256: 7cf74bf5e78f519fcf460eaac2b9aaf191249dcf331158281fa3ed0548168b2c
+  retrievedAt: 2026-12-01T22:04:10.401482+00:00
+  issuer: National Center for Biotechnology Information (NIH)
+revision: 2026-12-01

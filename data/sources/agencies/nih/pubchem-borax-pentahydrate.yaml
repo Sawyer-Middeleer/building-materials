@@ -1,0 +1,11 @@
+id: source.agencies.nih.pubchem-borax-pentahydrate
+kind: source
+label: PubChem Compound Summary for CID 86341921, Sodium Tetraborate Pentahydrate
+  (CAS 12179-04-3)
+source:
+  origin: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/12179-04-3/property/MolecularFormula,MolecularWeight,IUPACName,Title/JSON
+  mediaType: application/json
+  sha256: 0ac7e6d41a965ec3427e3b1168c2f934181576bdd23e8ca2d10f538a9b1712a2
+  retrievedAt: 2026-12-01T22:04:11.898719+00:00
+  issuer: National Center for Biotechnology Information (NIH)
+revision: 2026-12-01

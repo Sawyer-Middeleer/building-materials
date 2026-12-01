@@ -1,0 +1,116 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.crrc.rated-roof-products-directory-2026-12-01
+    locator:
+      table: CRRC Rated Roof Products Directory
+      section: Versico Incorporated Single-Ply
+entities:
+- id: product.versico.single-ply-membranes
+  kind: productModel
+  label: Versico Single-Ply Roofing Membranes (CRRC Rated)
+  description: Versico Incorporated CRRC-rated commercial low-slope single-ply roofing
+    membranes across VersiGard/VersiFleece EPDM, VersiWeld TPO, and VersiFlex PVC
+    and KEE HP (19 rated Single-Ply SKUs with measured Initial SRI per ANSI/CRRC S100
+    / ASTM E1980).
+  identifiers:
+  - namespace: masterformat
+    value: 07 54 00
+  - namespace: uniformat2
+    value: B3010
+  parameters:
+    finishColor:
+      values:
+      - Black
+      - Bright White
+      - Gray
+      - Tan
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          column: Color
+          section: Versico Incorporated Single-Ply
+  links:
+  - predicate: manufacturedBy
+    target: actor.versico
+    evidence:
+    - source: source.crrc.rated-roof-products-directory-2026-12-01
+      locator:
+        table: CRRC Rated Roof Products Directory
+        column: Manufacturer
+        section: Versico Incorporated
+  - predicate: realizesDesign
+    target: envelope.roofing.membrane
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: parapet-roof-to-wall-waterproofing
+  - predicate: compatibleWith
+    target: envelope.walls.continuous-insulation
+    qualifiers:
+      interface: thermal-envelope-continuity
+      role: low-slope-roof-insulation-substrate
+  properties:
+  - property: arealMass
+    scope: whole-assembly
+    state: unknown
+    conditions: Areal mass is not published in the CRRC Rated Roof Products Directory.
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: Embodied carbon (GWP A1–A3) is not published in the CRRC Rated Roof
+      Products Directory.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed commercial roofing pricing is not published in the CRRC
+      Rated Roof Products Directory.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not published in the CRRC Rated Roof Products
+      Directory.
+  guide:
+    summary: 19 CRRC-rated Versico single-ply membranes spanning VersiGard/VersiFleece
+      EPDM (8), VersiFlex PVC/KEE HP (8), and VersiWeld TPO (3), with Initial SRI
+      ranging from 7 (black EPDM) to 110 (white PVC/KEE HP).
+    tradeoffs: Full commercial single-ply portfolio pairing dark/white vulcanized
+      EPDM with high-albedo white TPO and PVC/KEE; 1 SKU (VersiGard Cool Gray EPDM)
+      carries an interim CRRC Rapid Rating ('*') retained verbatim in Silver.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          section: Versico Incorporated Single-Ply
+    links:
+    - predicate: realizesDesign
+      target: envelope.roofing.membrane
+  variantsTable:
+    csv: single-ply-membranes-skus.csv
+    idTemplate: product.versico.single-ply-membranes.{sku_slug}
+    labelTemplate: '{display_name} [CRRC {crrc_id}]'
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          row: '{crrc_id}'
+    links:
+    - predicate: madeOf
+      target: '{membrane_material}'
+      qualifiers:
+        role: '{membrane_role}'
+    columns:
+      sri_initial:
+        property: solarReflectanceIndex
+        unit: '1'
+        basis: measured
+        scope: surface-initial
+        method: ANSI/CRRC S100 / ASTM E1980
+        conditions: '{initial_sri_conditions}'

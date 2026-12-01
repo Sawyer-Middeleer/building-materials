@@ -1,0 +1,10 @@
+id: source.hpd.cimentquebec-element-portland-cement
+kind: source
+label: 'HPD v2.2 #25056: ELEMENT™ Portland Cement by Ciment Quebec'
+source:
+  origin: https://hpdrepository.hpd-collaborative.org/repository/HPDs/916_ELEMENT_Portland_Cement.pdf
+  mediaType: application/pdf
+  sha256: fc2609a32ba03aeb0744d572fcc0f8e9fea78cd785d426c065d3f4d4706a8290
+  retrievedAt: 2026-12-01T22:00:58.697320+00:00
+  issuer: Ciment Quebec
+revision: 2021-06-09

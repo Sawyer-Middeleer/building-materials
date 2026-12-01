@@ -1,0 +1,10 @@
+id: source.hpd.certainteed-type-x-gypsum
+kind: source
+label: 'HPD v3.0 #608821248: CertainTeed Type X Gypsum Board by Saint Gobain'
+source:
+  origin: https://hpdrepository.hpd-collaborative.org/repository/HPDs/41_CertainTeed_Type_X_Gypsum_Board.pdf
+  mediaType: application/pdf
+  sha256: 6b641f8aa71351f0abdad1b35122833416c40392bb4aeec8f48f9fce443ad58a
+  retrievedAt: 2026-12-01T22:00:54.804771+00:00
+  issuer: Saint Gobain
+revision: 2026-03-13

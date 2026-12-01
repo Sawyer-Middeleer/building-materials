@@ -76,3 +76,74 @@ entities:
         formula: "B2O3"
         category: Inorganic glass-forming oxide
         role: Borosilicate fiberglass fiberization flux
+
+  - id: chem.mg-oh-2
+    kind: chemicalEntity
+    label: Magnesium hydroxide (Mg(OH)2) flame retardant
+    identifiers:
+      - namespace: cas
+        value: "1309-42-8"
+    guide:
+      summary: Halogen-free inorganic mineral flame retardant (15–40% by mass in TPO roofing membranes) that endothermically decomposes above 300 °C, releasing water vapor to cool and suppress combustion.
+      chemistry:
+        formula: "Mg(OH)2"
+        molarMass: "58.32 g/mol"
+        category: Inorganic hydroxide mineral
+        role: Halogen-free TPO flame retardant
+
+  - id: chem.graphite
+    kind: chemicalEntity
+    label: Graphite (elemental carbon)
+    identifiers:
+      - namespace: cas
+        value: "7782-42-5"
+    guide:
+      summary: Crystalline elemental carbon nucleating and infrared-attenuating additive (0.02–0.5% by mass) refining closed-cell size in extruded polystyrene (XPS) foam insulation.
+      chemistry:
+        formula: "C"
+        atomicNumber: 6
+        molarMass: "12.011 g/mol"
+        category: Elemental carbon allotrope
+        role: Foam cell nucleating agent
+
+  - id: chem.quartz
+    kind: chemicalEntity
+    label: Crystalline silica (quartz, SiO2)
+    identifiers:
+      - namespace: cas
+        value: "14808-60-7"
+    guide:
+      summary: Crystalline quartz sand feedstock melted into fiberglass insulation (10–60% batch input) and present as a naturally occurring accessory mineral (up to 5% by mass) in mined gypsum rock.
+      chemistry:
+        formula: "SiO2"
+        molarMass: "60.084 g/mol"
+        category: Crystalline silicate mineral
+        role: Glass batch feedstock & natural gypsum accessory mineral
+
+  - id: chem.borax-pentahydrate
+    kind: chemicalEntity
+    label: Sodium tetraborate pentahydrate (borax)
+    identifiers:
+      - namespace: cas
+        value: "12179-04-3"
+    guide:
+      summary: Hydrated sodium borate mineral flux (3.5–8.5% by mass) added to fiberglass insulation glass batches to lower melting temperature and improve fiber durability.
+      chemistry:
+        formula: "Na2B4O7·5H2O"
+        molarMass: "291.3 g/mol"
+        category: Hydrated borate mineral
+        role: Fiberglass melt flux & processing regulator
+
+  - id: chem.water
+    kind: chemicalEntity
+    label: Water (H2O)
+    identifiers:
+      - namespace: cas
+        value: "7732-18-5"
+    guide:
+      summary: Zero-VOC aqueous carrier and diluent (60–65% by mass) dispersing acrylic latex polymer and titanium dioxide pigment in waterborne interior architectural coatings.
+      chemistry:
+        formula: "H2O"
+        molarMass: "18.015 g/mol"
+        category: Aqueous solvent / diluent
+        role: Zero-VOC waterborne paint carrier

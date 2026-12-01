@@ -1,0 +1,10 @@
+id: source.hpd.certainteed-glasroc-sheathing
+kind: source
+label: 'HPD v2.3 #1571316736: CertainTeed GlasRoc® Sheathing by Saint Gobain'
+source:
+  origin: https://hpdrepository.hpd-collaborative.org/repository/HPDs/41_CertainTeed_GlasRoc_Sheathing.pdf
+  mediaType: application/pdf
+  sha256: 11fc47463a21f657080253aca973f268cfa70f4a34dfa7d3608ac77481084e6e
+  retrievedAt: 2026-12-01T22:00:55.609067+00:00
+  issuer: Saint Gobain
+revision: 2025-06-16

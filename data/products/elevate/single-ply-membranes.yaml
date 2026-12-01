@@ -1,0 +1,125 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.crrc.rated-roof-products-directory-2026-12-01
+    locator:
+      table: CRRC Rated Roof Products Directory
+      section: Amrize Building Envelope LLC Single-Ply
+entities:
+- id: product.elevate.single-ply-membranes
+  kind: productModel
+  label: Elevate / GenFlex Single-Ply Roofing Membranes (CRRC Rated)
+  description: Amrize Building Envelope LLC (Elevate and GenFlex brands) CRRC-rated
+    commercial low-slope single-ply roofing membranes across UltraPly TPO, RubberGard
+    EPDM, Max PVC, Perma PVC, and PVC KEE sheets (35 rated Single-Ply SKUs with measured
+    Initial and 3-year weathered SRI per ANSI/CRRC S100 / ASTM E1980).
+  identifiers:
+  - namespace: masterformat
+    value: 07 54 00
+  - namespace: uniformat2
+    value: B3010
+  parameters:
+    finishColor:
+      values:
+      - Black
+      - Bright White
+      - Gray
+      - Gray, Black
+      - Off-White
+      - Tan
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          column: Color
+          section: Amrize Building Envelope LLC Single-Ply
+  links:
+  - predicate: manufacturedBy
+    target: actor.elevate
+    evidence:
+    - source: source.crrc.rated-roof-products-directory-2026-12-01
+      locator:
+        table: CRRC Rated Roof Products Directory
+        column: Manufacturer
+        section: Amrize Building Envelope LLC
+  - predicate: realizesDesign
+    target: envelope.roofing.membrane
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: parapet-roof-to-wall-waterproofing
+  - predicate: compatibleWith
+    target: envelope.walls.continuous-insulation
+    qualifiers:
+      interface: thermal-envelope-continuity
+      role: low-slope-roof-insulation-substrate
+  properties:
+  - property: arealMass
+    scope: whole-assembly
+    state: unknown
+    conditions: Areal mass is not published in the CRRC Rated Roof Products Directory.
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: Embodied carbon (GWP A1–A3) is not published in the CRRC Rated Roof
+      Products Directory.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed commercial roofing pricing is not published in the CRRC
+      Rated Roof Products Directory.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not published in the CRRC Rated Roof Products
+      Directory.
+  guide:
+    summary: 35 CRRC-rated Elevate and GenFlex commercial single-ply membranes spanning
+      TPO (15), PVC/PVC-KEE (17), and EPDM (3) with measured Initial SRI (-3 to 110)
+      and 3-year weathered SRI (-3 to 93).
+    tradeoffs: Covers full single-ply chemistry spectrum from dark vulcanized RubberGard
+      EPDM (SRI -3) to high-albedo white PVC KEE (Initial SRI 110, 3-yr aged SRI 93);
+      embodied carbon and thickness require supplemental manufacturer EPDs/datasheets.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          section: Amrize Building Envelope LLC Single-Ply
+    links:
+    - predicate: realizesDesign
+      target: envelope.roofing.membrane
+  variantsTable:
+    csv: single-ply-membranes-skus.csv
+    idTemplate: product.elevate.single-ply-membranes.{sku_slug}
+    labelTemplate: '{display_name} [CRRC {crrc_id}]'
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          row: '{crrc_id}'
+    links:
+    - predicate: madeOf
+      target: '{membrane_material}'
+      qualifiers:
+        role: '{membrane_role}'
+    columns:
+      sri_initial:
+        property: solarReflectanceIndex
+        unit: '1'
+        basis: measured
+        scope: surface-initial
+        method: ANSI/CRRC S100 / ASTM E1980
+        conditions: '{initial_sri_conditions}'
+      sri_aged_3yr:
+        property: solarReflectanceIndex
+        unit: '1'
+        basis: measured
+        scope: surface-aged-3yr
+        method: ANSI/CRRC S100 / ASTM E1980
+        conditions: '{aged_sri_conditions}'

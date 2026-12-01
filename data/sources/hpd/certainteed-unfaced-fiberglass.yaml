@@ -1,0 +1,11 @@
+id: source.hpd.certainteed-unfaced-fiberglass
+kind: source
+label: 'HPD v2.3 #29902: Unfaced Fiberglass Batt, Wrap and Blanket Insulation Acrylic
+  Binder by Saint Gobain'
+source:
+  origin: https://hpdrepository.hpd-collaborative.org/repository/HPDs/41_Unfaced_Fiberglass_Batt_Wrap_and_Blanket_Insulation_Acrylic_Binder.pdf
+  mediaType: application/pdf
+  sha256: 2ab5e0cb79bf35ce989ea7777ed924954bbc965efa23c5bfc931a5492b2ce5cf
+  retrievedAt: 2026-12-01T22:00:54.016768+00:00
+  issuer: Saint Gobain
+revision: 2022-09-16

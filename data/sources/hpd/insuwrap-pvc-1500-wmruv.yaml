@@ -1,0 +1,11 @@
+id: source.hpd.insuwrap-pvc-1500-wmruv
+kind: source
+label: 'HPD v2.3 #10858457291776: Insuwrap PVC 1500 WMR-UV by Waterproofing & Wrapping
+  Products Co. Ltd (Insuwrap)'
+source:
+  origin: https://hpdrepository.hpd-collaborative.org/repository/HPDs/1537_Insuwrap_PVC_1500_WMR_UV.pdf
+  mediaType: application/pdf
+  sha256: 4840d376bc423fd0a31d8a2853ed1f9b3f540c3afae0126f9de4fe50e21dcd6c
+  retrievedAt: 2026-12-01T22:00:50.710001+00:00
+  issuer: Waterproofing & Wrapping Products Co. Ltd (Insuwrap)
+revision: 2024-08-21

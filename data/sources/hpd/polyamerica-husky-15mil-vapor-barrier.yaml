@@ -1,0 +1,11 @@
+id: source.hpd.polyamerica-husky-15mil-vapor-barrier
+kind: source
+label: 'HPD v2.3 #1292280832: Husky Yellow Guard 15-mil Vapor Barrier by Poly-America,
+  L.P.'
+source:
+  origin: https://hpdrepository.hpd-collaborative.org/repository/HPDs/394_Husky_Yellow_Guard_15_mil_Vapor_Barrier.pdf
+  mediaType: application/pdf
+  sha256: 67a71ef19a6a6c6bcaf88407e1295c5b9803089cc3c5d7a5769228f1b20082aa
+  retrievedAt: 2026-12-01T22:00:57.924097+00:00
+  issuer: Poly-America, L.P.
+revision: 2025-01-22
