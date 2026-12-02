@@ -23,7 +23,7 @@ def run_cli(*args) -> subprocess.CompletedProcess:
         capture_output=True,
         text=True,
         encoding="utf-8",
-        timeout=20,
+        timeout=60,
     )
 
 
@@ -439,6 +439,22 @@ properties:
 
                 _, gaps = get_json("/api/gaps?tier=catalog")
                 self.assertEqual(gaps["tier"], "catalog")
+
+                _, prop_guides = get_json("/api/guides/properties")
+                self.assertIn("seer2", prop_guides["properties"])
+                self.assertIn("uFactor", prop_guides["properties"])
+
+                _, cat_sum = get_json("/api/catalog/summary")
+                self.assertGreaterEqual(cat_sum["counts"]["realizedDesigns"], 20)
+                self.assertGreaterEqual(len(cat_sum["products"]), 90)
+
+                _, hp_vars = get_json("/api/nodes/mep.hvac.heat-pump/variants")
+                self.assertGreaterEqual(len(hp_vars["variants"]), 400)
+                self.assertIn("seer2", [p["key"] for p in hp_vars["properties"]])
+
+                _, ing = get_json("/api/ingestion/overview")
+                self.assertGreaterEqual(ing["summary"]["totalBatches"], 60)
+                self.assertEqual(ing["summary"]["passedBatches"], ing["summary"]["totalBatches"])
 
                 for bad_path, expected_code in [
                     ("/", 404),

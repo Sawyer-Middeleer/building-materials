@@ -181,35 +181,40 @@ const VERIFIED_FIGURES: Record<string, VerifiedFigure> = {
   },
 };
 
-function inferWindowArchetype(nodeId: string): MaterialArchetype {
-  if (nodeId.startsWith("product.andersen.100")) return "fibrex";
-  if (nodeId.startsWith("product.andersen.400")) return "clad-wood";
+function inferWindowArchetype(nodeId: string, materialIds: string[] = []): MaterialArchetype {
+  const joined = `${nodeId} ${materialIds.join(" ")}`.toLowerCase();
+  if (joined.includes("fibrex")) return "fibrex";
+  if (joined.includes("aluminum-6063") && !joined.includes("softwood")) return "aluminum";
+  if (joined.includes("softwood") || joined.includes("wood-frame") || joined.includes("andersen.400")) return "clad-wood";
   if (nodeId.startsWith("product.winco.")) return "aluminum";
   return "generic";
 }
 
-function inferFlashingArchetype(nodeId: string): MaterialArchetype {
-  if (nodeId.startsWith("product.prosoco.")) return "fluid-stpe";
-  if (nodeId.startsWith("product.huber.zip-flashing")) return "acrylic-tape";
-  if (nodeId.startsWith("product.dupont.flexwrap")) return "butyl-creped";
+function inferFlashingArchetype(nodeId: string, materialIds: string[] = []): MaterialArchetype {
+  const joined = `${nodeId} ${materialIds.join(" ")}`.toLowerCase();
+  if (joined.includes("stpe") || joined.includes("prosoco")) return "fluid-stpe";
+  if (joined.includes("acrylic") || joined.includes("zip-flashing") || joined.includes("pro-clima")) return "acrylic-tape";
+  if (joined.includes("butyl") || joined.includes("flexwrap")) return "butyl-creped";
   return "generic";
 }
 
-function inferWallArchetype(nodeId: string, designId?: string | null): MaterialArchetype {
-  if (nodeId === "envelope.walls.steel-framing" || designId === "envelope.walls.steel-framing" || nodeId.startsWith("product.clarkdietrich.")) {
+function inferWallArchetype(nodeId: string, designId?: string | null, materialIds: string[] = []): MaterialArchetype {
+  const joined = `${nodeId} ${materialIds.join(" ")}`.toLowerCase();
+  if (nodeId === "envelope.walls.steel-framing" || designId === "envelope.walls.steel-framing" || joined.includes("cfs") || joined.includes("steel-profile")) {
     return "steel-stud";
   }
-  if (nodeId.startsWith("product.ccmpa.")) return "cmu-block";
-  if (nodeId.startsWith("product.bia.")) return "clay-brick";
-  if (nodeId.startsWith("product.huber.zip-sheathing")) return "zip-sheathing";
-  if (nodeId.startsWith("product.gp.densglass")) return "densglass";
-  if (nodeId.startsWith("product.awc.softwood-plywood")) return "plywood-sheathing";
-  if (nodeId.startsWith("product.awc.osb")) return "osb-sheathing";
-  if (nodeId.startsWith("product.owenscorning.foamular")) return "xps-ci";
-  if (nodeId.startsWith("product.pima.")) return "polyiso-ci";
-  if (nodeId.startsWith("product.rockwool.comfortboard")) return "stone-wool-ci";
-  if (nodeId.startsWith("product.rockwool.comfortbatt")) return "stone-wool-batt";
-  if (nodeId.startsWith("product.owenscorning.ecotouch")) return "fiberglass-batt";
+  if (joined.includes("cmu")) return "cmu-block";
+  if (joined.includes("brick")) return "clay-brick";
+  if (joined.includes("zip-sheathing")) return "zip-sheathing";
+  if (joined.includes("densglass") || joined.includes("glass-mat")) return "densglass";
+  if (joined.includes("plywood")) return "plywood-sheathing";
+  if (joined.includes("osb")) return "osb-sheathing";
+  if (joined.includes("xps") || joined.includes("foamular")) return "xps-ci";
+  if (joined.includes("polyiso")) return "polyiso-ci";
+  if (joined.includes("stone-wool") || joined.includes("mineral-wool") || joined.includes("paroc")) {
+    return designId === "envelope.walls.cavity-insulation" ? "stone-wool-batt" : "stone-wool-ci";
+  }
+  if (joined.includes("fiberglass") || joined.includes("glass-wool") || joined.includes("ecotouch")) return "fiberglass-batt";
   return "wood-stud";
 }
 
@@ -249,7 +254,8 @@ export function resolveLocatorZone(
 
 export function resolvePlate(
   node: GraphNode | null,
-  realizedDesignId?: string | null
+  realizedDesignId?: string | null,
+  materialIds: string[] = []
 ): PlateRegistration | null {
   if (!node) return null;
   const id = node.id;
@@ -294,7 +300,7 @@ export function resolvePlate(
     const matchedSlot = WINDOW_SLOTS.find((s) => s.partId === partSuffix)?.partId ?? "frame";
     return {
       mode: "window",
-      materialArchetype: inferWindowArchetype(id),
+      materialArchetype: inferWindowArchetype(id, materialIds),
       scaleLabel: "Scale 1:5",
       scaleBarLabel: "1:5 · 0 — 100 mm",
       locatorZone: "opening",
@@ -316,7 +322,7 @@ export function resolvePlate(
     const matched = FLASHING_SLOTS.find((s) => s.partId === suffix)?.partId ?? "sill-pan";
     return {
       mode: "flashing",
-      materialArchetype: inferFlashingArchetype(id),
+      materialArchetype: inferFlashingArchetype(id, materialIds),
       scaleLabel: "Scale 1:5",
       scaleBarLabel: "1:5 · 0 — 100 mm",
       locatorZone: "opening",
@@ -334,7 +340,7 @@ export function resolvePlate(
         ? realizedDesignId
         : null;
   if (wallSystemKey) {
-    const arch = inferWallArchetype(id, realizedDesignId);
+    const arch = inferWallArchetype(id, realizedDesignId, materialIds);
     const isSteel = arch === "steel-stud";
     const isCmu = arch === "cmu-block";
     return {

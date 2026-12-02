@@ -165,12 +165,223 @@ async function fetchJson<T>(url: string): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+export interface PropertyBand {
+  label: string;
+  min?: number;
+  max?: number;
+  meaning: string;
+}
+
 export interface PropertyGuide {
+  property?: string;
   title?: string;
   summary: string;
   betterDirection?: string;
   whyItMatters?: string;
   typicalRange?: string;
+  ucumUnit?: string;
+  externalRefs?: Record<string, string>;
+  bands?: PropertyBand[];
+}
+
+export interface PropertyGuidesResponse {
+  properties: Record<string, PropertyGuide>;
+}
+
+export interface CatalogDivisionEntry {
+  id: string;
+  label: string;
+  parentId: string | null;
+  children: string[];
+  uniformat2: string | null;
+  masterformat: string | null;
+  expectedProfile: {
+    properties?: string[];
+    parameters?: string[];
+    interfaces?: string[];
+    materialRoles?: string[];
+  } | null;
+  directModelCount: number;
+  directVariantCount: number;
+  totalModelCount: number;
+  totalVariantCount: number;
+  brandCount: number;
+  isRealized: boolean;
+}
+
+export interface CatalogMetricRange {
+  property: string;
+  label: string;
+  unit: string;
+  min: number;
+  max: number;
+  count: number;
+}
+
+export interface CatalogProductEntry {
+  id: string;
+  kind: "productModel";
+  label: string;
+  description?: string;
+  identifiers: Identifier[];
+  guide: { summary: string } | null;
+  designId: string | null;
+  designLabel: string;
+  divisionId: string | null;
+  divisionLabel: string;
+  manufacturerId: string | null;
+  manufacturerLabel: string | null;
+  variantCount: number;
+  primaryMetrics: CatalogMetricRange[];
+}
+
+export interface CatalogMaterialEntry {
+  id: string;
+  kind: "material";
+  label: string;
+  category: string;
+  guide: { summary: string } | null;
+  usedByCount: number;
+  chemicalCount: number;
+  incompatibilityCount: number;
+}
+
+export interface CatalogChemicalEntry {
+  id: string;
+  kind: "chemicalEntity";
+  label: string;
+  category: string;
+  identifiers: Identifier[];
+  guide: { summary: string } | null;
+  usedByCount: number;
+}
+
+export interface CatalogSummaryResponse {
+  counts: {
+    nodes: number;
+    statements: number;
+    citations: number;
+    guideNodes: number;
+    guideProperties: number;
+    realizedDesigns: number;
+    byKind: Record<string, number>;
+  };
+  divisions: CatalogDivisionEntry[];
+  products: CatalogProductEntry[];
+  materials: CatalogMaterialEntry[];
+  chemicals: CatalogChemicalEntry[];
+}
+
+export interface VariantPropertyMeta {
+  key: string;
+  property: string;
+  scope: string | null;
+  label: string;
+  unit: string;
+  siUnit: string | null;
+  ucumUnit?: string;
+  betterDirection?: string;
+  bands: PropertyBand[];
+  count: number;
+  min: number;
+  median: number;
+  max: number;
+  siMin: number | null;
+  siMedian: number | null;
+  siMax: number | null;
+  hasVariance: boolean;
+  isExpected: boolean;
+}
+
+export interface VariantMetricCell {
+  value: number;
+  unit: string;
+  siValue: number | null;
+  siUnit: string | null;
+  conditions: string | null;
+  basis: string;
+  band: string | null;
+}
+
+export interface CohortVariant {
+  id: string;
+  label: string;
+  modelId: string | null;
+  modelLabel: string | null;
+  brandId: string | null;
+  brandLabel: string | null;
+  identifiers: Identifier[];
+  materials: { id: string; label: string; role: string }[];
+  metrics: Record<string, VariantMetricCell>;
+}
+
+export interface NodeVariantsResponse {
+  node: {
+    id: string;
+    kind: string;
+    label: string;
+    designId?: string | null;
+    expectedProfile?: {
+      properties?: string[];
+      parameters?: string[];
+      interfaces?: string[];
+      materialRoles?: string[];
+    } | null;
+  };
+  properties: VariantPropertyMeta[];
+  variants: CohortVariant[];
+}
+
+export interface IngestionBatchSummary {
+  reportId: string;
+  batchId: string;
+  specId: string;
+  targetDesign: string;
+  registry: string;
+  isPromo: boolean;
+  passed: boolean;
+  generatedAt: string;
+  bronzeRows: number;
+  silverRows: number;
+  goldMapped: number;
+  quarantined: number;
+  deduplicated: number;
+  columnCoveragePct: number;
+  mappedCols: number;
+  residualCols: number;
+  ignoredCols: number;
+  boundsViolations: number;
+  peerOutliers: number;
+  spotSampled: number;
+  spotPassed: boolean;
+  denominator: Record<string, unknown>;
+}
+
+export interface IngestionOverviewResponse {
+  summary: {
+    totalBatches: number;
+    primaryBatches: number;
+    promoBatches: number;
+    passedBatches: number;
+    primaryBronzeRows: number;
+    primarySilverRows: number;
+    primaryGoldMapped: number;
+    promoGoldMapped: number;
+    totalGoldMapped: number;
+    primaryQuarantined: number;
+    totalBoundsViolations: number;
+    totalPeerOutliers: number;
+    totalSpotSampled: number;
+    spotPassedBatches: number;
+  };
+  quarantineByReason: Record<string, number>;
+  quarantineBatches: {
+    batchId: string;
+    quarantinedCount: number;
+    byReason: Record<string, number>;
+  }[];
+  coverageRegistries: Record<string, unknown>;
+  batches: IngestionBatchSummary[];
 }
 
 export interface ExplainResponse {
@@ -181,6 +392,11 @@ export interface ExplainResponse {
 
 export const api = {
   health: () => fetchJson<HealthResponse>("/api/health"),
+  propertyGuides: () => fetchJson<PropertyGuidesResponse>("/api/guides/properties"),
+  catalogSummary: () => fetchJson<CatalogSummaryResponse>("/api/catalog/summary"),
+  ingestionOverview: () => fetchJson<IngestionOverviewResponse>("/api/ingestion/overview"),
+  variants: (id: string) =>
+    fetchJson<NodeVariantsResponse>(`/api/nodes/${encodeURIComponent(id)}/variants`),
   explain: (key: string) => fetchJson<ExplainResponse>(`/api/explain/${encodeURIComponent(key)}`),
   nodes: (params: Record<string, string | number | undefined> = {}) => {
     const qs = new URLSearchParams();

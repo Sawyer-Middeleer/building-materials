@@ -1,23 +1,32 @@
 import { useCallback, useEffect, useState } from "react";
-import { api, type GraphNode } from "./api/client";
+import {
+  api,
+  type CatalogSummaryResponse,
+  type GraphNode,
+} from "./api/client";
 import { IndexDrawer } from "./components/IndexDrawer";
 import { PaperGround } from "./components/PaperGround";
 import { useNodeDossier } from "./hooks/useNodeDossier";
 import { FolioBar, inferKindTab, type KindTabId } from "./ui/FolioBar";
+import { registerPropertyGuides } from "./ui/propertyMeta";
 import { CatalogView, type CatalogKind } from "./views/CatalogView";
 import { ChemistryView } from "./views/ChemistryView";
 import { CompareView } from "./views/CompareView";
+import { IngestionView } from "./views/IngestionView";
 import { MaterialView } from "./views/MaterialView";
 import { ProcessView } from "./views/ProcessView";
 import { ProductView } from "./views/ProductView";
 import { SystemView } from "./views/SystemView";
 
-type ViewMode = "atlas" | "catalog" | "compare";
+type ViewMode = "atlas" | "catalog" | "compare" | "ingestion";
 
 const DEFAULT_NODE_ID = "building";
 
 function parseHash(): { view: ViewMode; nodeId: string; catalogKind: CatalogKind } {
   const raw = window.location.hash.replace(/^#\/?/, "");
+  if (raw.startsWith("ingestion")) {
+    return { view: "ingestion", nodeId: DEFAULT_NODE_ID, catalogKind: "products" };
+  }
   if (raw.startsWith("compare")) {
     return { view: "compare", nodeId: DEFAULT_NODE_ID, catalogKind: "products" };
   }
@@ -41,35 +50,32 @@ export default function App() {
   const [catalogKind, setCatalogKind] = useState<CatalogKind>(initial.catalogKind);
   const [indexOpen, setIndexOpen] = useState(false);
 
-  // Global catalogs loaded once (domain-agnostic by graph `kind`)
+  // Global graph metadata loaded dynamically from SQLite (zero hardcoded limits or domain maps)
   const [sourcesMap, setSourcesMap] = useState<Record<string, GraphNode>>({});
-  const [allProducts, setAllProducts] = useState<GraphNode[]>([]);
-  const [allMaterials, setAllMaterials] = useState<GraphNode[]>([]);
-  const [allChemicals, setAllChemicals] = useState<GraphNode[]>([]);
+  const [catalogSummary, setCatalogSummary] = useState<CatalogSummaryResponse | null>(null);
+  const [, setGuidesLoaded] = useState(false);
 
   useEffect(() => {
     api
-      .nodes({ kind: "source", limit: 200 })
+      .propertyGuides()
+      .then((res) => {
+        registerPropertyGuides(res.properties);
+        setGuidesLoaded(true);
+      })
+      .catch(() => {});
+
+    api
+      .catalogSummary()
+      .then((res) => setCatalogSummary(res))
+      .catch(() => {});
+
+    api
+      .nodes({ kind: "source", limit: 1000 })
       .then((res) => {
         const m: Record<string, GraphNode> = {};
         res.items.forEach((s) => (m[s.id] = s));
         setSourcesMap(m);
       })
-      .catch(() => {});
-
-    api
-      .nodes({ kind: "productModel", limit: 200 })
-      .then((res) => setAllProducts(res.items))
-      .catch(() => {});
-
-    api
-      .nodes({ kind: "material", limit: 200 })
-      .then((res) => setAllMaterials(res.items))
-      .catch(() => {});
-
-    api
-      .nodes({ kind: "chemicalEntity", limit: 200 })
-      .then((res) => setAllChemicals(res.items))
       .catch(() => {});
   }, []);
 
@@ -110,10 +116,21 @@ export default function App() {
     }
   }, []);
 
+  const navigateToIngestion = useCallback(() => {
+    setView("ingestion");
+    if (window.location.hash !== "#/ingestion") {
+      window.location.hash = "#/ingestion";
+    }
+  }, []);
+
   const dossier = useNodeDossier(activeId, sourcesMap);
   const activeTab = inferKindTab(view, dossier.node, catalogKind);
 
   const handleSelectTab = (tab: KindTabId) => {
+    if (tab === "ingestion") {
+      navigateToIngestion();
+      return;
+    }
     if (tab === "compare") {
       navigateToCompare();
       return;
@@ -142,7 +159,7 @@ export default function App() {
         <MaterialView
           activeId={activeId}
           dossier={dossier}
-          totalMaterials={allMaterials.length}
+          totalMaterials={catalogSummary?.materials.length ?? 0}
           onNavigate={navigateToNode}
           onBackToCatalog={() => navigateToCatalog("materials")}
         />
@@ -153,7 +170,7 @@ export default function App() {
         <ChemistryView
           activeId={activeId}
           dossier={dossier}
-          totalChemicals={allChemicals.length}
+          totalChemicals={catalogSummary?.chemicals.length ?? 0}
           onNavigate={navigateToNode}
           onBackToCatalog={() => navigateToCatalog("chemistry")}
         />
@@ -162,15 +179,10 @@ export default function App() {
     if (kind === "process" || kind === "actor" || kind === "requirement" || kind === "source") {
       return <ProcessView dossier={dossier} onNavigate={navigateToNode} />;
     }
-    return <SystemView activeId={activeId} dossier={dossier} onNavigate={navigateToNode} />;
+    return <SystemView activeId={activeId} dossier={dossier} onNavigate={onNavigateSafe} />;
   };
 
-  const catalogItems =
-    catalogKind === "products"
-      ? allProducts
-      : catalogKind === "materials"
-        ? allMaterials
-        : allChemicals;
+  const onNavigateSafe = navigateToNode;
 
   return (
     <>
@@ -194,12 +206,17 @@ export default function App() {
           </button>
         </aside>
 
-        {view === "compare" ? (
+        {view === "ingestion" ? (
+          <IngestionView
+            catalogSummary={catalogSummary}
+            onNavigateNode={navigateToNode}
+          />
+        ) : view === "compare" ? (
           <CompareView onNavigateNode={navigateToNode} />
         ) : view === "catalog" ? (
           <CatalogView
             kind={catalogKind}
-            items={catalogItems}
+            summary={catalogSummary}
             onSelectNode={navigateToNode}
           />
         ) : (

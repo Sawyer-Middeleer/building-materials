@@ -9,6 +9,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from .audit import run_audit
 from .model import GAP_TIERS, ROOT
 from .store import MaterialStore
+from .viz_api import catalog_summary, ingestion_overview, list_property_guides, node_variants
 
 
 def _parse_int_param(qs: dict[str, list[str]], name: str, default: int, *, min_val: int, max_val: int | None = None) -> int:
@@ -93,8 +94,20 @@ def make_server(
                         self._json(200, run_audit(store, assets))
                         return
 
+                    if path == "/api/guides/properties":
+                        self._json(200, {"properties": list_property_guides(store)})
+                        return
+
+                    if path == "/api/catalog/summary":
+                        self._json(200, catalog_summary(store))
+                        return
+
+                    if path == "/api/ingestion/overview":
+                        self._json(200, ingestion_overview(ROOT))
+                        return
+
                     if path == "/api/nodes":
-                        limit = _parse_int_param(qs, "limit", 50, min_val=1, max_val=200)
+                        limit = _parse_int_param(qs, "limit", 50, min_val=1, max_val=1000)
                         offset = _parse_int_param(qs, "offset", 0, min_val=0)
                         self._json(
                             200,
@@ -186,6 +199,9 @@ def make_server(
                             return
                         if sub == "used-by":
                             self._json(200, store.used_by(node_id))
+                            return
+                        if sub == "variants":
+                            self._json(200, node_variants(store, node_id))
                             return
 
                     if len(parts) == 4 and parts[0] == "api" and parts[1] == "statements" and parts[3] == "cite":

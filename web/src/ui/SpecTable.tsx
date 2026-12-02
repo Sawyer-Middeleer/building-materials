@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { api, type PropertyGuide, type Statement } from "../api/client";
-import { formatFactValue, inferSpecStamp, PROP_NAMES, PROP_ORDER } from "./propertyMeta";
+import { formatFactValue, getPropertyGuide, inferSpecStamp, PROP_NAMES, PROP_ORDER } from "./propertyMeta";
 
 export { formatFactValue };
 
@@ -46,7 +46,7 @@ export function SpecTable({ facts, chemistry, maxRows = 7 }: SpecTableProps) {
       <tbody>
         {displayFacts.map((f) => {
           const propKey = f.property ?? "";
-          const guide = propGuides[propKey];
+          const guide = getPropertyGuide(propKey) ?? propGuides[propKey];
           const stamp = inferSpecStamp(f);
           const basis = f.quantity?.basis;
           return (

@@ -1,12 +1,62 @@
-import type { Statement } from "../api/client";
+import type { PropertyBand, PropertyGuide, Statement } from "../api/client";
 
-export const PROP_ORDER = [
+/**
+ * Live runtime registry populated from `/api/guides/properties` (SQLite `property_guides`).
+ * Eliminates hardcoded domain property names and band thresholds so any newly registered
+ * building-science property visualizes automatically.
+ */
+let livePropertyGuides: Record<string, PropertyGuide> = {};
+
+export function registerPropertyGuides(guides: Record<string, PropertyGuide>): void {
+  livePropertyGuides = guides;
+}
+
+export function getPropertyGuide(propKey: string): PropertyGuide | undefined {
+  return livePropertyGuides[propKey];
+}
+
+export function getAllPropertyGuides(): Record<string, PropertyGuide> {
+  return livePropertyGuides;
+}
+
+export function getPropertyLabel(propKey: string): string {
+  const title = livePropertyGuides[propKey]?.title;
+  if (title) return title;
+  // Clean human fallback from camelCase if guides haven't loaded yet
+  return propKey
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/^./, (c) => c.toUpperCase());
+}
+
+/** Legacy proxy kept for compatibility with existing callers (SpecTable, CompareView). */
+export const PROP_NAMES: Record<string, string> = new Proxy(
+  {},
+  {
+    get(_target, prop) {
+      if (typeof prop !== "string") return undefined;
+      return getPropertyLabel(prop);
+    },
+  }
+);
+
+export const PROP_ORDER: string[] = [
   "uFactor",
   "solarHeatGainCoefficient",
   "visibleLightTransmittance",
   "structuralDesignPressure",
   "airInfiltration",
   "performanceClass",
+  "seer2",
+  "eer2",
+  "hspf2",
+  "cop",
+  "afue",
+  "uniformEnergyFactor",
+  "coolingCapacity",
+  "heatingCapacity",
+  "firstHourRating",
+  "storageVolume",
+  "solarReflectanceIndex",
   "rValue",
   "thermalConductivity",
   "waterVaporPermeance",
@@ -29,47 +79,19 @@ export const PROP_ORDER = [
   "installedCostPerArea",
 ];
 
-export const PROP_NAMES: Record<string, string> = {
-  uFactor: "U-Factor",
-  solarHeatGainCoefficient: "SHGC",
-  visibleLightTransmittance: "Visible Light",
-  structuralDesignPressure: "Design Pressure",
-  airInfiltration: "Air Infiltration",
-  performanceClass: "Performance Class",
-  waterVaporPermeance: "Vapor Permeance",
-  waterPenetrationResistance: "Water Penetration",
-  peelAdhesion: "Peel Adhesion",
-  uvExposureLimit: "UV Exposure Limit",
-  waterAbsorption: "Water Absorption",
-  rValue: "R-Value",
-  gwp: "Embodied Carbon",
-  gwpBiogenic: "Biogenic Carbon",
-  recycledContent: "Recycled Content",
-  vocContent: "VOC Content",
-  installedCostPerArea: "Installed Cost",
-  serviceLife: "Service Life",
-  maintenanceLevel: "Maintenance",
-  correctedEmissivity: "Emissivity",
-  solarReflectanceIndex: "SRI",
-  thermalConductivity: "Thermal Cond.",
-  density: "Density",
-  arealMass: "Areal Mass",
-  fireResistanceRating: "Fire Rating",
-  flameSpreadIndex: "Flame Spread",
-  smokeDevelopedIndex: "Smoke Developed",
-  soundTransmissionClass: "STC",
-  noiseReductionCoefficient: "NRC",
-  compressiveStrength: "Compressive Str.",
-  flexuralStrength: "Flexural Str.",
-  tensileStrength: "Tensile Str.",
-  elasticModulus: "Elastic Modulus",
-  thermalExpansionCoefficient: "Thermal Exp.",
-  condensationResistanceFactor: "CRF",
-};
-
 export interface SpecStamp {
   label: string;
   tone: "pass" | "fail" | "band";
+}
+
+export function formatNumber(val: number): string {
+  if (!Number.isFinite(val)) return "—";
+  const abs = Math.abs(val);
+  if (abs === 0) return "0";
+  if (abs >= 1000) return Math.round(val).toLocaleString();
+  if (abs >= 100) return val.toFixed(1).replace(/\.0$/, "");
+  if (abs >= 10) return val.toFixed(2).replace(/\.?0+$/, "");
+  return val.toFixed(3).replace(/\.?0+$/, "");
 }
 
 export function formatFactValue(s: Statement | null): string {
@@ -78,68 +100,72 @@ export function formatFactValue(s: Statement | null): string {
   if (s.value !== undefined) return String(s.value);
   if (s.quantity) {
     const q = s.quantity;
-    const num = q.value !== undefined ? String(q.value) : `${q.min}–${q.max}`;
+    const num =
+      q.value !== undefined
+        ? formatNumber(q.value)
+        : q.min !== undefined && q.max !== undefined
+          ? `${formatNumber(q.min)}–${formatNumber(q.max)}`
+          : "—";
     return q.unit === "1" ? num : `${num} ${q.unit}`;
   }
   return "—";
 }
 
 export function formatBandLabel(raw: string): string {
-  const MAP: Record<string, string> = {
-    "vapor-impermeable": "Class I Vapor Barrier",
-    "semi-impermeable": "Class II Retarder",
-    "semi-permeable": "Semi-Permeable",
-    "vapor-open": "Vapor-Open",
-    "class-a": "Class A",
-    "class-b": "Class B",
-    "class-c": "Class C",
-    "zero-voc": "Zero-VOC",
-    "low-voc": "Low-VOC",
-    standard: "Standard VOC",
-    high: "High Recycled",
-    moderate: "Moderate Recycled",
-    low: "Low Recycled",
-  };
-  return MAP[raw] ?? raw;
+  return raw
+    .split(/[-_]+/)
+    .filter(Boolean)
+    .map((w) =>
+      w.toLowerCase() === "voc" ||
+      w.toLowerCase() === "sri" ||
+      w.toLowerCase() === "hpwh" ||
+      w.toLowerCase() === "uef" ||
+      w.toLowerCase() === "afue"
+        ? w.toUpperCase()
+        : w.charAt(0).toUpperCase() + w.slice(1)
+    )
+    .join(" ");
+}
+
+function matchBand(bands: PropertyBand[] | undefined, siVal: number): PropertyBand | null {
+  if (!bands || bands.length === 0) return null;
+  for (const b of bands) {
+    const minOk = b.min === undefined || siVal >= b.min;
+    const maxOk = b.max === undefined || siVal <= b.max;
+    if (minOk && maxOk) return b;
+  }
+  return null;
 }
 
 /**
- * Computes a concise qualitative band or code stamp from a statement's canonical SI value.
- * Thresholds mirror `data/guides/properties/*.yaml` exactly.
+ * Computes a qualitative band stamp directly from SQLite `property_guides.bands`
+ * using the statement's canonical SI value. Works automatically for every registered property.
  */
 export function inferSpecStamp(stmt: Statement): SpecStamp | null {
   const prop = stmt.property;
-  const val = stmt.quantity?.value;
-  const siVal = stmt.siQuantity?.value;
-  if (!prop || (val === undefined && siVal === undefined)) return null;
+  if (!prop) return null;
+  const siVal = stmt.siQuantity?.value ?? stmt.quantity?.value;
+  if (siVal === undefined) return null;
 
-  if (prop === "uFactor" && val !== undefined) {
-    return val <= 0.25
-      ? { label: "CZ5 Pass", tone: "pass" }
-      : { label: "CZ5 Fail", tone: "fail" };
-  }
-  if (prop === "flameSpreadIndex" && val !== undefined) {
-    if (val <= 25) return { label: "Class A", tone: "pass" };
-    if (val <= 75) return { label: "Class B", tone: "band" };
-    if (val <= 200) return { label: "Class C", tone: "band" };
-  }
-  if (prop === "vocContent" && val !== undefined) {
-    if (val <= 5) return { label: "Zero-VOC", tone: "pass" };
-    if (val <= 50) return { label: "Low-VOC", tone: "band" };
-  }
-  if (prop === "waterVaporPermeance") {
-    const ng = siVal ?? (stmt.quantity?.unit === "perm" && val !== undefined ? val * 57.2135 : val);
-    if (ng === undefined) return null;
-    if (ng <= 5.73) return { label: "Vapor-Impermeable", tone: "band" };
-    if (ng <= 57.22) return { label: "Semi-Impermeable", tone: "band" };
-    if (ng <= 572.14) return { label: "Semi-Permeable", tone: "band" };
-    return { label: "Vapor-Open", tone: "band" };
-  }
-  if (prop === "recycledContent") {
-    const frac = siVal ?? (stmt.quantity?.unit === "%" && val !== undefined ? val * 0.01 : val);
-    if (frac === undefined) return null;
-    if (frac >= 0.6) return { label: "High Recycled", tone: "pass" };
-    if (frac >= 0.25) return { label: "Moderate Recycled", tone: "band" };
-  }
-  return null;
+  const guide = livePropertyGuides[prop];
+  const matched = matchBand(guide?.bands, siVal);
+  if (!matched) return null;
+
+  const lbl = matched.label.toLowerCase();
+  const isPositive =
+    lbl.includes("high") ||
+    lbl.includes("ultra") ||
+    lbl.includes("zero") ||
+    lbl.includes("class-a") ||
+    lbl.includes("condensing") ||
+    lbl.includes("cold-climate") ||
+    lbl.includes("passive") ||
+    lbl.includes("best") ||
+    lbl.includes("cool");
+  const isNegative = lbl.includes("poor") || lbl.includes("fail") || lbl.includes("very-high-gwp");
+
+  return {
+    label: formatBandLabel(matched.label),
+    tone: isPositive ? "pass" : isNegative ? "fail" : "band",
+  };
 }

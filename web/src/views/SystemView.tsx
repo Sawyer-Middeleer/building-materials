@@ -1,6 +1,8 @@
+import { CohortExplorer } from "../components/CohortExplorer";
 import type { NodeDossier } from "../hooks/useNodeDossier";
 import { InteractivePlatePanel } from "../plates/InteractivePlatePanel";
 import { resolvePlate, resolveVerifiedFigure } from "../plates/registry";
+import { StructuralBlueprint } from "../plates/StructuralBlueprint";
 import { AtlasGrid } from "../ui/AtlasGrid";
 import { CatalogSwitcher } from "../ui/CatalogSwitcher";
 import { IncompatibilityBanner } from "../ui/IncompatibilityBanner";
@@ -13,7 +15,18 @@ interface SystemViewProps {
 }
 
 export function SystemView({ activeId, dossier, onNavigate }: SystemViewProps) {
-  const { node, partsWalk, directParts, realizedProducts, directCompositions, interfaces, incompatibilities, processes } = dossier;
+  const {
+    node,
+    partsWalk,
+    directParts,
+    realizedProducts,
+    cohortVariants,
+    cohortProperties,
+    directCompositions,
+    interfaces,
+    incompatibilities,
+    processes,
+  } = dossier;
   const plate = resolvePlate(node, null);
   const verifiedFigure = resolveVerifiedFigure(node?.id);
 
@@ -23,7 +36,7 @@ export function SystemView({ activeId, dossier, onNavigate }: SystemViewProps) {
         label="Product Line"
         value={node.id}
         options={[
-          { value: node.id, label: `Generic ${node.label}` },
+          { value: node.id, label: `Generic ${node.label} (${realizedProducts.length} lines)` },
           ...realizedProducts.map((p) => ({ value: p.id, label: p.label })),
         ]}
         onChange={onNavigate}
@@ -56,6 +69,19 @@ export function SystemView({ activeId, dossier, onNavigate }: SystemViewProps) {
       </div>
     ) : undefined;
 
+  // Cross-brand programmatic cohort chart on any realized referenceDesign!
+  const visualBand =
+    cohortVariants.length > 1 && cohortProperties.length > 0 ? (
+      <CohortExplorer
+        title={`Cross-Brand Cohort · ${node?.label ?? ""}`}
+        properties={cohortProperties}
+        variants={cohortVariants}
+        selectedId={null}
+        onSelectSku={(skuId) => onNavigate(skuId)}
+        compact
+      />
+    ) : undefined;
+
   return (
     <main className="spread-main">
       <SpreadLeftColumn
@@ -63,6 +89,7 @@ export function SystemView({ activeId, dossier, onNavigate }: SystemViewProps) {
         plate={plate}
         verifiedFigure={verifiedFigure}
         switcher={switcher}
+        visualBand={visualBand}
         onNavigate={onNavigate}
       />
 
@@ -81,6 +108,8 @@ export function SystemView({ activeId, dossier, onNavigate }: SystemViewProps) {
           headerRight={node?.scale ?? ""}
           footerLeft={node?.id ?? ""}
         >
+          <StructuralBlueprint dossier={dossier} onNavigate={onNavigate} />
+
           <IncompatibilityBanner items={incompatibilities} onNavigate={onNavigate} />
 
           <AtlasGrid

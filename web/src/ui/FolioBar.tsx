@@ -1,6 +1,6 @@
 import type { GraphNode } from "../api/client";
 
-export type KindTabId = "systems" | "products" | "materials" | "chemistry" | "compare";
+export type KindTabId = "systems" | "products" | "materials" | "chemistry" | "compare" | "ingestion";
 
 export interface KindTabDef {
   id: KindTabId;
@@ -13,13 +13,15 @@ const KIND_TABS: KindTabDef[] = [
   { id: "materials", label: "Materials" },
   { id: "chemistry", label: "Chemistry" },
   { id: "compare", label: "Compare" },
+  { id: "ingestion", label: "Ingestion" },
 ];
 
 export function inferKindTab(
-  view: "atlas" | "catalog" | "compare",
+  view: "atlas" | "catalog" | "compare" | "ingestion",
   node: GraphNode | null,
   catalogKind?: "products" | "materials" | "chemistry"
 ): KindTabId {
+  if (view === "ingestion") return "ingestion";
   if (view === "compare") return "compare";
   if (view === "catalog" && catalogKind) return catalogKind;
   if (!node) return "systems";

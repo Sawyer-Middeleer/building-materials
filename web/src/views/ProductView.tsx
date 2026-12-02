@@ -1,8 +1,8 @@
-import { SkuRadarChart } from "../components/SkuRadarChart";
-import { VariantComparisonBar } from "../components/VariantComparisonBar";
+import { CohortExplorer } from "../components/CohortExplorer";
 import type { NodeDossier } from "../hooks/useNodeDossier";
 import { InteractivePlatePanel } from "../plates/InteractivePlatePanel";
 import { resolvePlate, resolveVerifiedFigure } from "../plates/registry";
+import { StructuralBlueprint } from "../plates/StructuralBlueprint";
 import { AtlasGrid } from "../ui/AtlasGrid";
 import { CatalogSwitcher } from "../ui/CatalogSwitcher";
 import { IncompatibilityBanner } from "../ui/IncompatibilityBanner";
@@ -35,18 +35,20 @@ export function ProductView({
     realizedDesign,
     siblingProducts,
     variants,
+    cohortVariants,
+    cohortProperties,
     selectedVariantId,
     setSelectedVariantId,
-    skuMetrics,
     directCompositions,
     interfaces,
     incompatibilities,
     processes,
   } = dossier;
 
+  const materialIds = directCompositions.map((c) => c.node.id);
   const plateNode =
     node && selectedVariantId ? { ...node, id: selectedVariantId } : node;
-  const plate = resolvePlate(plateNode, realizedDesign?.id);
+  const plate = resolvePlate(plateNode, realizedDesign?.id, materialIds);
   const verifiedFigure = resolveVerifiedFigure(node?.id);
   const finishColors = (node?.parameters?.finishColor?.values ?? []).map(String);
 
@@ -87,7 +89,7 @@ export function ProductView({
           footer={
             finishColors.length > 0 ? (
               <div className="swatch-row">
-                {finishColors.map((c) => (
+                {finishColors.slice(0, 12).map((c) => (
                   <span key={c} className="swatch-item">
                     <span
                       className="swatch-chip"
@@ -96,6 +98,9 @@ export function ProductView({
                     {c}
                   </span>
                 ))}
+                {finishColors.length > 12 && (
+                  <span className="swatch-item">+{finishColors.length - 12} more</span>
+                )}
               </div>
             ) : undefined
           }
@@ -104,25 +109,16 @@ export function ProductView({
     </div>
   );
 
-  const hasWindowMetrics = skuMetrics.some(
-    (s) =>
-      [s.uFactor, s.shgc, s.vlt, s.dp].filter((v) => v !== undefined).length >= 2
-  );
-  const hasGwpVariants =
-    skuMetrics.filter((s) => s.gwp !== undefined).length > 1;
-
+  // Programmatic multi-SKU chart automatically adapts to ANY numeric property set
   const visualBand =
-    skuMetrics.length > 1 && hasWindowMetrics ? (
-      <SkuRadarChart
-        skus={skuMetrics}
+    cohortVariants.length > 1 && cohortProperties.length > 0 ? (
+      <CohortExplorer
+        title={node?.label ?? "Product Line Cohort"}
+        properties={cohortProperties}
+        variants={cohortVariants}
         selectedId={selectedVariantId}
         onSelectSku={(id) => setSelectedVariantId(id)}
-      />
-    ) : hasGwpVariants ? (
-      <VariantComparisonBar
-        skus={skuMetrics}
-        selectedId={selectedVariantId}
-        onSelectSku={(id) => setSelectedVariantId(id)}
+        compact
       />
     ) : undefined;
 
@@ -152,6 +148,8 @@ export function ProductView({
           headerRight={realizedDesign?.label ?? ""}
           footerLeft={node?.id ?? ""}
         >
+          <StructuralBlueprint dossier={dossier} onNavigate={onNavigate} />
+
           <IncompatibilityBanner items={incompatibilities} onNavigate={onNavigate} />
 
           <AtlasGrid

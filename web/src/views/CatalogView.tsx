@@ -1,115 +1,18 @@
 import { useMemo, useState } from "react";
-import type { GraphNode } from "../api/client";
+import type {
+  CatalogChemicalEntry,
+  CatalogMaterialEntry,
+  CatalogProductEntry,
+  CatalogSummaryResponse,
+} from "../api/client";
+import { formatNumber } from "../ui/propertyMeta";
 
 export type CatalogKind = "products" | "materials" | "chemistry";
 
 interface CatalogViewProps {
   kind: CatalogKind;
-  items: GraphNode[];
+  summary: CatalogSummaryResponse | null;
   onSelectNode: (nodeId: string) => void;
-}
-
-function classifyProductGroup(id: string): string {
-  if (id.startsWith("product.andersen.") || id.startsWith("product.winco.") || id.startsWith("product.vitro.")) {
-    return "Windows & Glazing";
-  }
-  if (id.includes("flexwrap") || id.includes("fastflash") || id.includes("zip-flashing") || id.includes("tyvek")) {
-    return "Flashing & WRB";
-  }
-  if (id.includes("osb") || id.includes("plywood") || id.includes("zip-sheathing") || id.includes("densglass")) {
-    return "Exterior Sheathing";
-  }
-  if (id.includes("comfortboard") || id.includes("foamular") || id.includes("polyiso")) {
-    return "Continuous Insulation";
-  }
-  if (id.includes("clay-brick") || id.includes("cmu")) {
-    return "Masonry Veneer";
-  }
-  if (id.includes("softwood-lumber") || id.includes("lvl") || id.includes("cfs-framing")) {
-    return "Structural Framing";
-  }
-  if (id.includes("ecotouch") || id.includes("comfortbatt")) {
-    return "Cavity Insulation";
-  }
-  if (id.includes("toughrock") || id.includes("ecospec") || id.includes("ultraspec")) {
-    return "Interior Gypsum & Coatings";
-  }
-  if (id.includes("tpo") || id.includes("epdm")) {
-    return "Roofing Membranes";
-  }
-  if (id.includes("ready-mix") || id.includes("stego")) {
-    return "Foundation & Vapor Barrier";
-  }
-  return "Other Products";
-}
-
-function classifyMaterialGroup(n: GraphNode): string {
-  const id = n.id;
-  if (id.includes("glass") || id.includes("low-e") || id.includes("argon")) {
-    return "Glazing, Coatings & Cavity Gases";
-  }
-  if (id.includes("steel") || id.includes("aluminum") || id.includes("cfs") || id.includes("hardware")) {
-    return "Metals & Alloys";
-  }
-  if (
-    id.includes("lumber") ||
-    id.includes("wood") ||
-    id.includes("osb") ||
-    id.includes("plywood") ||
-    id.includes("lvl") ||
-    id.includes("fibrex")
-  ) {
-    return "Wood & Engineered Composites";
-  }
-  if (
-    id.includes("brick") ||
-    id.includes("cmu") ||
-    id.includes("mortar") ||
-    id.includes("concrete") ||
-    id.includes("gypsum") ||
-    id.includes("stone-wool") ||
-    id.includes("fiberglass") ||
-    id.includes("silica") ||
-    id.includes("limestone") ||
-    id.includes("soda-ash")
-  ) {
-    return "Minerals, Masonry, Gypsum & Concrete";
-  }
-  return "Polymers, Membranes, Foams & Sealants";
-}
-
-function classifyChemGroup(n: GraphNode): string {
-  const id = n.id;
-  if (id === "chem.ar" || id === "chem.n2") return "Inert Gases";
-  if (
-    id === "chem.si" ||
-    id === "chem.o" ||
-    id === "chem.na-ion" ||
-    id === "chem.ca-ion" ||
-    id === "chem.ag" ||
-    id === "chem.al" ||
-    id === "chem.cr" ||
-    id === "chem.fe" ||
-    id === "chem.ni" ||
-    id === "chem.zn"
-  ) {
-    return "Elements & Ions";
-  }
-  if (
-    id.includes("sio2") ||
-    id.includes("cao") ||
-    id.includes("caco3") ||
-    id.includes("na2") ||
-    id.includes("b2o3") ||
-    id.includes("tio2") ||
-    id.includes("gypsum") ||
-    id.includes("basalt") ||
-    id.includes("kaolin") ||
-    id.includes("portland")
-  ) {
-    return "Minerals, Oxides & Hydraulic Binders";
-  }
-  return "Polymers, Elastomers & Resins";
 }
 
 const META_BY_KIND: Record<
@@ -117,168 +20,247 @@ const META_BY_KIND: Record<
   { eyebrow: string; title: string; subtitle: string; placeholder: string }
 > = {
   products: {
-    eyebrow: "Verified Product Directory",
+    eyebrow: "Graph-Driven Product Directory",
     title: "Product Lines",
-    subtitle: "Source-backed commercial & residential building products across all modeled systems.",
-    placeholder: "Filter products by name, brand, or MasterFormat...",
+    subtitle:
+      "Automatically grouped by Uniformat II division and realized referenceDesign across all ingested registries.",
+    placeholder: "Filter products, brands, systems...",
   },
   materials: {
     eyebrow: "Material Taxonomy",
     title: "Building Materials",
-    subtitle: "Physical materials with chemical composition, upstream processes, and incompatibilities.",
-    placeholder: "Filter materials by name or composition...",
+    subtitle:
+      "Physical materials with verified CAS composition, upstream processes, and incompatibility rules.",
+    placeholder: "Filter materials by name, family, or composition...",
   },
   chemistry: {
     eyebrow: "Atomic & Molecular Index",
     title: "Chemical Entities & CAS",
-    subtitle: "Elements, ions, mineral oxides, polymers, and gases traceable to CAS registry numbers.",
+    subtitle:
+      "Elements, ions, mineral oxides, refrigerants, polymers, and gases traceable to CAS registry numbers.",
     placeholder: "Filter by chemical name or CAS number...",
   },
 };
 
-export function CatalogView({ kind, items, onSelectNode }: CatalogViewProps) {
+export function CatalogView({ kind, summary, onSelectNode }: CatalogViewProps) {
   const [query, setQuery] = useState("");
   const [selectedGroup, setSelectedGroup] = useState<string>("ALL");
 
   const meta = META_BY_KIND[kind];
 
+  const items = useMemo(() => {
+    if (!summary) return [];
+    if (kind === "products") return summary.products;
+    if (kind === "materials") return summary.materials;
+    return summary.chemicals;
+  }, [kind, summary]);
+
+  // All group names computed strictly from the graph (zero hardcoded brand prefixes)
+  const groupNameFor = (
+    item: CatalogProductEntry | CatalogMaterialEntry | CatalogChemicalEntry
+  ): string => {
+    if (item.kind === "productModel") return item.designLabel || item.divisionLabel || "Unclassified";
+    return item.category || "General";
+  };
+
+  const allGroups = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const item of items) {
+      const g = groupNameFor(item);
+      counts.set(g, (counts.get(g) ?? 0) + 1);
+    }
+    return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  }, [items]);
+
   const grouped = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const map = new Map<string, GraphNode[]>();
+    const map = new Map<string, (CatalogProductEntry | CatalogMaterialEntry | CatalogChemicalEntry)[]>();
     for (const item of items) {
+      const grp = groupNameFor(item);
+      if (selectedGroup !== "ALL" && grp !== selectedGroup) continue;
       if (q) {
-        const cas = item.identifiers?.map((i) => i.value).join(" ") ?? "";
-        const hay = `${item.label} ${item.id} ${cas} ${item.guide?.summary ?? ""}`.toLowerCase();
+        const extra =
+          item.kind === "productModel"
+            ? `${item.manufacturerLabel ?? ""} ${item.designLabel} ${item.divisionLabel} ${item.identifiers.map((i) => i.value).join(" ")}`
+            : item.kind === "chemicalEntity"
+              ? item.identifiers.map((i) => i.value).join(" ")
+              : item.category;
+        const hay = `${item.label} ${item.id} ${extra} ${item.guide?.summary ?? ""}`.toLowerCase();
         if (!hay.includes(q)) continue;
       }
-      const grp =
-        kind === "products"
-          ? classifyProductGroup(item.id)
-          : kind === "materials"
-            ? classifyMaterialGroup(item)
-            : classifyChemGroup(item);
       const list = map.get(grp) ?? [];
       list.push(item);
       map.set(grp, list);
     }
-    return Array.from(map.entries()).sort(([a], [b]) => a.localeCompare(b));
-  }, [items, kind, query]);
+    return [...map.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+  }, [items, query, selectedGroup]);
 
-  const groupNames = useMemo(() => grouped.map(([name]) => name), [grouped]);
-  const visibleGroups =
-    selectedGroup === "ALL"
-      ? grouped
-      : grouped.filter(([name]) => name === selectedGroup);
+  const visibleCount = grouped.reduce((acc, [, arr]) => acc + arr.length, 0);
 
   return (
-    <main className="catalog-main">
-      <div className="catalog-head">
+    <main className="catalog-page">
+      <header className="catalog-header">
         <div>
-          <div className="manufacturer-eyebrow" style={{ marginBottom: "2px" }}>
-            <span>{meta.eyebrow}</span>
-            <span>{items.length} entries</span>
-          </div>
-          <h1 className="display-title" style={{ borderBottom: "none", paddingBottom: 0 }}>
-            <span className="display-title-name">{meta.title}</span>
+          <div className="catalog-eyebrow">{meta.eyebrow}</div>
+          <h1 className="catalog-title">
+            {meta.title} <span className="catalog-count">{visibleCount}</span>
           </h1>
           <p className="catalog-subtitle">{meta.subtitle}</p>
         </div>
 
-        <input
-          type="search"
-          className="drawer-search catalog-search"
-          value={query}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            setSelectedGroup("ALL");
-          }}
-          placeholder={meta.placeholder}
-        />
-      </div>
+        <div className="catalog-search-box">
+          <input
+            type="text"
+            className="catalog-search-input"
+            placeholder={meta.placeholder}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
+      </header>
 
-      {kind === "chemistry" && !query && (
-        <button
-          type="button"
-          className="catalog-feature-bar"
-          onClick={() => onSelectNode("material.soda-lime-glass")}
-        >
-          <span>
-            <strong style={{ color: "var(--vermilion)", fontWeight: 500 }}>3D Atomic Plate · </strong>
-            Soda-Lime Glass — Amorphous Silicate Network (SiO₂ · Na⁺ · Ca²⁺)
-          </span>
-          <span className="catalog-feature-cta">Open 3D Network →</span>
-        </button>
-      )}
-
-      {groupNames.length > 1 && (
-        <div className="compare-preset-list" role="group" aria-label="Filter by category">
+      {allGroups.length > 1 && (
+        <div className="catalog-filter-bar" role="tablist" aria-label="Filter by group">
           <button
             type="button"
-            className={`compare-preset-btn${selectedGroup === "ALL" ? " active" : ""}`}
+            className={`catalog-pill${selectedGroup === "ALL" ? " active" : ""}`}
             onClick={() => setSelectedGroup("ALL")}
           >
             All ({items.length})
           </button>
-          {groupNames.map((gName) => {
-            const count = grouped.find(([n]) => n === gName)?.[1].length ?? 0;
+          {allGroups.map(([grp, cnt]) => (
+            <button
+              key={grp}
+              type="button"
+              className={`catalog-pill${selectedGroup === grp ? " active" : ""}`}
+              onClick={() => setSelectedGroup(grp)}
+            >
+              {grp} ({cnt})
+            </button>
+          ))}
+        </div>
+      )}
+
+      {grouped.length === 0 ? (
+        <div className="catalog-empty">No matching {meta.title.toLowerCase()}.</div>
+      ) : (
+        <div className="catalog-groups">
+          {grouped.map(([groupName, groupItems]) => {
+            const firstDesignId =
+              kind === "products"
+                ? (groupItems[0] as CatalogProductEntry).designId
+                : null;
+            const groupSkuTotal =
+              kind === "products"
+                ? groupItems.reduce((acc, it) => acc + (it as CatalogProductEntry).variantCount, 0)
+                : 0;
             return (
-              <button
-                key={gName}
-                type="button"
-                className={`compare-preset-btn${selectedGroup === gName ? " active" : ""}`}
-                onClick={() => setSelectedGroup(gName)}
-              >
-                {gName} ({count})
-              </button>
+              <section key={groupName} className="catalog-group-section">
+                <div className="catalog-group-head">
+                  <h2>{groupName}</h2>
+                  <div className="catalog-group-head-right">
+                    <span>
+                      {groupItems.length} {kind === "products" ? `lines · ${groupSkuTotal.toLocaleString()} SKUs` : "items"}
+                    </span>
+                    {firstDesignId && (
+                      <button
+                        type="button"
+                        className="catalog-system-jump"
+                        onClick={() => onSelectNode(firstDesignId)}
+                      >
+                        Cohort Plot →
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                <div className="catalog-card-grid">
+                  {groupItems.map((item) => {
+                    if (item.kind === "productModel") {
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          className="catalog-card"
+                          onClick={() => onSelectNode(item.id)}
+                        >
+                          <div className="catalog-card-meta">
+                            <span>{item.manufacturerLabel ?? item.divisionLabel}</span>
+                            <span className="catalog-card-badge">
+                              {item.variantCount} SKU{item.variantCount === 1 ? "" : "s"}
+                            </span>
+                          </div>
+                          <div className="catalog-card-title">{item.label}</div>
+                          {item.guide?.summary && (
+                            <p className="catalog-card-desc">{item.guide.summary}</p>
+                          )}
+                          {item.primaryMetrics.length > 0 && (
+                            <div className="catalog-card-metrics">
+                              {item.primaryMetrics.map((m) => (
+                                <span key={m.property} className="catalog-metric-chip">
+                                  {m.label}:{" "}
+                                  <strong>
+                                    {m.min === m.max
+                                      ? formatNumber(m.min)
+                                      : `${formatNumber(m.min)}–${formatNumber(m.max)}`}
+                                    {m.unit && m.unit !== "1" ? ` ${m.unit}` : ""}
+                                  </strong>
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </button>
+                      );
+                    }
+
+                    if (item.kind === "material") {
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          className="catalog-card"
+                          onClick={() => onSelectNode(item.id)}
+                        >
+                          <div className="catalog-card-meta">
+                            <span>{item.category}</span>
+                            <span>
+                              {item.chemicalCount} CAS · {item.usedByCount} uses
+                              {item.incompatibilityCount > 0 ? ` · ⚠ ${item.incompatibilityCount}` : ""}
+                            </span>
+                          </div>
+                          <div className="catalog-card-title">{item.label}</div>
+                          {item.guide?.summary && (
+                            <p className="catalog-card-desc">{item.guide.summary}</p>
+                          )}
+                        </button>
+                      );
+                    }
+
+                    const cas = item.identifiers.find((i) => i.namespace === "cas")?.value;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        className="catalog-card"
+                        onClick={() => onSelectNode(item.id)}
+                      >
+                        <div className="catalog-card-meta">
+                          <span>{cas ? `CAS ${cas}` : item.category}</span>
+                          <span>{item.usedByCount} materials</span>
+                        </div>
+                        <div className="catalog-card-title">{item.label}</div>
+                        {item.guide?.summary && (
+                          <p className="catalog-card-desc">{item.guide.summary}</p>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
             );
           })}
         </div>
       )}
-
-      <div className="catalog-sections">
-        {visibleGroups.map(([groupName, groupItems]) => (
-          <section key={groupName}>
-            <h2 className="dossier-section-title">
-              {groupName} · {groupItems.length}
-            </h2>
-            <div className="atlas-grid catalog-grid">
-              {groupItems.map((node) => {
-                const badge =
-                  node.identifiers?.find((i) => i.namespace === "cas")?.value
-                    ? `CAS ${node.identifiers.find((i) => i.namespace === "cas")!.value}`
-                    : node.identifiers?.find((i) => i.namespace === "masterformat")?.value
-                      ? `CSI ${node.identifiers.find((i) => i.namespace === "masterformat")!.value}`
-                      : node.scale ?? node.kind;
-                return (
-                  <button
-                    key={node.id}
-                    type="button"
-                    className="atlas-card"
-                    onClick={() => onSelectNode(node.id)}
-                  >
-                    <div className="atlas-card-meta">
-                      <span>{badge}</span>
-                      <span>Open →</span>
-                    </div>
-                    <div className="atlas-card-title">{node.label}</div>
-                    {node.guide?.summary && (
-                      <div className="atlas-card-desc">
-                        {node.guide.summary.length > 115
-                          ? `${node.guide.summary.slice(0, 112)}…`
-                          : node.guide.summary}
-                      </div>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-        ))}
-
-        {visibleGroups.length === 0 && (
-          <p className="spec-unknown">No entries match “{query}”.</p>
-        )}
-      </div>
     </main>
   );
 }

@@ -16,6 +16,8 @@
   gap: 14px;
   padding-right: 12px;
   border-right: 1px dashed var(--rule);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .title-block {
@@ -213,9 +215,14 @@
 /* Dual-color editorial pull-quote + dotted-rule tabular specs */
 .editorial-spec-grid {
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
   align-items: start;
+  min-width: 0;
+}
+
+.editorial-spec-grid > * {
+  min-width: 0;
 }
 
 .vermilion-quote {
@@ -251,7 +258,7 @@
   color: var(--ink-mid);
   padding: 5px 10px 5px 0;
   vertical-align: top;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .spec-table td {

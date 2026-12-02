@@ -1,5 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
-import { api, type GraphNode, type Statement, type WalkResponse } from "../api/client";
+import {
+  api,
+  type CohortVariant,
+  type GraphNode,
+  type Statement,
+  type VariantPropertyMeta,
+  type WalkResponse,
+} from "../api/client";
 import type { SkuMetricPoint } from "../components/SkuRadarChart";
 import type { CitedSourceEntry } from "../ui/SourceLinks";
 import type { IncompatibilityEntry } from "../ui/IncompatibilityBanner";
@@ -31,6 +38,8 @@ export interface NodeDossier {
   realizedDesign: GraphNode | null;
   siblingProducts: GraphNode[];
   variants: GraphNode[];
+  cohortVariants: CohortVariant[];
+  cohortProperties: VariantPropertyMeta[];
   selectedVariantId: string | null;
   setSelectedVariantId: (id: string | null) => void;
   skuMetrics: SkuMetricPoint[];
@@ -135,6 +144,8 @@ export function useNodeDossier(
   const [realizedDesign, setRealizedDesign] = useState<GraphNode | null>(null);
   const [siblingProducts, setSiblingProducts] = useState<GraphNode[]>([]);
   const [variants, setVariants] = useState<GraphNode[]>([]);
+  const [cohortVariants, setCohortVariants] = useState<CohortVariant[]>([]);
+  const [cohortProperties, setCohortProperties] = useState<VariantPropertyMeta[]>([]);
   const [selectedVariantId, setSelectedVariantId] = useState<string | null>(null);
   const [skuMetrics, setSkuMetrics] = useState<SkuMetricPoint[]>([]);
   const [usedByList, setUsedByList] = useState<UsedByEntry[]>([]);
@@ -149,6 +160,8 @@ export function useNodeDossier(
     setRealizedDesign(null);
     setSiblingProducts([]);
     setVariants([]);
+    setCohortVariants([]);
+    setCohortProperties([]);
     setSkuMetrics([]);
 
     Promise.all([
@@ -156,12 +169,12 @@ export function useNodeDossier(
       api.parts(activeId),
       api.trace(activeId),
       api.facts(activeId),
-      api.statements({ target: activeId, predicate: "isVariantOf", limit: 50 }),
+      api.variants(activeId).catch(() => null),
       api.usedBy(activeId),
       api.statements({ subject: activeId, predicate: "incompatibleWith", limit: 20 }),
       api.statements({ target: activeId, predicate: "incompatibleWith", limit: 20 }),
     ])
-      .then(async ([n, p, t, f, varStmts, ub, incOut, incIn]) => {
+      .then(async ([n, p, t, f, varBulk, ub, incOut, incIn]) => {
         if (cancelled) return;
         setNode(n);
         setPartsWalk(p);
@@ -252,34 +265,31 @@ export function useNodeDossier(
           if (!cancelled) setManufacturer(mNode);
         }
 
-        // Child SKU variants + radar metrics
-        if (varStmts.items.length > 0) {
-          const vIds = varStmts.items.map((s) => s.subject).slice(0, 24);
-          const [vNodes, vFactsList] = await Promise.all([
-            Promise.all(vIds.map((id) => api.node(id))),
-            Promise.all(vIds.map((id) => api.facts(id))),
-          ]);
-          if (!cancelled) {
-            setVariants(vNodes);
+        // Bulk-hydrated SKU variants + programmatic cohort properties (zero 24-SKU cap!)
+        if (varBulk && varBulk.variants.length > 0 && !cancelled) {
+          setCohortVariants(varBulk.variants);
+          setCohortProperties(varBulk.properties);
+          const vNodes: GraphNode[] = varBulk.variants.map((cv) => ({
+            id: cv.id,
+            kind: "productVariant",
+            label: cv.label,
+            identifiers: cv.identifiers,
+          }));
+          setVariants(vNodes);
+          if (n.kind === "productModel") {
             setSelectedVariantId(vNodes[0]?.id ?? null);
-            const pts: SkuMetricPoint[] = vNodes.map((vn, idx) => {
-              const stmts = vFactsList[idx]?.statements ?? [];
-              const num = (prop: string) =>
-                stmts.find((s) => s.property === prop)?.quantity?.value;
-              const gwpStmt = stmts.find((s) => s.property === "gwp");
-              return {
-                id: vn.id,
-                label: vn.label,
-                uFactor: num("uFactor"),
-                shgc: num("solarHeatGainCoefficient"),
-                vlt: num("visibleLightTransmittance"),
-                dp: num("structuralDesignPressure"),
-                gwp: gwpStmt?.quantity?.value,
-                gwpUnit: gwpStmt?.quantity?.unit,
-              };
-            });
-            setSkuMetrics(pts);
           }
+          const pts: SkuMetricPoint[] = varBulk.variants.map((cv) => ({
+            id: cv.id,
+            label: cv.label,
+            uFactor: cv.metrics.uFactor?.value,
+            shgc: cv.metrics.solarHeatGainCoefficient?.value,
+            vlt: cv.metrics.visibleLightTransmittance?.value,
+            dp: cv.metrics.structuralDesignPressure?.value,
+            gwp: cv.metrics.gwp?.value,
+            gwpUnit: cv.metrics.gwp?.unit,
+          }));
+          setSkuMetrics(pts);
         }
       })
       .catch(() => {});
@@ -394,12 +404,16 @@ export function useNodeDossier(
       }
     };
     facts.forEach((f) => collect(f.evidence));
-    partsWalk?.statements.forEach((s) => collect(s.evidence));
+    partsWalk?.statements.forEach((s) => {
+      if (s.subject === node?.id || (selectedVariantId && s.subject === selectedVariantId)) {
+        collect(s.evidence);
+      }
+    });
     if (node?.parameters) {
       Object.values(node.parameters).forEach((p) => collect(p.evidence));
     }
     return Array.from(seen.values()).slice(0, 4);
-  }, [facts, partsWalk, node, sourcesMap]);
+  }, [facts, partsWalk, node, selectedVariantId, sourcesMap]);
 
   return {
     node,
@@ -410,6 +424,8 @@ export function useNodeDossier(
     realizedDesign,
     siblingProducts,
     variants,
+    cohortVariants,
+    cohortProperties,
     selectedVariantId,
     setSelectedVariantId,
     skuMetrics,
