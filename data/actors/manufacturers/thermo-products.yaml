@@ -1,0 +1,8 @@
+id: actor.thermo-products
+kind: actor
+label: Thermo Products, LLC
+guide:
+  summary: North American heating equipment manufacturer producing ENERGY STAR certified residential oil-fired warm-air furnaces marketed under the Thermo Pride, Spirit, Airtemp, and ECOPLUS brands.
+  firm:
+    segment: Residential oil-fired warm-air heating equipment
+    website: https://www.thermopride.com

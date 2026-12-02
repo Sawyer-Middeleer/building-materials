@@ -25,3 +25,93 @@ entities:
       - predicate: produces
         target: product.elevate.single-ply-membranes
         qualifiers: { role: finished CRRC-rated single-ply roofing membrane rolls }
+
+  - id: process.fabrication.elevate-roof-coatings
+    kind: process
+    label: Elevate / Gaco elastomeric acrylic, silicone, and polyurethane roof coating compounding
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.elevate
+        qualifiers: { role: commercial elastomeric roof coating manufacturer }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "Amrize Building Envelope LLC Coating" }
+      - predicate: uses
+        target: material.acrylic-roof-coating
+        qualifiers: { role: elastomeric acrylic cool-roof coating }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "Amrize Building Envelope LLC Coating" }
+      - predicate: uses
+        target: material.silicone-roof-coating
+        qualifiers: { role: high-solids silicone elastomeric roof coating }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "Amrize Building Envelope LLC Coating" }
+      - predicate: uses
+        target: material.polyurethane-roof-coating
+        qualifiers: { role: elastomeric polyurethane and urethane roof coating }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "Amrize Building Envelope LLC Coating" }
+      - predicate: produces
+        target: product.elevate.roof-coatings
+        qualifiers: { role: finished CRRC-rated elastomeric roof coating pails and drums }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "Amrize Building Envelope LLC Coating" }
+
+  - id: process.fabrication.elevate-asphaltic-membranes
+    kind: process
+    label: Elevate / GenFlex SBS/APP modified-bitumen and built-up asphaltic membrane calendering
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.elevate
+        qualifiers: { role: commercial asphaltic roofing membrane manufacturer }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "Amrize Building Envelope LLC Asphaltic Membrane" }
+      - predicate: uses
+        target: material.sbs-modified-bitumen-membrane
+        qualifiers: { role: SBS/APP polymer-modified bitumen roofing membrane }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "Amrize Building Envelope LLC Asphaltic Membrane" }
+      - predicate: uses
+        target: material.asphalt-bur-felt
+        qualifiers: { role: built-up asphaltic roofing membrane felt }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "Amrize Building Envelope LLC Asphaltic Membrane" }
+      - predicate: produces
+        target: product.elevate.asphaltic-membranes
+        qualifiers: { role: finished CRRC-rated modified-bitumen and BUR roofing rolls }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "Amrize Building Envelope LLC Asphaltic Membrane" }
+
+  - id: process.fabrication.elevate-una-clad-metal-panels
+    kind: process
+    label: Elevate UNA-CLAD pre-painted architectural metal roof panel roll-forming
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.elevate
+        qualifiers: { role: architectural metal roof panel manufacturer }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "Amrize Building Envelope LLC Metal" }
+      - predicate: uses
+        target: material.prepainted-metal-roof-sheet
+        qualifiers: { role: pre-painted standing-seam and through-fastened metal roof coil }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "Amrize Building Envelope LLC Metal" }
+      - predicate: produces
+        target: product.elevate.una-clad-metal-panels
+        qualifiers: { role: finished CRRC-rated UNA-CLAD pre-painted metal roof panels }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "Amrize Building Envelope LLC Metal" }

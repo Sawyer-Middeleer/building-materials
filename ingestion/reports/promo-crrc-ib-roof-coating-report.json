@@ -1,0 +1,216 @@
+{
+  "batch_id": "crrc-roofing-ib-roof",
+  "spec_id": "promo-crrc-ib-roof-coating-v1",
+  "target_design": "envelope.roofing.coating",
+  "generated_at": "2026-12-02T00:10:05.928636+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 20,
+    "silver_rows": 20,
+    "gold_mapped_rows": 8,
+    "quarantined_rows": 12,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 21,
+    "mapped": [
+      "CRRC Product ID",
+      "Initial SRI"
+    ],
+    "ignored": [
+      {
+        "column": "Contact Name",
+        "reason": "Directory administrative contact person; not a technical product attribute."
+      },
+      {
+        "column": "Contact Phone",
+        "reason": "Directory administrative phone number; not a technical product attribute."
+      },
+      {
+        "column": "Website",
+        "reason": "Manufacturer website URL recorded on actor.ib-roof guide.firm.website."
+      }
+    ],
+    "unmapped_residual": [
+      "3 Year SRI",
+      "3 Year Solar Reflectance",
+      "3 Year Thermal Emittance",
+      "Additional brand and model names",
+      "Brand",
+      "Color",
+      "Color Family",
+      "Initial Solar Reflectance",
+      "Initial Thermal Emittance",
+      "Manufacturer",
+      "Model",
+      "Primary Product Type",
+      "Product Class",
+      "Product Market",
+      "Secondary Product Type",
+      "Slope"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [
+      {
+        "variant_id": "product.ib-roof.roof-coatings.0640-0015-smooth",
+        "property": "solarReflectanceIndex",
+        "scope": "surface-initial",
+        "si_value": 79.0,
+        "si_unit": "1",
+        "median": 105.0,
+        "modified_z": -4.3842,
+        "detectors": [
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      }
+    ],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "solarReflectanceIndex",
+        "scope": "surface-initial",
+        "count": 81,
+        "median": 105.0,
+        "q1": 88.0,
+        "q3": 109.0,
+        "iqr": 21.0,
+        "mad": 4.0,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "CRRC Rated Roof Products Directory",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+    "directory_total_products": 3258,
+    "directory_total_manufacturers": 183,
+    "directory_total_brands": 706,
+    "directory_by_primary_product_type": {
+      "Metal": 1533,
+      "Coating": 750,
+      "Single-Ply": 301,
+      "Tile": 272,
+      "Asphalt Shingle": 171,
+      "Asphaltic Membrane": 115,
+      "Polymer / Composite": 55,
+      "Liquid-Applied Roof Covering": 51,
+      "Stone/Rock": 7,
+      "Wood": 3
+    },
+    "directory_single_ply_total": 301,
+    "directory_single_ply_by_secondary_type": {
+      "PVC": 120,
+      "TPO": 95,
+      "KEE": 35,
+      "EPDM": 30,
+      "KEE-PVC Sheets": 20,
+      "Hypalon": 1
+    },
+    "target_manufacturer": "IB Roof Systems",
+    "target_brands": [
+      "IB Roof Systems",
+      "IB TPO FB",
+      "IB TPO SM"
+    ],
+    "manufacturer_total_products": 20,
+    "manufacturer_by_primary_product_type": {
+      "Single-Ply": 12,
+      "Coating": 8
+    },
+    "manufacturer_single_ply_products": 12,
+    "manufacturer_single_ply_by_secondary_type": {
+      "PVC": 8,
+      "TPO": 4
+    },
+    "manufacturer_non_single_ply_products": 8,
+    "total_certified_skus_in_scope": 12,
+    "coverage_notes": "Extracted 100% (20/20) of CRRC rows for 'IB Roof Systems': 12 Single-Ply membranes + 8 non-Single-Ply roof products retained in Silver for deterministic design-scope-mismatch quarantine.",
+    "scope_filter": "realizesDesign == envelope.roofing.coating",
+    "silver_extracted_skus": 20,
+    "ingested_skus": 8,
+    "quarantined_skus": 12
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 8,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.ib-roof.roof-coatings.0640-0015-smooth",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 2814,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ib-roof.roof-coatings.0640-0012-smooth",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 2816,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ib-roof.roof-coatings.0640-0006-smooth",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 1849,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ib-roof.roof-coatings.0640-0007-smooth",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 1850,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ib-roof.roof-coatings.0640-0014-smooth",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 2822,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ib-roof.roof-coatings.0640-0011-smooth",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 2815,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ib-roof.roof-coatings.0640-0008-smooth",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 1851,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ib-roof.roof-coatings.0640-0013-smooth",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 2817,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

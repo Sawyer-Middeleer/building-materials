@@ -31,3 +31,26 @@ entities:
       - predicate: produces
         target: product.ao-smith.energystar-water-heaters
         qualifiers: { role: ENERGY STAR certified A. O. Smith residential domestic water heaters }
+
+  - id: process.fabrication.ao-smith-rdc-gas-storage-water-heaters
+    kind: process
+    label: A. O. Smith residential-duty commercial condensing gas storage water heater tank welding, flue fabrication & factory assembly
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.energystar.water-heater-full-2026-12-01
+          locator: { table: "pbpq-swnu", section: "A. O. Smith Residential-Duty Commercial" }
+    links:
+      - predicate: performedBy
+        target: actor.ao-smith
+        qualifiers: { role: residential-duty commercial gas storage water heater OEM }
+      - predicate: uses
+        target: material.galvanized-sheet-steel
+        qualifiers: { role: insulated steel storage tank and outer jacket }
+      - predicate: uses
+        target: material.stainless-steel-304
+        qualifiers: { role: condensing stainless steel flue heat-exchanger }
+      - predicate: produces
+        target: product.ao-smith.rdc-gas-storage-water-heaters
+        qualifiers: { role: ENERGY STAR certified A. O. Smith residential-duty commercial gas storage water heaters }

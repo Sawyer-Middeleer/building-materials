@@ -1,0 +1,198 @@
+schemaVersion: 1
+specId: promo-crrc-elevate-metal-panel-v1
+targetDesign: envelope.roofing.metal-panel
+
+productModel:
+  id: product.elevate.una-clad-metal-panels
+  label: "Elevate UNA-CLAD Pre-Painted Metal Roof Panels (CRRC Rated)"
+  description: "Amrize Building Envelope LLC (UNA-CLAD brand) CRRC-rated pre-painted standing-seam and through-fastened architectural metal roof panels across 19 factory-coated color finishes (measured Initial SRI 22–82 and 3-year weathered SRI 22–78 per ANSI/CRRC S100 / ASTM E1980)."
+  manufacturedBy: actor.elevate
+  masterformat: "07 41 13"
+  uniformat2: B3010
+  variantIdTemplate: "product.elevate.una-clad-metal-panels.{sku_slug}"
+  variantLabelTemplate: "{display_name} [CRRC {crrc_id}]"
+  csvFile: una-clad-metal-panels-skus.csv
+  parameters:
+    finishColor:
+      values: ["Black", "Blue", "Bright White", "Brown", "Gray", "Green", "Metallic", "Off-White", "Red", "Tan"]
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", column: "Color", section: "Amrize Building Envelope LLC Metal" }
+    roofSlopeClass:
+      values: ["Both Low and Steep", "Steep"]
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", column: "Slope", section: "Amrize Building Envelope LLC Metal" }
+  links:
+    - predicate: manufacturedBy
+      target: actor.elevate
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", column: "Manufacturer", section: "Amrize Building Envelope LLC" }
+    - predicate: realizesDesign
+      target: envelope.roofing.metal-panel
+    - predicate: compatibleWith
+      target: envelope.walls.sheathing
+      qualifiers: { interface: roof-deck-substrate, role: structural-roof-deck-and-underlayment-bearing }
+    - predicate: compatibleWith
+      target: envelope.walls.wrb
+      qualifiers: { interface: drainage-plane, role: eave-rake-and-headwall-flashing-continuity }
+    - predicate: compatibleWith
+      target: envelope.walls.continuous-insulation
+      qualifiers: { interface: thermal-envelope-continuity, role: above-deck-insulated-metal-roof-assembly }
+  properties:
+    - property: arealMass
+      scope: whole-assembly
+      state: unknown
+      conditions: "Areal mass is not published in the CRRC Rated Roof Products Directory."
+    - property: gwp
+      scope: A1-A3
+      state: unknown
+      conditions: "Embodied carbon (GWP A1–A3) is not published in the CRRC Rated Roof Products Directory."
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Installed commercial metal roof panel pricing is not published in the CRRC Rated Roof Products Directory."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life is not published in the CRRC Rated Roof Products Directory."
+  guide:
+    summary: "19 CRRC-rated Elevate UNA-CLAD pre-painted standing-seam and through-fastened metal roof panel finishes spanning Bone White (Initial SRI 82, 3-yr aged SRI 78) to Matte Black and Charcoal Gray (SRI 22)."
+    tradeoffs: "Coil-coated architectural metal panels maintain virtually flat solar reflectance after 3 years of outdoor weathering (18 of 19 finishes rated Both Low and Steep, Matte Black rated Steep); gauge, alloy, and embodied carbon require supplemental manufacturer datasheets/EPDs."
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", section: "Amrize Building Envelope LLC Metal" }
+    links:
+      - predicate: realizesDesign
+        target: envelope.roofing.metal-panel
+
+variantLinks:
+  - predicate: madeOf
+    target: "{panel_material}"
+    qualifiers: { role: "{panel_role}" }
+
+derivedColumns:
+  sku_slug:
+    fromContext: crrc_id_slug
+  display_name:
+    fromContext: display_name
+  initial_sri_conditions:
+    fromContext: initial_sri_conditions
+  aged_sri_conditions:
+    fromContext: aged_sri_conditions
+  panel_material:
+    fromContext: polymer_family
+    valueMap:
+      pre-painted-standing-seam-or-through-fastened: material.prepainted-metal-roof-sheet
+  panel_role:
+    fromContext: polymer_family
+    valueMap:
+      pre-painted-standing-seam-or-through-fastened: "pre-painted standing-seam or through-fastened metal roof panel"
+
+sourceRef:
+  sourceId: source.crrc.rated-roof-products-directory-2026-12-01
+  locatorTemplate:
+    table: "CRRC Rated Roof Products Directory"
+    row: "{crrc_id}"
+
+columns:
+  "CRRC Product ID":
+    disposition: mapped
+    target: locator
+    csvColumn: crrc_id
+    transforms: [strip]
+  "Manufacturer":
+    disposition: unmapped_residual
+    reason: "Modeled at productModel level via manufacturedBy link to actor.elevate."
+  "Brand":
+    disposition: unmapped_residual
+    reason: "Brand label (UNA-CLAD) incorporated into variant label via context.display_name."
+  "Model":
+    disposition: unmapped_residual
+    reason: "Color/model label incorporated into variant label via context.display_name."
+  "Additional brand and model names":
+    disposition: unmapped_residual
+    reason: "Alternate marketing aliases retained verbatim in Silver."
+  "Primary Product Type":
+    disposition: unmapped_residual
+    reason: "Used by quarantineRules.contextPredicates to isolate Metal panel rows from Single-Ply, Coating, and Asphaltic Membrane rows."
+  "Secondary Product Type":
+    disposition: unmapped_residual
+    reason: "Used via derivedColumns to map each SKU to material.prepainted-metal-roof-sheet."
+  "Color":
+    disposition: unmapped_residual
+    reason: "Modeled as verified productModel.parameters.finishColor and recorded in SRI conditions."
+  "Product Market":
+    disposition: unmapped_residual
+    reason: "CRRC market channel metadata retained verbatim in Silver."
+  "Product Class":
+    disposition: unmapped_residual
+    reason: "CRRC product class metadata retained verbatim in Silver."
+  "Color Family":
+    disposition: unmapped_residual
+    reason: "CRRC color family grouping retained verbatim in Silver."
+  "Initial Solar Reflectance":
+    disposition: unmapped_residual
+    reason: "Initial solar reflectance (ASTM C1549) has no separate propertyGuide; preserved verbatim in Silver and cited in Initial SRI conditions."
+  "3 Year Solar Reflectance":
+    disposition: unmapped_residual
+    reason: "3-year aged solar reflectance preserved verbatim in Silver and cited in 3-year aged SRI conditions."
+  "Initial Thermal Emittance":
+    disposition: unmapped_residual
+    reason: "Roof radiative thermal emittance (ASTM C1371) differs in direction/domain from glazing correctedEmissivity; preserved verbatim in Silver and cited in Initial SRI conditions."
+  "3 Year Thermal Emittance":
+    disposition: unmapped_residual
+    reason: "3-year aged thermal emittance preserved verbatim in Silver and cited in 3-year aged SRI conditions."
+  "Initial SRI":
+    disposition: mapped
+    target: property
+    property: solarReflectanceIndex
+    csvColumn: sri_initial
+    unit: "1"
+    scope: surface-initial
+    basis: measured
+    method: "ANSI/CRRC S100 / ASTM E1980"
+    conditions: "{initial_sri_conditions}"
+    transforms: [strip, parse_float]
+  "3 Year SRI":
+    disposition: mapped
+    target: property
+    property: solarReflectanceIndex
+    csvColumn: sri_aged_3yr
+    unit: "1"
+    scope: surface-aged-3yr
+    basis: measured
+    method: "ANSI/CRRC S100 / ASTM E1980"
+    conditions: "{aged_sri_conditions}"
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  "Slope":
+    disposition: unmapped_residual
+    reason: "Modeled as verified productModel.parameters.roofSlopeClass and cited in Initial SRI conditions."
+  "Contact Name":
+    disposition: ignored
+    reason: "Directory administrative contact person; not a technical product attribute."
+  "Contact Phone":
+    disposition: ignored
+    reason: "Directory administrative phone number; not a technical product attribute."
+  "Website":
+    disposition: ignored
+    reason: "Manufacturer website URL recorded on actor.elevate guide.firm.website."
+
+quarantineRules:
+  contextPredicates:
+    primary_product_type_not_in: ["Metal"]
+    polymer_family_not_in: ["pre-painted-standing-seam-or-through-fastened"]
+  requiredMetrics: ["Initial SRI"]
+  sentinelToUnknownColumns: ["3 Year SRI"]
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD", "Pending"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  solarReflectanceIndex: { hardMin: -30.0, hardMax: 130.0, softMin: -10.0, softMax: 115.0, unit: "1" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

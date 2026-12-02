@@ -1,0 +1,249 @@
+{
+  "batch_id": "nfrc-oldcastle-via-k-90",
+  "spec_id": "promo-nfrc-oldcastle-via-k-26-cw-v1",
+  "target_design": "envelope.openings.curtain-wall",
+  "generated_at": "2026-12-02T00:04:23.220426+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 59,
+    "silver_rows": 59,
+    "gold_mapped_rows": 25,
+    "quarantined_rows": 34,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 8,
+    "mapped": [
+      "Air Leakage",
+      "CPD #",
+      "SHGC",
+      "U-factor",
+      "VT"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "Condensation Resistance",
+      "Manufacturer Product Code",
+      "Product Description"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [
+      {
+        "variant_id": "product.oldcastle.reliance-via-k-26.via-k-26-00098-00001",
+        "property": "solarHeatGainCoefficient",
+        "scope": "whole-assembly",
+        "si_value": 0.65,
+        "si_unit": "1",
+        "median": 0.26,
+        "modified_z": 3.2882,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.oldcastle.reliance-via-k-26.via-k-26-00099-00001",
+        "property": "solarHeatGainCoefficient",
+        "scope": "whole-assembly",
+        "si_value": 0.63,
+        "si_unit": "1",
+        "median": 0.26,
+        "modified_z": 3.1196,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.oldcastle.reliance-via-k-26.via-k-26-00114-00001",
+        "property": "solarHeatGainCoefficient",
+        "scope": "whole-assembly",
+        "si_value": 0.65,
+        "si_unit": "1",
+        "median": 0.26,
+        "modified_z": 3.2882,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.oldcastle.reliance-via-k-26.via-k-26-00115-00001",
+        "property": "solarHeatGainCoefficient",
+        "scope": "whole-assembly",
+        "si_value": 0.65,
+        "si_unit": "1",
+        "median": 0.26,
+        "modified_z": 3.2882,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      }
+    ],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "solarHeatGainCoefficient",
+        "scope": "whole-assembly",
+        "count": 25,
+        "median": 0.26,
+        "q1": 0.23,
+        "q3": 0.37,
+        "iqr": 0.14,
+        "mad": 0.08,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "uFactor",
+        "scope": "whole-assembly",
+        "count": 25,
+        "median": 2.38487,
+        "q1": 2.15774,
+        "q3": 2.895914,
+        "iqr": 0.738174,
+        "mad": 0.227131,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "visibleLightTransmittance",
+        "scope": "whole-assembly",
+        "count": 25,
+        "median": 0.48,
+        "q1": 0.42,
+        "q3": 0.63,
+        "iqr": 0.21,
+        "mad": 0.15,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "NFRC CPD",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.nfrc.cpd-oldcastle-lines-awning-windows",
+    "denominator_source_ids": [
+      "source.nfrc.cpd-oldcastle-lines-awning-windows",
+      "source.nfrc.cpd-oldcastle-lines-casement-windows",
+      "source.nfrc.cpd-oldcastle-lines-glazed-wall-systems",
+      "source.nfrc.cpd-oldcastle-lines-picture-windows",
+      "source.nfrc.cpd-oldcastle-lines-swinging-exterior-doors"
+    ],
+    "total_brands": 761,
+    "target_brand": "Oldcastle BuildingEnvelope",
+    "total_lines": 55,
+    "target_brand_lines": 55,
+    "target_brand_window_lines": 25,
+    "target_brand_door_lines": 5,
+    "target_brand_other_lines": 25,
+    "ingested_lines": 1,
+    "quarantined_lines": 1,
+    "total_certified_skus_in_scope": 34,
+    "line_declared_products": {
+      "VIA-K-90": 34,
+      "VIA-K-26": 28
+    },
+    "coverage_notes": "Archived 1 in-scope window line(s) (34 declared certified SKUs) plus 1 out-of-scope line capture(s) for quarantine verification.",
+    "scope_filter": "realizesDesign == envelope.openings.curtain-wall",
+    "silver_extracted_skus": 59,
+    "ingested_skus": 25,
+    "quarantined_skus": 34
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 10,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.oldcastle.reliance-via-k-26.via-k-26-00113-00001",
+        "source_id": "source.nfrc.cpd-oldcastle-via-k-26-p1",
+        "source_row": 16,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.oldcastle.reliance-via-k-26.via-k-26-00098-00001",
+        "source_id": "source.nfrc.cpd-oldcastle-via-k-26-p1",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.oldcastle.reliance-via-k-26.via-k-26-00122-00001",
+        "source_id": "source.nfrc.cpd-oldcastle-via-k-26-p1",
+        "source_row": 25,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.oldcastle.reliance-via-k-26.via-k-26-00120-00001",
+        "source_id": "source.nfrc.cpd-oldcastle-via-k-26-p1",
+        "source_row": 23,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.oldcastle.reliance-via-k-26.via-k-26-00102-00001",
+        "source_id": "source.nfrc.cpd-oldcastle-via-k-26-p1",
+        "source_row": 5,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.oldcastle.reliance-via-k-26.via-k-26-00099-00001",
+        "source_id": "source.nfrc.cpd-oldcastle-via-k-26-p1",
+        "source_row": 2,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.oldcastle.reliance-via-k-26.via-k-26-00107-00001",
+        "source_id": "source.nfrc.cpd-oldcastle-via-k-26-p1",
+        "source_row": 10,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.oldcastle.reliance-via-k-26.via-k-26-00106-00001",
+        "source_id": "source.nfrc.cpd-oldcastle-via-k-26-p1",
+        "source_row": 9,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.oldcastle.reliance-via-k-26.via-k-26-00117-00001",
+        "source_id": "source.nfrc.cpd-oldcastle-via-k-26-p1",
+        "source_row": 20,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.oldcastle.reliance-via-k-26.via-k-26-00103-00001",
+        "source_id": "source.nfrc.cpd-oldcastle-via-k-26-p1",
+        "source_row": 6,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+defaults:
+  basis: specification
+  evidence:
+    - source: source.nfrc.cpd-code-listing
+      locator: { page: 1, section: "DDSG Sliding Glass Door", quote: "DDSG Sliding Glass Door" }
+
+entities:
+  - id: envelope.openings.glazed-door
+    kind: referenceDesign
+    label: Exterior glazed sliding & terrace door assembly (NFRC DDSG)
+    identifiers:
+      - { namespace: uniformat2, value: B2030 }
+      - { namespace: masterformat, value: "08 32 13" }
+      - { namespace: ifc, value: IfcDoor }
+    expectedProfile:
+      properties:
+        - uFactor
+        - solarHeatGainCoefficient
+        - visibleLightTransmittance
+        - airInfiltration
+        - structuralDesignPressure
+        - gwp
+        - installedCostPerArea
+        - serviceLife
+      parameters:
+        - operationType
+        - nominalWidth
+        - nominalHeight
+        - jambDepth
+        - finishColor
+      interfaces:
+        - rough-opening
+        - threshold-floor-bearing
+        - drainage-plane
+        - interior-finish-return
+      materialRoles:
+        - frame
+        - glazing
+        - threshold
+        - hardware
+    links:
+      - predicate: hasPart
+        target: envelope.openings.glazed-door.threshold
+        qualifiers: { role: structural-sill-track-threshold, sequence: 1 }
+      - predicate: hasPart
+        target: envelope.openings.glazed-door.glazing-unit
+        qualifiers: { role: tempered-safety-igu, sequence: 2 }
+      - predicate: hasPart
+        target: envelope.openings.glazed-door.hardware-and-seal
+        qualifiers: { role: tandem-rollers-lock-and-weatherstrip, sequence: 3 }
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: rough-opening, role: door-jamb-and-head-rough-opening-seal }
+      - predicate: compatibleWith
+        target: substructure.foundations.concrete
+        qualifiers: { interface: threshold-floor-bearing, role: floor-slab-or-subfloor-door-threshold-bearing }
+      - predicate: compatibleWith
+        target: envelope.openings.flashing
+        qualifiers: { interface: drainage-plane, role: sill-pan-and-perimeter-flashing-tie-in }
+      - predicate: compatibleWith
+        target: interiors.walls.gypsum-board
+        qualifiers: { interface: interior-finish-return, role: interior-door-casing-and-jamb-return }
+    guide:
+      summary: Full-height exterior glazed sliding glass door (NFRC DDSG, XO/XX/OXO/OXXO) combining a thermally broken perimeter frame, floor-bearing structural sill track, tempered safety IGU, heavy tandem rollers, and multi-point egress lock rated per NFRC 100/200/400 (2000×2000 mm door baseline) and NAFS Sliding Door (SD) class.
+      howItWorks: Operable glazed door panels glide horizontally on stainless-steel track rollers bearing directly on the structural floor/subfloor sill pan while interlocking meeting stiles and perimeter brush/compression seals control air infiltration and wind-driven rain.
+
+  - id: envelope.openings.glazed-door.threshold
+    kind: referenceDesign
+    label: Thermally broken structural door sill threshold & track
+    links:
+      - predicate: madeOf
+        target: material.aluminum-6063-t6
+        qualifiers: { role: extruded aluminum door sill track }
+      - predicate: madeOf
+        target: material.polyurethane-thermal-break
+        qualifiers: { role: structural thermal break isolator }
+    guide:
+      summary: Load-bearing floor-level extruded aluminum sill track with integrated thermal break and drainage weep channels supporting heavy glazed sliding panels across a subfloor or slab threshold.
+
+  - id: envelope.openings.glazed-door.glazing-unit
+    kind: referenceDesign
+    label: Tempered safety insulating glass unit (CPSC 16 CFR 1201)
+    links:
+      - predicate: madeOf
+        target: material.soda-lime-glass
+        qualifiers: { role: fully tempered safety glazing lites }
+      - predicate: madeOf
+        target: material.low-e-coating
+        qualifiers: { role: sputtered low-emissivity solar control coating }
+    guide:
+      summary: Dual- or triple-pane tempered safety insulating glass unit meeting CPSC 16 CFR 1201 / ANSI Z97.1 impact safety requirements for hazardous door locations.
+
+  - id: envelope.openings.glazed-door.hardware-and-seal
+    kind: referenceDesign
+    label: Glazed door tandem rollers, multi-point lock & weatherstripping
+    links:
+      - predicate: madeOf
+        target: material.stainless-steel-304
+        qualifiers: { role: "corrosion-resistant tandem rollers, track cap and multi-point lock" }
+      - predicate: madeOf
+        target: material.polypropylene-weatherstrip
+        qualifiers: { role: perimeter fin-pile and interlock weatherstripping }
+    guide:
+      summary: Heavy-duty stainless-steel ball-bearing tandem rollers, mortised multi-point egress lockset, and perimeter pile/compression seals governing operating force and NFRC 400 air leakage.

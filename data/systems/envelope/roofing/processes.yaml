@@ -1,0 +1,129 @@
+defaults:
+  basis: specification
+  evidence:
+    - source: source.crrc.rated-roof-products-directory-2026-12-01
+      locator: { table: "CRRC Rated Roof Products Directory", column: "Primary Product Type" }
+
+entities:
+  - id: process.fabrication.elastomeric-roof-coating-compounding
+    kind: process
+    label: Elastomeric acrylic, silicone & polyurethane roof coating compounding
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.roofing-materials-manufacturer
+        qualifiers: { role: elastomeric roof coating formulator }
+      - predicate: uses
+        target: chem.mma-ba-copolymer
+        qualifiers: { role: waterborne acrylic elastomeric polymer }
+      - predicate: uses
+        target: chem.siloxane
+        qualifiers: { role: moisture-cure silicone polymer resin }
+      - predicate: uses
+        target: chem.polyurethane
+        qualifiers: { role: aliphatic and aromatic polyurethane elastomer resin }
+      - predicate: uses
+        target: chem.tio2
+        qualifiers: { role: solar-reflective rutile titanium dioxide pigment }
+      - predicate: produces
+        target: material.acrylic-roof-coating
+        qualifiers: { role: elastomeric acrylic cool-roof coating }
+      - predicate: produces
+        target: material.silicone-roof-coating
+        qualifiers: { role: high-solids silicone roof coating }
+      - predicate: produces
+        target: material.polyurethane-roof-coating
+        qualifiers: { role: elastomeric polyurethane roof coating }
+      - predicate: produces
+        target: envelope.roofing.coating.elastomeric-film
+        qualifiers: { role: packaged liquid elastomeric roof coating film system }
+
+  - id: process.fabrication.asphaltic-roofing-and-shingle-manufacturing
+    kind: process
+    label: Modified-bitumen membrane calendering, BUR felt saturation & fiberglass asphalt shingle lamination
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.roofing-materials-manufacturer
+        qualifiers: { role: asphaltic membrane and shingle plant }
+      - predicate: uses
+        target: chem.bitumen
+        qualifiers: { role: oxidized and polymer-modified petroleum asphalt }
+      - predicate: uses
+        target: chem.pet
+        qualifiers: { role: polyester reinforcement mat }
+      - predicate: uses
+        target: chem.sio2
+        qualifiers: { role: fiberglass mat and reflective mineral granules }
+      - predicate: uses
+        target: chem.caco3
+        qualifiers: { role: limestone mineral asphalt stabilizer }
+      - predicate: produces
+        target: material.sbs-modified-bitumen-membrane
+        qualifiers: { role: granule-surfaced SBS/APP modified-bitumen roll }
+      - predicate: produces
+        target: material.asphalt-bur-felt
+        qualifiers: { role: fiberglass asphaltic BUR base and ply felt }
+      - predicate: produces
+        target: material.fiberglass-asphalt-shingle
+        qualifiers: { role: laminated fiberglass-mat asphalt roof shingle }
+      - predicate: produces
+        target: envelope.roofing.asphaltic-membrane.cap-sheet
+        qualifiers: { role: granule-surfaced modified-bitumen cap sheet }
+      - predicate: produces
+        target: envelope.roofing.asphaltic-membrane.base-ply
+        qualifiers: { role: asphaltic base sheet and interply felt }
+      - predicate: produces
+        target: envelope.roofing.asphalt-shingle.laminated-tab
+        qualifiers: { role: bundled laminated steep-slope asphalt shingles }
+
+  - id: process.fabrication.metal-roof-panel-coil-coating-and-roll-forming
+    kind: process
+    label: Metallic-coated roof steel PVDF coil coating & standing-seam roll-forming
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.roofing-materials-manufacturer
+        qualifiers: { role: architectural metal roof roll-former }
+      - predicate: uses
+        target: chem.fe
+        qualifiers: { role: cold-rolled structural carbon steel strip }
+      - predicate: uses
+        target: chem.al
+        qualifiers: { role: aluminum-zinc metallic corrosion coating }
+      - predicate: uses
+        target: chem.zn
+        qualifiers: { role: sacrificial zinc galvanizing phase }
+      - predicate: uses
+        target: material.stainless-steel-304
+        qualifiers: { role: concealed sliding clip stainless stock }
+      - predicate: produces
+        target: material.prepainted-metal-roof-sheet
+        qualifiers: { role: PVDF/SMP coil-coated architectural metal roof coil }
+      - predicate: produces
+        target: envelope.roofing.metal-panel.coated-sheet
+        qualifiers: { role: roll-formed standing-seam and through-fastened roof panels }
+      - predicate: produces
+        target: envelope.roofing.metal-panel.concealed-clip
+        qualifiers: { role: stamped stainless-steel concealed expansion clips }
+
+  - id: process.installation.roofing-coatings-and-assemblies
+    kind: process
+    label: Field roof coating application, asphaltic membrane installation, metal panel seaming & shingle nailing
+    stage: installation
+    links:
+      - predicate: performedBy
+        target: actor.roofing-contractor
+        qualifiers: { role: licensed commercial and steep-slope roofing installer }
+      - predicate: uses
+        target: envelope.roofing.coating
+        qualifiers: { role: fluid-applied elastomeric roof coating system }
+      - predicate: uses
+        target: envelope.roofing.asphaltic-membrane
+        qualifiers: { role: installed multi-ply modified-bitumen or BUR roof }
+      - predicate: uses
+        target: envelope.roofing.metal-panel
+        qualifiers: { role: seamed standing-seam or through-fastened metal roof }
+      - predicate: uses
+        target: envelope.roofing.asphalt-shingle
+        qualifiers: { role: nailed steep-slope laminated asphalt shingle roof }

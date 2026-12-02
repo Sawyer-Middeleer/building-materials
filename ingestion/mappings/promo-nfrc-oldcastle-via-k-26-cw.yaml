@@ -1,0 +1,179 @@
+schemaVersion: 1
+specId: promo-nfrc-oldcastle-via-k-26-cw-v1
+targetDesign: envelope.openings.curtain-wall
+
+productModel:
+  id: product.oldcastle.reliance-via-k-26
+  label: "Oldcastle Reliance (VIA-K-26) Aluminum Curtain Wall"
+  description: "Oldcastle BuildingEnvelope Reliance Curtain Wall (NFRC CPD VIA-K-26, operator GWCW) commercial thermally broken extruded aluminum site-built curtain wall system with 25 captured NFRC-certified glazing configurations spanning air, argon, krypton, and xenon-blend CMA insulating glass fills."
+  manufacturedBy: actor.oldcastle
+  masterformat: "08 44 13"
+  uniformat2: B2020
+  variantIdTemplate: "product.oldcastle.reliance-via-k-26.{sku_slug}"
+  variantLabelTemplate: "Oldcastle Reliance Curtain Wall ({nfrc_id})"
+  csvFile: reliance-via-k-26-skus.csv
+  identifiers:
+    - namespace: nfrc
+      value: "{nfrc_id}"
+  parameters:
+    glazingPackage:
+      values:
+        - "Dual-pane Clear"
+        - "Dual-pane Low-E"
+        - "Triple-pane Low-E"
+      evidence:
+        - source: source.nfrc.cpd-oldcastle-via-k-26-p1
+          locator: { table: gvResults, section: "Product Description" }
+  links:
+    - predicate: manufacturedBy
+      target: actor.oldcastle
+      evidence:
+        - source: source.nfrc.cpd-oldcastle-lines-glazed-wall-systems
+          locator: { table: "Product Lines", row: "VIA-K-26" }
+    - predicate: realizesDesign
+      target: envelope.openings.curtain-wall
+  properties:
+    - property: airInfiltration
+      scope: whole-assembly
+      state: unknown
+      conditions: "ASTM E283 / NFRC 400 air leakage not published in NFRC CPD VIA-K-26 records."
+    - property: structuralDesignPressure
+      scope: whole-assembly
+      state: unknown
+      conditions: "ASTM E330 structural design pressure not published in NFRC CPD VIA-K-26 records."
+    - property: gwp
+      scope: A1-A3
+      state: unknown
+      conditions: "No published product-specific EPD archived for Oldcastle Reliance Curtain Wall (VIA-K-26) in this NFRC CPD batch."
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Project-quoted commercial curtain wall system; installed pricing not published in NFRC CPD."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life not declared in NFRC CPD VIA-K-26 records."
+  guide:
+    summary: "Commercial thermally broken extruded aluminum site-built curtain wall system (Oldcastle BuildingEnvelope Reliance Curtain Wall, NFRC VIA-K-26, operator GWCW) with 25 captured NFRC-certified glazing configurations (page 1 of 28 declared) spanning whole-assembly U-factors of 0.33–0.58 Btu/(h·ft²·°F), SHGC 0.17–0.65, and VT 0.11–0.71 across air, argon, krypton, and xenon-blend NFRC CMA fills."
+    tradeoffs: "Thermally broken aluminum mullion grid spans multi-story commercial facades with wide solar-control glazing selectivity (SHGC 0.17–0.65, U down to 0.33 with triple-pane fills), while whole-assembly thermal transmittance exceeds punched fiberglass windows and requires slab-edge thermal and firestop detailing."
+  variantDefaults:
+    defaults:
+      basis: simulated
+      scope: whole-assembly
+      method: NFRC 100 / 200
+      evidence:
+        - source: source.nfrc.cpd-oldcastle-via-k-26-p1
+          locator: { table: gvResults, section: "General Information" }
+    links:
+      - predicate: realizesDesign
+        target: envelope.openings.curtain-wall
+      - predicate: madeOf
+        target: material.soda-lime-glass
+        qualifiers: { role: glazing substrate }
+
+variantLinks:
+  - predicate: madeOf
+    target: "{frame_material}"
+    qualifiers: { role: thermally broken aluminum mullion frame }
+  - predicate: madeOf
+    target: "{gas_fill_material}"
+    qualifiers: { role: insulating cavity gas }
+
+derivedColumns:
+  sku_slug:
+    from: "CPD #"
+    transforms: [strip, slugify]
+  frame_material:
+    fromContext: frame_sash_material
+    valueMap:
+      Aluminum: material.aluminum-6063-t6
+  gas_fill_material:
+    fromContext: gap_fill_code
+    valueMap:
+      AIR: material.air-fill
+      ARG: material.argon-fill
+      KRY: material.krypton-fill
+      "KRY+AIR": material.krypton-fill
+
+sourceRef:
+  sourceIdColumn: source_id
+  locatorTemplate:
+    table: gvResults
+    row: "{nfrc_id}"
+
+columns:
+  "CPD #":
+    disposition: mapped
+    target: identifier
+    namespace: nfrc
+    csvColumn: nfrc_id
+    transforms: [strip]
+  "Manufacturer Product Code":
+    disposition: unmapped_residual
+    reason: "Vendor center-of-glass (COG) U-factor reference string; NFRC CPD # is the canonical unique variant identifier."
+  "U-factor":
+    disposition: mapped
+    target: property
+    property: uFactor
+    csvColumn: u_factor
+    unit: "Btu/(h·ft²·°F)"
+    scope: whole-assembly
+    basis: simulated
+    method: NFRC 100
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  "SHGC":
+    disposition: mapped
+    target: property
+    property: solarHeatGainCoefficient
+    csvColumn: shgc
+    unit: "1"
+    scope: whole-assembly
+    basis: simulated
+    method: NFRC 200
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  "VT":
+    disposition: mapped
+    target: property
+    property: visibleLightTransmittance
+    csvColumn: vt
+    unit: "1"
+    scope: whole-assembly
+    basis: simulated
+    method: NFRC 200
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  "Condensation Resistance":
+    disposition: unmapped_residual
+    reason: "NFRC 500 Condensation Resistance (1-100) uses a different standard than registered condensationResistanceFactor (AAMA 1503); retained in Silver without conflation."
+  "Air Leakage":
+    disposition: mapped
+    target: property
+    property: airInfiltration
+    csvColumn: air_infiltration
+    unit: "cfm/ft²"
+    scope: whole-assembly
+    basis: measured
+    method: NFRC 400
+    conditionsColumn: air_conditions
+    defaultCondition: "Not reported in primary NFRC record"
+    transforms: [strip, sentinel_to_unknown, strip_inequality_with_condition, parse_float]
+  "Product Description":
+    disposition: unmapped_residual
+    reason: "Free-text NFRC frame/fill/coating/grid configuration summary; structured mullion frame and cavity gas links derive from vetted context rules (xenon-blend CMA fills omit an unregistered gas link rather than misclassifying as air/argon)."
+
+quarantineRules:
+  contextPredicates:
+    operator_type_not_in:
+      - GWCW
+  requiredMetrics: ["U-factor"]
+  sentinelToUnknownColumns: ["SHGC", "VT", "Air Leakage"]
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  uFactor: { hardMin: 0.01, hardMax: 17.0, softMin: 0.45, softMax: 8.52, unit: "W/(m²·K)" }
+  solarHeatGainCoefficient: { hardMin: 0.0, hardMax: 1.0, softMin: 0.05, softMax: 0.85, unit: "1" }
+  visibleLightTransmittance: { hardMin: 0.0, hardMax: 1.0, softMin: 0.05, softMax: 0.85, unit: "1" }
+  airInfiltration: { hardMin: 0.0, hardMax: 25.4, softMin: 0.0, softMax: 2.54, unit: "L/(s·m²)" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

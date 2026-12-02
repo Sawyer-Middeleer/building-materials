@@ -1,0 +1,142 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.crrc.rated-roof-products-directory-2026-12-01
+    locator:
+      table: CRRC Rated Roof Products Directory
+      section: Mule-Hide Asphaltic Membrane
+entities:
+- id: product.mule-hide.asphaltic-membranes
+  kind: productModel
+  label: Mule-Hide Modified-Bitumen Roofing Membranes (CRRC Rated)
+  description: Mule-Hide Products Co., Inc. CRRC-rated modified-bitumen asphaltic
+    roofing membranes spanning APP Torch KoolCap G (Bright White, Initial SRI 96)
+    and self-adhering SA Cap Sheet architectural granule colors (11 rated SKUs with
+    measured Initial SRI -1 to 96 per ANSI/CRRC S100 / ASTM E1980).
+  identifiers:
+  - namespace: masterformat
+    value: 07 52 00
+  - namespace: uniformat2
+    value: B3010
+  parameters:
+    finishColor:
+      values:
+      - Black
+      - Bright White
+      - Gray
+      - Green
+      - Multicolor
+      - Off-White
+      - Red
+      - Tan
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          column: Color
+          section: Mule-Hide Asphaltic Membrane
+    roofSlopeClass:
+      values:
+      - Both Low and Steep
+      - Low
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          column: Slope
+          section: Mule-Hide Asphaltic Membrane
+  links:
+  - predicate: manufacturedBy
+    target: actor.mule-hide
+    evidence:
+    - source: source.crrc.rated-roof-products-directory-2026-12-01
+      locator:
+        table: CRRC Rated Roof Products Directory
+        column: Manufacturer
+        section: Mule-Hide Products Co., Inc.
+  - predicate: realizesDesign
+    target: envelope.roofing.asphaltic-membrane
+  - predicate: compatibleWith
+    target: envelope.walls.sheathing
+    qualifiers:
+      interface: roof-deck-substrate
+      role: cover-board-and-roof-deck-substrate
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: parapet-cant-and-roof-to-wall-waterproofing
+  - predicate: compatibleWith
+    target: envelope.walls.continuous-insulation
+    qualifiers:
+      interface: thermal-envelope-continuity
+      role: tapered-low-slope-roof-insulation-substrate
+  properties:
+  - property: arealMass
+    scope: whole-assembly
+    state: unknown
+    conditions: Areal mass is not published in the CRRC Rated Roof Products Directory.
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: Embodied carbon (GWP A1–A3) is not published in the CRRC Rated Roof
+      Products Directory.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed commercial asphaltic roofing pricing is not published in
+      the CRRC Rated Roof Products Directory.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not published in the CRRC Rated Roof Products
+      Directory.
+  guide:
+    summary: 11 CRRC-rated Mule-Hide modified-bitumen cap sheets spanning APP Torch
+      KoolCap G Bright White (Initial SRI 96, 3-yr aged SRI 82) and 10 self-adhering
+      SA Cap Sheet architectural granule colors (Initial SRI -1 to 34).
+    tradeoffs: Spans both high-albedo cool-roof white cap sheets (Initial SRI 96)
+      and low-slope residential tie-in granule color matches (SA Cap Sheet); 8 SA
+      Cap Sheet colors are awaiting 3-year outdoor weathering completion.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          section: Mule-Hide Asphaltic Membrane
+    links:
+    - predicate: realizesDesign
+      target: envelope.roofing.asphaltic-membrane
+  variantsTable:
+    csv: asphaltic-membranes-skus.csv
+    idTemplate: product.mule-hide.asphaltic-membranes.{sku_slug}
+    labelTemplate: '{display_name} [CRRC {crrc_id}]'
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          row: '{crrc_id}'
+    links:
+    - predicate: madeOf
+      target: '{membrane_material}'
+      qualifiers:
+        role: granule-surfaced SBS/APP modified-bitumen roofing membrane
+    columns:
+      sri_initial:
+        property: solarReflectanceIndex
+        unit: '1'
+        basis: measured
+        scope: surface-initial
+        method: ANSI/CRRC S100 / ASTM E1980
+        conditions: '{initial_sri_conditions}'
+      sri_aged_3yr:
+        property: solarReflectanceIndex
+        unit: '1'
+        basis: measured
+        scope: surface-aged-3yr
+        method: ANSI/CRRC S100 / ASTM E1980
+        conditions: '{aged_sri_conditions}'

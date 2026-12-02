@@ -1,0 +1,607 @@
+{
+  "batch_id": "energystar-furnace-york-2026-12-01",
+  "spec_id": "promo-energystar-furnace-granby-oil-v1",
+  "target_design": "mep.hvac.furnace",
+  "generated_at": "2026-12-02T00:10:51.617258+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 105,
+    "silver_rows": 105,
+    "gold_mapped_rows": 30,
+    "quarantined_rows": 75,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 13,
+    "mapped": [
+      "efficiency_afue",
+      "pd_id"
+    ],
+    "ignored": [
+      {
+        "column": "energy_star_model_identifier",
+        "reason": "Internal EPA/DOE Socrata composite database key; pd_id is the stable public ENERGY STAR record locator."
+      }
+    ],
+    "unmapped_residual": [
+      "brand_name",
+      "can_integrate_hot_water_heating",
+      "date_available_on_market",
+      "date_qualified",
+      "energy_star_partner",
+      "fuel_type",
+      "furnace_is_energy_star_certified_in",
+      "markets",
+      "model_name",
+      "model_number"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705354",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705355",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705356",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705357",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705358",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705359",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705360",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705361",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705362",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705363",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705364",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705365",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705366",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705367",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705368",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705369",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705370",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705371",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705372",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705373",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705374",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705375",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705376",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705377",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705378",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705379",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705380",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705381",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705382",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4730894",
+        "property": "afue",
+        "scope": "whole-assembly",
+        "si_value": 0.87,
+        "si_unit": "1",
+        "median": 0.96,
+        "modified_z": -6.0705,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      }
+    ],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "afue",
+        "scope": "whole-assembly",
+        "count": 331,
+        "median": 0.96,
+        "q1": 0.95,
+        "q3": 0.97,
+        "iqr": 0.02,
+        "mad": 0.01,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "ENERGY STAR Certified Furnaces (data.energystar.gov / i97v-e8au)",
+    "governing_standard": "10 CFR 430 Subpart B Appendix N / ASHRAE 103",
+    "as_of": "2026-12-01",
+    "bronze_source_ids": [
+      "source.energystar.furnace-full-2026-12-01"
+    ],
+    "bronze_total_rows": 3880,
+    "bronze_distinct_brands": 79,
+    "bronze_by_type": {
+      "Natural Gas,Propane Gas": 3602,
+      "Natural Gas": 235,
+      "Oil": 43
+    },
+    "target_brands": [
+      "Airco",
+      "Airtemp",
+      "CONFORTO",
+      "ECOPLUS",
+      "Olsen",
+      "Spirit",
+      "Thermo Pride",
+      "York"
+    ],
+    "extracted_rows": 105,
+    "extracted_by_type": {
+      "Natural Gas,Propane Gas": 60,
+      "Oil": 43,
+      "Natural Gas": 2
+    },
+    "total_certified_skus_in_scope": 105,
+    "scope_filter": "realizesDesign == mep.hvac.furnace",
+    "silver_extracted_skus": 105,
+    "ingested_skus": 30,
+    "quarantined_skus": 75
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 10,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705354",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3253,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4730894",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3880,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705369",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3268,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705376",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3275,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705358",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3257,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705355",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3254,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705379",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3278,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705363",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3262,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705362",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3261,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.granby-furnaces.oil-furnaces.es-4705377",
+        "source_id": "source.energystar.furnace-full-2026-12-01",
+        "source_row": 3276,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

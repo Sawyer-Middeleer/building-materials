@@ -28,3 +28,32 @@ entities:
       - predicate: produces
         target: product.trane.r454b-split-heat-pump
         qualifiers: { role: factory-tested ENERGY STAR certified R-454B split-system heat pump units }
+
+  - id: process.fabrication.trane-r454b-packaged-heat-pump
+    kind: process
+    label: Trane R-454B single-package air-source heat pump coil fabrication, self-contained cabinet assembly, and factory A2L charging
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.energystar.heat-pump-trane-2026-12-01
+          locator: { table: "ENERGY STAR Certified Heat Pumps (83eb-xbyy)", section: "Trane R-454B Single-Package Slice" }
+    links:
+      - predicate: performedBy
+        target: actor.trane
+        qualifiers: { role: single-package unitary heat pump OEM }
+      - predicate: uses
+        target: material.copper-acr-tubing
+        qualifiers: { role: fin-and-tube heat exchanger coil tubing }
+      - predicate: uses
+        target: material.aluminum-fin-stock
+        qualifiers: { role: hydrophilic aluminum heat exchanger coil fins }
+      - predicate: uses
+        target: material.galvanized-sheet-steel
+        qualifiers: { role: weatherized powder-coated galvanized steel packaged cabinet }
+      - predicate: uses
+        target: material.refrigerant-r454b
+        qualifiers: { role: factory low-GWP A2L R-454B refrigerant charge }
+      - predicate: produces
+        target: product.trane.r454b-packaged-heat-pump
+        qualifiers: { role: factory-tested ENERGY STAR certified R-454B single-package heat pump units }

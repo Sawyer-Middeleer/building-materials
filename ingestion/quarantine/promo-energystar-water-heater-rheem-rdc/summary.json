@@ -1,0 +1,8 @@
+{
+  "batch_id": "energystar-water-heater-rheem",
+  "quarantined_count": 219,
+  "by_reason": {
+    "design-scope-mismatch": 219
+  },
+  "deduplicated_count": 0
+}

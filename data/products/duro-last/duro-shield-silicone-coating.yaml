@@ -1,0 +1,130 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.crrc.rated-roof-products-directory-2026-12-01
+    locator:
+      table: CRRC Rated Roof Products Directory
+      section: Duro-Last Coating
+entities:
+- id: product.duro-last.duro-shield-silicone-coating
+  kind: productModel
+  label: Duro-Last DURO-SHIELD Silicone Roof Coating (CRRC Rated)
+  description: Duro-Last (Amrize Building Envelope LLC d/b/a Duro-Last) CRRC-rated
+    DURO-SHIELD high-solids silicone fluid-applied roof coating (1 rated Coating SKU
+    with measured Initial SRI 99 and 3-year weathered SRI 81 per ANSI/CRRC S100 /
+    ASTM E1980).
+  identifiers:
+  - namespace: masterformat
+    value: 07 56 00
+  - namespace: uniformat2
+    value: B3010
+  parameters:
+    finishColor:
+      values:
+      - Bright White
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          column: Color
+          section: Duro-Last Coating
+    roofSlopeClass:
+      values:
+      - Both Low and Steep
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          column: Slope
+          section: Duro-Last Coating
+  links:
+  - predicate: manufacturedBy
+    target: actor.duro-last
+    evidence:
+    - source: source.crrc.rated-roof-products-directory-2026-12-01
+      locator:
+        table: CRRC Rated Roof Products Directory
+        column: Manufacturer
+        section: Amrize Building Envelope LLC d/b/a Duro-Last
+  - predicate: realizesDesign
+    target: envelope.roofing.coating
+  - predicate: compatibleWith
+    target: envelope.roofing.membrane
+    qualifiers:
+      interface: roof-deck-substrate
+      role: aged-single-ply-membrane-restoration-substrate
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: parapet-flashing-and-roof-drainage-continuity
+  properties:
+  - property: vocContent
+    scope: whole-assembly
+    state: unknown
+    conditions: VOC content (EPA Method 24) is not published in the CRRC Rated Roof
+      Products Directory.
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: Embodied carbon (GWP A1–A3) is not published in the CRRC Rated Roof
+      Products Directory.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed commercial roof coating pricing is not published in the
+      CRRC Rated Roof Products Directory.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not published in the CRRC Rated Roof Products
+      Directory.
+  guide:
+    summary: CRRC-rated Duro-Last DURO-SHIELD Bright White high-solids silicone roof
+      coating rated for Both Low and Steep slopes with measured Initial SRI 99 and
+      3-year weathered SRI 81.
+    tradeoffs: Ponding-water-resistant moisture-cure silicone restoration coating
+      with verified 3-year outdoor reflectance; VOC content and embodied carbon require
+      supplemental manufacturer datasheets/EPDs.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          section: Duro-Last Coating
+    links:
+    - predicate: realizesDesign
+      target: envelope.roofing.coating
+  variantsTable:
+    csv: duro-shield-silicone-coating-skus.csv
+    idTemplate: product.duro-last.duro-shield-silicone-coating.{sku_slug}
+    labelTemplate: '{display_name} [CRRC {crrc_id}]'
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          row: '{crrc_id}'
+    links:
+    - predicate: madeOf
+      target: '{coating_material}'
+      qualifiers:
+        role: '{coating_role}'
+    columns:
+      sri_initial:
+        property: solarReflectanceIndex
+        unit: '1'
+        basis: measured
+        scope: surface-initial
+        method: ANSI/CRRC S100 / ASTM E1980
+        conditions: '{initial_sri_conditions}'
+      sri_aged_3yr:
+        property: solarReflectanceIndex
+        unit: '1'
+        basis: measured
+        scope: surface-aged-3yr
+        method: ANSI/CRRC S100 / ASTM E1980
+        conditions: '{aged_sri_conditions}'

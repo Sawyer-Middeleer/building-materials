@@ -1,0 +1,163 @@
+{
+  "batch_id": "crrc-roofing-duro-last",
+  "spec_id": "promo-crrc-duro-last-coating-v1",
+  "target_design": "envelope.roofing.coating",
+  "generated_at": "2026-12-02T00:10:36.482811+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 27,
+    "silver_rows": 27,
+    "gold_mapped_rows": 1,
+    "quarantined_rows": 26,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 21,
+    "mapped": [
+      "3 Year SRI",
+      "CRRC Product ID",
+      "Initial SRI"
+    ],
+    "ignored": [
+      {
+        "column": "Contact Name",
+        "reason": "Directory administrative contact person; not a technical product attribute."
+      },
+      {
+        "column": "Contact Phone",
+        "reason": "Directory administrative phone number; not a technical product attribute."
+      },
+      {
+        "column": "Website",
+        "reason": "Manufacturer website URL recorded on actor.duro-last guide.firm.website."
+      }
+    ],
+    "unmapped_residual": [
+      "3 Year Solar Reflectance",
+      "3 Year Thermal Emittance",
+      "Additional brand and model names",
+      "Brand",
+      "Color",
+      "Color Family",
+      "Initial Solar Reflectance",
+      "Initial Thermal Emittance",
+      "Manufacturer",
+      "Model",
+      "Primary Product Type",
+      "Product Class",
+      "Product Market",
+      "Secondary Product Type",
+      "Slope"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [],
+    "skipped_small_peer_groups": [
+      {
+        "property": "solarReflectanceIndex",
+        "scope": "surface-aged-3yr",
+        "count": 4,
+        "reason": "skipped_small_peer_group"
+      }
+    ],
+    "peer_group_stats": [
+      {
+        "property": "solarReflectanceIndex",
+        "scope": "surface-initial",
+        "count": 81,
+        "median": 105.0,
+        "q1": 88.0,
+        "q3": 109.0,
+        "iqr": 21.0,
+        "mad": 4.0,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "CRRC Rated Roof Products Directory",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+    "directory_total_products": 3258,
+    "directory_total_manufacturers": 183,
+    "directory_total_brands": 706,
+    "directory_by_primary_product_type": {
+      "Metal": 1533,
+      "Coating": 750,
+      "Single-Ply": 301,
+      "Tile": 272,
+      "Asphalt Shingle": 171,
+      "Asphaltic Membrane": 115,
+      "Polymer / Composite": 55,
+      "Liquid-Applied Roof Covering": 51,
+      "Stone/Rock": 7,
+      "Wood": 3
+    },
+    "directory_single_ply_total": 301,
+    "directory_single_ply_by_secondary_type": {
+      "PVC": 120,
+      "TPO": 95,
+      "KEE": 35,
+      "EPDM": 30,
+      "KEE-PVC Sheets": 20,
+      "Hypalon": 1
+    },
+    "target_manufacturer": "Amrize Building Envelope LLC d/b/a Duro-Last",
+    "target_brands": [
+      "DURO-SHIELD™",
+      "Duro-Fleece Plus",
+      "Duro-Last",
+      "Duro-TECH /Duro-Tech Fleece",
+      "Duro-Tuff",
+      "Duro-Tuff/Duro-Fleece"
+    ],
+    "manufacturer_total_products": 27,
+    "manufacturer_by_primary_product_type": {
+      "Single-Ply": 26,
+      "Coating": 1
+    },
+    "manufacturer_single_ply_products": 26,
+    "manufacturer_single_ply_by_secondary_type": {
+      "PVC": 22,
+      "TPO": 4
+    },
+    "manufacturer_non_single_ply_products": 1,
+    "total_certified_skus_in_scope": 26,
+    "coverage_notes": "Extracted 100% (27/27) of CRRC rows for 'Amrize Building Envelope LLC d/b/a Duro-Last': 26 Single-Ply membranes + 1 non-Single-Ply roof products retained in Silver for deterministic design-scope-mismatch quarantine.",
+    "scope_filter": "realizesDesign == envelope.roofing.coating",
+    "silver_extracted_skus": 27,
+    "ingested_skus": 1,
+    "quarantined_skus": 26
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 1,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.duro-last.duro-shield-silicone-coating.0610-0021-smooth",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 2091,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

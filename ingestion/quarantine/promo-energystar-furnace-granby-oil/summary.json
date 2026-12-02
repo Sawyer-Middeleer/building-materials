@@ -1,0 +1,8 @@
+{
+  "batch_id": "energystar-furnace-york-2026-12-01",
+  "quarantined_count": 75,
+  "by_reason": {
+    "design-scope-mismatch": 75
+  },
+  "deduplicated_count": 0
+}

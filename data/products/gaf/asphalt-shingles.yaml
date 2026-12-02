@@ -1,0 +1,132 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.crrc.rated-roof-products-directory-2026-12-01
+    locator:
+      table: CRRC Rated Roof Products Directory
+      section: GAF Asphalt Shingle
+entities:
+- id: product.gaf.asphalt-shingles
+  kind: productModel
+  label: GAF Timberline HDZ & Grand Sequoia Cool Asphalt Shingles (CRRC Rated)
+  description: GAF CRRC-rated steep-slope laminated fiberglass-mat asphalt shingles
+    across Timberline HDZ (11 SKUs, including Reflector Series) and Grand Sequoia
+    RS (5 SKUs) with measured Initial SRI 16 to 24 and 3-year outdoor weathered SRI
+    on aged SKUs per ANSI/CRRC S100 / ASTM E1980.
+  identifiers:
+  - namespace: masterformat
+    value: 07 31 13
+  - namespace: uniformat2
+    value: B3010
+  parameters:
+    finishColor:
+      values:
+      - Brown
+      - Gray
+      - Multicolor
+      - Tan
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          column: Color
+          section: GAF Asphalt Shingle
+    roofSlopeClass:
+      values:
+      - Steep
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          column: Slope
+          section: GAF Asphalt Shingle
+  links:
+  - predicate: manufacturedBy
+    target: actor.gaf
+    evidence:
+    - source: source.crrc.rated-roof-products-directory-2026-12-01
+      locator:
+        table: CRRC Rated Roof Products Directory
+        column: Manufacturer
+        section: GAF
+  - predicate: realizesDesign
+    target: envelope.roofing.asphalt-shingle
+  - predicate: compatibleWith
+    target: envelope.walls.sheathing
+    qualifiers:
+      interface: roof-deck-substrate
+      role: nailed-steep-slope-roof-sheathing-and-underlayment
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: step-flashing-and-eave-drip-edge-water-shedding
+  properties:
+  - property: arealMass
+    scope: whole-assembly
+    state: unknown
+    conditions: Areal mass is not published in the CRRC Rated Roof Products Directory.
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: Embodied carbon (GWP A1–A3) is not published in the CRRC Rated Roof
+      Products Directory.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed steep-slope asphalt shingle pricing is not published in
+      the CRRC Rated Roof Products Directory.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not published in the CRRC Rated Roof Products
+      Directory.
+  guide:
+    summary: 16 CRRC-rated GAF Timberline HDZ (11) and Grand Sequoia RS (5) steep-slope
+      fiberglass asphalt shingles with cool-pigment ceramic mineral granules (Initial
+      SRI 16 to 24; 3 SKUs with measured 3-year outdoor weathered SRI 17 to 24).
+    tradeoffs: Meets California Title 24 steep-slope cool-roof SRI thresholds (SRI
+      >= 16–20) in residential architectural colors; 13 newer Reflector Series / RS
+      SKUs are awaiting 3-year outdoor exposure completion in CRRC.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          section: GAF Asphalt Shingle
+    links:
+    - predicate: realizesDesign
+      target: envelope.roofing.asphalt-shingle
+  variantsTable:
+    csv: asphalt-shingles-skus.csv
+    idTemplate: product.gaf.asphalt-shingles.{sku_slug}
+    labelTemplate: '{display_name} [CRRC {crrc_id}]'
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          row: '{crrc_id}'
+    links:
+    - predicate: madeOf
+      target: '{shingle_material}'
+      qualifiers:
+        role: laminated fiberglass-mat asphalt roof shingle
+    columns:
+      sri_initial:
+        property: solarReflectanceIndex
+        unit: '1'
+        basis: measured
+        scope: surface-initial
+        method: ANSI/CRRC S100 / ASTM E1980
+        conditions: '{initial_sri_conditions}'
+      sri_aged_3yr:
+        property: solarReflectanceIndex
+        unit: '1'
+        basis: measured
+        scope: surface-aged-3yr
+        method: ANSI/CRRC S100 / ASTM E1980
+        conditions: '{aged_sri_conditions}'

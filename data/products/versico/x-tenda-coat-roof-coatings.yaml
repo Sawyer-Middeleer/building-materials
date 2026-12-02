@@ -1,0 +1,131 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.crrc.rated-roof-products-directory-2026-12-01
+    locator:
+      table: CRRC Rated Roof Products Directory
+      section: Versico Incorporated Coating
+entities:
+- id: product.versico.x-tenda-coat-roof-coatings
+  kind: productModel
+  label: Versico X-Tenda Coat Elastomeric Roof Coatings (CRRC Rated)
+  description: Versico Incorporated CRRC-rated X-Tenda Coat fluid-applied elastomeric
+    roof coatings across XTRA Silicone (1) and Acrylic TC (2) (3 rated Coating SKUs
+    with measured Initial SRI 89–110 and 3-year weathered SRI 80–91 per ANSI/CRRC
+    S100 / ASTM E1980).
+  identifiers:
+  - namespace: masterformat
+    value: 07 56 00
+  - namespace: uniformat2
+    value: B3010
+  parameters:
+    finishColor:
+      values:
+      - Bright White
+      - Tan
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          column: Color
+          section: Versico Incorporated Coating
+    roofSlopeClass:
+      values:
+      - Both Low and Steep
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          column: Slope
+          section: Versico Incorporated Coating
+  links:
+  - predicate: manufacturedBy
+    target: actor.versico
+    evidence:
+    - source: source.crrc.rated-roof-products-directory-2026-12-01
+      locator:
+        table: CRRC Rated Roof Products Directory
+        column: Manufacturer
+        section: Versico Incorporated
+  - predicate: realizesDesign
+    target: envelope.roofing.coating
+  - predicate: compatibleWith
+    target: envelope.roofing.membrane
+    qualifiers:
+      interface: roof-deck-substrate
+      role: aged-single-ply-membrane-restoration-substrate
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: parapet-flashing-and-roof-drainage-continuity
+  properties:
+  - property: vocContent
+    scope: whole-assembly
+    state: unknown
+    conditions: VOC content (EPA Method 24) is not published in the CRRC Rated Roof
+      Products Directory.
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: Embodied carbon (GWP A1–A3) is not published in the CRRC Rated Roof
+      Products Directory.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed commercial roof coating pricing is not published in the
+      CRRC Rated Roof Products Directory.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not published in the CRRC Rated Roof Products
+      Directory.
+  guide:
+    summary: 3 CRRC-rated Versico X-Tenda Coat elastomeric roof coatings spanning
+      XTRA Silicone White (Initial SRI 110, 3-yr aged SRI 82) and Acrylic TC White/Tan
+      (Initial SRI 106/89, 3-yr aged SRI 91/80).
+    tradeoffs: All 3 X-Tenda Coat SKUs carry verified 3-year outdoor weathered SRI
+      ratings for Both Low and Steep slopes; Acrylic TC retains higher 3-year SRI
+      (91 vs. 82) while XTRA Silicone resists ponding water.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          section: Versico Incorporated Coating
+    links:
+    - predicate: realizesDesign
+      target: envelope.roofing.coating
+  variantsTable:
+    csv: x-tenda-coat-roof-coatings-skus.csv
+    idTemplate: product.versico.x-tenda-coat-roof-coatings.{sku_slug}
+    labelTemplate: '{display_name} [CRRC {crrc_id}]'
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          row: '{crrc_id}'
+    links:
+    - predicate: madeOf
+      target: '{coating_material}'
+      qualifiers:
+        role: '{coating_role}'
+    columns:
+      sri_initial:
+        property: solarReflectanceIndex
+        unit: '1'
+        basis: measured
+        scope: surface-initial
+        method: ANSI/CRRC S100 / ASTM E1980
+        conditions: '{initial_sri_conditions}'
+      sri_aged_3yr:
+        property: solarReflectanceIndex
+        unit: '1'
+        basis: measured
+        scope: surface-aged-3yr
+        method: ANSI/CRRC S100 / ASTM E1980
+        conditions: '{aged_sri_conditions}'

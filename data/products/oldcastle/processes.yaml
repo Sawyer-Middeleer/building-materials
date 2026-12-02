@@ -28,3 +28,35 @@ entities:
       - predicate: produces
         target: product.oldcastle.signature-3375-via-k-90
         qualifiers: { role: factory-glazed thermally broken aluminum casement window line }
+
+  - id: process.fabrication.oldcastle-reliance-cw-assembly
+    kind: process
+    label: Oldcastle Reliance (VIA-K-26) thermally broken aluminum curtain wall fabrication & glazing
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.nfrc.cpd-oldcastle-via-k-26-p1
+          locator: { table: gvResults, section: "General Information" }
+    links:
+      - predicate: performedBy
+        target: actor.oldcastle
+        qualifiers: { role: architectural curtain wall manufacturer }
+      - predicate: uses
+        target: material.aluminum-6063-t6
+        qualifiers: { role: thermally broken extruded aluminum curtain wall mullions }
+      - predicate: uses
+        target: material.soda-lime-glass
+        qualifiers: { role: glazing substrate lites }
+      - predicate: uses
+        target: material.argon-fill
+        qualifiers: { role: argon insulating cavity gas }
+      - predicate: uses
+        target: material.air-fill
+        qualifiers: { role: air insulating cavity gas }
+      - predicate: uses
+        target: material.krypton-fill
+        qualifiers: { role: krypton insulating cavity gas }
+      - predicate: produces
+        target: product.oldcastle.reliance-via-k-26
+        qualifiers: { role: thermally broken aluminum curtain wall system line }

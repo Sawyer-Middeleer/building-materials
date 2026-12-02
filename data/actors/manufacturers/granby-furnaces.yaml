@@ -1,0 +1,8 @@
+id: actor.granby-furnaces
+kind: actor
+label: Granby Furnaces Inc.
+guide:
+  summary: North American heating equipment manufacturer producing ENERGY STAR certified residential oil-fired warm-air furnaces marketed under the Airco, Olsen, and CONFORTO brands.
+  firm:
+    segment: Residential oil-fired warm-air heating equipment
+    website: https://www.granbyindustries.com

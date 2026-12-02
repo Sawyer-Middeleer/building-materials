@@ -1,0 +1,69 @@
+defaults:
+  basis: specification
+  evidence:
+    - source: source.crrc.rated-roof-products-directory-2026-12-01
+      locator: { table: "CRRC Rated Roof Products Directory", column: "Primary Product Type", section: "Asphaltic Membrane" }
+
+entities:
+  - id: envelope.roofing.asphaltic-membrane
+    kind: referenceDesign
+    label: Modified-bitumen & built-up asphaltic roofing membrane (SBS / APP / BUR)
+    identifiers:
+      - { namespace: uniformat2, value: B3010 }
+      - { namespace: masterformat, value: "07 52 00" }
+      - { namespace: ifc, value: IfcRoof }
+    expectedProfile:
+      properties:
+        - solarReflectanceIndex
+        - arealMass
+        - gwp
+        - installedCostPerArea
+        - serviceLife
+      parameters:
+        - finishColor
+        - roofSlopeClass
+      interfaces:
+        - roof-deck-substrate
+        - drainage-plane
+        - thermal-envelope-continuity
+      materialRoles:
+        - membrane
+    links:
+      - predicate: hasPart
+        target: envelope.roofing.asphaltic-membrane.cap-sheet
+        qualifiers: { role: mineral-granule-modified-bitumen-cap-sheet, sequence: 1 }
+      - predicate: hasPart
+        target: envelope.roofing.asphaltic-membrane.base-ply
+        qualifiers: { role: asphaltic-base-sheet-and-interply-felt, sequence: 2 }
+      - predicate: compatibleWith
+        target: envelope.walls.sheathing
+        qualifiers: { interface: roof-deck-substrate, role: cover-board-and-roof-deck-substrate }
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: drainage-plane, role: parapet-cant-and-roof-to-wall-waterproofing }
+      - predicate: compatibleWith
+        target: envelope.walls.continuous-insulation
+        qualifiers: { interface: thermal-envelope-continuity, role: tapered-low-slope-roof-insulation-substrate }
+    guide:
+      summary: Multi-ply polymer-modified bituminous roofing membrane (SBS ASTM D6162/D6164, APP ASTM D6222/D6223) and built-up asphaltic roof (BUR ASTM D2178) assemblies surfaced with reflective mineral granules and rated for SRI per ANSI/CRRC S100 / ASTM E1980.
+      howItWorks: Combines one or more asphaltic base/interply sheets with a reinforced SBS/APP modified-bitumen cap sheet applied by torch-welding, hot asphalt mopping, cold adhesive, or self-adhering seams for redundant puncture-resistant low-slope waterproofing.
+
+  - id: envelope.roofing.asphaltic-membrane.cap-sheet
+    kind: referenceDesign
+    label: Granule-surfaced modified-bitumen roofing cap sheet
+    links:
+      - predicate: madeOf
+        target: material.sbs-modified-bitumen-membrane
+        qualifiers: { role: SBS/APP polymer-modified asphaltic cap sheet }
+    guide:
+      summary: Exposed weathering top ply reinforced with polyester or fiberglass scrim and factory-surfaced with reflective mineral granules for UV protection and cool-roof solar reflectance.
+
+  - id: envelope.roofing.asphaltic-membrane.base-ply
+    kind: referenceDesign
+    label: Asphaltic base sheet & built-up reinforcement felt
+    links:
+      - predicate: madeOf
+        target: material.asphalt-bur-felt
+        qualifiers: { role: fiberglass-reinforced asphaltic base and interply felt }
+    guide:
+      summary: Redundant waterproofing base ply mechanically fastened, self-adhered, or mopped to the roof cover board beneath the modified-bitumen or BUR cap sheet.

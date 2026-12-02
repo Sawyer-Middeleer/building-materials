@@ -28,3 +28,32 @@ entities:
       - predicate: produces
         target: product.alpen.zenith-alp-a-42
         qualifiers: { role: factory-glazed pultruded fiberglass awning window line }
+
+  - id: process.fabrication.alpen-zenith-narrowline-door-assembly
+    kind: process
+    label: Alpen Zenith Narrowline (ALP-M-28) pultruded fiberglass sliding glass door fabrication & glazing
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.nfrc.cpd-alp-m-28-p1
+          locator: { table: gvResults, section: "General Information" }
+    links:
+      - predicate: performedBy
+        target: actor.alpen
+        qualifiers: { role: sliding glass door manufacturer }
+      - predicate: uses
+        target: material.fiberglass-pultruded
+        qualifiers: { role: foam-filled pultruded fiberglass frame and sash }
+      - predicate: uses
+        target: material.soda-lime-glass
+        qualifiers: { role: glazing substrate lites }
+      - predicate: uses
+        target: material.argon-fill
+        qualifiers: { role: argon insulating cavity gas }
+      - predicate: uses
+        target: material.krypton-fill
+        qualifiers: { role: krypton insulating cavity gas }
+      - predicate: produces
+        target: product.alpen.zenith-narrowline-alp-m-28
+        qualifiers: { role: factory-glazed pultruded fiberglass sliding glass door line }

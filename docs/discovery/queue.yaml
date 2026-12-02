@@ -300,3 +300,100 @@ divisions:
       archetypes:
         - name: Integrated Hybrid Heat Pump Water Heaters (R-134a / R-744) & Condensing Gas Tankless/Storage Water Heaters (Rheem, A. O. Smith, Noritz)
           sources: [source.energystar.water-heaters-schema-2026-12-01, source.energystar.water-heater-full-2026-12-01]
+
+  quarantine_triage_promotions:
+    - id: envelope.openings.glazed-door
+      status: ingested
+      openepdCategory: Doors
+      openepdPath: "Openings >> Doors"
+      declaredUnit: "1.0 m^2"
+      uniformat2: B2030
+      masterformat: "08 32 13"
+      expectedProfile:
+        properties: [uFactor, solarHeatGainCoefficient, visibleLightTransmittance, airInfiltration, structuralDesignPressure, gwp, installedCostPerArea, serviceLife]
+        parameters: [operationType, nominalWidth, nominalHeight, jambDepth, finishColor]
+        interfaces: [rough-opening, threshold-floor-bearing, drainage-plane, interior-finish-return]
+        materialRoles: [frame, glazing, threshold, hardware]
+      archetypes:
+        - name: Fiberglass & Thermally Broken Aluminum Sliding Glass Doors (Alpen ALP-M-28, Graham GAP-A-105 — NFRC DDSG)
+          sources: [source.nfrc.cpd-code-listing, source.nfrc.cpd-alp-m-28-p1, source.nfrc.cpd-graham-gap-a-105-p1]
+
+    - id: envelope.openings.curtain-wall
+      status: ingested
+      openepdCategory: CurtainWalls
+      openepdPath: "Openings >> CurtainWalls"
+      declaredUnit: "1.0 m^2"
+      uniformat2: B2020
+      masterformat: "08 44 13"
+      expectedProfile:
+        properties: [uFactor, solarHeatGainCoefficient, visibleLightTransmittance, airInfiltration, structuralDesignPressure, gwp, installedCostPerArea, serviceLife]
+        parameters: [nominalWidth, nominalHeight, jambDepth, glazingPackage, finishColor]
+        interfaces: [slab-edge-curtain-wall-anchor, drainage-plane, thermal-envelope-continuity]
+        materialRoles: [mullion, glazing, thermal-break, sealant]
+      archetypes:
+        - name: Thermally Broken Glazed Aluminum Curtain Walls (Oldcastle BuildingEnvelope VIA-K-26 — NFRC GWCW)
+          sources: [source.nfrc.cpd-code-listing, source.nfrc.cpd-oldcastle-via-k-26-p1]
+
+    - id: envelope.roofing.coating
+      status: ingested
+      openepdCategory: FluidAppliedRoofing
+      openepdPath: "ThermalMoistureProtection >> FluidAppliedRoofing"
+      declaredUnit: "1.0 m^2"
+      uniformat2: B3010
+      masterformat: "07 56 00"
+      expectedProfile:
+        properties: [solarReflectanceIndex, vocContent, gwp, installedCostPerArea, serviceLife]
+        parameters: [finishColor, roofSlopeClass]
+        interfaces: [roof-deck-substrate, drainage-plane]
+        materialRoles: [coating]
+      archetypes:
+        - name: Elastomeric Acrylic, Silicone, Polyurethane & STPE Roof Coatings (Elevate, GAF, IB Roof, Mule-Hide, Versico, Duro-Last — CRRC S100)
+          sources: [source.crrc.rated-roof-products-directory-2026-12-01]
+
+    - id: envelope.roofing.asphaltic-membrane
+      status: ingested
+      openepdCategory: BituminousRoofing
+      openepdPath: "ThermalMoistureProtection >> BituminousRoofing"
+      declaredUnit: "1.0 m^2"
+      uniformat2: B3010
+      masterformat: "07 52 00"
+      expectedProfile:
+        properties: [solarReflectanceIndex, arealMass, gwp, installedCostPerArea, serviceLife]
+        parameters: [finishColor, roofSlopeClass]
+        interfaces: [roof-deck-substrate, drainage-plane, thermal-envelope-continuity]
+        materialRoles: [membrane]
+      archetypes:
+        - name: SBS/APP Modified-Bitumen & Built-Up Asphaltic Roofing Membranes (Elevate, Mule-Hide, GAF — CRRC S100)
+          sources: [source.crrc.rated-roof-products-directory-2026-12-01]
+
+    - id: envelope.roofing.metal-panel
+      status: ingested
+      openepdCategory: MetalRoofPanels
+      openepdPath: "ThermalMoistureProtection >> MetalRoofPanels"
+      declaredUnit: "1.0 m^2"
+      uniformat2: B3010
+      masterformat: "07 41 13"
+      expectedProfile:
+        properties: [solarReflectanceIndex, arealMass, gwp, installedCostPerArea, serviceLife]
+        parameters: [finishColor, roofSlopeClass]
+        interfaces: [roof-deck-substrate, drainage-plane, thermal-envelope-continuity]
+        materialRoles: [panel]
+      archetypes:
+        - name: Pre-Painted Standing-Seam & Through-Fastened Metal Roof Panels (Elevate UNA-CLAD, GAF — CRRC S100)
+          sources: [source.crrc.rated-roof-products-directory-2026-12-01]
+
+    - id: envelope.roofing.asphalt-shingle
+      status: ingested
+      openepdCategory: SteepSlopeRoofing
+      openepdPath: "ThermalMoistureProtection >> SteepSlopeRoofing >> AsphaltShingles"
+      declaredUnit: "1.0 m^2"
+      uniformat2: B3010
+      masterformat: "07 31 13"
+      expectedProfile:
+        properties: [solarReflectanceIndex, arealMass, gwp, installedCostPerArea, serviceLife]
+        parameters: [finishColor, roofSlopeClass]
+        interfaces: [roof-deck-substrate, drainage-plane]
+        materialRoles: [shingle]
+      archetypes:
+        - name: Laminated Steep-Slope Fiberglass Asphalt Roof Shingles (GAF Timberline HDZ — CRRC S100)
+          sources: [source.crrc.rated-roof-products-directory-2026-12-01]

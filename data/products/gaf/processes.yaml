@@ -22,3 +22,91 @@ entities:
       - predicate: produces
         target: product.gaf.everguard-single-ply
         qualifiers: { role: finished CRRC-rated EverGuard single-ply roofing membrane rolls }
+
+  - id: process.fabrication.gaf-roof-coatings
+    kind: process
+    label: GAF elastomeric acrylic, silicone, polyurethane & STPE roof coating compounding
+    stage: fabrication
+    defaults:
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", section: "GAF Coating" }
+    links:
+      - predicate: performedBy
+        target: actor.gaf
+        qualifiers: { role: commercial elastomeric roof coating manufacturer }
+      - predicate: uses
+        target: material.acrylic-roof-coating
+        qualifiers: { role: elastomeric acrylic cool-roof coating formulation }
+      - predicate: uses
+        target: material.silicone-roof-coating
+        qualifiers: { role: high-solids moisture-cure silicone roof coating formulation }
+      - predicate: uses
+        target: material.polyurethane-roof-coating
+        qualifiers: { role: elastomeric polyurethane roof coating formulation }
+      - predicate: uses
+        target: material.stpe-liquid-flashing
+        qualifiers: { role: fluid-applied STPE elastomeric roof coating formulation }
+      - predicate: produces
+        target: product.gaf.roof-coatings
+        qualifiers: { role: finished CRRC-rated GAF elastomeric and liquid-applied roof coatings }
+
+  - id: process.fabrication.gaf-asphaltic-membranes
+    kind: process
+    label: GAF Ruberoid modified-bitumen & GAFGLAS built-up asphaltic membrane manufacturing
+    stage: fabrication
+    defaults:
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", section: "GAF Asphaltic Membrane" }
+    links:
+      - predicate: performedBy
+        target: actor.gaf
+        qualifiers: { role: commercial asphaltic roofing membrane manufacturer }
+      - predicate: uses
+        target: material.sbs-modified-bitumen-membrane
+        qualifiers: { role: granule-surfaced SBS modified-bitumen cap sheet }
+      - predicate: uses
+        target: material.asphalt-bur-felt
+        qualifiers: { role: mineral-surfaced built-up asphaltic roofing cap sheet }
+      - predicate: produces
+        target: product.gaf.asphaltic-membranes
+        qualifiers: { role: finished CRRC-rated Ruberoid and GAFGLAS asphaltic roofing membrane rolls }
+
+  - id: process.fabrication.gaf-timbersteel-metal-panels
+    kind: process
+    label: GAF TimberSteel pre-painted architectural metal roof panel roll-forming
+    stage: fabrication
+    defaults:
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", section: "GAF Metal" }
+    links:
+      - predicate: performedBy
+        target: actor.gaf
+        qualifiers: { role: architectural metal roofing panel manufacturer }
+      - predicate: uses
+        target: material.prepainted-metal-roof-sheet
+        qualifiers: { role: coil-coated pre-painted architectural metal roof sheet }
+      - predicate: produces
+        target: product.gaf.timbersteel-metal-panels
+        qualifiers: { role: finished CRRC-rated TimberSteel metal roof panels }
+
+  - id: process.fabrication.gaf-asphalt-shingles
+    kind: process
+    label: GAF Timberline HDZ & Grand Sequoia laminated fiberglass asphalt shingle manufacturing
+    stage: fabrication
+    defaults:
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", section: "GAF Asphalt Shingle" }
+    links:
+      - predicate: performedBy
+        target: actor.gaf
+        qualifiers: { role: steep-slope asphalt roof shingle manufacturer }
+      - predicate: uses
+        target: material.fiberglass-asphalt-shingle
+        qualifiers: { role: laminated fiberglass-mat cool-granule asphalt shingle composite }
+      - predicate: produces
+        target: product.gaf.asphalt-shingles
+        qualifiers: { role: finished CRRC-rated Timberline HDZ and Grand Sequoia asphalt shingle bundles }

@@ -1,0 +1,8 @@
+{
+  "batch_id": "crrc-roofing-duro-last",
+  "quarantined_count": 26,
+  "by_reason": {
+    "design-scope-mismatch": 26
+  },
+  "deduplicated_count": 0
+}

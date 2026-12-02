@@ -1,0 +1,8 @@
+{
+  "batch_id": "crrc-roofing-elevate",
+  "quarantined_count": 87,
+  "by_reason": {
+    "design-scope-mismatch": 87
+  },
+  "deduplicated_count": 0
+}

@@ -100,6 +100,30 @@ entities:
       - predicate: hasPart
         target: envelope.roofing.membrane
         qualifiers: { role: low-slope-roof-waterproofing, sequence: 1 }
+      - predicate: hasPart
+        target: envelope.roofing.coating
+        qualifiers: { role: fluid-applied-roof-coating, sequence: 2 }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", column: "Primary Product Type", section: "Coating" }
+      - predicate: hasPart
+        target: envelope.roofing.asphaltic-membrane
+        qualifiers: { role: low-slope-asphaltic-roof-membrane, sequence: 3 }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", column: "Primary Product Type", section: "Asphaltic Membrane" }
+      - predicate: hasPart
+        target: envelope.roofing.metal-panel
+        qualifiers: { role: architectural-metal-roof-panel, sequence: 4 }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", column: "Primary Product Type", section: "Metal" }
+      - predicate: hasPart
+        target: envelope.roofing.asphalt-shingle
+        qualifiers: { role: steep-slope-asphalt-shingle, sequence: 5 }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", column: "Primary Product Type", section: "Asphalt Shingle" }
 
   - id: envelope.walls
     kind: referenceDesign
@@ -149,6 +173,18 @@ entities:
       - predicate: hasPart
         target: envelope.openings.flashing
         qualifiers: { role: opening-water-management, sequence: 2 }
+      - predicate: hasPart
+        target: envelope.openings.glazed-door
+        qualifiers: { role: exterior-glazed-door, sequence: 3 }
+        evidence:
+          - source: source.nfrc.cpd-code-listing
+            locator: { page: 1, section: "DDSG Sliding Glass Door", quote: "DDSG Sliding Glass Door" }
+      - predicate: hasPart
+        target: envelope.openings.curtain-wall
+        qualifiers: { role: glazed-curtain-wall, sequence: 4 }
+        evidence:
+          - source: source.nfrc.cpd-code-listing
+            locator: { page: 2, section: "GWCW Curtain Wall", quote: "GWCW Curtain Wall" }
 
   - id: interiors
     kind: referenceDesign

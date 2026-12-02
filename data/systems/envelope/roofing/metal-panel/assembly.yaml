@@ -1,0 +1,69 @@
+defaults:
+  basis: specification
+  evidence:
+    - source: source.crrc.rated-roof-products-directory-2026-12-01
+      locator: { table: "CRRC Rated Roof Products Directory", column: "Primary Product Type", section: "Metal" }
+
+entities:
+  - id: envelope.roofing.metal-panel
+    kind: referenceDesign
+    label: Architectural standing-seam & through-fastened metal roof panel
+    identifiers:
+      - { namespace: uniformat2, value: B3010 }
+      - { namespace: masterformat, value: "07 41 13" }
+      - { namespace: ifc, value: IfcRoof }
+    expectedProfile:
+      properties:
+        - solarReflectanceIndex
+        - arealMass
+        - gwp
+        - installedCostPerArea
+        - serviceLife
+      parameters:
+        - finishColor
+        - roofSlopeClass
+      interfaces:
+        - roof-deck-substrate
+        - drainage-plane
+        - thermal-envelope-continuity
+      materialRoles:
+        - panel
+    links:
+      - predicate: hasPart
+        target: envelope.roofing.metal-panel.coated-sheet
+        qualifiers: { role: roll-formed-prepainted-metal-roof-panel, sequence: 1 }
+      - predicate: hasPart
+        target: envelope.roofing.metal-panel.concealed-clip
+        qualifiers: { role: concealed-thermal-expansion-clip-and-fastener, sequence: 2 }
+      - predicate: compatibleWith
+        target: envelope.walls.sheathing
+        qualifiers: { interface: roof-deck-substrate, role: structural-roof-deck-and-underlayment-bearing }
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: drainage-plane, role: eave-rake-and-headwall-flashing-continuity }
+      - predicate: compatibleWith
+        target: envelope.walls.continuous-insulation
+        qualifiers: { interface: thermal-envelope-continuity, role: above-deck-insulated-metal-roof-assembly }
+    guide:
+      summary: Roll-formed pre-painted Galvalume steel (ASTM A792) or architectural aluminum standing-seam and through-fastened metal roof panels finished with PVDF/SMP cool-roof coil coatings (AAMA 2605) rated for wind uplift (ASTM E1592 / UL 580) and SRI per ANSI/CRRC S100 across both low-slope (hydrostatic down to 1/4:12) and steep-slope roofs.
+      howItWorks: Continuous full-length metal sheets interlock along raised mechanically seamed or snap-lock vertical ribs anchored via concealed sliding clips that accommodate thermal expansion without exposing fasteners to water.
+
+  - id: envelope.roofing.metal-panel.coated-sheet
+    kind: referenceDesign
+    label: Pre-painted metallic-coated standing-seam roof sheet
+    links:
+      - predicate: madeOf
+        target: material.prepainted-metal-roof-sheet
+        qualifiers: { role: coil-coated Galvalume/steel architectural metal roof panel }
+    guide:
+      summary: Cold roll-formed metallic-coated sheet metal panel finished with infrared-reflective PVDF or silicone-modified polyester coil paint for long-life corrosion and solar-heat control.
+
+  - id: envelope.roofing.metal-panel.concealed-clip
+    kind: referenceDesign
+    label: Concealed standing-seam sliding clip & structural fastener
+    links:
+      - predicate: madeOf
+        target: material.stainless-steel-304
+        qualifiers: { role: corrosion-resistant concealed expansion clip and fastener }
+    guide:
+      summary: Two-piece stainless-steel sliding anchor clip securing standing-seam ribs to the roof deck or purlins while permitting unrestrained longitudinal thermal movement.

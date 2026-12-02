@@ -1,0 +1,26 @@
+sku_slug,nfrc_id,source_id,frame_material,gas_fill_material,u_factor,shgc,vt,air_infiltration,air_conditions
+via-k-26-00098-00001,VIA-K-26-00098-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,material.argon-fill,0.58,0.65,0.71,,Not reported in primary NFRC record
+via-k-26-00099-00001,VIA-K-26-00099-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,,0.56,0.63,0.66,,Not reported in primary NFRC record
+via-k-26-00100-00001,VIA-K-26-00100-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,material.argon-fill,0.55,0.33,0.29,,Not reported in primary NFRC record
+via-k-26-00101-00001,VIA-K-26-00101-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,material.argon-fill,0.53,0.23,0.15,,Not reported in primary NFRC record
+via-k-26-00102-00001,VIA-K-26-00102-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,material.argon-fill,0.51,0.2,0.13,,Not reported in primary NFRC record
+via-k-26-00103-00001,VIA-K-26-00103-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,,0.5,0.2,0.13,,Not reported in primary NFRC record
+via-k-26-00104-00001,VIA-K-26-00104-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,material.argon-fill,0.48,0.17,0.11,,Not reported in primary NFRC record
+via-k-26-00105-00001,VIA-K-26-00105-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,,0.46,0.17,0.11,,Not reported in primary NFRC record
+via-k-26-00106-00001,VIA-K-26-00106-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,material.argon-fill,0.45,0.41,0.48,,Not reported in primary NFRC record
+via-k-26-00107-00001,VIA-K-26-00107-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,material.krypton-fill,0.43,0.41,0.48,,Not reported in primary NFRC record
+via-k-26-00108-00001,VIA-K-26-00108-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,material.argon-fill,0.41,0.36,0.63,,Not reported in primary NFRC record
+via-k-26-00109-00001,VIA-K-26-00109-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,material.argon-fill,0.4,0.34,0.57,,Not reported in primary NFRC record
+via-k-26-00110-00001,VIA-K-26-00110-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,,0.38,0.24,0.47,,Not reported in primary NFRC record
+via-k-26-00111-00001,VIA-K-26-00111-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,,0.37,0.24,0.47,,Not reported in primary NFRC record
+via-k-26-00112-00001,VIA-K-26-00112-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,material.krypton-fill,0.34,0.24,0.51,,Not reported in primary NFRC record
+via-k-26-00113-00001,VIA-K-26-00113-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,,0.33,0.23,0.42,,Not reported in primary NFRC record
+via-k-26-00114-00001,VIA-K-26-00114-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,material.air-fill,0.57,0.65,0.71,,Not reported in primary NFRC record
+via-k-26-00115-00001,VIA-K-26-00115-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,material.argon-fill,0.55,0.65,0.71,,Not reported in primary NFRC record
+via-k-26-00116-00001,VIA-K-26-00116-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,material.air-fill,0.42,0.22,0.42,,Not reported in primary NFRC record
+via-k-26-00117-00001,VIA-K-26-00117-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,material.argon-fill,0.38,0.21,0.42,,Not reported in primary NFRC record
+via-k-26-00118-00001,VIA-K-26-00118-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,material.air-fill,0.42,0.37,0.63,,Not reported in primary NFRC record
+via-k-26-00119-00001,VIA-K-26-00119-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,material.argon-fill,0.38,0.36,0.63,,Not reported in primary NFRC record
+via-k-26-00120-00001,VIA-K-26-00120-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,material.air-fill,0.42,0.26,0.58,,Not reported in primary NFRC record
+via-k-26-00121-00001,VIA-K-26-00121-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,material.argon-fill,0.38,0.26,0.58,,Not reported in primary NFRC record
+via-k-26-00122-00001,VIA-K-26-00122-00001,source.nfrc.cpd-oldcastle-via-k-26-p1,material.aluminum-6063-t6,material.air-fill,0.42,0.35,0.61,,Not reported in primary NFRC record

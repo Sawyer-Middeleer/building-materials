@@ -1,0 +1,138 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.crrc.rated-roof-products-directory-2026-12-01
+    locator:
+      table: CRRC Rated Roof Products Directory
+      section: GAF Metal
+entities:
+- id: product.gaf.timbersteel-metal-panels
+  kind: productModel
+  label: GAF TimberSteel Pre-Painted Metal Roof Panels (CRRC Rated)
+  description: GAF TimberSteel CRRC-rated pre-painted standing-seam and through-fastened
+    architectural metal roof panels rated for both low-slope and steep-slope roofs
+    (7 rated SKUs with 100% measured Initial and 3-year outdoor weathered SRI 22 to
+    35 per ANSI/CRRC S100 / ASTM E1980).
+  identifiers:
+  - namespace: masterformat
+    value: 07 41 13
+  - namespace: uniformat2
+    value: B3010
+  parameters:
+    finishColor:
+      values:
+      - Blue
+      - Brown
+      - Gray
+      - Green
+      - Red
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          column: Color
+          section: GAF Metal
+    roofSlopeClass:
+      values:
+      - Both Low and Steep
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          column: Slope
+          section: GAF Metal
+  links:
+  - predicate: manufacturedBy
+    target: actor.gaf
+    evidence:
+    - source: source.crrc.rated-roof-products-directory-2026-12-01
+      locator:
+        table: CRRC Rated Roof Products Directory
+        column: Manufacturer
+        section: GAF
+  - predicate: realizesDesign
+    target: envelope.roofing.metal-panel
+  - predicate: compatibleWith
+    target: envelope.walls.sheathing
+    qualifiers:
+      interface: roof-deck-substrate
+      role: structural-roof-deck-and-underlayment-bearing
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: eave-rake-and-headwall-flashing-continuity
+  - predicate: compatibleWith
+    target: envelope.walls.continuous-insulation
+    qualifiers:
+      interface: thermal-envelope-continuity
+      role: above-deck-insulated-metal-roof-assembly
+  properties:
+  - property: arealMass
+    scope: whole-assembly
+    state: unknown
+    conditions: Areal mass is not published in the CRRC Rated Roof Products Directory.
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: Embodied carbon (GWP A1–A3) is not published in the CRRC Rated Roof
+      Products Directory.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed metal roofing pricing is not published in the CRRC Rated
+      Roof Products Directory.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not published in the CRRC Rated Roof Products
+      Directory.
+  guide:
+    summary: 7 CRRC-rated GAF TimberSteel pre-painted architectural metal roof panels
+      across five architectural colors (Blue, Brown, Gray, Green, Red) with 100% measured
+      Initial and 3-year weathered SRI (22 to 35).
+    tradeoffs: Complete 3-year outdoor weathered SRI parity with zero reflectance
+      drop across all 7 colors and dual low/steep-slope applicability; darker architectural
+      finishes carry lower SRI (22–35) than bright white membranes.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          section: GAF Metal
+    links:
+    - predicate: realizesDesign
+      target: envelope.roofing.metal-panel
+  variantsTable:
+    csv: timbersteel-metal-panels-skus.csv
+    idTemplate: product.gaf.timbersteel-metal-panels.{sku_slug}
+    labelTemplate: '{display_name} [CRRC {crrc_id}]'
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          row: '{crrc_id}'
+    links:
+    - predicate: madeOf
+      target: '{panel_material}'
+      qualifiers:
+        role: coil-coated pre-painted standing-seam metal roof panel
+    columns:
+      sri_initial:
+        property: solarReflectanceIndex
+        unit: '1'
+        basis: measured
+        scope: surface-initial
+        method: ANSI/CRRC S100 / ASTM E1980
+        conditions: '{initial_sri_conditions}'
+      sri_aged_3yr:
+        property: solarReflectanceIndex
+        unit: '1'
+        basis: measured
+        scope: surface-aged-3yr
+        method: ANSI/CRRC S100 / ASTM E1980
+        conditions: '{aged_sri_conditions}'

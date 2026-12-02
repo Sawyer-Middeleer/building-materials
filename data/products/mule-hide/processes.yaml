@@ -25,3 +25,44 @@ entities:
       - predicate: produces
         target: product.mule-hide.single-ply-membranes
         qualifiers: { role: finished CRRC-rated single-ply roofing membrane rolls }
+
+  - id: process.fabrication.mule-hide-roof-coatings
+    kind: process
+    label: Mule-Hide elastomeric acrylic and 100% silicone roof coating compounding
+    stage: fabrication
+    defaults:
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", section: "Mule-Hide Coating" }
+    links:
+      - predicate: performedBy
+        target: actor.mule-hide
+        qualifiers: { role: commercial elastomeric roof coating manufacturer }
+      - predicate: uses
+        target: material.acrylic-roof-coating
+        qualifiers: { role: elastomeric acrylic cool-roof coating formulation }
+      - predicate: uses
+        target: material.silicone-roof-coating
+        qualifiers: { role: high-solids moisture-cure silicone roof coating formulation }
+      - predicate: produces
+        target: product.mule-hide.roof-coatings
+        qualifiers: { role: finished CRRC-rated Mule-Hide acrylic and silicone roof coatings }
+
+  - id: process.fabrication.mule-hide-asphaltic-membranes
+    kind: process
+    label: Mule-Hide APP torch and self-adhering modified-bitumen cap sheet manufacturing
+    stage: fabrication
+    defaults:
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", section: "Mule-Hide Asphaltic Membrane" }
+    links:
+      - predicate: performedBy
+        target: actor.mule-hide
+        qualifiers: { role: commercial modified-bitumen roofing membrane manufacturer }
+      - predicate: uses
+        target: material.sbs-modified-bitumen-membrane
+        qualifiers: { role: granule-surfaced APP and SBS modified-bitumen cap sheet }
+      - predicate: produces
+        target: product.mule-hide.asphaltic-membranes
+        qualifiers: { role: finished CRRC-rated Mule-Hide modified-bitumen roofing membrane rolls }

@@ -1,0 +1,132 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.crrc.rated-roof-products-directory-2026-12-01
+    locator:
+      table: CRRC Rated Roof Products Directory
+      section: GAF Coating
+entities:
+- id: product.gaf.roof-coatings
+  kind: productModel
+  label: GAF Elastomeric & Liquid-Applied Roof Coatings (CRRC Rated)
+  description: GAF CRRC-rated commercial elastomeric roof coatings and liquid-applied
+    roof coverings across acrylic, silicone, polyurethane, STPE (HydroStop), and specialty
+    formulations (29 rated SKUs across smooth and rough substrates with measured Initial
+    SRI 64 to 115 per ANSI/CRRC S100 / ASTM E1980).
+  identifiers:
+  - namespace: masterformat
+    value: 07 56 00
+  - namespace: uniformat2
+    value: B3010
+  parameters:
+    finishColor:
+      values:
+      - Bright White
+      - Off-White
+      - Tan
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          column: Color
+          section: GAF Coating
+    roofSlopeClass:
+      values:
+      - Both Low and Steep
+      - Low
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          column: Slope
+          section: GAF Coating
+  links:
+  - predicate: manufacturedBy
+    target: actor.gaf
+    evidence:
+    - source: source.crrc.rated-roof-products-directory-2026-12-01
+      locator:
+        table: CRRC Rated Roof Products Directory
+        column: Manufacturer
+        section: GAF
+  - predicate: realizesDesign
+    target: envelope.roofing.coating
+  - predicate: compatibleWith
+    target: envelope.roofing.membrane
+    qualifiers:
+      interface: roof-deck-substrate
+      role: aged-single-ply-and-low-slope-roof-restoration-substrate
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: parapet-flashing-and-roof-drainage-continuity
+  properties:
+  - property: vocContent
+    scope: whole-assembly
+    state: unknown
+    conditions: VOC content (EPA Method 24) is not published in the CRRC Rated Roof
+      Products Directory.
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: Embodied carbon (GWP A1–A3) is not published in the CRRC Rated Roof
+      Products Directory.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed commercial roof coating pricing is not published in the
+      CRRC Rated Roof Products Directory.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not published in the CRRC Rated Roof Products
+      Directory.
+  guide:
+    summary: 29 CRRC-rated GAF roof coatings and liquid-applied roof coverings spanning
+      Acrylic (18), Silicone (6), Polyurethane (2), Fluid-Applied Membrane (2, including
+      HydroStop STP), and Thermoplastic Rubber (1) with measured Initial SRI 64 to
+      115.
+    tradeoffs: High-albedo acrylic and ponding-resistant silicone options restore
+      aged roofs without tear-off (up to Initial SRI 115); 2 High Tensile Acrylic
+      Light Tan SKUs (0676-0162 smooth/rough) carry interim CRRC Rapid Ratings ('*')
+      retained verbatim in Silver.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          section: GAF Coating
+    links:
+    - predicate: realizesDesign
+      target: envelope.roofing.coating
+  variantsTable:
+    csv: roof-coatings-skus.csv
+    idTemplate: product.gaf.roof-coatings.{sku_slug}
+    labelTemplate: '{display_name} [CRRC {crrc_id}]'
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          row: '{crrc_id}'
+    links:
+    - predicate: madeOf
+      target: '{coating_material}'
+      qualifiers:
+        role: '{coating_role}'
+    - predicate: madeOf
+      target: '{stpe_material}'
+      qualifiers:
+        role: fluid-applied STPE elastomeric roof coating
+    columns:
+      sri_initial:
+        property: solarReflectanceIndex
+        unit: '1'
+        basis: measured
+        scope: surface-initial
+        method: ANSI/CRRC S100 / ASTM E1980
+        conditions: '{initial_sri_conditions}'

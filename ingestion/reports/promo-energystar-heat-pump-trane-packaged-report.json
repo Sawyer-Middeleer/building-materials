@@ -1,0 +1,290 @@
+{
+  "batch_id": "energystar-heat-pump-trane-2026-12-01",
+  "spec_id": "promo-energystar-heat-pump-trane-packaged-v1",
+  "target_design": "mep.hvac.heat-pump",
+  "generated_at": "2026-12-02T00:11:51.853614+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 150,
+    "silver_rows": 150,
+    "gold_mapped_rows": 6,
+    "quarantined_rows": 144,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 31,
+    "mapped": [
+      "ahri_reference_number",
+      "cooling_capacity_btu_h",
+      "cop_at_5_f",
+      "eer2_btu_wh",
+      "heating_capacity_at_47_f_btu_h",
+      "heating_capacity_at_5_f_btu_h",
+      "hspf2_btu_wh",
+      "pd_id",
+      "seer2_btu_wh"
+    ],
+    "ignored": [
+      {
+        "column": "date_available_on_market",
+        "reason": "Commercial market-availability timestamp; administrative registry metadata rather than a physical performance attribute."
+      },
+      {
+        "column": "date_certified",
+        "reason": "ENERGY STAR certification timestamp; administrative registry metadata."
+      },
+      {
+        "column": "energy_star_model_identifier",
+        "reason": "ENERGY STAR portal display identifier redundant with pd_id and model_number."
+      }
+    ],
+    "unmapped_residual": [
+      "cold_climate",
+      "compressor_staging",
+      "connected_capability",
+      "controls_verification_procedure_cvp_test",
+      "energy_star_partner",
+      "furnace_model_number",
+      "heating_capacity_at_17_f_btu_h",
+      "indoor_unit_model_number",
+      "installation_capabilities",
+      "manufacturer_type",
+      "markets",
+      "meets_most_efficient_criteria",
+      "meets_peak_cooling_requirements",
+      "model_number",
+      "outdoor_unit_brand_name",
+      "product_type",
+      "refrigerant_type",
+      "refrigerant_with_gwp",
+      "series_name"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [
+      {
+        "variant_id": "product.trane.r454b-packaged-heat-pump.pd-4027842",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.256647,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": -3.3725,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.trane.r454b-packaged-heat-pump.pd-4027844",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.110112,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": -5.0587,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.trane.r454b-packaged-heat-pump.pd-4467565",
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "si_value": 2.110112,
+        "si_unit": "1",
+        "median": 2.549718,
+        "modified_z": -5.0587,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      }
+    ],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "coolingCapacity",
+        "scope": "cooling-full-load",
+        "count": 450,
+        "median": 9202.431598,
+        "q1": 6740.63461,
+        "q3": 10550.55852,
+        "iqr": 3809.92391,
+        "mad": 2461.796988,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "cop",
+        "scope": "heating-5f",
+        "count": 450,
+        "median": 2.0,
+        "q1": 1.9,
+        "q3": 2.1,
+        "iqr": 0.2,
+        "mad": 0.1,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "eer2",
+        "scope": "cooling-full-load",
+        "count": 450,
+        "median": 3.282396,
+        "q1": 3.077246,
+        "q3": 3.516853,
+        "iqr": 0.439607,
+        "mad": 0.20515,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "heatingCapacity",
+        "scope": "heating-47f",
+        "count": 450,
+        "median": 9554.116882,
+        "q1": 6799.248824,
+        "q3": 12015.91387,
+        "iqr": 5216.665046,
+        "mad": 2754.868058,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "heatingCapacity",
+        "scope": "heating-5f",
+        "count": 450,
+        "median": 7326.77675,
+        "q1": 4982.20819,
+        "q3": 9715.305971,
+        "iqr": 4733.097781,
+        "mad": 2344.56856,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "hspf2",
+        "scope": "heating-seasonal",
+        "count": 450,
+        "median": 2.549718,
+        "q1": 2.520411,
+        "q3": 2.63764,
+        "iqr": 0.117229,
+        "mad": 0.058615,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "seer2",
+        "scope": "cooling-seasonal",
+        "count": 450,
+        "median": 5.026169,
+        "q1": 4.835673,
+        "q3": 5.56835,
+        "iqr": 0.732677,
+        "mad": 0.395646,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "ENERGY STAR Certified Heat Pumps (data.energystar.gov / 83eb-xbyy)",
+    "governing_standard": "10 CFR 430 Subpart B Appendix M1 / AHRI 210/240",
+    "as_of": "2026-12-01",
+    "bronze_source_ids": [
+      "source.energystar.heat-pump-trane-2026-12-01"
+    ],
+    "bronze_total_rows": 150,
+    "bronze_distinct_brands": 1,
+    "bronze_by_type": {
+      "HP - Split System": 144,
+      "HP - Single Package": 6
+    },
+    "target_brands": [
+      "Trane"
+    ],
+    "extracted_rows": 150,
+    "extracted_by_type": {
+      "HP - Split System": 144,
+      "HP - Single Package": 6
+    },
+    "total_certified_skus_in_scope": 150,
+    "extracted_by_refrigerant": {
+      "R-454B": 150
+    },
+    "scope_filter": "realizesDesign == mep.hvac.heat-pump",
+    "silver_extracted_skus": 150,
+    "ingested_skus": 6,
+    "quarantined_skus": 144
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 6,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.trane.r454b-packaged-heat-pump.pd-4027842",
+        "source_id": "source.energystar.heat-pump-trane-2026-12-01",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.trane.r454b-packaged-heat-pump.pd-4510181",
+        "source_id": "source.energystar.heat-pump-trane-2026-12-01",
+        "source_row": 26,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.trane.r454b-packaged-heat-pump.pd-4467565",
+        "source_id": "source.energystar.heat-pump-trane-2026-12-01",
+        "source_row": 24,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.trane.r454b-packaged-heat-pump.pd-4467567",
+        "source_id": "source.energystar.heat-pump-trane-2026-12-01",
+        "source_row": 25,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.trane.r454b-packaged-heat-pump.pd-4027844",
+        "source_id": "source.energystar.heat-pump-trane-2026-12-01",
+        "source_row": 2,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.trane.r454b-packaged-heat-pump.pd-4467563",
+        "source_id": "source.energystar.heat-pump-trane-2026-12-01",
+        "source_row": 23,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

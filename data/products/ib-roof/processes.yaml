@@ -22,3 +22,39 @@ entities:
       - predicate: produces
         target: product.ib-roof.single-ply-membranes
         qualifiers: { role: finished CRRC-rated single-ply roofing membrane rolls }
+
+  - id: process.fabrication.ib-roof-coatings
+    kind: process
+    label: IB Roof Systems elastomeric acrylic, silicone, and urethane roof coating compounding
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.ib-roof
+        qualifiers: { role: commercial elastomeric roof coating manufacturer }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "IB Roof Systems Coating" }
+      - predicate: uses
+        target: material.acrylic-roof-coating
+        qualifiers: { role: elastomeric acrylic cool-roof coating }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "IB Roof Systems Coating" }
+      - predicate: uses
+        target: material.silicone-roof-coating
+        qualifiers: { role: high-solids silicone elastomeric roof coating }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "IB Roof Systems Coating" }
+      - predicate: uses
+        target: material.polyurethane-roof-coating
+        qualifiers: { role: elastomeric polyurethane roof coating }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "IB Roof Systems Coating" }
+      - predicate: produces
+        target: product.ib-roof.roof-coatings
+        qualifiers: { role: finished CRRC-rated IB Roof Systems elastomeric roof coatings }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "IB Roof Systems Coating" }

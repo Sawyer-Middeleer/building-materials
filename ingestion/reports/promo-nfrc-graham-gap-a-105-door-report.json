@@ -1,0 +1,211 @@
+{
+  "batch_id": "nfrc-graham-gap-a-104",
+  "spec_id": "promo-nfrc-graham-gap-a-105-door-v1",
+  "target_design": "envelope.openings.glazed-door",
+  "generated_at": "2026-12-02T00:04:03.362569+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 63,
+    "silver_rows": 63,
+    "gold_mapped_rows": 14,
+    "quarantined_rows": 49,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 8,
+    "mapped": [
+      "Air Leakage",
+      "CPD #",
+      "SHGC",
+      "U-factor",
+      "VT"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "Condensation Resistance",
+      "Manufacturer Product Code",
+      "Product Description"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [
+      {
+        "variant_id": "product.graham.gt0900-gap-a-105.gap-a-105-00001-00001",
+        "property": "solarHeatGainCoefficient",
+        "scope": "whole-door",
+        "si_value": 0.51,
+        "si_unit": "1",
+        "median": 0.26,
+        "modified_z": 2.8104,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      }
+    ],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "solarHeatGainCoefficient",
+        "scope": "whole-door",
+        "count": 39,
+        "median": 0.26,
+        "q1": 0.2,
+        "q3": 0.31,
+        "iqr": 0.11,
+        "mad": 0.06,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "uFactor",
+        "scope": "whole-door",
+        "count": 39,
+        "median": 1.589914,
+        "q1": 1.249218,
+        "q3": 2.413262,
+        "iqr": 1.164044,
+        "mad": 0.567827,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "visibleLightTransmittance",
+        "scope": "whole-door",
+        "count": 39,
+        "median": 0.48,
+        "q1": 0.435,
+        "q3": 0.52,
+        "iqr": 0.085,
+        "mad": 0.04,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "NFRC CPD",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.nfrc.cpd-graham-lines-awning-windows",
+    "denominator_source_ids": [
+      "source.nfrc.cpd-graham-lines-awning-windows",
+      "source.nfrc.cpd-graham-lines-casement-windows",
+      "source.nfrc.cpd-graham-lines-picture-windows",
+      "source.nfrc.cpd-graham-lines-single-and-double-hung-windows",
+      "source.nfrc.cpd-graham-lines-sliding-glass-doors",
+      "source.nfrc.cpd-graham-lines-swinging-exterior-doors"
+    ],
+    "total_brands": 761,
+    "target_brand": "Graham Architectural Products",
+    "total_lines": 21,
+    "target_brand_lines": 21,
+    "target_brand_window_lines": 19,
+    "target_brand_door_lines": 2,
+    "target_brand_other_lines": 0,
+    "ingested_lines": 1,
+    "quarantined_lines": 1,
+    "total_certified_skus_in_scope": 49,
+    "line_declared_products": {
+      "GAP-A-104": 49,
+      "GAP-A-105": 14
+    },
+    "coverage_notes": "Archived 1 in-scope window line(s) (49 declared certified SKUs) plus 1 out-of-scope line capture(s) for quarantine verification.",
+    "scope_filter": "realizesDesign == envelope.openings.glazed-door",
+    "silver_extracted_skus": 63,
+    "ingested_skus": 14,
+    "quarantined_skus": 49
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 10,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.graham.gt0900-gap-a-105.gap-a-105-00014-00001",
+        "source_id": "source.nfrc.cpd-graham-gap-a-105-p1",
+        "source_row": 14,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.graham.gt0900-gap-a-105.gap-a-105-00001-00001",
+        "source_id": "source.nfrc.cpd-graham-gap-a-105-p1",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.graham.gt0900-gap-a-105.gap-a-105-00012-00001",
+        "source_id": "source.nfrc.cpd-graham-gap-a-105-p1",
+        "source_row": 12,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.graham.gt0900-gap-a-105.gap-a-105-00013-00001",
+        "source_id": "source.nfrc.cpd-graham-gap-a-105-p1",
+        "source_row": 13,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.graham.gt0900-gap-a-105.gap-a-105-00003-00001",
+        "source_id": "source.nfrc.cpd-graham-gap-a-105-p1",
+        "source_row": 3,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.graham.gt0900-gap-a-105.gap-a-105-00002-00001",
+        "source_id": "source.nfrc.cpd-graham-gap-a-105-p1",
+        "source_row": 2,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.graham.gt0900-gap-a-105.gap-a-105-00006-00001",
+        "source_id": "source.nfrc.cpd-graham-gap-a-105-p1",
+        "source_row": 6,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.graham.gt0900-gap-a-105.gap-a-105-00011-00001",
+        "source_id": "source.nfrc.cpd-graham-gap-a-105-p1",
+        "source_row": 11,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.graham.gt0900-gap-a-105.gap-a-105-00008-00001",
+        "source_id": "source.nfrc.cpd-graham-gap-a-105-p1",
+        "source_row": 8,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.graham.gt0900-gap-a-105.gap-a-105-00007-00001",
+        "source_id": "source.nfrc.cpd-graham-gap-a-105-p1",
+        "source_row": 7,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

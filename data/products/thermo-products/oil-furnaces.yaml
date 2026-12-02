@@ -1,0 +1,127 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.energystar.furnace-full-2026-12-01
+    locator:
+      table: ENERGY STAR Certified Furnaces (i97v-e8au)
+      section: Thermo Products, LLC
+entities:
+- id: product.thermo-products.oil-furnaces
+  kind: productModel
+  label: Thermo Products Oil-Fired Warm-Air Furnaces (ENERGY STAR Certified)
+  description: 13 EPA/DOE ENERGY STAR certified Thermo Products, LLC residential oil-fired
+    warm-air furnaces (Thermo Pride 9, Spirit 2, Airtemp 1, and ECOPLUS 1 across OH6/OH8/OD6/OL6/OL8/OME/VH8/VHF/RHF
+    series) rated at 87% AFUE per 10 CFR 430 Subpart B Appendix N / ASHRAE 103.
+  identifiers:
+  - namespace: masterformat
+    value: 23 54 16
+  - namespace: uniformat2
+    value: D3020
+  parameters:
+    fuelType:
+      values:
+      - Oil
+      evidence:
+      - source: source.energystar.furnace-full-2026-12-01
+        locator:
+          table: ENERGY STAR Certified Furnaces (i97v-e8au)
+          column: fuel_type
+          section: Thermo Products, LLC
+  links:
+  - predicate: manufacturedBy
+    target: actor.thermo-products
+    evidence:
+    - source: source.energystar.furnace-full-2026-12-01
+      locator:
+        table: ENERGY STAR Certified Furnaces (i97v-e8au)
+        column: energy_star_partner
+        section: Thermo Products, LLC
+  - predicate: realizesDesign
+    target: mep.hvac.furnace
+  - predicate: compatibleWith
+    target: mep.hvac.heat-pump
+    qualifiers:
+      interface: ductwork-supply-return
+      role: dual-fuel-or-central-forced-air-plenum
+  - predicate: compatibleWith
+    target: mep.plumbing
+    qualifiers:
+      interface: fuel-oil-piping
+      role: no2-fuel-oil-supply-and-deaerator-piping
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: flue-venting
+      role: oil-combustion-chimney-or-sidewall-flue-vent
+  - predicate: compatibleWith
+    target: mep
+    qualifiers:
+      interface: electrical-branch-circuit
+      role: dedicated-120v-power-and-24v-thermostat-control
+  properties:
+  - property: heatingCapacity
+    scope: whole-assembly
+    state: unknown
+    conditions: Rated Btu/h heating output capacity is not published in the EPA/DOE
+      ENERGY STAR Certified Furnaces directory (i97v-e8au); requires supplemental
+      Thermo Products technical specification sheets.
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: Embodied carbon (GWP A1-A3) is not published in the EPA/DOE ENERGY
+      STAR Certified Furnaces directory (i97v-e8au).
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not published in the EPA/DOE ENERGY STAR
+      Certified Furnaces directory (i97v-e8au).
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed furnace cost per conditioned area is not published in the
+      EPA/DOE ENERGY STAR Certified Furnaces directory (i97v-e8au).
+  guide:
+    summary: 13 EPA/DOE ENERGY STAR certified Thermo Products, LLC oil-fired warm-air
+      furnaces marketed under Thermo Pride (9), Spirit (2), Airtemp (1), and ECOPLUS
+      (1) brands, all rated at 87% AFUE nationwide ('All' tier) in the United States.
+    tradeoffs: High-efficiency 87% AFUE non-condensing oil combustion across lowboy,
+      highboy, and counterflow/horizontal chassis with dual-fuel forced-air plenum
+      compatibility; requires No. 2 fuel oil supply piping and oil-rated flue venting.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.energystar.furnace-full-2026-12-01
+        locator:
+          table: ENERGY STAR Certified Furnaces (i97v-e8au)
+          section: Thermo Products, LLC
+    links:
+    - predicate: realizesDesign
+      target: mep.hvac.furnace
+    - predicate: madeOf
+      target: material.stainless-steel-304
+      qualifiers:
+        role: heavy-gauge steel oil-fired primary heat-exchanger
+    - predicate: madeOf
+      target: material.galvanized-sheet-steel
+      qualifiers:
+        role: insulated galvanized steel furnace cabinet
+  variantsTable:
+    csv: oil-furnaces-skus.csv
+    idTemplate: product.thermo-products.oil-furnaces.es-{sku_slug}
+    labelTemplate: '{display_name} [ENERGY STAR {pd_id}]'
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.energystar.furnace-full-2026-12-01
+        locator:
+          table: ENERGY STAR Certified Furnaces (i97v-e8au)
+          row: '{pd_id}'
+    columns:
+      afue:
+        property: afue
+        unit: '%'
+        basis: measured
+        scope: whole-assembly
+        method: 10 CFR 430 Subpart B Appendix N / ASHRAE 103
+        conditions: '{afue_conditions}'

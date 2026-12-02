@@ -25,3 +25,33 @@ entities:
       - predicate: produces
         target: product.versico.single-ply-membranes
         qualifiers: { role: finished CRRC-rated single-ply roofing membrane rolls }
+
+  - id: process.fabrication.versico-roof-coatings
+    kind: process
+    label: Versico X-Tenda Coat elastomeric acrylic and silicone roof coating compounding
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.versico
+        qualifiers: { role: commercial elastomeric roof coating manufacturer }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "Versico Incorporated Coating" }
+      - predicate: uses
+        target: material.acrylic-roof-coating
+        qualifiers: { role: elastomeric acrylic cool-roof coating }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "Versico Incorporated Coating" }
+      - predicate: uses
+        target: material.silicone-roof-coating
+        qualifiers: { role: high-solids silicone elastomeric roof coating }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "Versico Incorporated Coating" }
+      - predicate: produces
+        target: product.versico.x-tenda-coat-roof-coatings
+        qualifiers: { role: finished CRRC-rated X-Tenda Coat elastomeric roof coatings }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "Versico Incorporated Coating" }

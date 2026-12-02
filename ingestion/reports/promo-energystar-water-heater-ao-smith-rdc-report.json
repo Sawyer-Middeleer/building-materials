@@ -1,0 +1,300 @@
+{
+  "batch_id": "energystar-water-heater-ao-smith",
+  "spec_id": "promo-energystar-water-heater-ao-smith-rdc-v1",
+  "target_design": "mep.plumbing.water-heater",
+  "generated_at": "2026-12-02T00:11:36.236529+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 144,
+    "silver_rows": 144,
+    "gold_mapped_rows": 6,
+    "quarantined_rows": 138,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 62,
+    "mapped": [
+      "first_hour_rating_gallons",
+      "input_rate_for_gas_thousand_btu_per_hour",
+      "pd_id",
+      "storage_volume_gallons",
+      "uniform_energy_factor_uef"
+    ],
+    "ignored": [
+      {
+        "column": "date_available_on_market",
+        "reason": "Market launch timestamp metadata; not a physical building-science property."
+      },
+      {
+        "column": "date_certified",
+        "reason": "ENERGY STAR certification date metadata; not a physical building-science property."
+      },
+      {
+        "column": "energy_star_model_identifier",
+        "reason": "Internal EPA/DOE Socrata composite record identifier; pd_id serves as canonical row locator."
+      },
+      {
+        "column": "energy_star_partner",
+        "reason": "ENERGY STAR administrative partner name; manufacturer modeled via manufacturedBy link to actor.ao-smith."
+      },
+      {
+        "column": "markets",
+        "reason": "Sales region metadata (United States / Canada); retained in Silver context."
+      }
+    ],
+    "unmapped_residual": [
+      "additional_model_information",
+      "brand_name",
+      "broadband_connection_needed_for_demand_response",
+      "communication_hardware_architecture",
+      "connected_capable",
+      "connects_using",
+      "dr_protocol",
+      "draw_pattern",
+      "electric_input_kw",
+      "electric_usage_kwh_yr",
+      "freeze_tolerance_limit_f",
+      "fuel",
+      "gallons_year_for_propane",
+      "heat_pump_type",
+      "height_to_vent_inches",
+      "input_volts_for_hpwh",
+      "load_up_functionality",
+      "lower_compressor_cut_off_temp_for_hpwh_f",
+      "max_amps",
+      "maximum_gallons_per_minute",
+      "minimum_gallons_per_minute",
+      "model_name",
+      "model_number",
+      "og_300_number",
+      "optional_operational_mode_functionality",
+      "primary_communication_module_device_brand_name_and_model_number",
+      "recovery_efficiency",
+      "refrigerant_type",
+      "refrigerant_with_gwp",
+      "solar_auxiliary_tank_input_kw",
+      "solar_auxiliary_tank_input_thousand_btu_per_hour",
+      "solar_auxiliary_tank_volume_gallons",
+      "solar_collector_panel_area_sq_feet",
+      "solar_collector_type",
+      "solar_system_type",
+      "solar_tank_volume_gallons",
+      "solar_type_of_backup",
+      "solar_uniform_energy_factor_suef",
+      "sound_pressure_level",
+      "tank_diameter_inches",
+      "tank_height_inches",
+      "therms_year_for_natural_gas",
+      "time_of_use_schedule",
+      "type",
+      "upc",
+      "upper_compressor_cut_off_temp_for_hpwh_f",
+      "vent_size_2_inches",
+      "vent_size_inches",
+      "vent_type",
+      "water_heater_depth_inches",
+      "water_heater_height_inches",
+      "water_heater_width_inches"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [
+      {
+        "variant_id": "product.ao-smith.rdc-gas-storage-water-heaters.es-2408696",
+        "property": "firstHourRating",
+        "scope": "whole-unit",
+        "si_value": 492.103532,
+        "si_unit": "L/h",
+        "median": 283.905884,
+        "modified_z": 3.0915,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ao-smith.rdc-gas-storage-water-heaters.es-2408701",
+        "property": "firstHourRating",
+        "scope": "whole-unit",
+        "si_value": 643.520003,
+        "si_unit": "L/h",
+        "median": 283.905884,
+        "modified_z": 5.3398,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.ao-smith.rdc-gas-storage-water-heaters.es-4518079",
+        "property": "firstHourRating",
+        "scope": "whole-unit",
+        "si_value": 567.811768,
+        "si_unit": "L/h",
+        "median": 283.905884,
+        "modified_z": 4.2156,
+        "detectors": [
+          "tukey_iqr",
+          "mad_modified_z"
+        ],
+        "severity": "warning"
+      }
+    ],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "firstHourRating",
+        "scope": "whole-unit",
+        "count": 262,
+        "median": 283.905884,
+        "q1": 240.373648,
+        "q3": 329.330825,
+        "iqr": 88.957177,
+        "mad": 45.424941,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "heatingCapacity",
+        "scope": "burner-input",
+        "count": 191,
+        "median": 46891.3712,
+        "q1": 29307.107,
+        "q3": 58321.14293,
+        "iqr": 29014.03593,
+        "mad": 11429.77173,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "storageVolume",
+        "scope": "whole-unit",
+        "count": 375,
+        "median": 170.34353,
+        "q1": 3.785412,
+        "q3": 223.339295,
+        "iqr": 219.553883,
+        "mad": 83.27906,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "uniformEnergyFactor",
+        "scope": "whole-unit",
+        "count": 401,
+        "median": 3.0,
+        "q1": 0.95,
+        "q3": 3.7,
+        "iqr": 2.75,
+        "mad": 1.07,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "ENERGY STAR Certified Water Heaters (data.energystar.gov / pbpq-swnu)",
+    "governing_standard": "10 CFR 430 Subpart B Appendix E",
+    "as_of": "2026-12-01",
+    "bronze_source_ids": [
+      "source.energystar.water-heater-full-2026-12-01"
+    ],
+    "bronze_total_rows": 1378,
+    "bronze_distinct_brands": 73,
+    "bronze_by_type": {
+      "Hybrid/Electric Heat Pump": 715,
+      "Gas Tankless": 464,
+      "Gas Storage": 73,
+      "Gas-fired Storage Residential-duty Commercial": 71,
+      "Solar with Electric Backup": 30,
+      "Solar with Gas Backup": 25
+    },
+    "target_brands": [
+      "A. O. Smith"
+    ],
+    "extracted_rows": 144,
+    "extracted_by_type": {
+      "Gas Tankless": 66,
+      "Hybrid/Electric Heat Pump": 61,
+      "Gas Storage": 11,
+      "Gas-fired Storage Residential-duty Commercial": 6
+    },
+    "total_certified_skus_in_scope": 144,
+    "extracted_by_refrigerant": {
+      "None": 83,
+      "R-134a": 37,
+      "R-744 (CO2)": 18,
+      "R-513A": 6
+    },
+    "scope_filter": "realizesDesign == mep.plumbing.water-heater",
+    "silver_extracted_skus": 144,
+    "ingested_skus": 6,
+    "quarantined_skus": 138
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 6,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.ao-smith.rdc-gas-storage-water-heaters.es-2408696",
+        "source_id": "source.energystar.water-heater-full-2026-12-01",
+        "source_row": 161,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ao-smith.rdc-gas-storage-water-heaters.es-2408701",
+        "source_id": "source.energystar.water-heater-full-2026-12-01",
+        "source_row": 164,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ao-smith.rdc-gas-storage-water-heaters.es-2408714",
+        "source_id": "source.energystar.water-heater-full-2026-12-01",
+        "source_row": 177,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ao-smith.rdc-gas-storage-water-heaters.es-4518079",
+        "source_id": "source.energystar.water-heater-full-2026-12-01",
+        "source_row": 1084,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ao-smith.rdc-gas-storage-water-heaters.es-2408697",
+        "source_id": "source.energystar.water-heater-full-2026-12-01",
+        "source_row": 162,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.ao-smith.rdc-gas-storage-water-heaters.es-4518078",
+        "source_id": "source.energystar.water-heater-full-2026-12-01",
+        "source_row": 1083,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

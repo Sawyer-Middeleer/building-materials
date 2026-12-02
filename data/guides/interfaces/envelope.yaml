@@ -52,3 +52,25 @@ interfaceGuides:
     typicalMates:
       - interiors.walls.gypsum-board
       - envelope.walls.cavity-insulation
+  threshold-floor-bearing:
+    title: Floor-Level Door Threshold & Sill-Pan Bearing Interface
+    summary: Structural floor-slab or subfloor sill-bearing interface receiving an exterior glazed door threshold track, pan flashing, thermal break, and ADA/egress transition.
+    typicalMates:
+      - envelope.openings.glazed-door
+      - substructure.foundations.concrete
+      - envelope.openings.flashing
+  slab-edge-curtain-wall-anchor:
+    title: Floor Slab-Edge Curtain Wall Anchor & Perimeter Safing Interface
+    summary: Multi-story structural slab-edge embed plate, wind/dead-load mullion anchor clip, seismic drift joint, and mineral-wool perimeter firestop safing supporting an outboard glazed curtain wall.
+    typicalMates:
+      - envelope.openings.curtain-wall
+      - superstructure
+  roof-deck-substrate:
+    title: Roof Deck, Underlayment & Restoration Substrate Interface
+    summary: Structural roof deck, cover board, steep-slope underlayment, or aged roofing membrane surface receiving fluid-applied coatings, asphaltic membranes, metal panel clips, or nailed shingles.
+    typicalMates:
+      - envelope.roofing.coating
+      - envelope.roofing.asphaltic-membrane
+      - envelope.roofing.metal-panel
+      - envelope.roofing.asphalt-shingle
+      - envelope.walls.sheathing

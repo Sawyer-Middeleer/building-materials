@@ -1465,3 +1465,249 @@ registries:
         e2eTestsPassed: 4
         e2eTestsTotal: 4
 
+  quarantine_triage_promotion:
+    name: Zero-Rescrape Quarantine Triage & Schema Promotion Sweep (Waves 1–4 Silver → Gold)
+    asOf: "2026-12-01"
+    triageDocument: docs/discovery/quarantine-triage.md
+    wave4BaseCommit: d80b86d87c1b5ce16ea94ee51dd2d20a5f3a7c17
+    notes: >
+      Zero external HTTP requests. Programmatically audited all 49 Wave 1–4 quarantine
+      directories (26 non-empty, 23 zero-row = 348 quarantined rows), promoted 6 conservative
+      3-Question-Split-Rule referenceDesigns (Bucket A: 225 SKUs across 15 productModels),
+      re-mapped 3 existing MEP designs with zero schema bloat (Bucket B: 72 SKUs across 5
+      productModels and 2 new manufacturer actors), and honestly retained 51 rows in permanent
+      quarantine (Bucket C: 23 non-CAS HPD rows, 23 EPD defects/templates/unit-mismatches/
+      singletons, 5 legacy Rheem SOLPAK solar water heaters). All 20 promoted batches passed
+      ingest-verify (100% column coverage, 0 bounds violations, 166/166 3-hop spot checks)
+      with 48/48 zero-regression across all prior batches.
+    conservation:
+      priorQuarantineDirsScanned: 49
+      priorNonEmptyDirs: 26
+      priorZeroRowDirs: 23
+      priorTotalQuarantinedRows: 348
+      bucketAPromotedSkus: 225
+      bucketBRemappedSkus: 72
+      totalPromotedSkus: 297
+      promotionSharePct: 85.34
+      bucketCPermanentlyRetainedRows: 51
+      retainedSharePct: 14.66
+    summary:
+      newReferenceDesigns: 6
+      remappedExistingDesigns: 3
+      promotedBatches: 20
+      promotedModels: 20
+      newManufacturerActors: 2
+      promotedGoldSkus: 297
+      spotChecksPassed: 166
+      spotChecksRequested: 166
+      priorBatchRegressionChecksPassed: 48
+      priorBatchRegressionChecksTotal: 48
+      fullCorpusPostPromotion:
+        fingerprint: "ba572da222adf334ec36e3d959ac5f9286748cc35550722d3d8cd3a390fd4600"
+        nodes: 3935
+        statements: 36654
+        citations: 36676
+        productModels: 97
+        productVariants: 2998
+        referenceDesigns: 67
+        realizedReferenceDesigns: 23
+        materials: 62
+        chemicalEntities: 59
+        processes: 131
+        actors: 81
+        sources: 436
+        requirements: 3
+        structureModels: 1
+        guideNodes: 331
+        guideProperties: 45
+        auditErrors: 0
+        valueChainGaps: 0
+        evidenceGaps: 0
+        e2eTestsPassed: 4
+        e2eTestsTotal: 4
+    batches:
+      # --- Slice 1: Openings (64 SKUs) ---
+      - batchId: promo-nfrc-alpen-alp-m-28-door
+        bucket: A
+        slice: q-openings
+        targetDesign: envelope.openings.glazed-door
+        modelId: product.alpen.zenith-narrowline-alp-m-28
+        actor: actor.alpen
+        goldMappedSkus: 25
+        spotChecksPassed: 10
+        reportPath: ingestion/reports/promo-nfrc-alpen-alp-m-28-door-report.json
+      - batchId: promo-nfrc-graham-gap-a-105-door
+        bucket: A
+        slice: q-openings
+        targetDesign: envelope.openings.glazed-door
+        modelId: product.graham.gt0900-gap-a-105
+        actor: actor.graham
+        goldMappedSkus: 14
+        spotChecksPassed: 10
+        reportPath: ingestion/reports/promo-nfrc-graham-gap-a-105-door-report.json
+      - batchId: promo-nfrc-oldcastle-via-k-26-cw
+        bucket: A
+        slice: q-openings
+        targetDesign: envelope.openings.curtain-wall
+        modelId: product.oldcastle.reliance-via-k-26
+        actor: actor.oldcastle
+        goldMappedSkus: 25
+        spotChecksPassed: 10
+        reportPath: ingestion/reports/promo-nfrc-oldcastle-via-k-26-cw-report.json
+      # --- Slice 2: CRRC Roofing GAF & Mule-Hide (78 SKUs) ---
+      - batchId: promo-crrc-gaf-coating
+        bucket: A
+        slice: q-roofing-gaf-mulehide
+        targetDesign: envelope.roofing.coating
+        modelId: product.gaf.roof-coatings
+        actor: actor.gaf
+        goldMappedSkus: 29
+        spotChecksPassed: 10
+        reportPath: ingestion/reports/promo-crrc-gaf-coating-report.json
+      - batchId: promo-crrc-gaf-asphaltic-membrane
+        bucket: A
+        slice: q-roofing-gaf-mulehide
+        targetDesign: envelope.roofing.asphaltic-membrane
+        modelId: product.gaf.asphaltic-membranes
+        actor: actor.gaf
+        goldMappedSkus: 7
+        spotChecksPassed: 7
+        reportPath: ingestion/reports/promo-crrc-gaf-asphaltic-membrane-report.json
+      - batchId: promo-crrc-gaf-metal-panel
+        bucket: A
+        slice: q-roofing-gaf-mulehide
+        targetDesign: envelope.roofing.metal-panel
+        modelId: product.gaf.timbersteel-metal-panels
+        actor: actor.gaf
+        goldMappedSkus: 7
+        spotChecksPassed: 7
+        reportPath: ingestion/reports/promo-crrc-gaf-metal-panel-report.json
+      - batchId: promo-crrc-gaf-asphalt-shingle
+        bucket: A
+        slice: q-roofing-gaf-mulehide
+        targetDesign: envelope.roofing.asphalt-shingle
+        modelId: product.gaf.asphalt-shingles
+        actor: actor.gaf
+        goldMappedSkus: 16
+        spotChecksPassed: 10
+        reportPath: ingestion/reports/promo-crrc-gaf-asphalt-shingle-report.json
+      - batchId: promo-crrc-mule-hide-coating
+        bucket: A
+        slice: q-roofing-gaf-mulehide
+        targetDesign: envelope.roofing.coating
+        modelId: product.mule-hide.roof-coatings
+        actor: actor.mule-hide
+        goldMappedSkus: 8
+        spotChecksPassed: 8
+        reportPath: ingestion/reports/promo-crrc-mule-hide-coating-report.json
+      - batchId: promo-crrc-mule-hide-asphaltic-membrane
+        bucket: A
+        slice: q-roofing-gaf-mulehide
+        targetDesign: envelope.roofing.asphaltic-membrane
+        modelId: product.mule-hide.asphaltic-membranes
+        actor: actor.mule-hide
+        goldMappedSkus: 11
+        spotChecksPassed: 10
+        reportPath: ingestion/reports/promo-crrc-mule-hide-asphaltic-membrane-report.json
+      # --- Slice 3: CRRC Roofing Elevate, IB Roof, Versico & Duro-Last (83 SKUs) ---
+      - batchId: promo-crrc-elevate-coating
+        bucket: A
+        slice: q-roofing-elevate-others
+        targetDesign: envelope.roofing.coating
+        modelId: product.elevate.roof-coatings
+        actor: actor.elevate
+        goldMappedSkus: 32
+        spotChecksPassed: 10
+        reportPath: ingestion/reports/promo-crrc-elevate-coating-report.json
+      - batchId: promo-crrc-elevate-asphaltic-membrane
+        bucket: A
+        slice: q-roofing-elevate-others
+        targetDesign: envelope.roofing.asphaltic-membrane
+        modelId: product.elevate.asphaltic-membranes
+        actor: actor.elevate
+        goldMappedSkus: 20
+        spotChecksPassed: 10
+        reportPath: ingestion/reports/promo-crrc-elevate-asphaltic-membrane-report.json
+      - batchId: promo-crrc-elevate-metal-panel
+        bucket: A
+        slice: q-roofing-elevate-others
+        targetDesign: envelope.roofing.metal-panel
+        modelId: product.elevate.una-clad-metal-panels
+        actor: actor.elevate
+        goldMappedSkus: 19
+        spotChecksPassed: 10
+        reportPath: ingestion/reports/promo-crrc-elevate-metal-panel-report.json
+      - batchId: promo-crrc-ib-roof-coating
+        bucket: A
+        slice: q-roofing-elevate-others
+        targetDesign: envelope.roofing.coating
+        modelId: product.ib-roof.roof-coatings
+        actor: actor.ib-roof
+        goldMappedSkus: 8
+        spotChecksPassed: 8
+        reportPath: ingestion/reports/promo-crrc-ib-roof-coating-report.json
+      - batchId: promo-crrc-versico-coating
+        bucket: A
+        slice: q-roofing-elevate-others
+        targetDesign: envelope.roofing.coating
+        modelId: product.versico.x-tenda-coat-roof-coatings
+        actor: actor.versico
+        goldMappedSkus: 3
+        spotChecksPassed: 3
+        reportPath: ingestion/reports/promo-crrc-versico-coating-report.json
+      - batchId: promo-crrc-duro-last-coating
+        bucket: A
+        slice: q-roofing-elevate-others
+        targetDesign: envelope.roofing.coating
+        modelId: product.duro-last.duro-shield-silicone-coating
+        actor: actor.duro-last
+        goldMappedSkus: 1
+        spotChecksPassed: 1
+        reportPath: ingestion/reports/promo-crrc-duro-last-coating-report.json
+      # --- Slice 4: MEP Bucket B Re-Maps (72 SKUs) ---
+      - batchId: promo-energystar-furnace-granby-oil
+        bucket: B
+        slice: q-mep
+        targetDesign: mep.hvac.furnace
+        modelId: product.granby-furnaces.oil-furnaces
+        actor: actor.granby-furnaces
+        goldMappedSkus: 30
+        spotChecksPassed: 10
+        reportPath: ingestion/reports/promo-energystar-furnace-granby-oil-report.json
+      - batchId: promo-energystar-furnace-thermo-oil
+        bucket: B
+        slice: q-mep
+        targetDesign: mep.hvac.furnace
+        modelId: product.thermo-products.oil-furnaces
+        actor: actor.thermo-products
+        goldMappedSkus: 13
+        spotChecksPassed: 10
+        reportPath: ingestion/reports/promo-energystar-furnace-thermo-oil-report.json
+      - batchId: promo-energystar-water-heater-rheem-rdc
+        bucket: B
+        slice: q-mep
+        targetDesign: mep.plumbing.water-heater
+        modelId: product.rheem.rdc-gas-storage-water-heaters
+        actor: actor.rheem
+        goldMappedSkus: 17
+        spotChecksPassed: 10
+        reportPath: ingestion/reports/promo-energystar-water-heater-rheem-rdc-report.json
+      - batchId: promo-energystar-water-heater-ao-smith-rdc
+        bucket: B
+        slice: q-mep
+        targetDesign: mep.plumbing.water-heater
+        modelId: product.ao-smith.rdc-gas-storage-water-heaters
+        actor: actor.ao-smith
+        goldMappedSkus: 6
+        spotChecksPassed: 6
+        reportPath: ingestion/reports/promo-energystar-water-heater-ao-smith-rdc-report.json
+      - batchId: promo-energystar-heat-pump-trane-packaged
+        bucket: B
+        slice: q-mep
+        targetDesign: mep.hvac.heat-pump
+        modelId: product.trane.r454b-packaged-heat-pump
+        actor: actor.trane
+        goldMappedSkus: 6
+        spotChecksPassed: 6
+        reportPath: ingestion/reports/promo-energystar-heat-pump-trane-packaged-report.json
+

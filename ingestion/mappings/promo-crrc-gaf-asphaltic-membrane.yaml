@@ -1,0 +1,190 @@
+schemaVersion: 1
+specId: promo-crrc-gaf-asphaltic-membrane-v1
+targetDesign: envelope.roofing.asphaltic-membrane
+
+productModel:
+  id: product.gaf.asphaltic-membranes
+  label: "GAF Ruberoid & GAFGLAS Asphaltic Roofing Membranes (CRRC Rated)"
+  description: "GAF CRRC-rated commercial modified-bitumen (Ruberoid EnergyCap & UltraClad SBS) and built-up mineral-surfaced cap sheet (GAFGLAS EnergyCap) asphaltic roofing membranes (7 rated SKUs with measured Initial SRI 82 to 94 per ANSI/CRRC S100 / ASTM E1980)."
+  manufacturedBy: actor.gaf
+  masterformat: "07 52 00"
+  uniformat2: B3010
+  variantIdTemplate: "product.gaf.asphaltic-membranes.{sku_slug}"
+  variantLabelTemplate: "{display_name} [CRRC {crrc_id}]"
+  csvFile: asphaltic-membranes-skus.csv
+  parameters:
+    finishColor:
+      values: ["Bright White", "Metallic"]
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", column: "Color", section: "GAF Asphaltic Membrane" }
+    roofSlopeClass:
+      values: ["Both Low and Steep", "Low"]
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", column: "Slope", section: "GAF Asphaltic Membrane" }
+  links:
+    - predicate: manufacturedBy
+      target: actor.gaf
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", column: "Manufacturer", section: "GAF" }
+    - predicate: realizesDesign
+      target: envelope.roofing.asphaltic-membrane
+    - predicate: compatibleWith
+      target: envelope.walls.sheathing
+      qualifiers: { interface: roof-deck-substrate, role: cover-board-and-roof-deck-substrate }
+    - predicate: compatibleWith
+      target: envelope.walls.wrb
+      qualifiers: { interface: drainage-plane, role: parapet-cant-and-roof-to-wall-waterproofing }
+    - predicate: compatibleWith
+      target: envelope.walls.continuous-insulation
+      qualifiers: { interface: thermal-envelope-continuity, role: tapered-low-slope-roof-insulation-substrate }
+  properties:
+    - property: arealMass
+      scope: whole-assembly
+      state: unknown
+      conditions: "Areal mass is not published in the CRRC Rated Roof Products Directory."
+    - property: gwp
+      scope: A1-A3
+      state: unknown
+      conditions: "Embodied carbon (GWP A1–A3) is not published in the CRRC Rated Roof Products Directory."
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Installed commercial asphaltic roofing pricing is not published in the CRRC Rated Roof Products Directory."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life is not published in the CRRC Rated Roof Products Directory."
+  guide:
+    summary: "7 CRRC-rated GAF Ruberoid SBS modified-bitumen (5) and GAFGLAS built-up mineral-surfaced cap sheet (2) asphaltic roofing membranes with cool-roof Bright White and Metallic surfacing (Initial SRI 82 to 94)."
+    tradeoffs: "Multi-ply asphaltic puncture resistance paired with high cool-roof Initial SRI (up to 94); 6 EnergyCap cap-sheet SKUs carry interim CRRC Rapid Ratings ('*') retained verbatim in Silver pending 3-year outdoor weathering."
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", section: "GAF Asphaltic Membrane" }
+    links:
+      - predicate: realizesDesign
+        target: envelope.roofing.asphaltic-membrane
+
+variantLinks:
+  - predicate: madeOf
+    target: "{membrane_material}"
+    qualifiers: { role: "{membrane_role}" }
+
+derivedColumns:
+  sku_slug:
+    fromContext: crrc_id_slug
+  display_name:
+    fromContext: display_name
+  initial_sri_conditions:
+    fromContext: initial_sri_conditions
+  membrane_material:
+    fromContext: polymer_family
+    valueMap:
+      modified-bitumen: material.sbs-modified-bitumen-membrane
+      built-up-roof: material.asphalt-bur-felt
+  membrane_role:
+    fromContext: polymer_family
+    valueMap:
+      modified-bitumen: "granule-surfaced SBS/APP modified-bitumen roofing membrane"
+      built-up-roof: "mineral-surfaced built-up asphaltic roofing membrane"
+
+sourceRef:
+  sourceId: source.crrc.rated-roof-products-directory-2026-12-01
+  locatorTemplate:
+    table: "CRRC Rated Roof Products Directory"
+    row: "{crrc_id}"
+
+columns:
+  "CRRC Product ID":
+    disposition: mapped
+    target: locator
+    csvColumn: crrc_id
+    transforms: [strip]
+  "Manufacturer":
+    disposition: unmapped_residual
+    reason: "Modeled at productModel level via manufacturedBy link to actor.gaf."
+  "Brand":
+    disposition: unmapped_residual
+    reason: "Brand label incorporated into variant label via context.display_name."
+  "Model":
+    disposition: unmapped_residual
+    reason: "Model label incorporated into variant label via context.display_name."
+  "Additional brand and model names":
+    disposition: unmapped_residual
+    reason: "Alternate marketing aliases retained verbatim in Silver."
+  "Primary Product Type":
+    disposition: unmapped_residual
+    reason: "Used by quarantineRules.contextPredicates to isolate Asphaltic Membrane rows (7 SKUs) from other GAF product types."
+  "Secondary Product Type":
+    disposition: unmapped_residual
+    reason: "Used via derivedColumns to map Modified Bitumen (5) to material.sbs-modified-bitumen-membrane and Built-Up Roof (2) to material.asphalt-bur-felt."
+  "Color":
+    disposition: unmapped_residual
+    reason: "Modeled as verified productModel.parameters.finishColor and recorded in Initial SRI conditions."
+  "Product Market":
+    disposition: unmapped_residual
+    reason: "CRRC market channel metadata retained verbatim in Silver."
+  "Product Class":
+    disposition: unmapped_residual
+    reason: "CRRC product class metadata retained verbatim in Silver."
+  "Color Family":
+    disposition: unmapped_residual
+    reason: "CRRC color family grouping retained verbatim in Silver."
+  "Initial Solar Reflectance":
+    disposition: unmapped_residual
+    reason: "Initial solar reflectance (ASTM C1549) has no separate propertyGuide; preserved verbatim in Silver and cited in Initial SRI conditions."
+  "3 Year Solar Reflectance":
+    disposition: unmapped_residual
+    reason: "Contains 6 CRRC Rapid Rating ('*') interim simulated values; preserved verbatim in Silver."
+  "Initial Thermal Emittance":
+    disposition: unmapped_residual
+    reason: "Roof radiative thermal emittance (ASTM C1371) differs from glazing correctedEmissivity; preserved verbatim in Silver and cited in Initial SRI conditions."
+  "3 Year Thermal Emittance":
+    disposition: unmapped_residual
+    reason: "Contains 6 CRRC Rapid Rating ('*') interim simulated values; preserved verbatim in Silver."
+  "Initial SRI":
+    disposition: mapped
+    target: property
+    property: solarReflectanceIndex
+    csvColumn: sri_initial
+    unit: "1"
+    scope: surface-initial
+    basis: measured
+    method: "ANSI/CRRC S100 / ASTM E1980"
+    conditions: "{initial_sri_conditions}"
+    transforms: [strip, parse_float]
+  "3 Year SRI":
+    disposition: unmapped_residual
+    reason: "Contains 6 CRRC Rapid Rating ('*') interim laboratory-aged simulated values alongside 1 measured 3-year outdoor rating (0676-0161); retained verbatim in Silver to avoid conflating simulated and measured ratings."
+  "Slope":
+    disposition: unmapped_residual
+    reason: "Modeled as verified productModel.parameters.roofSlopeClass and cited in Initial SRI conditions."
+  "Contact Name":
+    disposition: ignored
+    reason: "Directory administrative contact person; not a technical product attribute."
+  "Contact Phone":
+    disposition: ignored
+    reason: "Directory administrative phone number; not a technical product attribute."
+  "Website":
+    disposition: ignored
+    reason: "Manufacturer website URL recorded on actor.gaf guide.firm.website."
+
+quarantineRules:
+  contextPredicates:
+    primary_product_type_not_in: ["Asphaltic Membrane"]
+    polymer_family_not_in: ["modified-bitumen", "built-up-roof"]
+  requiredMetrics: ["Initial SRI"]
+  sentinelToUnknownColumns: []
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD", "Pending"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  solarReflectanceIndex: { hardMin: -30.0, hardMax: 130.0, softMin: -10.0, softMax: 115.0, unit: "1" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

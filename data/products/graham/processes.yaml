@@ -34,3 +34,29 @@ entities:
       - predicate: produces
         target: product.graham.sr6800-gap-a-104
         qualifiers: { role: factory-glazed thermally broken aluminum casement window line }
+
+  - id: process.fabrication.graham-gt0900-door-assembly
+    kind: process
+    label: Graham GT0900 (GAP-A-105) thermally broken aluminum sliding patio door fabrication & glazing
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.nfrc.cpd-graham-gap-a-105-p1
+          locator: { table: gvResults, section: "General Information" }
+    links:
+      - predicate: performedBy
+        target: actor.graham
+        qualifiers: { role: sliding patio door manufacturer }
+      - predicate: uses
+        target: material.aluminum-6063-t6
+        qualifiers: { role: thermally broken extruded aluminum frame and sash }
+      - predicate: uses
+        target: material.soda-lime-glass
+        qualifiers: { role: glazing substrate lites }
+      - predicate: uses
+        target: material.argon-fill
+        qualifiers: { role: argon insulating cavity gas }
+      - predicate: produces
+        target: product.graham.gt0900-gap-a-105
+        qualifiers: { role: factory-glazed thermally broken aluminum sliding patio door line }

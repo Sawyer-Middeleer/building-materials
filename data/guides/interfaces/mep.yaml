@@ -43,3 +43,8 @@ interfaceGuides:
     summary: Cold-water inlet, hot-water distribution outlet (copper, PEX, or CPVC with dielectric unions), thermal expansion tank, and temperature-and-pressure (T&P) relief discharge line.
     typicalMates:
       - mep.plumbing.water-heater
+  fuel-oil-piping:
+    title: Fuel Oil Supply & Deaerator Piping Interface
+    summary: Copper or coated-steel No. 2 fuel oil supply tubing with storage-tank shutoff valve, micron cartridge filter, and deaerator feeding an oil-fired warm-air furnace burner.
+    typicalMates:
+      - mep.hvac.furnace

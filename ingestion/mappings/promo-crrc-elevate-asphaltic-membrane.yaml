@@ -1,0 +1,190 @@
+schemaVersion: 1
+specId: promo-crrc-elevate-asphaltic-membrane-v1
+targetDesign: envelope.roofing.asphaltic-membrane
+
+productModel:
+  id: product.elevate.asphaltic-membranes
+  label: "Elevate / GenFlex Modified-Bitumen & Built-Up Asphaltic Roofing Membranes (CRRC Rated)"
+  description: "Amrize Building Envelope LLC (Elevate, GenFlex, and Amrize brands) CRRC-rated commercial asphaltic roofing membranes across SBS/APP polymer-modified bitumen cap sheets (19) and built-up roof cap sheets (1) (20 rated Asphaltic Membrane SKUs with measured Initial SRI per ANSI/CRRC S100 / ASTM E1980)."
+  manufacturedBy: actor.elevate
+  masterformat: "07 52 00"
+  uniformat2: B3010
+  variantIdTemplate: "product.elevate.asphaltic-membranes.{sku_slug}"
+  variantLabelTemplate: "{display_name} [CRRC {crrc_id}]"
+  csvFile: asphaltic-membranes-skus.csv
+  parameters:
+    finishColor:
+      values: ["Bright White", "Metallic"]
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", column: "Color", section: "Amrize Building Envelope LLC Asphaltic Membrane" }
+    roofSlopeClass:
+      values: ["Both Low and Steep", "Low"]
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", column: "Slope", section: "Amrize Building Envelope LLC Asphaltic Membrane" }
+  links:
+    - predicate: manufacturedBy
+      target: actor.elevate
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", column: "Manufacturer", section: "Amrize Building Envelope LLC" }
+    - predicate: realizesDesign
+      target: envelope.roofing.asphaltic-membrane
+    - predicate: compatibleWith
+      target: envelope.walls.sheathing
+      qualifiers: { interface: roof-deck-substrate, role: cover-board-and-roof-deck-substrate }
+    - predicate: compatibleWith
+      target: envelope.walls.wrb
+      qualifiers: { interface: drainage-plane, role: parapet-cant-and-roof-to-wall-waterproofing }
+    - predicate: compatibleWith
+      target: envelope.walls.continuous-insulation
+      qualifiers: { interface: thermal-envelope-continuity, role: tapered-low-slope-roof-insulation-substrate }
+  properties:
+    - property: arealMass
+      scope: whole-assembly
+      state: unknown
+      conditions: "Areal mass is not published in the CRRC Rated Roof Products Directory."
+    - property: gwp
+      scope: A1-A3
+      state: unknown
+      conditions: "Embodied carbon (GWP A1–A3) is not published in the CRRC Rated Roof Products Directory."
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Installed commercial asphaltic roofing pricing is not published in the CRRC Rated Roof Products Directory."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life is not published in the CRRC Rated Roof Products Directory."
+  guide:
+    summary: "20 CRRC-rated Elevate, GenFlex, and Amrize modified-bitumen (19 SBS/APP) and built-up roof (1 BUR) asphaltic membranes with measured Initial SRI from 30 to 92."
+    tradeoffs: "Multi-ply SBS/APP and BUR membranes offer strong puncture and hail resistance ranging from standard mineral-granule cap sheets (SRI 30–34) up to UltraWhite and Metal Flash-AL cool cap sheets (Initial SRI 85–92); 2 high-albedo SKUs (0608-0130, 0608-0125) carry interim CRRC Rapid Ratings ('*') retained verbatim in Silver."
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", section: "Amrize Building Envelope LLC Asphaltic Membrane" }
+    links:
+      - predicate: realizesDesign
+        target: envelope.roofing.asphaltic-membrane
+
+variantLinks:
+  - predicate: madeOf
+    target: "{membrane_material}"
+    qualifiers: { role: "{membrane_role}" }
+
+derivedColumns:
+  sku_slug:
+    fromContext: crrc_id_slug
+  display_name:
+    fromContext: display_name
+  initial_sri_conditions:
+    fromContext: initial_sri_conditions
+  membrane_material:
+    fromContext: polymer_family
+    valueMap:
+      modified-bitumen: material.sbs-modified-bitumen-membrane
+      built-up-roof: material.asphalt-bur-felt
+  membrane_role:
+    fromContext: polymer_family
+    valueMap:
+      modified-bitumen: "SBS/APP polymer-modified bitumen roofing membrane"
+      built-up-roof: "built-up asphaltic roofing membrane felt"
+
+sourceRef:
+  sourceId: source.crrc.rated-roof-products-directory-2026-12-01
+  locatorTemplate:
+    table: "CRRC Rated Roof Products Directory"
+    row: "{crrc_id}"
+
+columns:
+  "CRRC Product ID":
+    disposition: mapped
+    target: locator
+    csvColumn: crrc_id
+    transforms: [strip]
+  "Manufacturer":
+    disposition: unmapped_residual
+    reason: "Modeled at productModel level via manufacturedBy link to actor.elevate."
+  "Brand":
+    disposition: unmapped_residual
+    reason: "Brand label incorporated into variant label via context.display_name."
+  "Model":
+    disposition: unmapped_residual
+    reason: "Model label incorporated into variant label via context.display_name."
+  "Additional brand and model names":
+    disposition: unmapped_residual
+    reason: "Alternate marketing and private-label aliases retained verbatim in Silver."
+  "Primary Product Type":
+    disposition: unmapped_residual
+    reason: "Used by quarantineRules.contextPredicates to isolate Asphaltic Membrane rows from Single-Ply, Coating, and Metal rows."
+  "Secondary Product Type":
+    disposition: unmapped_residual
+    reason: "Used via derivedColumns to map each SKU to material.sbs-modified-bitumen-membrane or material.asphalt-bur-felt."
+  "Color":
+    disposition: unmapped_residual
+    reason: "Modeled as verified productModel.parameters.finishColor and recorded in SRI conditions."
+  "Product Market":
+    disposition: unmapped_residual
+    reason: "CRRC market channel metadata retained verbatim in Silver."
+  "Product Class":
+    disposition: unmapped_residual
+    reason: "CRRC product class metadata retained verbatim in Silver."
+  "Color Family":
+    disposition: unmapped_residual
+    reason: "CRRC color family grouping retained verbatim in Silver."
+  "Initial Solar Reflectance":
+    disposition: unmapped_residual
+    reason: "Initial solar reflectance (ASTM C1549) has no separate propertyGuide; preserved verbatim in Silver and cited in Initial SRI conditions."
+  "3 Year Solar Reflectance":
+    disposition: unmapped_residual
+    reason: "Contains 2 CRRC Rapid Rating ('*') interim simulated values; preserved verbatim in Silver."
+  "Initial Thermal Emittance":
+    disposition: unmapped_residual
+    reason: "Roof radiative thermal emittance (ASTM C1371) differs in direction/domain from glazing correctedEmissivity; preserved verbatim in Silver and cited in Initial SRI conditions."
+  "3 Year Thermal Emittance":
+    disposition: unmapped_residual
+    reason: "Contains 2 CRRC Rapid Rating ('*') interim simulated values; preserved verbatim in Silver."
+  "Initial SRI":
+    disposition: mapped
+    target: property
+    property: solarReflectanceIndex
+    csvColumn: sri_initial
+    unit: "1"
+    scope: surface-initial
+    basis: measured
+    method: "ANSI/CRRC S100 / ASTM E1980"
+    conditions: "{initial_sri_conditions}"
+    transforms: [strip, parse_float]
+  "3 Year SRI":
+    disposition: unmapped_residual
+    reason: "Contains 2 interim CRRC Rapid Rating ('*') simulated values (0608-0130, 0608-0125) alongside 18 measured 3-year outdoor ratings; retained verbatim in Silver to avoid conflating simulated and measured ratings."
+  "Slope":
+    disposition: unmapped_residual
+    reason: "Modeled as verified productModel.parameters.roofSlopeClass and cited in Initial SRI conditions."
+  "Contact Name":
+    disposition: ignored
+    reason: "Directory administrative contact person; not a technical product attribute."
+  "Contact Phone":
+    disposition: ignored
+    reason: "Directory administrative phone number; not a technical product attribute."
+  "Website":
+    disposition: ignored
+    reason: "Manufacturer website URL recorded on actor.elevate guide.firm.website."
+
+quarantineRules:
+  contextPredicates:
+    primary_product_type_not_in: ["Asphaltic Membrane"]
+    polymer_family_not_in: ["modified-bitumen", "built-up-roof"]
+  requiredMetrics: ["Initial SRI"]
+  sentinelToUnknownColumns: []
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD", "Pending"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  solarReflectanceIndex: { hardMin: -30.0, hardMax: 130.0, softMin: -10.0, softMax: 115.0, unit: "1" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

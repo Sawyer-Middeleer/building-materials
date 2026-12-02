@@ -1,0 +1,58 @@
+defaults:
+  basis: specification
+  evidence:
+    - source: source.crrc.rated-roof-products-directory-2026-12-01
+      locator: { table: "CRRC Rated Roof Products Directory", column: "Primary Product Type", section: "Coating" }
+
+entities:
+  - id: envelope.roofing.coating
+    kind: referenceDesign
+    label: Fluid-applied elastomeric roof coating & liquid-applied covering
+    identifiers:
+      - { namespace: uniformat2, value: B3010 }
+      - { namespace: masterformat, value: "07 56 00" }
+      - { namespace: ifc, value: IfcCovering }
+    expectedProfile:
+      properties:
+        - solarReflectanceIndex
+        - vocContent
+        - gwp
+        - installedCostPerArea
+        - serviceLife
+      parameters:
+        - finishColor
+        - roofSlopeClass
+      interfaces:
+        - roof-deck-substrate
+        - drainage-plane
+      materialRoles:
+        - coating
+    links:
+      - predicate: hasPart
+        target: envelope.roofing.coating.elastomeric-film
+        qualifiers: { role: cured-monolithic-elastomeric-roof-film, sequence: 1 }
+      - predicate: compatibleWith
+        target: envelope.roofing.membrane
+        qualifiers: { interface: roof-deck-substrate, role: aged-single-ply-membrane-restoration-substrate }
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: drainage-plane, role: parapet-flashing-and-roof-drainage-continuity }
+    guide:
+      summary: Monolithic roller- or spray-applied fluid elastomeric roof coating (acrylic ASTM D6083, silicone ASTM D6694, polyurethane ASTM D7311, or STPE fluid-applied roof covering) bonded directly to aged single-ply, asphaltic, metal, or SPF roof substrates to restore waterproofing and boost cool-roof SRI per ANSI/CRRC S100 / ASTM E1980.
+      howItWorks: Cures in situ into a seamless UV-reflective membrane (typically 20–40 dry mils) eliminating exposed field lap seams and lowering rooftop thermal load without tearing off the existing roof assembly.
+
+  - id: envelope.roofing.coating.elastomeric-film
+    kind: referenceDesign
+    label: Cured elastomeric cool-roof coating film
+    links:
+      - predicate: madeOf
+        target: material.acrylic-roof-coating
+        qualifiers: { role: elastomeric acrylic cool-roof topcoat }
+      - predicate: madeOf
+        target: material.silicone-roof-coating
+        qualifiers: { role: ponding-resistant silicone elastomeric roof coating }
+      - predicate: madeOf
+        target: material.polyurethane-roof-coating
+        qualifiers: { role: high-tensile polyurethane elastomeric roof coating }
+    guide:
+      summary: Seamless dry-film elastomeric waterproofing layer formulated in acrylic, silicone, polyurethane, or STPE polymer chemistries with TiO2 or mineral cool-roof pigments.

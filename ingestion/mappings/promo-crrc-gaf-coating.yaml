@@ -1,0 +1,195 @@
+schemaVersion: 1
+specId: promo-crrc-gaf-coating-v1
+targetDesign: envelope.roofing.coating
+
+productModel:
+  id: product.gaf.roof-coatings
+  label: "GAF Elastomeric & Liquid-Applied Roof Coatings (CRRC Rated)"
+  description: "GAF CRRC-rated commercial elastomeric roof coatings and liquid-applied roof coverings across acrylic, silicone, polyurethane, STPE (HydroStop), and specialty formulations (29 rated SKUs across smooth and rough substrates with measured Initial SRI 64 to 115 per ANSI/CRRC S100 / ASTM E1980)."
+  manufacturedBy: actor.gaf
+  masterformat: "07 56 00"
+  uniformat2: B3010
+  variantIdTemplate: "product.gaf.roof-coatings.{sku_slug}"
+  variantLabelTemplate: "{display_name} [CRRC {crrc_id}]"
+  csvFile: roof-coatings-skus.csv
+  parameters:
+    finishColor:
+      values: ["Bright White", "Off-White", "Tan"]
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", column: "Color", section: "GAF Coating" }
+    roofSlopeClass:
+      values: ["Both Low and Steep", "Low"]
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", column: "Slope", section: "GAF Coating" }
+  links:
+    - predicate: manufacturedBy
+      target: actor.gaf
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", column: "Manufacturer", section: "GAF" }
+    - predicate: realizesDesign
+      target: envelope.roofing.coating
+    - predicate: compatibleWith
+      target: envelope.roofing.membrane
+      qualifiers: { interface: roof-deck-substrate, role: aged-single-ply-and-low-slope-roof-restoration-substrate }
+    - predicate: compatibleWith
+      target: envelope.walls.wrb
+      qualifiers: { interface: drainage-plane, role: parapet-flashing-and-roof-drainage-continuity }
+  properties:
+    - property: vocContent
+      scope: whole-assembly
+      state: unknown
+      conditions: "VOC content (EPA Method 24) is not published in the CRRC Rated Roof Products Directory."
+    - property: gwp
+      scope: A1-A3
+      state: unknown
+      conditions: "Embodied carbon (GWP A1–A3) is not published in the CRRC Rated Roof Products Directory."
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Installed commercial roof coating pricing is not published in the CRRC Rated Roof Products Directory."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life is not published in the CRRC Rated Roof Products Directory."
+  guide:
+    summary: "29 CRRC-rated GAF roof coatings and liquid-applied roof coverings spanning Acrylic (18), Silicone (6), Polyurethane (2), Fluid-Applied Membrane (2, including HydroStop STP), and Thermoplastic Rubber (1) with measured Initial SRI 64 to 115."
+    tradeoffs: "High-albedo acrylic and ponding-resistant silicone options restore aged roofs without tear-off (up to Initial SRI 115); 2 High Tensile Acrylic Light Tan SKUs (0676-0162 smooth/rough) carry interim CRRC Rapid Ratings ('*') retained verbatim in Silver."
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", section: "GAF Coating" }
+    links:
+      - predicate: realizesDesign
+        target: envelope.roofing.coating
+
+variantLinks:
+  - predicate: madeOf
+    target: "{coating_material}"
+    qualifiers: { role: "{coating_role}" }
+  - predicate: madeOf
+    target: "{stpe_material}"
+    qualifiers: { role: "fluid-applied STPE elastomeric roof coating" }
+
+derivedColumns:
+  sku_slug:
+    fromContext: crrc_id_slug
+  display_name:
+    fromContext: display_name
+  initial_sri_conditions:
+    fromContext: initial_sri_conditions
+  coating_material:
+    fromContext: polymer_family
+    valueMap:
+      acrylic: material.acrylic-roof-coating
+      silicone: material.silicone-roof-coating
+      polyurethane: material.polyurethane-roof-coating
+  coating_role:
+    fromContext: polymer_family
+    valueMap:
+      acrylic: "elastomeric acrylic cool-roof coating"
+      silicone: "high-solids moisture-cure silicone roof coating"
+      polyurethane: "elastomeric polyurethane roof coating"
+  stpe_material:
+    fromContext: primary_product_type
+    valueMap:
+      "Liquid-Applied Roof Covering": material.stpe-liquid-flashing
+
+sourceRef:
+  sourceId: source.crrc.rated-roof-products-directory-2026-12-01
+  locatorTemplate:
+    table: "CRRC Rated Roof Products Directory"
+    row: "{crrc_id}"
+
+columns:
+  "CRRC Product ID":
+    disposition: mapped
+    target: locator
+    csvColumn: crrc_id
+    transforms: [strip]
+  "Manufacturer":
+    disposition: unmapped_residual
+    reason: "Modeled at productModel level via manufacturedBy link to actor.gaf."
+  "Brand":
+    disposition: unmapped_residual
+    reason: "Brand label incorporated into variant label via context.display_name."
+  "Model":
+    disposition: unmapped_residual
+    reason: "Model label incorporated into variant label via context.display_name."
+  "Additional brand and model names":
+    disposition: unmapped_residual
+    reason: "Alternate marketing aliases retained verbatim in Silver."
+  "Primary Product Type":
+    disposition: unmapped_residual
+    reason: "Used by quarantineRules.contextPredicates to isolate Coating and Liquid-Applied Roof Covering rows (29 SKUs) from Single-Ply, Asphalt Shingle, Asphaltic Membrane, and Metal rows."
+  "Secondary Product Type":
+    disposition: unmapped_residual
+    reason: "Used via derivedColumns to map acrylic, silicone, polyurethane, and STPE SKUs to their respective registered coating materials; Diathon Fluid-Applied Membrane (0676-0108) and Surface Seal SB Other (0676-0164) are retained verbatim in Silver without speculative polymer attribution."
+  "Color":
+    disposition: unmapped_residual
+    reason: "Modeled as verified productModel.parameters.finishColor and recorded in Initial SRI conditions."
+  "Product Market":
+    disposition: unmapped_residual
+    reason: "CRRC market channel metadata retained verbatim in Silver."
+  "Product Class":
+    disposition: unmapped_residual
+    reason: "CRRC product class metadata retained verbatim in Silver."
+  "Color Family":
+    disposition: unmapped_residual
+    reason: "CRRC color family grouping retained verbatim in Silver."
+  "Initial Solar Reflectance":
+    disposition: unmapped_residual
+    reason: "Initial solar reflectance (ASTM C1549) has no separate propertyGuide; preserved verbatim in Silver and cited in Initial SRI conditions."
+  "3 Year Solar Reflectance":
+    disposition: unmapped_residual
+    reason: "Contains 2 CRRC Rapid Rating ('*') interim simulated values; preserved verbatim in Silver."
+  "Initial Thermal Emittance":
+    disposition: unmapped_residual
+    reason: "Roof radiative thermal emittance (ASTM C1371) differs from glazing correctedEmissivity; preserved verbatim in Silver and cited in Initial SRI conditions."
+  "3 Year Thermal Emittance":
+    disposition: unmapped_residual
+    reason: "Contains 2 CRRC Rapid Rating ('*') interim simulated values; preserved verbatim in Silver."
+  "Initial SRI":
+    disposition: mapped
+    target: property
+    property: solarReflectanceIndex
+    csvColumn: sri_initial
+    unit: "1"
+    scope: surface-initial
+    basis: measured
+    method: "ANSI/CRRC S100 / ASTM E1980"
+    conditions: "{initial_sri_conditions}"
+    transforms: [strip, parse_float]
+  "3 Year SRI":
+    disposition: unmapped_residual
+    reason: "Contains 2 CRRC Rapid Rating ('*') interim laboratory-aged simulated values (0676-0162 smooth/rough) alongside 27 measured 3-year outdoor ratings; retained verbatim in Silver to avoid conflating simulated and measured ratings."
+  "Slope":
+    disposition: unmapped_residual
+    reason: "Modeled as verified productModel.parameters.roofSlopeClass and cited in Initial SRI conditions."
+  "Contact Name":
+    disposition: ignored
+    reason: "Directory administrative contact person; not a technical product attribute."
+  "Contact Phone":
+    disposition: ignored
+    reason: "Directory administrative phone number; not a technical product attribute."
+  "Website":
+    disposition: ignored
+    reason: "Manufacturer website URL recorded on actor.gaf guide.firm.website."
+
+quarantineRules:
+  contextPredicates:
+    primary_product_type_not_in: ["Coating", "Liquid-Applied Roof Covering"]
+  requiredMetrics: ["Initial SRI"]
+  sentinelToUnknownColumns: []
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD", "Pending"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  solarReflectanceIndex: { hardMin: -30.0, hardMax: 130.0, softMin: -10.0, softMax: 115.0, unit: "1" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

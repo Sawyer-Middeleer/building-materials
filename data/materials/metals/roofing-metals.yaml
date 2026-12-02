@@ -1,0 +1,24 @@
+defaults:
+  basis: specification
+  evidence:
+    - source: source.crrc.rated-roof-products-directory-2026-12-01
+      locator: { table: "CRRC Rated Roof Products Directory", column: "Primary Product Type", section: "Metal" }
+
+entities:
+  - id: material.prepainted-metal-roof-sheet
+    kind: material
+    label: Pre-painted metallic-coated architectural roof sheet steel (ASTM A792 Galvalume / AAMA 2605 PVDF)
+    scale: micro
+    links:
+      - predicate: hasComposition
+        target: chem.fe
+        qualifiers: { role: structural cold-rolled carbon steel substrate coil }
+      - predicate: hasComposition
+        target: chem.al
+        qualifiers: { role: 55% aluminum-zinc metallic corrosion barrier alloy }
+      - predicate: hasComposition
+        target: chem.zn
+        qualifiers: { role: sacrificial zinc metallic coating phase }
+    guide:
+      summary: Coil-coated 22–26 gauge aluminum-zinc alloy-coated steel (Galvalume) or architectural aluminum sheet finished with cool-pigment PVDF or SMP coatings for standing-seam and through-fastened metal roof panels.
+      tradeoffs: 40–60+ year service life, 100% recyclability, and solar-mounting clamp compatibility; higher upfront material cost and requires concealed thermal-expansion clips on long runs.

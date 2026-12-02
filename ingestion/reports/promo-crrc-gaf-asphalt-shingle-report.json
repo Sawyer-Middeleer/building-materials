@@ -1,0 +1,250 @@
+{
+  "batch_id": "crrc-roofing-gaf",
+  "spec_id": "promo-crrc-gaf-asphalt-shingle-v1",
+  "target_design": "envelope.roofing.asphalt-shingle",
+  "generated_at": "2026-12-02T00:08:34.678900+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 89,
+    "silver_rows": 89,
+    "gold_mapped_rows": 16,
+    "quarantined_rows": 73,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 21,
+    "mapped": [
+      "3 Year SRI",
+      "CRRC Product ID",
+      "Initial SRI"
+    ],
+    "ignored": [
+      {
+        "column": "Contact Name",
+        "reason": "Directory administrative contact person; not a technical product attribute."
+      },
+      {
+        "column": "Contact Phone",
+        "reason": "Directory administrative phone number; not a technical product attribute."
+      },
+      {
+        "column": "Website",
+        "reason": "Manufacturer website URL recorded on actor.gaf guide.firm.website."
+      }
+    ],
+    "unmapped_residual": [
+      "3 Year Solar Reflectance",
+      "3 Year Thermal Emittance",
+      "Additional brand and model names",
+      "Brand",
+      "Color",
+      "Color Family",
+      "Initial Solar Reflectance",
+      "Initial Thermal Emittance",
+      "Manufacturer",
+      "Model",
+      "Primary Product Type",
+      "Product Class",
+      "Product Market",
+      "Secondary Product Type",
+      "Slope"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [
+      {
+        "variant_id": "product.gaf.asphalt-shingles.0676-0097",
+        "property": "solarReflectanceIndex",
+        "scope": "surface-initial",
+        "si_value": 16.0,
+        "si_unit": "1",
+        "median": 21.0,
+        "modified_z": -3.3725,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      }
+    ],
+    "skipped_small_peer_groups": [
+      {
+        "property": "solarReflectanceIndex",
+        "scope": "surface-aged-3yr",
+        "count": 3,
+        "reason": "skipped_small_peer_group"
+      }
+    ],
+    "peer_group_stats": [
+      {
+        "property": "solarReflectanceIndex",
+        "scope": "surface-initial",
+        "count": 16,
+        "median": 21.0,
+        "q1": 21.0,
+        "q3": 22.25,
+        "iqr": 1.25,
+        "mad": 1.0,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {}
+  },
+  "denominator_coverage": {
+    "registry": "CRRC Rated Roof Products Directory",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+    "directory_total_products": 3258,
+    "directory_total_manufacturers": 183,
+    "directory_total_brands": 706,
+    "directory_by_primary_product_type": {
+      "Metal": 1533,
+      "Coating": 750,
+      "Single-Ply": 301,
+      "Tile": 272,
+      "Asphalt Shingle": 171,
+      "Asphaltic Membrane": 115,
+      "Polymer / Composite": 55,
+      "Liquid-Applied Roof Covering": 51,
+      "Stone/Rock": 7,
+      "Wood": 3
+    },
+    "directory_single_ply_total": 301,
+    "directory_single_ply_by_secondary_type": {
+      "PVC": 120,
+      "TPO": 95,
+      "KEE": 35,
+      "EPDM": 30,
+      "KEE-PVC Sheets": 20,
+      "Hypalon": 1
+    },
+    "target_manufacturer": "GAF",
+    "target_brands": [
+      "EverGuard",
+      "EverGuard®",
+      "GAF",
+      "GAFGLAS®",
+      "Grand Sequoia®",
+      "HydroStop®",
+      "Ruberoid®",
+      "TimberSteel™",
+      "Timberline HDZ®",
+      "United Coatings™"
+    ],
+    "manufacturer_total_products": 89,
+    "manufacturer_by_primary_product_type": {
+      "Single-Ply": 30,
+      "Coating": 28,
+      "Asphalt Shingle": 16,
+      "Asphaltic Membrane": 7,
+      "Metal": 7,
+      "Liquid-Applied Roof Covering": 1
+    },
+    "manufacturer_single_ply_products": 30,
+    "manufacturer_single_ply_by_secondary_type": {
+      "TPO": 17,
+      "PVC": 6,
+      "KEE-PVC Sheets": 4,
+      "KEE": 3
+    },
+    "manufacturer_non_single_ply_products": 59,
+    "total_certified_skus_in_scope": 30,
+    "coverage_notes": "Extracted 100% (89/89) of CRRC rows for 'GAF': 30 Single-Ply membranes + 59 non-Single-Ply roof products retained in Silver for deterministic design-scope-mismatch quarantine.",
+    "scope_filter": "realizesDesign == envelope.roofing.asphalt-shingle",
+    "silver_extracted_skus": 89,
+    "ingested_skus": 16,
+    "quarantined_skus": 73
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 10,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.gaf.asphalt-shingles.0676-0097",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 1146,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.gaf.asphalt-shingles.0676-0133b",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 2858,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.gaf.asphalt-shingles.0676-0173",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 3174,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.gaf.asphalt-shingles.0676-0096",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 1147,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.gaf.asphalt-shingles.0676-0142a",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 2878,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.gaf.asphalt-shingles.0676-0130b",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 2853,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.gaf.asphalt-shingles.0676-0098",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 1145,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.gaf.asphalt-shingles.0676-0136b",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 2852,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.gaf.asphalt-shingles.0676-0132b",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 2857,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.gaf.asphalt-shingles.0676-0143b",
+        "source_id": "source.crrc.rated-roof-products-directory-2026-12-01",
+        "source_row": 2877,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,195 @@
+schemaVersion: 1
+specId: promo-crrc-duro-last-coating-v1
+targetDesign: envelope.roofing.coating
+
+productModel:
+  id: product.duro-last.duro-shield-silicone-coating
+  label: "Duro-Last DURO-SHIELD Silicone Roof Coating (CRRC Rated)"
+  description: "Duro-Last (Amrize Building Envelope LLC d/b/a Duro-Last) CRRC-rated DURO-SHIELD high-solids silicone fluid-applied roof coating (1 rated Coating SKU with measured Initial SRI 99 and 3-year weathered SRI 81 per ANSI/CRRC S100 / ASTM E1980)."
+  manufacturedBy: actor.duro-last
+  masterformat: "07 56 00"
+  uniformat2: B3010
+  variantIdTemplate: "product.duro-last.duro-shield-silicone-coating.{sku_slug}"
+  variantLabelTemplate: "{display_name} [CRRC {crrc_id}]"
+  csvFile: duro-shield-silicone-coating-skus.csv
+  parameters:
+    finishColor:
+      values: ["Bright White"]
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", column: "Color", section: "Duro-Last Coating" }
+    roofSlopeClass:
+      values: ["Both Low and Steep"]
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", column: "Slope", section: "Duro-Last Coating" }
+  links:
+    - predicate: manufacturedBy
+      target: actor.duro-last
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", column: "Manufacturer", section: "Amrize Building Envelope LLC d/b/a Duro-Last" }
+    - predicate: realizesDesign
+      target: envelope.roofing.coating
+    - predicate: compatibleWith
+      target: envelope.roofing.membrane
+      qualifiers: { interface: roof-deck-substrate, role: aged-single-ply-membrane-restoration-substrate }
+    - predicate: compatibleWith
+      target: envelope.walls.wrb
+      qualifiers: { interface: drainage-plane, role: parapet-flashing-and-roof-drainage-continuity }
+  properties:
+    - property: vocContent
+      scope: whole-assembly
+      state: unknown
+      conditions: "VOC content (EPA Method 24) is not published in the CRRC Rated Roof Products Directory."
+    - property: gwp
+      scope: A1-A3
+      state: unknown
+      conditions: "Embodied carbon (GWP A1–A3) is not published in the CRRC Rated Roof Products Directory."
+    - property: installedCostPerArea
+      scope: whole-assembly
+      state: unknown
+      conditions: "Installed commercial roof coating pricing is not published in the CRRC Rated Roof Products Directory."
+    - property: serviceLife
+      scope: whole-assembly
+      state: unknown
+      conditions: "Reference service life is not published in the CRRC Rated Roof Products Directory."
+  guide:
+    summary: "CRRC-rated Duro-Last DURO-SHIELD Bright White high-solids silicone roof coating rated for Both Low and Steep slopes with measured Initial SRI 99 and 3-year weathered SRI 81."
+    tradeoffs: "Ponding-water-resistant moisture-cure silicone restoration coating with verified 3-year outdoor reflectance; VOC content and embodied carbon require supplemental manufacturer datasheets/EPDs."
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+        - source: source.crrc.rated-roof-products-directory-2026-12-01
+          locator: { table: "CRRC Rated Roof Products Directory", section: "Duro-Last Coating" }
+    links:
+      - predicate: realizesDesign
+        target: envelope.roofing.coating
+
+variantLinks:
+  - predicate: madeOf
+    target: "{coating_material}"
+    qualifiers: { role: "{coating_role}" }
+
+derivedColumns:
+  sku_slug:
+    fromContext: crrc_id_slug
+  display_name:
+    fromContext: display_name
+  initial_sri_conditions:
+    fromContext: initial_sri_conditions
+  aged_sri_conditions:
+    fromContext: aged_sri_conditions
+  coating_material:
+    fromContext: polymer_family
+    valueMap:
+      silicone: material.silicone-roof-coating
+  coating_role:
+    fromContext: polymer_family
+    valueMap:
+      silicone: "high-solids silicone elastomeric roof coating"
+
+sourceRef:
+  sourceId: source.crrc.rated-roof-products-directory-2026-12-01
+  locatorTemplate:
+    table: "CRRC Rated Roof Products Directory"
+    row: "{crrc_id}"
+
+columns:
+  "CRRC Product ID":
+    disposition: mapped
+    target: locator
+    csvColumn: crrc_id
+    transforms: [strip]
+  "Manufacturer":
+    disposition: unmapped_residual
+    reason: "Modeled at productModel level via manufacturedBy link to actor.duro-last."
+  "Brand":
+    disposition: unmapped_residual
+    reason: "Brand label (DURO-SHIELD) incorporated into variant label via context.display_name."
+  "Model":
+    disposition: unmapped_residual
+    reason: "Model label incorporated into variant label via context.display_name."
+  "Additional brand and model names":
+    disposition: unmapped_residual
+    reason: "Alternate marketing aliases retained verbatim in Silver."
+  "Primary Product Type":
+    disposition: unmapped_residual
+    reason: "Used by quarantineRules.contextPredicates to isolate Coating rows from Single-Ply membrane rows."
+  "Secondary Product Type":
+    disposition: unmapped_residual
+    reason: "Used via derivedColumns to map SKU to material.silicone-roof-coating."
+  "Color":
+    disposition: unmapped_residual
+    reason: "Modeled as verified productModel.parameters.finishColor and recorded in SRI conditions."
+  "Product Market":
+    disposition: unmapped_residual
+    reason: "CRRC market channel metadata retained verbatim in Silver."
+  "Product Class":
+    disposition: unmapped_residual
+    reason: "CRRC product class metadata retained verbatim in Silver."
+  "Color Family":
+    disposition: unmapped_residual
+    reason: "CRRC color family grouping retained verbatim in Silver."
+  "Initial Solar Reflectance":
+    disposition: unmapped_residual
+    reason: "Initial solar reflectance (ASTM C1549) has no separate propertyGuide; preserved verbatim in Silver and cited in Initial SRI conditions."
+  "3 Year Solar Reflectance":
+    disposition: unmapped_residual
+    reason: "3-year aged solar reflectance preserved verbatim in Silver and cited in 3-year aged SRI conditions."
+  "Initial Thermal Emittance":
+    disposition: unmapped_residual
+    reason: "Roof radiative thermal emittance (ASTM C1371) differs from glazing correctedEmissivity; preserved verbatim in Silver and cited in Initial SRI conditions."
+  "3 Year Thermal Emittance":
+    disposition: unmapped_residual
+    reason: "3-year aged thermal emittance preserved verbatim in Silver and cited in 3-year aged SRI conditions."
+  "Initial SRI":
+    disposition: mapped
+    target: property
+    property: solarReflectanceIndex
+    csvColumn: sri_initial
+    unit: "1"
+    scope: surface-initial
+    basis: measured
+    method: "ANSI/CRRC S100 / ASTM E1980"
+    conditions: "{initial_sri_conditions}"
+    transforms: [strip, parse_float]
+  "3 Year SRI":
+    disposition: mapped
+    target: property
+    property: solarReflectanceIndex
+    csvColumn: sri_aged_3yr
+    unit: "1"
+    scope: surface-aged-3yr
+    basis: measured
+    method: "ANSI/CRRC S100 / ASTM E1980"
+    conditions: "{aged_sri_conditions}"
+    transforms: [strip, sentinel_to_unknown, parse_float]
+  "Slope":
+    disposition: unmapped_residual
+    reason: "Modeled as verified productModel.parameters.roofSlopeClass and cited in Initial SRI conditions."
+  "Contact Name":
+    disposition: ignored
+    reason: "Directory administrative contact person; not a technical product attribute."
+  "Contact Phone":
+    disposition: ignored
+    reason: "Directory administrative phone number; not a technical product attribute."
+  "Website":
+    disposition: ignored
+    reason: "Manufacturer website URL recorded on actor.duro-last guide.firm.website."
+
+quarantineRules:
+  contextPredicates:
+    primary_product_type_not_in: ["Coating"]
+    polymer_family_not_in: ["silicone"]
+  requiredMetrics: ["Initial SRI"]
+  sentinelToUnknownColumns: ["3 Year SRI"]
+  sentinelTokens: ["-", "N/A", "NA", "NR", "TBD", "Pending"]
+  deduplicateExactDuplicates: false
+
+bounds:
+  solarReflectanceIndex: { hardMin: -30.0, hardMax: 130.0, softMin: -10.0, softMax: 115.0, unit: "1" }
+
+outlierZThreshold: 3.5
+outlierIqrFactor: 1.5

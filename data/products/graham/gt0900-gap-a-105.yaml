@@ -1,0 +1,144 @@
+defaults:
+  basis: simulated
+  evidence:
+  - source: source.nfrc.cpd-graham-gap-a-105-p1
+    locator:
+      table: gvResults
+      section: General Information
+entities:
+- id: product.graham.gt0900-gap-a-105
+  kind: productModel
+  label: Graham GT0900 (GAP-A-105) Aluminum Sliding Patio Door
+  description: Graham Architectural Products GT0900 Patio Door (NFRC CPD GAP-A-105,
+    operator DDSG) commercial thermally broken aluminum sliding glass door series
+    with 14 NFRC-certified argon and hybrid argon/VIG Low-E insulating glazing configurations.
+  identifiers:
+  - namespace: masterformat
+    value: 08 32 13
+  - namespace: uniformat2
+    value: B2030
+  parameters:
+    operationType:
+      values:
+      - gliding
+      evidence:
+      - source: source.nfrc.cpd-graham-gap-a-105-p1
+        locator:
+          section: General Information
+          anchor: ctl00_MainContent_lblOperator
+      - source: source.nfrc.cpd-code-listing
+        locator:
+          page: 1
+          section: PRODUCT TYPE CODES
+  links:
+  - predicate: manufacturedBy
+    target: actor.graham
+    evidence:
+    - source: source.nfrc.cpd-graham-lines-sliding-glass-doors
+      locator:
+        table: Product Lines
+        row: GAP-A-105
+  - predicate: realizesDesign
+    target: envelope.openings.glazed-door
+  properties:
+  - property: airInfiltration
+    scope: whole-door
+    state: unknown
+    conditions: NFRC 400 Air Leakage not certified or published in NFRC CPD GAP-A-105
+      records.
+  - property: structuralDesignPressure
+    scope: whole-door
+    state: unknown
+    conditions: AAMA/NAFS Sliding Door (SD) structural design pressure not published
+      in NFRC CPD GAP-A-105 records.
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: No published product-specific EPD archived for Graham GT0900 Patio
+      Door (GAP-A-105) in this NFRC CPD batch.
+  - property: installedCostPerArea
+    scope: whole-door
+    state: unknown
+    conditions: Project-quoted commercial architectural sliding patio door; installed
+      pricing not published in NFRC CPD.
+  - property: serviceLife
+    scope: whole-door
+    state: unknown
+    conditions: Reference service life not declared in NFRC CPD GAP-A-105 records.
+  guide:
+    summary: Commercial thermally broken aluminum sliding patio door line (Graham
+      GT0900 Patio Door, NFRC GAP-A-105, operator DDSG) with all 14 NFRC-certified
+      argon and hybrid argon/VIG Low-E glazing configurations spanning whole-door
+      U-factors of 0.32–0.46 Btu/(h·ft²·°F), SHGC 0.18–0.51, and VT 0.39–0.58.
+    tradeoffs: Extruded thermally broken aluminum framing provides commercial durability
+      and narrow sightlines with optional hybrid argon/VIG glazing reaching U = 0.32,
+      at higher whole-door thermal transmittance than foam-filled fiberglass sliding
+      glass doors.
+  variantDefaults:
+    defaults:
+      basis: simulated
+      scope: whole-door
+      method: NFRC 100 / 200
+      evidence:
+      - source: source.nfrc.cpd-graham-gap-a-105-p1
+        locator:
+          table: gvResults
+          section: General Information
+    links:
+    - predicate: realizesDesign
+      target: envelope.openings.glazed-door
+    - predicate: madeOf
+      target: material.soda-lime-glass
+      qualifiers:
+        role: glazing substrate
+  variantsTable:
+    csv: gt0900-gap-a-105-skus.csv
+    idTemplate: product.graham.gt0900-gap-a-105.{sku_slug}
+    labelTemplate: Graham GT0900 Patio Door ({nfrc_id})
+    identifiers:
+    - namespace: nfrc
+      value: '{nfrc_id}'
+    defaults:
+      basis: simulated
+      scope: whole-door
+      method: NFRC 100 / 200
+      evidence:
+      - source: '{source_id}'
+        locator:
+          table: gvResults
+          row: '{nfrc_id}'
+    links:
+    - predicate: madeOf
+      target: '{frame_material}'
+      qualifiers:
+        role: frame and sash
+    - predicate: madeOf
+      target: '{gas_fill_material}'
+      qualifiers:
+        role: insulating cavity gas
+    columns:
+      u_factor:
+        property: uFactor
+        unit: Btu/(h·ft²·°F)
+        basis: simulated
+        scope: whole-door
+        method: NFRC 100
+      shgc:
+        property: solarHeatGainCoefficient
+        unit: '1'
+        basis: simulated
+        scope: whole-door
+        method: NFRC 200
+      vt:
+        property: visibleLightTransmittance
+        unit: '1'
+        basis: simulated
+        scope: whole-door
+        method: NFRC 200
+      air_infiltration:
+        property: airInfiltration
+        unit: cfm/ft²
+        basis: measured
+        scope: whole-door
+        method: NFRC 400
+        conditions: '{air_conditions}'

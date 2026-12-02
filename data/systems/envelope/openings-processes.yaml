@@ -1,0 +1,79 @@
+entities:
+  - id: process.fabrication.glazed-door-and-curtain-wall-assembly
+    kind: process
+    label: Factory glazed sliding door & architectural curtain wall fabrication
+    stage: fabrication
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.nfrc.cpd-code-listing
+          locator: { page: 1, section: "DDSG Sliding Glass Door", quote: "DDSG Sliding Glass Door" }
+    links:
+      - predicate: performedBy
+        target: actor.igu-fabricator
+        qualifiers: { role: architectural door and curtain wall fabricator }
+      - predicate: uses
+        target: material.aluminum-6063-t6
+        qualifiers: { role: extruded aluminum door sill and curtain wall mullion profiles }
+      - predicate: uses
+        target: material.polyurethane-thermal-break
+        qualifiers: { role: poured-and-debridged or polyamide thermal break isolator }
+      - predicate: uses
+        target: material.soda-lime-glass
+        qualifiers: { role: tempered and heat-strengthened architectural glazing lites }
+      - predicate: uses
+        target: material.low-e-coating
+        qualifiers: { role: sputtered low-emissivity glazing coating }
+      - predicate: uses
+        target: material.silicone-sealant
+        qualifiers: { role: structural silicone glazing and weatherseal }
+      - predicate: produces
+        target: envelope.openings.glazed-door.threshold
+        qualifiers: { role: thermally broken structural sliding door sill threshold }
+      - predicate: produces
+        target: envelope.openings.glazed-door.glazing-unit
+        qualifiers: { role: tempered safety insulating glass door panel }
+      - predicate: produces
+        target: envelope.openings.glazed-door.hardware-and-seal
+        qualifiers: { role: "tandem roller, multi-point lock and perimeter weatherstrip kit" }
+      - predicate: produces
+        target: envelope.openings.curtain-wall.mullion-grid
+        qualifiers: { role: thermally broken curtain wall mullion and transom grid }
+        evidence:
+          - source: source.nfrc.cpd-code-listing
+            locator: { page: 2, section: "GWCW Curtain Wall", quote: "GWCW Curtain Wall" }
+      - predicate: produces
+        target: envelope.openings.curtain-wall.vision-igu
+        qualifiers: { role: sealed architectural curtain wall vision IGU }
+        evidence:
+          - source: source.nfrc.cpd-code-listing
+            locator: { page: 2, section: "GWCW Curtain Wall", quote: "GWCW Curtain Wall" }
+      - predicate: produces
+        target: envelope.openings.curtain-wall.glazing-seal
+        qualifiers: { role: structural silicone and perimeter glazing seal }
+        evidence:
+          - source: source.nfrc.cpd-code-listing
+            locator: { page: 2, section: "GWCW Curtain Wall", quote: "GWCW Curtain Wall" }
+
+  - id: process.installation.glazed-door-and-curtain-wall-setting
+    kind: process
+    label: Field glazed door threshold pan setting & curtain wall slab-edge erection
+    stage: installation
+    defaults:
+      basis: specification
+      evidence:
+        - source: source.nfrc.cpd-code-listing
+          locator: { page: 1, section: "DDSG Sliding Glass Door", quote: "DDSG Sliding Glass Door" }
+    links:
+      - predicate: performedBy
+        target: actor.glazing-contractor
+        qualifiers: { role: architectural door and curtain wall glazing installer }
+      - predicate: uses
+        target: envelope.openings.glazed-door
+        qualifiers: { role: installed exterior sliding glass door assembly }
+      - predicate: uses
+        target: envelope.openings.curtain-wall
+        qualifiers: { role: erected multi-story glazed curtain wall assembly }
+        evidence:
+          - source: source.nfrc.cpd-code-listing
+            locator: { page: 2, section: "GWCW Curtain Wall", quote: "GWCW Curtain Wall" }

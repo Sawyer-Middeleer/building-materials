@@ -36,3 +36,8 @@ parameterGuides:
     role: performance
     unit: "h·ft²·°F/Btu"
     summary: Standard factory-produced thermal resistance tiers for an insulation product line.
+  roofSlopeClass:
+    title: Roof Slope Applicability Class
+    shape: enum
+    role: interface
+    summary: ANSI/CRRC S100 roof pitch applicability class governing hydrostatic vs. hydro-kinetic water shedding (Low <= 2:12, Steep > 2:12, or Both Low and Steep).

@@ -24,10 +24,8 @@ entities:
         - ventType
       interfaces:
         - ductwork-supply-return
-        - fuel-gas-piping
         - flue-venting
         - electrical-branch-circuit
-        - condensate-drain
       materialRoles:
         - heat-exchanger
         - cabinet

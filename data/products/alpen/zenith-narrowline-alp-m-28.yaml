@@ -1,0 +1,140 @@
+defaults:
+  basis: simulated
+  evidence:
+  - source: source.nfrc.cpd-alp-m-28-p1
+    locator:
+      table: gvResults
+      section: General Information
+entities:
+- id: product.alpen.zenith-narrowline-alp-m-28
+  kind: productModel
+  label: Alpen Zenith Narrowline (ALP-M-28) Fiberglass Sliding Glass Door
+  description: Alpen High Performance Products Zenith Narrowline Sliding Glass Door
+    (NFRC CPD ALP-M-28, operator DDSG) with foam-filled pultruded fiberglass frame
+    and sash (NFRC FF/FF) and dual- or triple-pane argon- and krypton-filled Low-E
+    insulating glass configurations.
+  identifiers:
+  - namespace: masterformat
+    value: 08 32 13
+  - namespace: uniformat2
+    value: B2030
+  parameters:
+    operationType:
+      values:
+      - gliding
+      evidence:
+      - source: source.nfrc.cpd-alp-m-28-p1
+        locator:
+          section: General Information
+          anchor: ctl00_MainContent_lblOperator
+      - source: source.nfrc.cpd-code-listing
+        locator:
+          page: 1
+          section: PRODUCT TYPE CODES
+  links:
+  - predicate: manufacturedBy
+    target: actor.alpen
+    evidence:
+    - source: source.nfrc.cpd-alpen-lines-sliding-glass-doors
+      locator:
+        table: Product Lines
+        row: ALP-M-28
+  - predicate: realizesDesign
+    target: envelope.openings.glazed-door
+  properties:
+  - property: structuralDesignPressure
+    scope: whole-door
+    state: unknown
+    conditions: AAMA/NAFS Sliding Door (SD) structural design pressure not published
+      in NFRC CPD ALP-M-28 records.
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: No published product-specific EPD archived for Alpen Zenith Narrowline
+      Sliding Glass Door (ALP-M-28) in this NFRC CPD batch.
+  - property: installedCostPerArea
+    scope: whole-door
+    state: unknown
+    conditions: Dealer-quoted residential/commercial sliding glass door; installed
+      pricing not published in NFRC CPD.
+  - property: serviceLife
+    scope: whole-door
+    state: unknown
+    conditions: Reference service life not declared in NFRC CPD ALP-M-28 records.
+  guide:
+    summary: Foam-filled pultruded fiberglass sliding glass door line (Alpen Zenith
+      Narrowline, NFRC ALP-M-28, operator DDSG) with 25 captured NFRC-certified argon-
+      and krypton-filled Low-E glazing configurations (page 1 of 228 declared) spanning
+      whole-door U-factors of 0.17–0.29 Btu/(h·ft²·°F), SHGC 0.13–0.47, VT 0.28–0.58,
+      and NFRC 400 Air Leakage <= 0.3 cfm/ft².
+    tradeoffs: Foam-filled pultruded fiberglass framing and multi-cavity argon/krypton
+      IGU options achieve very low conductive heat loss (U down to 0.17) for a sliding
+      patio door, with higher glazing cost for krypton-filled packages.
+  variantDefaults:
+    defaults:
+      basis: simulated
+      scope: whole-door
+      method: NFRC 100 / 200 / 400
+      evidence:
+      - source: source.nfrc.cpd-alp-m-28-p1
+        locator:
+          table: gvResults
+          section: General Information
+    links:
+    - predicate: realizesDesign
+      target: envelope.openings.glazed-door
+    - predicate: madeOf
+      target: material.soda-lime-glass
+      qualifiers:
+        role: glazing substrate
+  variantsTable:
+    csv: zenith-narrowline-alp-m-28-skus.csv
+    idTemplate: product.alpen.zenith-narrowline-alp-m-28.{sku_slug}
+    labelTemplate: Alpen Zenith Narrowline Sliding Glass Door ({nfrc_id})
+    identifiers:
+    - namespace: nfrc
+      value: '{nfrc_id}'
+    defaults:
+      basis: simulated
+      scope: whole-door
+      method: NFRC 100 / 200 / 400
+      evidence:
+      - source: '{source_id}'
+        locator:
+          table: gvResults
+          row: '{nfrc_id}'
+    links:
+    - predicate: madeOf
+      target: '{frame_material}'
+      qualifiers:
+        role: frame and sash
+    - predicate: madeOf
+      target: '{gas_fill_material}'
+      qualifiers:
+        role: insulating cavity gas
+    columns:
+      u_factor:
+        property: uFactor
+        unit: Btu/(h·ft²·°F)
+        basis: simulated
+        scope: whole-door
+        method: NFRC 100
+      shgc:
+        property: solarHeatGainCoefficient
+        unit: '1'
+        basis: simulated
+        scope: whole-door
+        method: NFRC 200
+      vt:
+        property: visibleLightTransmittance
+        unit: '1'
+        basis: simulated
+        scope: whole-door
+        method: NFRC 200
+      air_infiltration:
+        property: airInfiltration
+        unit: cfm/ft²
+        basis: measured
+        scope: whole-door
+        method: NFRC 400
+        conditions: '{air_conditions}'

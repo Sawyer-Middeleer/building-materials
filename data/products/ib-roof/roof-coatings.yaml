@@ -1,0 +1,124 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.crrc.rated-roof-products-directory-2026-12-01
+    locator:
+      table: CRRC Rated Roof Products Directory
+      section: IB Roof Systems Coating
+entities:
+- id: product.ib-roof.roof-coatings
+  kind: productModel
+  label: IB Roof Systems Elastomeric Roof Coatings (CRRC Rated)
+  description: IB Roof Systems CRRC-rated fluid-applied elastomeric roof coatings
+    across IB Acrylic (5), IB Silicone (2), and IB Urethane Finish Coat (1) (8 rated
+    Coating SKUs with measured Initial SRI 79–112 per ANSI/CRRC S100 / ASTM E1980).
+  identifiers:
+  - namespace: masterformat
+    value: 07 56 00
+  - namespace: uniformat2
+    value: B3010
+  parameters:
+    finishColor:
+      values:
+      - Bright White
+      - Tan
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          column: Color
+          section: IB Roof Systems Coating
+    roofSlopeClass:
+      values:
+      - Both Low and Steep
+      - Low
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          column: Slope
+          section: IB Roof Systems Coating
+  links:
+  - predicate: manufacturedBy
+    target: actor.ib-roof
+    evidence:
+    - source: source.crrc.rated-roof-products-directory-2026-12-01
+      locator:
+        table: CRRC Rated Roof Products Directory
+        column: Manufacturer
+        section: IB Roof Systems
+  - predicate: realizesDesign
+    target: envelope.roofing.coating
+  - predicate: compatibleWith
+    target: envelope.roofing.membrane
+    qualifiers:
+      interface: roof-deck-substrate
+      role: aged-single-ply-membrane-restoration-substrate
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: parapet-flashing-and-roof-drainage-continuity
+  properties:
+  - property: vocContent
+    scope: whole-assembly
+    state: unknown
+    conditions: VOC content (EPA Method 24) is not published in the CRRC Rated Roof
+      Products Directory.
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: Embodied carbon (GWP A1–A3) is not published in the CRRC Rated Roof
+      Products Directory.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed commercial roof coating pricing is not published in the
+      CRRC Rated Roof Products Directory.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not published in the CRRC Rated Roof Products
+      Directory.
+  guide:
+    summary: 8 CRRC-rated IB Roof Systems fluid-applied elastomeric roof coatings
+      spanning IB Acrylic (5), IB Silicone (2), and IB Urethane Finish Coat (1) with
+      measured Initial SRI from 79 (Cool Sand) to 112 (Silicone Bright White).
+    tradeoffs: High-albedo acrylic, silicone, and urethane restoration coatings tailored
+      for aged single-ply and commercial roofs; 1 SKU (IB Acrylic SW Cool Sand, 0640-0015)
+      carries an interim CRRC Rapid Rating ('*') retained verbatim in Silver.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          section: IB Roof Systems Coating
+    links:
+    - predicate: realizesDesign
+      target: envelope.roofing.coating
+  variantsTable:
+    csv: roof-coatings-skus.csv
+    idTemplate: product.ib-roof.roof-coatings.{sku_slug}
+    labelTemplate: '{display_name} [CRRC {crrc_id}]'
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          row: '{crrc_id}'
+    links:
+    - predicate: madeOf
+      target: '{coating_material}'
+      qualifiers:
+        role: '{coating_role}'
+    columns:
+      sri_initial:
+        property: solarReflectanceIndex
+        unit: '1'
+        basis: measured
+        scope: surface-initial
+        method: ANSI/CRRC S100 / ASTM E1980
+        conditions: '{initial_sri_conditions}'

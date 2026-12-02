@@ -28,7 +28,6 @@ entities:
         - compressorStaging
         - refrigerantType
       interfaces:
-        - refrigerant-line-set
         - ductwork-supply-return
         - electrical-branch-circuit
         - condensate-drain

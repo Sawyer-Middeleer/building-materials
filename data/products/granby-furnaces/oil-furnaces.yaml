@@ -1,0 +1,129 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.energystar.furnace-full-2026-12-01
+    locator:
+      table: ENERGY STAR Certified Furnaces (i97v-e8au)
+      section: Granby Furnaces Inc.
+entities:
+- id: product.granby-furnaces.oil-furnaces
+  kind: productModel
+  label: Granby Furnaces Oil-Fired Warm-Air Furnaces (ENERGY STAR Certified)
+  description: 30 EPA/DOE ENERGY STAR certified Granby Furnaces Inc. residential oil-fired
+    warm-air furnaces (Airco 10, Olsen 10, and CONFORTO 10 across KLR-G3, KLF-G3,
+    and KHM-G3 platforms) rated at 87% AFUE per 10 CFR 430 Subpart B Appendix N /
+    ASHRAE 103.
+  identifiers:
+  - namespace: masterformat
+    value: 23 54 16
+  - namespace: uniformat2
+    value: D3020
+  parameters:
+    fuelType:
+      values:
+      - Oil
+      evidence:
+      - source: source.energystar.furnace-full-2026-12-01
+        locator:
+          table: ENERGY STAR Certified Furnaces (i97v-e8au)
+          column: fuel_type
+          section: Granby Furnaces Inc.
+  links:
+  - predicate: manufacturedBy
+    target: actor.granby-furnaces
+    evidence:
+    - source: source.energystar.furnace-full-2026-12-01
+      locator:
+        table: ENERGY STAR Certified Furnaces (i97v-e8au)
+        column: energy_star_partner
+        section: Granby Furnaces Inc.
+  - predicate: realizesDesign
+    target: mep.hvac.furnace
+  - predicate: compatibleWith
+    target: mep.hvac.heat-pump
+    qualifiers:
+      interface: ductwork-supply-return
+      role: dual-fuel-or-central-forced-air-plenum
+  - predicate: compatibleWith
+    target: mep.plumbing
+    qualifiers:
+      interface: fuel-oil-piping
+      role: no2-fuel-oil-supply-and-deaerator-piping
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: flue-venting
+      role: oil-combustion-chimney-or-sidewall-flue-vent
+  - predicate: compatibleWith
+    target: mep
+    qualifiers:
+      interface: electrical-branch-circuit
+      role: dedicated-120v-power-and-24v-thermostat-control
+  properties:
+  - property: heatingCapacity
+    scope: whole-assembly
+    state: unknown
+    conditions: Rated Btu/h heating output capacity is not published in the EPA/DOE
+      ENERGY STAR Certified Furnaces directory (i97v-e8au); requires supplemental
+      Granby Furnaces technical specification sheets.
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: Embodied carbon (GWP A1-A3) is not published in the EPA/DOE ENERGY
+      STAR Certified Furnaces directory (i97v-e8au).
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not published in the EPA/DOE ENERGY STAR
+      Certified Furnaces directory (i97v-e8au).
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed furnace cost per conditioned area is not published in the
+      EPA/DOE ENERGY STAR Certified Furnaces directory (i97v-e8au).
+  guide:
+    summary: 30 EPA/DOE ENERGY STAR certified Granby Furnaces Inc. oil-fired warm-air
+      furnaces marketed under Airco (10), Olsen (10), and CONFORTO (10) brands across
+      KLR-G3, KLF-G3, and KHM-G3 series, all rated at 87% AFUE nationwide ('All' tier)
+      across the United States and Canada.
+    tradeoffs: High-efficiency 87% AFUE non-condensing oil combustion with dual-fuel
+      forced-air plenum compatibility and no acidic condensate drain requirement;
+      requires No. 2 fuel oil supply/storage piping and oil-rated flue venting.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.energystar.furnace-full-2026-12-01
+        locator:
+          table: ENERGY STAR Certified Furnaces (i97v-e8au)
+          section: Granby Furnaces Inc.
+    links:
+    - predicate: realizesDesign
+      target: mep.hvac.furnace
+    - predicate: madeOf
+      target: material.stainless-steel-304
+      qualifiers:
+        role: heavy-gauge steel oil-fired primary heat-exchanger
+    - predicate: madeOf
+      target: material.galvanized-sheet-steel
+      qualifiers:
+        role: insulated galvanized steel furnace cabinet
+  variantsTable:
+    csv: oil-furnaces-skus.csv
+    idTemplate: product.granby-furnaces.oil-furnaces.es-{sku_slug}
+    labelTemplate: '{display_name} [ENERGY STAR {pd_id}]'
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.energystar.furnace-full-2026-12-01
+        locator:
+          table: ENERGY STAR Certified Furnaces (i97v-e8au)
+          row: '{pd_id}'
+    columns:
+      afue:
+        property: afue
+        unit: '%'
+        basis: measured
+        scope: whole-assembly
+        method: 10 CFR 430 Subpart B Appendix N / ASHRAE 103
+        conditions: '{afue_conditions}'

@@ -28,3 +28,26 @@ entities:
       - predicate: produces
         target: product.rheem.energystar-water-heaters
         qualifiers: { role: ENERGY STAR certified Rheem residential domestic water heaters }
+
+  - id: process.fabrication.rheem-rdc-gas-storage-water-heaters
+    kind: process
+    label: Rheem residential-duty commercial condensing gas storage water heater tank welding, flue fabrication & factory assembly
+    stage: fabrication
+    defaults:
+      basis: manufacturer-declared
+      evidence:
+        - source: source.energystar.water-heater-full-2026-12-01
+          locator: { table: "pbpq-swnu", section: "Rheem Residential-Duty Commercial" }
+    links:
+      - predicate: performedBy
+        target: actor.rheem
+        qualifiers: { role: residential-duty commercial gas storage water heater OEM }
+      - predicate: uses
+        target: material.galvanized-sheet-steel
+        qualifiers: { role: insulated steel storage tank and outer jacket }
+      - predicate: uses
+        target: material.stainless-steel-304
+        qualifiers: { role: condensing stainless steel flue heat-exchanger }
+      - predicate: produces
+        target: product.rheem.rdc-gas-storage-water-heaters
+        qualifiers: { role: ENERGY STAR certified Rheem residential-duty commercial gas storage water heaters }

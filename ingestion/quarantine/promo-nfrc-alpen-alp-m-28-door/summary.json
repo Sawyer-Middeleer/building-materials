@@ -1,0 +1,8 @@
+{
+  "batch_id": "nfrc-alpen-pilot",
+  "quarantined_count": 93,
+  "by_reason": {
+    "design-scope-mismatch": 93
+  },
+  "deduplicated_count": 0
+}

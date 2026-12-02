@@ -1,0 +1,12 @@
+entities:
+  - id: actor.roofing-materials-manufacturer
+    kind: actor
+    label: Commercial & Steep-Slope Roofing Materials Manufacturers
+    guide:
+      summary: Roofing plants formulating elastomeric roof coatings, calendering SBS/APP modified-bitumen membranes, coil-coating metal roof panels, and laminating fiberglass asphalt shingles.
+
+  - id: actor.roofing-contractor
+    kind: actor
+    label: Licensed Commercial & Steep-Slope Roofing Contractors
+    guide:
+      summary: Field roofing crews preparing roof substrates, applying fluid elastomeric coatings, torching or adhering modified-bitumen plies, seaming standing-seam metal panels, and installing asphalt shingles.

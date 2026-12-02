@@ -1,0 +1,97 @@
+defaults:
+  basis: specification
+  evidence:
+    - source: source.nfrc.cpd-code-listing
+      locator: { page: 2, section: "GWCW Curtain Wall", quote: "GWCW Curtain Wall" }
+
+entities:
+  - id: envelope.openings.curtain-wall
+    kind: referenceDesign
+    label: Glazed architectural curtain wall system (NFRC GWCW)
+    identifiers:
+      - { namespace: uniformat2, value: B2020 }
+      - { namespace: masterformat, value: "08 44 13" }
+      - { namespace: ifc, value: IfcCurtainWall }
+    expectedProfile:
+      properties:
+        - uFactor
+        - solarHeatGainCoefficient
+        - visibleLightTransmittance
+        - airInfiltration
+        - structuralDesignPressure
+        - gwp
+        - installedCostPerArea
+        - serviceLife
+      parameters:
+        - nominalWidth
+        - nominalHeight
+        - jambDepth
+        - glazingPackage
+        - finishColor
+      interfaces:
+        - slab-edge-curtain-wall-anchor
+        - drainage-plane
+        - thermal-envelope-continuity
+      materialRoles:
+        - mullion
+        - glazing
+        - thermal-break
+        - sealant
+    links:
+      - predicate: hasPart
+        target: envelope.openings.curtain-wall.mullion-grid
+        qualifiers: { role: structural-mullion-and-transom-grid, sequence: 1 }
+      - predicate: hasPart
+        target: envelope.openings.curtain-wall.vision-igu
+        qualifiers: { role: vision-insulating-glass-unit, sequence: 2 }
+      - predicate: hasPart
+        target: envelope.openings.curtain-wall.glazing-seal
+        qualifiers: { role: structural-silicone-and-weatherseal, sequence: 3 }
+      - predicate: compatibleWith
+        target: superstructure
+        qualifiers: { interface: slab-edge-curtain-wall-anchor, role: multi-story-floor-slab-edge-anchor-and-safing }
+      - predicate: compatibleWith
+        target: envelope.walls.wrb
+        qualifiers: { interface: drainage-plane, role: perimeter-curtain-wall-to-opaque-wall-tie-in }
+      - predicate: compatibleWith
+        target: envelope.walls.continuous-insulation
+        qualifiers: { interface: thermal-envelope-continuity, role: spandrel-and-perimeter-thermal-alignment }
+    guide:
+      summary: Multi-story non-load-bearing glazed curtain wall assembly (NFRC GWCW, stick-built or unitized) suspended outboard of structural floor slab edges via slab-edge anchors and rated per NFRC 100/200 Site-Built Curtain Wall (2000×2000 mm 2-lite baseline), ASTM E283/E330/E331, and AAMA 501.1/501.4/501.6.
+      howItWorks: Extruded aluminum vertical mullions and horizontal transoms span floor-to-floor outboard of the structural frame, transferring wind and dead loads back to slab-edge steel anchors while pressure-equalized rainscreen glazing pockets and thermal breaks manage water penetration and thermal bridging.
+
+  - id: envelope.openings.curtain-wall.mullion-grid
+    kind: referenceDesign
+    label: Thermally broken extruded aluminum curtain wall mullion & transom grid
+    links:
+      - predicate: madeOf
+        target: material.aluminum-6063-t6
+        qualifiers: { role: "structural aluminum mullion, transom and pressure-plate extrusions" }
+      - predicate: madeOf
+        target: material.polyurethane-thermal-break
+        qualifiers: { role: curtain wall thermal isolator and pressure-plate spacer }
+    guide:
+      summary: Structural aluminum mullion and transom grid (typically 2-1/2 in. sightline × 6–10 in. depth) thermally isolated between interior back-member and exterior pressure plate or snap cover.
+
+  - id: envelope.openings.curtain-wall.vision-igu
+    kind: referenceDesign
+    label: Architectural vision insulating glass unit (curtain wall bay)
+    links:
+      - predicate: madeOf
+        target: material.soda-lime-glass
+        qualifiers: { role: heat-strengthened or tempered float glass lites }
+      - predicate: madeOf
+        target: material.low-e-coating
+        qualifiers: { role: high-selectivity sputtered low-e solar control coating }
+    guide:
+      summary: Factory-sealed dual- or triple-pane architectural vision IGU captured mechanically with exterior pressure plates or bonded with 2- or 4-sided structural silicone glazing (SSG).
+
+  - id: envelope.openings.curtain-wall.glazing-seal
+    kind: referenceDesign
+    label: Curtain wall structural silicone & perimeter weatherseal
+    links:
+      - predicate: madeOf
+        target: material.silicone-sealant
+        qualifiers: { role: structural glazing silicone and UV-stable perimeter weatherseal }
+    guide:
+      summary: Neutral-cure architectural silicone sealant transferring wind loads in structural glazing joints and maintaining air/water continuity at expansion stacks and perimeter jamb transitions.

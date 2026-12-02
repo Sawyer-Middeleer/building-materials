@@ -1,0 +1,129 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.crrc.rated-roof-products-directory-2026-12-01
+    locator:
+      table: CRRC Rated Roof Products Directory
+      section: GAF Asphaltic Membrane
+entities:
+- id: product.gaf.asphaltic-membranes
+  kind: productModel
+  label: GAF Ruberoid & GAFGLAS Asphaltic Roofing Membranes (CRRC Rated)
+  description: GAF CRRC-rated commercial modified-bitumen (Ruberoid EnergyCap & UltraClad
+    SBS) and built-up mineral-surfaced cap sheet (GAFGLAS EnergyCap) asphaltic roofing
+    membranes (7 rated SKUs with measured Initial SRI 82 to 94 per ANSI/CRRC S100
+    / ASTM E1980).
+  identifiers:
+  - namespace: masterformat
+    value: 07 52 00
+  - namespace: uniformat2
+    value: B3010
+  parameters:
+    finishColor:
+      values:
+      - Bright White
+      - Metallic
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          column: Color
+          section: GAF Asphaltic Membrane
+    roofSlopeClass:
+      values:
+      - Both Low and Steep
+      - Low
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          column: Slope
+          section: GAF Asphaltic Membrane
+  links:
+  - predicate: manufacturedBy
+    target: actor.gaf
+    evidence:
+    - source: source.crrc.rated-roof-products-directory-2026-12-01
+      locator:
+        table: CRRC Rated Roof Products Directory
+        column: Manufacturer
+        section: GAF
+  - predicate: realizesDesign
+    target: envelope.roofing.asphaltic-membrane
+  - predicate: compatibleWith
+    target: envelope.walls.sheathing
+    qualifiers:
+      interface: roof-deck-substrate
+      role: cover-board-and-roof-deck-substrate
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: drainage-plane
+      role: parapet-cant-and-roof-to-wall-waterproofing
+  - predicate: compatibleWith
+    target: envelope.walls.continuous-insulation
+    qualifiers:
+      interface: thermal-envelope-continuity
+      role: tapered-low-slope-roof-insulation-substrate
+  properties:
+  - property: arealMass
+    scope: whole-assembly
+    state: unknown
+    conditions: Areal mass is not published in the CRRC Rated Roof Products Directory.
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: Embodied carbon (GWP A1–A3) is not published in the CRRC Rated Roof
+      Products Directory.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Installed commercial asphaltic roofing pricing is not published in
+      the CRRC Rated Roof Products Directory.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life is not published in the CRRC Rated Roof Products
+      Directory.
+  guide:
+    summary: 7 CRRC-rated GAF Ruberoid SBS modified-bitumen (5) and GAFGLAS built-up
+      mineral-surfaced cap sheet (2) asphaltic roofing membranes with cool-roof Bright
+      White and Metallic surfacing (Initial SRI 82 to 94).
+    tradeoffs: Multi-ply asphaltic puncture resistance paired with high cool-roof
+      Initial SRI (up to 94); 6 EnergyCap cap-sheet SKUs carry interim CRRC Rapid
+      Ratings ('*') retained verbatim in Silver pending 3-year outdoor weathering.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          section: GAF Asphaltic Membrane
+    links:
+    - predicate: realizesDesign
+      target: envelope.roofing.asphaltic-membrane
+  variantsTable:
+    csv: asphaltic-membranes-skus.csv
+    idTemplate: product.gaf.asphaltic-membranes.{sku_slug}
+    labelTemplate: '{display_name} [CRRC {crrc_id}]'
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.crrc.rated-roof-products-directory-2026-12-01
+        locator:
+          table: CRRC Rated Roof Products Directory
+          row: '{crrc_id}'
+    links:
+    - predicate: madeOf
+      target: '{membrane_material}'
+      qualifiers:
+        role: '{membrane_role}'
+    columns:
+      sri_initial:
+        property: solarReflectanceIndex
+        unit: '1'
+        basis: measured
+        scope: surface-initial
+        method: ANSI/CRRC S100 / ASTM E1980
+        conditions: '{initial_sri_conditions}'

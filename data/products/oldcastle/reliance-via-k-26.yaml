@@ -1,0 +1,145 @@
+defaults:
+  basis: simulated
+  evidence:
+  - source: source.nfrc.cpd-oldcastle-via-k-26-p1
+    locator:
+      table: gvResults
+      section: General Information
+entities:
+- id: product.oldcastle.reliance-via-k-26
+  kind: productModel
+  label: Oldcastle Reliance (VIA-K-26) Aluminum Curtain Wall
+  description: Oldcastle BuildingEnvelope Reliance Curtain Wall (NFRC CPD VIA-K-26,
+    operator GWCW) commercial thermally broken extruded aluminum site-built curtain
+    wall system with 25 captured NFRC-certified glazing configurations spanning air,
+    argon, krypton, and xenon-blend CMA insulating glass fills.
+  identifiers:
+  - namespace: masterformat
+    value: 08 44 13
+  - namespace: uniformat2
+    value: B2020
+  parameters:
+    glazingPackage:
+      values:
+      - Dual-pane Clear
+      - Dual-pane Low-E
+      - Triple-pane Low-E
+      evidence:
+      - source: source.nfrc.cpd-oldcastle-via-k-26-p1
+        locator:
+          table: gvResults
+          section: Product Description
+  links:
+  - predicate: manufacturedBy
+    target: actor.oldcastle
+    evidence:
+    - source: source.nfrc.cpd-oldcastle-lines-glazed-wall-systems
+      locator:
+        table: Product Lines
+        row: VIA-K-26
+  - predicate: realizesDesign
+    target: envelope.openings.curtain-wall
+  properties:
+  - property: airInfiltration
+    scope: whole-assembly
+    state: unknown
+    conditions: ASTM E283 / NFRC 400 air leakage not published in NFRC CPD VIA-K-26
+      records.
+  - property: structuralDesignPressure
+    scope: whole-assembly
+    state: unknown
+    conditions: ASTM E330 structural design pressure not published in NFRC CPD VIA-K-26
+      records.
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: No published product-specific EPD archived for Oldcastle Reliance
+      Curtain Wall (VIA-K-26) in this NFRC CPD batch.
+  - property: installedCostPerArea
+    scope: whole-assembly
+    state: unknown
+    conditions: Project-quoted commercial curtain wall system; installed pricing not
+      published in NFRC CPD.
+  - property: serviceLife
+    scope: whole-assembly
+    state: unknown
+    conditions: Reference service life not declared in NFRC CPD VIA-K-26 records.
+  guide:
+    summary: Commercial thermally broken extruded aluminum site-built curtain wall
+      system (Oldcastle BuildingEnvelope Reliance Curtain Wall, NFRC VIA-K-26, operator
+      GWCW) with 25 captured NFRC-certified glazing configurations (page 1 of 28 declared)
+      spanning whole-assembly U-factors of 0.33–0.58 Btu/(h·ft²·°F), SHGC 0.17–0.65,
+      and VT 0.11–0.71 across air, argon, krypton, and xenon-blend NFRC CMA fills.
+    tradeoffs: Thermally broken aluminum mullion grid spans multi-story commercial
+      facades with wide solar-control glazing selectivity (SHGC 0.17–0.65, U down
+      to 0.33 with triple-pane fills), while whole-assembly thermal transmittance
+      exceeds punched fiberglass windows and requires slab-edge thermal and firestop
+      detailing.
+  variantDefaults:
+    defaults:
+      basis: simulated
+      scope: whole-assembly
+      method: NFRC 100 / 200
+      evidence:
+      - source: source.nfrc.cpd-oldcastle-via-k-26-p1
+        locator:
+          table: gvResults
+          section: General Information
+    links:
+    - predicate: realizesDesign
+      target: envelope.openings.curtain-wall
+    - predicate: madeOf
+      target: material.soda-lime-glass
+      qualifiers:
+        role: glazing substrate
+  variantsTable:
+    csv: reliance-via-k-26-skus.csv
+    idTemplate: product.oldcastle.reliance-via-k-26.{sku_slug}
+    labelTemplate: Oldcastle Reliance Curtain Wall ({nfrc_id})
+    identifiers:
+    - namespace: nfrc
+      value: '{nfrc_id}'
+    defaults:
+      basis: simulated
+      scope: whole-assembly
+      method: NFRC 100 / 200
+      evidence:
+      - source: '{source_id}'
+        locator:
+          table: gvResults
+          row: '{nfrc_id}'
+    links:
+    - predicate: madeOf
+      target: '{frame_material}'
+      qualifiers:
+        role: thermally broken aluminum mullion frame
+    - predicate: madeOf
+      target: '{gas_fill_material}'
+      qualifiers:
+        role: insulating cavity gas
+    columns:
+      u_factor:
+        property: uFactor
+        unit: Btu/(h·ft²·°F)
+        basis: simulated
+        scope: whole-assembly
+        method: NFRC 100
+      shgc:
+        property: solarHeatGainCoefficient
+        unit: '1'
+        basis: simulated
+        scope: whole-assembly
+        method: NFRC 200
+      vt:
+        property: visibleLightTransmittance
+        unit: '1'
+        basis: simulated
+        scope: whole-assembly
+        method: NFRC 200
+      air_infiltration:
+        property: airInfiltration
+        unit: cfm/ft²
+        basis: measured
+        scope: whole-assembly
+        method: NFRC 400
+        conditions: '{air_conditions}'

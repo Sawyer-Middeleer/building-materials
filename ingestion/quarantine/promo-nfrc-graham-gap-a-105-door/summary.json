@@ -1,0 +1,8 @@
+{
+  "batch_id": "nfrc-graham-gap-a-104",
+  "quarantined_count": 49,
+  "by_reason": {
+    "design-scope-mismatch": 49
+  },
+  "deduplicated_count": 0
+}

@@ -1,0 +1,179 @@
+defaults:
+  basis: measured
+  evidence:
+  - source: source.energystar.water-heater-full-2026-12-01
+    locator:
+      table: pbpq-swnu
+      section: Rheem Residential-Duty Commercial
+entities:
+- id: product.rheem.rdc-gas-storage-water-heaters
+  kind: productModel
+  label: Rheem ENERGY STAR Residential-Duty Commercial Gas Storage Water Heaters
+  description: 17 ENERGY STAR certified Rheem residential-duty commercial condensing
+    gas storage water heaters (ECE, XP, XG, and PROP series, 50-75 gal, 76,000-100,000
+    Btu/h, High-Usage UEF 0.88-0.89) rated per DOE 10 CFR 430 Subpart B Appendix E;
+    214 residential models live in product.rheem.energystar-water-heaters and 5 legacy
+    Solar SOLPAK units remain cleanly quarantined.
+  identifiers:
+  - namespace: masterformat
+    value: 22 34 00
+  - namespace: uniformat2
+    value: D2020
+  parameters:
+    equipmentConfiguration:
+      values:
+      - Gas-fired Storage Residential-duty Commercial
+      evidence:
+      - source: source.energystar.water-heater-full-2026-12-01
+        locator:
+          table: pbpq-swnu
+          column: type
+          section: Rheem Residential-Duty Commercial
+    fuelType:
+      values:
+      - Natural Gas
+      - Propane
+      - Natural Gas, Propane
+      evidence:
+      - source: source.energystar.water-heater-full-2026-12-01
+        locator:
+          table: pbpq-swnu
+          column: fuel
+          section: Rheem Residential-Duty Commercial
+    drawPattern:
+      values:
+      - High-Usage
+      evidence:
+      - source: source.energystar.water-heater-full-2026-12-01
+        locator:
+          table: pbpq-swnu
+          column: draw_pattern
+          section: Rheem Residential-Duty Commercial
+    ventType:
+      values:
+      - Power Direct Vent
+      - Power Vent,Power Direct Vent
+      evidence:
+      - source: source.energystar.water-heater-full-2026-12-01
+        locator:
+          table: pbpq-swnu
+          column: vent_type
+          section: Rheem Residential-Duty Commercial
+  links:
+  - predicate: manufacturedBy
+    target: actor.rheem
+    evidence:
+    - source: source.energystar.water-heater-full-2026-12-01
+      locator:
+        table: pbpq-swnu
+        column: brand_name
+        section: Rheem Residential-Duty Commercial
+  - predicate: realizesDesign
+    target: mep.plumbing.water-heater
+  - predicate: compatibleWith
+    target: mep.plumbing
+    qualifiers:
+      interface: potable-water-piping
+      role: cold-inlet-hot-outlet-and-tp-relief
+  - predicate: compatibleWith
+    target: mep
+    qualifiers:
+      interface: electrical-branch-circuit
+      role: dedicated-120v-power-vent-and-controls
+  - predicate: compatibleWith
+    target: mep.plumbing
+    qualifiers:
+      interface: condensate-drain
+      role: condensing-flue-condensate-drain
+  - predicate: compatibleWith
+    target: mep
+    qualifiers:
+      interface: fuel-gas-piping
+      role: regulated-natural-gas-or-propane-supply
+  - predicate: compatibleWith
+    target: envelope.walls.wrb
+    qualifiers:
+      interface: flue-venting
+      role: sidewall-power-direct-vent-penetration
+  properties:
+  - property: gwp
+    scope: A1-A3
+    state: unknown
+    conditions: Embodied carbon (GWP A1-A3) is not published in the ENERGY STAR Certified
+      Water Heaters federal directory.
+  - property: serviceLife
+    scope: whole-unit
+    state: unknown
+    conditions: Reference service life is not published in the ENERGY STAR Certified
+      Water Heaters federal directory.
+  - property: installedCostPerArea
+    scope: whole-unit
+    state: unknown
+    conditions: Installed equipment cost is not published in the ENERGY STAR Certified
+      Water Heaters federal directory.
+  guide:
+    summary: 17 ENERGY STAR certified Rheem residential-duty commercial condensing
+      gas storage water heaters (50-75 gal storage, 76,000-100,000 Btu/h burner input,
+      136-199 gal/h First Hour Rating, UEF 0.88-0.89 on DOE High-Usage draw pattern).
+    tradeoffs: High-recovery condensing gas storage (up to 199 gal/h FHR) bridging
+      heavy residential and light-commercial peak domestic hot water demand; requires
+      Category IV power/power-direct flue venting and acidic condensate drainage.
+  variantDefaults:
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.energystar.water-heater-full-2026-12-01
+        locator:
+          table: pbpq-swnu
+          section: Rheem Residential-Duty Commercial
+    links:
+    - predicate: realizesDesign
+      target: mep.plumbing.water-heater
+    - predicate: madeOf
+      target: material.galvanized-sheet-steel
+      qualifiers:
+        role: insulated steel storage tank and outer jacket
+    - predicate: madeOf
+      target: material.stainless-steel-304
+      qualifiers:
+        role: condensing stainless steel flue heat-exchanger
+  variantsTable:
+    csv: rdc-gas-storage-water-heaters-skus.csv
+    idTemplate: product.rheem.rdc-gas-storage-water-heaters.es-{sku_slug}
+    labelTemplate: '{display_name} [ENERGY STAR PD {pd_id}]'
+    defaults:
+      basis: measured
+      evidence:
+      - source: source.energystar.water-heater-full-2026-12-01
+        locator:
+          table: pbpq-swnu
+          row: '{pd_id}'
+    columns:
+      uef:
+        property: uniformEnergyFactor
+        unit: '1'
+        basis: measured
+        scope: whole-unit
+        method: 10 CFR 430 Subpart B Appendix E
+        conditions: '{uef_conditions}'
+      fhr_gph:
+        property: firstHourRating
+        unit: gal/h
+        basis: measured
+        scope: whole-unit
+        method: 10 CFR 430 Subpart B Appendix E
+        conditions: '{fhr_conditions}'
+      storage_vol_gal:
+        property: storageVolume
+        unit: gal
+        basis: measured
+        scope: whole-unit
+        method: 10 CFR 430 Subpart B Appendix E
+        conditions: '{storage_conditions}'
+      gas_input_btu_h:
+        property: heatingCapacity
+        unit: Btu/h
+        basis: manufacturer-declared
+        scope: burner-input
+        method: 10 CFR 430 Subpart B Appendix E
+        conditions: '{heating_input_conditions}'

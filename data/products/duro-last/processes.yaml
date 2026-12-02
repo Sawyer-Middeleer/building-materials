@@ -22,3 +22,27 @@ entities:
       - predicate: produces
         target: product.duro-last.single-ply-membranes
         qualifiers: { role: finished CRRC-rated prefabricated single-ply roofing membranes }
+
+  - id: process.fabrication.duro-last-roof-coatings
+    kind: process
+    label: Duro-Last DURO-SHIELD high-solids silicone roof coating compounding
+    stage: fabrication
+    links:
+      - predicate: performedBy
+        target: actor.duro-last
+        qualifiers: { role: commercial elastomeric roof coating manufacturer }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "Duro-Last Coating" }
+      - predicate: uses
+        target: material.silicone-roof-coating
+        qualifiers: { role: high-solids silicone elastomeric roof coating }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "Duro-Last Coating" }
+      - predicate: produces
+        target: product.duro-last.duro-shield-silicone-coating
+        qualifiers: { role: finished CRRC-rated DURO-SHIELD silicone roof coating }
+        evidence:
+          - source: source.crrc.rated-roof-products-directory-2026-12-01
+            locator: { table: "CRRC Rated Roof Products Directory", section: "Duro-Last Coating" }

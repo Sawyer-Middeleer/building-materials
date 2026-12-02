@@ -1,0 +1,114 @@
+defaults:
+  basis: specification
+  evidence:
+    - source: source.crrc.rated-roof-products-directory-2026-12-01
+      locator: { table: "CRRC Rated Roof Products Directory", column: "Secondary Product Type" }
+
+entities:
+  - id: material.acrylic-roof-coating
+    kind: material
+    label: Elastomeric waterborne acrylic roof coating (ASTM D6083)
+    scale: micro
+    links:
+      - predicate: hasComposition
+        target: chem.mma-ba-copolymer
+        qualifiers: { role: 100% acrylic elastomeric polymer binder }
+      - predicate: hasComposition
+        target: chem.tio2
+        qualifiers: { role: rutile titanium dioxide solar-reflective white pigment }
+      - predicate: hasComposition
+        target: chem.water
+        qualifiers: { role: aqueous carrier diluent }
+    guide:
+      summary: High-solids waterborne 100% acrylic elastomeric roof coating formulated with rutile TiO2 for UV-stable high solar reflectance over low- and steep-slope roof substrates.
+      tradeoffs: Low-VOC water cleanup, economical cost per area, and high Initial SRI; degrades under prolonged ponding water compared with silicone coatings.
+
+  - id: material.silicone-roof-coating
+    kind: material
+    label: High-solids moisture-cure silicone roof coating (ASTM D6694)
+    scale: micro
+    links:
+      - predicate: hasComposition
+        target: chem.siloxane
+        qualifiers: { role: polydimethylsiloxane elastomeric binder matrix }
+      - predicate: hasComposition
+        target: chem.tio2
+        qualifiers: { role: rutile titanium dioxide solar-reflective pigment }
+      - predicate: hasComposition
+        target: chem.caco3
+        qualifiers: { role: mineral calcium carbonate reinforcing filler }
+    guide:
+      summary: Inorganic-backbone moisture-curing silicone roof restoration coating offering superior ponding-water resistance and UV stability on flat low-slope commercial roofs.
+      tradeoffs: Immune to standing ponding water and UV chalking; slick when wet and difficult to recoat later with non-silicone chemistries due to low surface energy.
+
+  - id: material.polyurethane-roof-coating
+    kind: material
+    label: Elastomeric aliphatic/aromatic polyurethane roof coating (ASTM D7311)
+    scale: micro
+    links:
+      - predicate: hasComposition
+        target: chem.polyurethane
+        qualifiers: { role: tough elastomeric polyurethane resin matrix }
+      - predicate: hasComposition
+        target: chem.tio2
+        qualifiers: { role: solar-reflective white topcoat pigment }
+    guide:
+      summary: High-tensile, abrasion- and hail-resistant elastomeric polyurethane liquid-applied roof coating suited for high-foot-traffic roofs and spray polyurethane foam (SPF) topcoats.
+      tradeoffs: Superior tear, puncture, and foot-traffic resistance vs. acrylics; higher material cost and stricter moisture-sensitive application conditions.
+
+  - id: material.sbs-modified-bitumen-membrane
+    kind: material
+    label: SBS/APP polymer-modified bitumen roofing membrane (ASTM D6162 / D6164)
+    scale: micro
+    links:
+      - predicate: hasComposition
+        target: chem.bitumen
+        qualifiers: { role: polymer-modified petroleum asphalt waterproofing matrix }
+      - predicate: hasComposition
+        target: chem.pet
+        qualifiers: { role: non-woven polyester reinforcement mat }
+      - predicate: hasComposition
+        target: chem.sio2
+        qualifiers: { role: mineral cap-sheet weathering granules }
+      - predicate: incompatibleWith
+        target: material.pvc-roofing-membrane
+        qualifiers: { role: "asphaltic bitumen migrates plasticizer out of direct-contact PVC single-ply membranes" }
+        basis: manufacturer-declared
+        evidence:
+          - source: source.hpd.insuwrap-pvc-1500-wmruv
+            locator: { page: 1, section: "PRODUCT DESCRIPTION", quote: "not compatible with bitumen" }
+    guide:
+      summary: Multi-ply factory-manufactured SBS or APP polymer-modified asphaltic cap and base sheet reinforced with polyester/fiberglass mat and surfaced with cool-roof mineral granules.
+      tradeoffs: Redundant multi-ply puncture and hail durability on commercial roofs; higher embodied energy/asphalt fumes during install and incompatible with direct PVC contact.
+
+  - id: material.asphalt-bur-felt
+    kind: material
+    label: Built-up asphaltic roofing ply felt & cap sheet (ASTM D2178 / D3909)
+    scale: micro
+    links:
+      - predicate: hasComposition
+        target: chem.bitumen
+        qualifiers: { role: oxidized roofing asphalt waterproofing flood and interply coat }
+      - predicate: hasComposition
+        target: chem.sio2
+        qualifiers: { role: continuous-filament fiberglass reinforcement felt and mineral surfacing }
+    guide:
+      summary: Traditional multi-ply built-up roofing (BUR) assembly alternating hot-mopped or cold-applied asphaltic bitumen with fiberglass reinforcement felts and reflective mineral cap surfacing.
+
+  - id: material.fiberglass-asphalt-shingle
+    kind: material
+    label: Laminated fiberglass-mat asphalt shingle with mineral granules (ASTM D3462)
+    scale: micro
+    links:
+      - predicate: hasComposition
+        target: chem.bitumen
+        qualifiers: { role: oxidized weathering-grade asphalt waterproofing saturant }
+      - predicate: hasComposition
+        target: chem.sio2
+        qualifiers: { role: wet-laid fiberglass reinforcing mat and ceramic-coated mineral granules }
+      - predicate: hasComposition
+        target: chem.caco3
+        qualifiers: { role: finely ground limestone mineral asphalt stabilizer }
+    guide:
+      summary: Steep-slope hydro-kinetic architectural laminated shingle combining a non-combustible fiberglass mat, limestone-stabilized oxidized asphalt, thermally activated sealant strip, and UV-shielding ceramic mineral granules.
+      tradeoffs: Economical steep-slope residential roof covering with Class A fire rating and wide contractor familiarity; shorter service life (20–30 yr) and lower solar reflectance than cool metal or white membranes.

@@ -1,0 +1,239 @@
+{
+  "batch_id": "nfrc-alpen-pilot",
+  "spec_id": "promo-nfrc-alpen-alp-m-28-door-v1",
+  "target_design": "envelope.openings.glazed-door",
+  "generated_at": "2026-12-02T00:03:43.361355+00:00",
+  "passed": true,
+  "row_accounting": {
+    "bronze_rows": 118,
+    "silver_rows": 118,
+    "gold_mapped_rows": 25,
+    "quarantined_rows": 93,
+    "deduplicated_rows": 0,
+    "bronze_equals_silver": true,
+    "silver_conserved": true,
+    "disjoint_sets": true,
+    "quarantine_unique_rows": true,
+    "dedup_unique_rows": true,
+    "quarantine_valid_reasons": true,
+    "quarantine_in_silver": true,
+    "dedup_in_silver": true,
+    "per_source_mismatches": []
+  },
+  "column_accounting": {
+    "total_source_columns": 9,
+    "mapped": [
+      "Air Leakage",
+      "CPD #",
+      "SHGC",
+      "U-factor",
+      "VT"
+    ],
+    "ignored": [],
+    "unmapped_residual": [
+      "Condensation Index",
+      "Condensation Resistance",
+      "Manufacturer Product Code",
+      "Product Description"
+    ],
+    "unaccounted": [],
+    "overlaps": [],
+    "missing_ignored_reasons": [],
+    "coverage_pct": 100.0
+  },
+  "bounds_and_outliers": {
+    "bounds_violations": [],
+    "peer_outliers": [
+      {
+        "variant_id": "product.alpen.zenith-narrowline-alp-m-28.alp-m-28-00004-00001",
+        "property": "visibleLightTransmittance",
+        "scope": "whole-door",
+        "si_value": 0.28,
+        "si_unit": "1",
+        "median": 0.48,
+        "modified_z": -3.3725,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      },
+      {
+        "variant_id": "product.alpen.zenith-narrowline-alp-m-28.alp-m-28-00009-00001",
+        "property": "visibleLightTransmittance",
+        "scope": "whole-door",
+        "si_value": 0.28,
+        "si_unit": "1",
+        "median": 0.48,
+        "modified_z": -3.3725,
+        "detectors": [
+          "tukey_iqr"
+        ],
+        "severity": "warning"
+      }
+    ],
+    "skipped_small_peer_groups": [],
+    "peer_group_stats": [
+      {
+        "property": "airInfiltration",
+        "scope": "whole-door",
+        "count": 25,
+        "median": 1.524,
+        "q1": 1.524,
+        "q3": 1.524,
+        "iqr": 0.0,
+        "mad": 0.0,
+        "iqr_skipped_zero": true,
+        "mad_zero": true
+      },
+      {
+        "property": "solarHeatGainCoefficient",
+        "scope": "whole-door",
+        "count": 39,
+        "median": 0.26,
+        "q1": 0.2,
+        "q3": 0.31,
+        "iqr": 0.11,
+        "mad": 0.06,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "uFactor",
+        "scope": "whole-door",
+        "count": 39,
+        "median": 1.589914,
+        "q1": 1.249218,
+        "q3": 2.413262,
+        "iqr": 1.164044,
+        "mad": 0.567827,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      },
+      {
+        "property": "visibleLightTransmittance",
+        "scope": "whole-door",
+        "count": 39,
+        "median": 0.48,
+        "q1": 0.435,
+        "q3": 0.52,
+        "iqr": 0.085,
+        "mad": 0.04,
+        "iqr_skipped_zero": false,
+        "mad_zero": false
+      }
+    ],
+    "sentinel_counts": {},
+    "inequality_counts": {
+      "airInfiltration": 25
+    }
+  },
+  "denominator_coverage": {
+    "registry": "NFRC CPD",
+    "as_of": "2026-12-01",
+    "denominator_source_id": "source.nfrc.cpd-alpen-lines-awning-windows",
+    "denominator_source_ids": [
+      "source.nfrc.cpd-alpen-lines-awning-windows",
+      "source.nfrc.cpd-alpen-lines-casement-windows",
+      "source.nfrc.cpd-alpen-lines-picture-windows",
+      "source.nfrc.cpd-alpen-lines-single-and-double-hung-windows",
+      "source.nfrc.cpd-alpen-lines-sliding-glass-doors",
+      "source.nfrc.cpd-alpen-lines-sliding-windows",
+      "source.nfrc.cpd-alpen-lines-specialty-windows"
+    ],
+    "total_brands": 761,
+    "target_brand": "Alpen HPP, LLC dba Alpen High Performance Products",
+    "total_lines": 27,
+    "target_brand_lines": 27,
+    "target_brand_window_lines": 23,
+    "target_brand_door_lines": 4,
+    "ingested_lines": 1,
+    "quarantined_lines": 1,
+    "total_certified_skus_in_scope": 93,
+    "line_declared_products": {
+      "ALP-A-42": 93,
+      "ALP-M-28": 228
+    },
+    "coverage_notes": "Archived 1 in-scope window line(s) (93 certified SKUs) plus out-of-scope door line capture(s) for quarantine verification.",
+    "scope_filter": "realizesDesign == envelope.openings.glazed-door",
+    "silver_extracted_skus": 118,
+    "ingested_skus": 25,
+    "quarantined_skus": 93
+  },
+  "spot_checks": {
+    "requested": 10,
+    "sampled_count": 10,
+    "passed": true,
+    "samples": [
+      {
+        "variant_id": "product.alpen.zenith-narrowline-alp-m-28.alp-m-28-00023-00001",
+        "source_id": "source.nfrc.cpd-alp-m-28-p1",
+        "source_row": 23,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.alpen.zenith-narrowline-alp-m-28.alp-m-28-00003-00001",
+        "source_id": "source.nfrc.cpd-alp-m-28-p1",
+        "source_row": 3,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.alpen.zenith-narrowline-alp-m-28.alp-m-28-00010-00001",
+        "source_id": "source.nfrc.cpd-alp-m-28-p1",
+        "source_row": 10,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.alpen.zenith-narrowline-alp-m-28.alp-m-28-00001-00001",
+        "source_id": "source.nfrc.cpd-alp-m-28-p1",
+        "source_row": 1,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.alpen.zenith-narrowline-alp-m-28.alp-m-28-00025-00001",
+        "source_id": "source.nfrc.cpd-alp-m-28-p1",
+        "source_row": 25,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.alpen.zenith-narrowline-alp-m-28.alp-m-28-00006-00001",
+        "source_id": "source.nfrc.cpd-alp-m-28-p1",
+        "source_row": 6,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.alpen.zenith-narrowline-alp-m-28.alp-m-28-00002-00001",
+        "source_id": "source.nfrc.cpd-alp-m-28-p1",
+        "source_row": 2,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.alpen.zenith-narrowline-alp-m-28.alp-m-28-00012-00001",
+        "source_id": "source.nfrc.cpd-alp-m-28-p1",
+        "source_row": 12,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.alpen.zenith-narrowline-alp-m-28.alp-m-28-00011-00001",
+        "source_id": "source.nfrc.cpd-alp-m-28-p1",
+        "source_row": 11,
+        "passed": true,
+        "discrepancies": []
+      },
+      {
+        "variant_id": "product.alpen.zenith-narrowline-alp-m-28.alp-m-28-00020-00001",
+        "source_id": "source.nfrc.cpd-alp-m-28-p1",
+        "source_row": 20,
+        "passed": true,
+        "discrepancies": []
+      }
+    ]
+  }
+}
